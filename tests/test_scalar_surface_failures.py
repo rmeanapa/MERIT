@@ -1,4 +1,4 @@
-"""Verify how the five scalar imports report undefined Cartesian geometries."""
+"""Verify how the scalar imports report undefined Cartesian geometries."""
 
 import shutil
 import subprocess
@@ -14,6 +14,7 @@ from scripts.export_standalone import export_surface
 
 # Atom order for the standalone ABI. All coordinates in angstrom.
 SURFACES = {
+    "H2O_PS_1997": ("H2O", [0., 1., -1.], [0., 0., 1.]),
     "H2O_PES15K_2018": ("H2O", [0., 1., -1.], [0., 0., 1.]),
     "H2O_HOT_WAT_2020": ("H2O", [0., 1., -1.], [0., 0., 1.]),
     "H2S_AYT2_2016": ("H2S", [0., 1.3, -1.3], [0., 0., 1.3]),

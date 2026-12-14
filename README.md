@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**186 supported systems · 558 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**186 supported systems · 559 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 12 systems</summary>
@@ -175,7 +175,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>CO</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>Ni</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>O</td><td align="center">3</td></tr>
+<tr><td>H<sub>2</sub>O</td><td align="center">4</td></tr>
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
@@ -693,7 +693,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **558 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **559 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -973,8 +973,9 @@ The catalog exposes **558 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><code>H2CO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>Ni</strong></td><td><code>H2Ni_LD_LEPS_1986</code></td><td>H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><code>H2NSi_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
-<tr><td rowspan="3" valign="top"><strong>H<sub>2</sub>O</strong></td><td><code>H2O_HOT_WAT_2020</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="4" valign="top"><strong>H<sub>2</sub>O</strong></td><td><code>H2O_HOT_WAT_2020</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O_PES15K_2018</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
+<tr><td><code>H2O_PS_1997</code></td><td>H₂O ⇌ OH + H, Partridge–Schwenke empirical monomer potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O_PJT_1996</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_APTY_2016</code></td><td>Hydrogen peroxide torsional isomerization (APTY) potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>

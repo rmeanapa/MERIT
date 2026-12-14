@@ -1414,3 +1414,41 @@ differences for carbon and both chlorine atoms. Resolving it would establish
 which derivatives to expose. The CHIPR-4.0 acetylene example ships four-body
 fitting inputs and a lower-body evaluator. It still needs a verified final
 four-body fit for independent comparison. [POLYRATE migration notes](https://github.com/rmeanapa/Polyrate/blob/462a1e75e2fdb28189d01a36c2df40d56b5fc5d5/potential/MIGRATION.md) · [CHIPR distribution](https://doi.org/10.17632/8wdv87gt5x.2)
+
+### Ground-state water dissociation, Partridge–Schwenke (1997)
+
+`H2O_PS_1997` evaluates the empirical ground-state monomer fit for H₂O ⇌ OH + H.
+It uses the complete 245-term coefficient set from the released `pot_nasa` routine,
+including the two-body terms and its additive energy correction. The public atom
+order is O,H,H. The Fortran release takes Å and returns kcal/mol and kcal/mol/Å.
+C. J. Burnham supplied its analytic Cartesian energy derivatives. The import
+preserves the released zero and kcal/mol scale and uses the core conversion to eV.
+The dipole surface and isotope-dependent mass corrections are outside this entry.
+[Partridge and Schwenke](https://doi.org/10.1063/1.473987) ·
+[Versioned Fortran reference](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/pswater.f90)
+
+The independent fixture comes from compiling the unmodified reference with GNU
+Fortran, `-O0 -fcheck=all`. It covers nine catalog geometries and nine additional
+points including compression of the bond angle, linear water, symmetric and
+asymmetric stretches, and both choices of departing H at 5.5 Å. The largest
+absolute differences on macOS ARM64 were 8.89e-16 eV for 18 energies and
+4.45e-15 eV/Å for 162 derivative components. Tests use an absolute tolerance of
+2e-12 to accommodate compiler rounding in the cancelling polynomial terms.
+The Python check permutes the labeled atoms and verifies the corresponding
+gradient rows. Replay the reference or run the offline fixture checks with
+
+```bash
+python tests/verify_water_ps.py /path/to/pswater.f90
+python -m unittest tests.test_water_ps
+```
+
+Two other full-dimensional water fits remain candidates. For the 2009
+Grechko et al. dissociation fit, the paper identifies a Fortran supplement, but
+the original source was unavailable in the deposit checked. For POKAZATEL,
+the authors’ public line-list deposit contains spectroscopic data and the
+publisher’s supplement returned HTTP 403. HOT_WAT uses a POKAZATEL continuation
+internally. Registering a separate 2018 evaluator requires an independent
+check against that specific release, including its energy convention.
+[2009 dissociation fit](https://doi.org/10.1063/1.3273207) ·
+[2018 POKAZATEL paper](https://doi.org/10.1093/mnras/sty1877) ·
+[POKAZATEL deposit](https://zenodo.org/records/5722861)
