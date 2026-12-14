@@ -1412,6 +1412,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH2",
+      "surface_name": "CH2_3App_NN_2026_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH2BrCl",
       "surface_name": "CH2BrCl_VT_2012",
       "entry_point": "pes",

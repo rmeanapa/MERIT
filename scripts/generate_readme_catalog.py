@@ -36,6 +36,7 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"CH2_3App_NN_2026"), "C(³P) + H₂ ⇌ CH + H, coupled first and second triplet A″ states"),
     (re.compile(r"CH2BrCl_VT_2012"), "Spin-coupled Valero–Truhlar bromochloromethane photodissociation"),
     (re.compile(r"HN2_KSW_1991"), "Diazenyl decay to H + N₂ on the Koizumi–Schatz–Walch"),
     (re.compile(r"HBr_VTJ_2008"), "HBr photodissociation on the spin-coupled Valero–Truhlar–Jasper"),

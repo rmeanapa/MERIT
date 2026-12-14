@@ -18,6 +18,30 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Neutral triplet methylene exchange
+
+`CH2_3App_NN_2026_DPEM` gives the signed, real 2 × 2 diabatic matrix for the first and second ³A″ states of C(³P) + H₂ ⇌ CH + H. Zhang, Chang, Li and Yan fit MRCI-F12/AVQZ calculations with a constrained 3–45–45–3 neural network. The earlier three-state CH₂⁺ entry is a different charge state and fit. The new evaluator embeds all 2,388 weights and biases from the CC BY 4.0 supplement. [Paper](https://doi.org/10.1063/5.0314304) · [Versioned original Fortran and parameters](https://doi.org/10.60893/figshare.jcp.31123900.v1)
+
+The native order is C,H₁,H₂. The original `chh3ppes` takes C–H₁, C–H₂ and H–H in bohr and returns hartree. Scanning its separated C + H₂ entrance channel places the H₂ minimum at 1.40 bohr. ChemPESLib returns the deposited energy zero and converts the original hartree output to eV. Exchanging the hydrogen labels reverses the sign of the off-diagonal coupling and preserves the two diagonal elements. Use the same hydrogen labeling across a trajectory. The angular factor is undefined when carbon sits at the hydrogen midpoint. At collinearity the coupling vanishes and its Cartesian derivative generally has a cusp, so the matrix alone is available there.
+
+The reference test compiles the original fixed-form Fortran with GNU Fortran and BLAS. It checks all three independent matrix entries at 16 geometries, including the nine catalog geometries, reactant and product channels, bent and hydrogen-exchanged methylene, a symmetric approach, and a near-collinear approach. The authors provide matrix values only. The independent gradient reference uses a five-point Cartesian stencil with 0.00012 Å spacing on the original evaluator. ChemPESLib uses a two-point central difference with 0.00001 Å spacing. On macOS ARM64, the largest absolute differences across the native and labeled Python interfaces were 2.85e-14 eV for the matrix and 6.58e-9 eV/Å for its derivatives. The tests allow 3e-12 eV and 4e-8 eV/Å for compiler and finite-difference roundoff.
+
+```sh
+python scripts/build_pes.py --system CH2
+python -m unittest -v tests.test_ch2_triplet
+# Replay the independent reference with the downloaded supplement, NumPy, gfortran and BLAS.
+python tests/verify_ch2_triplet.py "/path/to/supplemental material.docx"
+```
+
+### Other reactive candidates checked in this batch
+
+| System | Release finding |
+| --- | --- |
+| H + H₂, three-state H₃ | The 2025 release includes the matrix grid and compilable Fortran. Its two public coordinate entry points disagree. For Jacobi distances 1.8 and 3.4 bohr and angle 60°, `potential_jacobi` gives U₁₁ = 0.901778 eV. Converting the same point through the authors’ mass scaling to (ρ, θ, φ) = (4.0192363 bohr, 48.990589°, 149.864316°) and calling `potential_hyper` gives 1.047991 eV. The largest matrix-element difference is 1.324744 eV. The Jacobi wrapper passes its angle directly to a radian sine and scales the resulting φ by radians per degree before calling a routine expecting degrees. The Cartesian convention needs resolving before registering the signed matrix. [Original source and grid](https://doi.org/10.1021/acs.jpca.5c03032.s002) |
+| N(²D) + H₂ | The archive includes interpolation tables, compiled objects, a driver executable and a sample output. It contains no Fortran source that can be independently compiled for this comparison. [Author archive](https://doi.org/10.1021/acsomega.9b01395.s002) |
+| Zn⁺ + H₂ | The deposited supplement contains potential cuts and reaction-probability plots. An evaluator and fitted parameters are still needed. [Publisher supplement](https://doi.org/10.1021/acs.jpca.5c03148.s001) |
+| P(²D) + H₂ | The paper identifies a Fortran supplement. The publisher’s ZIP returned HTTP 403, and the archive lookup returned no snapshot for that URL. [Paper and supplement](https://doi.org/10.1039/D2CP02690B) |
+
 ## Reactive singlet and triplet LiH₂⁺ surfaces
 
 Hernández, Sanz, Enríquez, González and Paniagua published six global adiabatic fits for the H + LiH⁺ and H⁺ + LiH reaction system. Each fit has its own two-body curves and exchange-symmetric three-body expansion. The library keeps the separated-atom energy zero of each listing. For example, the first singlet A′ dissociates to Li⁺ + H + H, while the second singlet A′ uses Li + H + H⁺. Comparing absolute energies across states requires aligning their reference limits. These six fits are distinct from the two Martinazzo et al. 2003 surfaces. [Paper](https://doi.org/10.1039/D3CP02959J) · [Original Fortran, supplementary information pp. 21–54](https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf) · [Archived supplement](https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf)

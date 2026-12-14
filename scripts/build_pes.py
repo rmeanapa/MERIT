@@ -205,6 +205,7 @@ SUPPORT_SOURCES = {
     ("C3H", "C3H_2Ap_CHIPR_2019"): (
         "chempeslib_c3h_rocha_chipr_support.f90",
     ),
+    ("CH2", "CH2_3App_NN_2026_DPEM"): ("chempeslib_ch2_triplet_parameters.f90",),
     ("CH2p", "CH2p_3x3_DPEM_2025"): (
         "chempeslib_ch2p_long_range.f90",
     ),

@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**185 supported systems · 557 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**186 supported systems · 558 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 12 systems</summary>
@@ -70,7 +70,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 58 systems</summary>
+<summary><strong>C</strong> — 59 systems</summary>
 
 <table>
 <thead>
@@ -98,6 +98,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>6</sub>H<sub>5</sub>SH</td><td align="center">2</td></tr>
 <tr><td>C<sub>6</sub>H<sub>6</sub>O</td><td align="center">4</td></tr>
 <tr><td>C<sub>7</sub>H<sub>8</sub>S</td><td align="center">16</td></tr>
+<tr><td>CH<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>CH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>CH<sub>2</sub>BrCl</td><td align="center">2</td></tr>
 <tr><td>CH<sub>2</sub>O</td><td align="center">2</td></tr>
@@ -692,7 +693,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **557 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **558 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -840,6 +841,7 @@ The catalog exposes **557 callable surfaces**. Within each system, surface names
 <tr><td><code>C7H8S_S22_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
 <tr><td><code>C7H8S_S25_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C7H8S_S25_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub></strong></td><td><code>CH2_3App_NN_2026_DPEM</code></td><td>C(³P) + H₂ ⇌ CH + H, coupled first and second triplet A″ states diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>2</sub>BrCl</strong></td><td><code>CH2BrCl_VT_2012</code></td><td>Spin-coupled Valero–Truhlar bromochloromethane photodissociation potential</td><td align="center">24</td></tr>
 <tr><td><code>CH2BrCl_VT_2012_DPEM</code></td><td>Spin-coupled Valero–Truhlar bromochloromethane photodissociation diabatic representation</td><td align="center">24</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>2</sub>O</strong></td><td><code>CH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
