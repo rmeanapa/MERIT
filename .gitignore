@@ -46,3 +46,6 @@ build
 /chempeslib/PH3/chempeslib_ph3_salty_2015_fit.f90
 /chempeslib/NH3/chempeslib_nh3_byte_2011_fit.f90
 /chempeslib/NH3/chempeslib_nh3_coyute_2019_fit.f90
+
+/chempeslib/HeH2p/chempeslib_heh2p_sahoo_parameters.f90
+/chempeslib/H2O/chempeslib_h2o_esa_parameters.f90

@@ -30,6 +30,8 @@ SUPPORT_SOURCES = {
     ("HN2", "HN2_KSW_1991"): ("chempeslib_hn2_ant_parameters.f90",),
     ("HBr", "HBr_VTJ_2008"): ("chempeslib_hbr_ant_parameters.f90",),
     ("LiFH", "LiFH_AP_IITK"): ("chempeslib_lifh_ap_parameters.f90",),
+    ("HeH2p", "HeH2p_AP_LR_2024"): ("chempeslib_heh2p_sahoo_parameters.f90",),
+    ("H2O", "H2O_ESA_1988"): ("chempeslib_h2o_esa_parameters.f90",),
     ("CNH", "CNH_Makhnev_2018"): ("chempeslib_cnh_makhnev_parameters.f90",),
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("chempeslib_na2rb2_liu_fit.f90",),
     ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("chempeslib_n2op_quartet_fit.f90",),

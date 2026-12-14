@@ -14,6 +14,10 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "h2o_esa": ("HHO_ESA.f", "7a4a23c9be3286054e1840696482c61784c707265b3331730c247b342b315279",
+        "https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f"),
+    "heh2p_sahoo": ("HeH2p-2024.tar", "79dc59d5ccb848e85b563abb312be1dab15ddecabfda900b7314b189708ec12b",
+        "https://ndownloader.figshare.com/files/49373554"),
     "lih2p_hernandez": ("lih2p-hernandez.pdf", "a0d6c89490c53e1080f3c4dd76f93a1408100063ef273c5d7cb474d7b4ff772b",
         "https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf"),
     "arsine_supplement": ("arsine-supplement.zip", "23a1800867c99d1bd21931cc6906cb5593185495a998e38c6825d27c87c796d0",
@@ -48,6 +52,10 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "H2O_ESA_1988": ("H2O/chempeslib_h2o_esa_parameters.f90",
+        "f7446943c41545d7e4d5bab78cf5f8ec3dd2340ee0a5b7c24a901c0ec4f9febd"),
+    "HeH2p_AP_LR_2024": ("HeH2p/chempeslib_heh2p_sahoo_parameters.f90",
+        "1fa7e3b6fc6530d1410c651346fa722b58110514fac2382821510ebdc20677c7"),
     "XY3_MORBID_basis": ("core/chempeslib_xy3_morbid_basis.f90",
         "fa1a8f75b41e66b084125a18fd2f8b1b8352f7e87db4055fdf434574caa9d3b7"),
     "LiH2p_1_1Ap_2023": ("LiH2p/chempeslib_lih2p_1_1ap_2023_fit.f90",
@@ -194,7 +202,11 @@ def prepare(package, cache):
                 out.write_text(import_lifh_ap.parameters(release("lifh_ap")))
             elif name == "CNH_Makhnev_2018":
                 out.write_text(import_cnh_makhnev.parameters(release("cnh")))
-            elif name.startswith("HeH2p_"):
+            elif name == "H2O_ESA_1988":
+                out.write_text(import_reactive_fits.h2o_esa(release("h2o_esa")))
+            elif name == "HeH2p_AP_LR_2024":
+                out.write_text(import_reactive_fits.heh2p_sahoo(release("heh2p_sahoo")))
+            elif name == "HeH2p_ADT_2023_DPEM":
                 import_heh2p_grid.generate(release("he"),out)
             elif name.startswith("N2Op_"):
                 out.write_text(import_reactive_fits.n2op(release("n2o")))

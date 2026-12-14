@@ -1,4 +1,4 @@
-"""Translate the pinned FHF-, N2O+, and Na2Rb2 author releases at build time."""
+"""Prepare model data and Fortran routines from pinned author releases at build time."""
 import io
 import re
 import tarfile
@@ -211,3 +211,77 @@ def narb(archive):
             lines.append("        "+working_precision(l))
         procedures.append("\n".join(lines))
     return module("chempeslib_na2rb2_liu_fit","pes_interface",constants,"\n\n".join(procedures))
+
+
+def heh2p_sahoo(archive_path):
+    """Extract the 2024 HeH2+ AP fit, retaining the release's default-real rounding."""
+    with tarfile.open(archive_path) as archive:
+        source = archive.extractfile("pes_heh2p.f90").read().decode("ascii").lower()
+
+    def indexed(pattern, count):
+        matches = re.findall(pattern, source)
+        if [int(i) for i, _ in matches] != list(range(1, count + 1)):
+            raise ValueError("Incomplete or unordered HeH2+ parameter table")
+        return [s for _, s in matches]
+
+    lines = ["! Fit data from Sahoo et al.; see HeH2p_AP_LR_2024.license.",
+             "module chempeslib_heh2p_sahoo_parameters", "    use chempeslib_kinds, only: wp",
+             "    implicit none", "    private",
+             "    public :: heh, hh, powers, copies, coefficients, decay"]
+    for name, routine in (("heh", "heh"), ("hh", "h2")):
+        body = source.split("subroutine aguado_paniagua_"+routine+"(", 1)[1].split("end subroutine", 1)[0]
+        values = re.findall(r"^\s*a\((\d+)\)\s*=\s*(\S+)", body, re.M)
+        if [int(i) for i, _ in values] != list(range(1,14)):
+            raise ValueError("Incomplete HeH2+ pair fit")
+        lines.append(array(name, [float(v.replace("d", "e")) for _, v in values]).rstrip())
+    indices = [indexed(r"i"+str(j)+r"\(\s*(\d+)\)/\s*(\d+)/", 78) for j in (1,3,2,4)]
+    powers = ", ".join(v for term in zip(*indices[:3]) for v in term)
+    lines.append("    integer, parameter :: powers(3,78) = reshape([ &\n        "
+                 + " &\n        ".join(textwrap.wrap(powers, 96))+" ], [3, 78])")
+    lines.append("    integer, parameter :: copies(78) = [ &\n        "
+                 + " &\n        ".join(textwrap.wrap(", ".join(indices[3]), 96))+" ]")
+    # E-exponent literals in the authors' DATA and VEX statements are binary32 before widening.
+    values = indexed(r"data cf\(\s*(\d+)\)/([^/]+)/", 78)
+    decay = re.findall(r"^\s*vex[12]=([^\s]+)", source, re.M)
+    if len(decay) != 2:
+        raise ValueError("Expected two three-body damping exponents")
+    for name, table in (("coefficients", values), ("decay", [decay[0], decay[0], decay[1]])):
+        lines.append(array(name, [float(np.float32(v)) for v in table]).rstrip())
+    return "\n".join(lines)+"\nend module chempeslib_heh2p_sahoo_parameters\n"
+
+
+def h2o_esa(source_path):
+    """Prepare the ESS short-range coefficients and the initialized Legendre interpolation."""
+    import math
+
+    source = source_path.read_text().lower()
+
+    def data(name, count):
+        blocks = re.findall(r"\bdata\s+"+name+r"/([^/]+)/", source)
+        if not blocks:
+            raise ValueError(f"Missing ESA {name} table")
+        text = blocks[-1]
+        vals = re.findall(r"[-+]?(?:\d*\.\d+|\d+\.?)(?:[de][-+]?\d+)?", text)
+        if len(vals) != count:
+            raise ValueError(f"Expected {count} values in the ESA {name} table")
+        return [float(x.replace("d","e")) for x in vals]
+
+    # RINTI constructs its angular basis in default REAL, then solves in double precision.
+    f32 = np.float32
+    nodes = []
+    for degrees in data("gamma", 5):
+        x = f32(math.cos(float(f32(1.7453292e-2)*f32(degrees))))
+        basis = [f32(1), x]
+        for n in range(2, 5):
+            product = x*basis[-1]
+            basis.append(product+product-basis[-2]+(basis[-2]-product)/f32(n))
+        nodes.append(basis)
+    table = np.array(data("b",30), dtype=np.float32).astype(float).reshape((5,6),order="F")
+    fitted = np.linalg.solve(np.array(nodes,dtype=float),table)
+    # Round well below the precision of the released angular interpolation.
+    fitted = [float(f"{v:.11f}") for v in fitted.ravel(order="F")]
+    return ("! Engel-Schinke-Staemmler fit. See H2O_ESA_1988.license.\n"
+            "module chempeslib_h2o_esa_parameters\n    use chempeslib_kinds, only: wp\n"
+            "    implicit none\n    private\n    public :: short_fit, angular_fit\n"
+            +array("short_fit",data("c",50))+array("angular_fit",fitted)
+            +"end module chempeslib_h2o_esa_parameters\n")

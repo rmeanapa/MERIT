@@ -36,3 +36,6 @@ exclude chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90
 include scripts/import_lih2p_hernandez.py
 include scripts/import_xy3_inversions.py
 include scripts/import_exomol_inversions.py
+
+exclude chempeslib/HeH2p/chempeslib_heh2p_sahoo_parameters.f90
+exclude chempeslib/H2O/chempeslib_h2o_esa_parameters.f90

@@ -1165,6 +1165,7 @@ SURFACE_GEOMETRY_SYSTEMS = {
     ("C2H2O", "C2H2O_GRB_Singlet_2013"): "C2H2O_GRB",
     ("C2H2O", "C2H2O_GRB_Triplet_2013"): "C2H2O_GRB",
     ("CH4", "CH4_MRCI_PIPNN_2015"): "CH4_MRCI_2015",
+    ("HeH2p", "HeH2p_AP_LR_2024"): "HeH2p_RKHS",
     ("HeH2p", "HeH2p_FCI_RKHS_2019"): "HeH2p_RKHS",
     ("HeH2p", "HeH2p_MRCIQ_LR_RKHS_2019"): "HeH2p_RKHS",
     ("HeH2p", "HeH2p_MP2_RKHS_2023"): "HeH2p_RKHS",

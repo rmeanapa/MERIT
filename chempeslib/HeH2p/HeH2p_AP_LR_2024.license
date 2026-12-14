@@ -1,0 +1,9 @@
+HeH2p_AP_LR_2024
+J. Sahoo, D. Bossion, T. González-Lezana, D. Talbi and Y. Scribano.
+Publication: https://doi.org/10.1063/5.0233558
+Fortran and fitted parameters, version 1: https://doi.org/10.60893/figshare.jcp.27092059.v1
+Archive SHA-256: 79dc59d5ccb848e85b563abb312be1dab15ddecabfda900b7314b189708ec12b
+The authors' deposit is licensed under Creative Commons Attribution-NonCommercial 4.0 International.
+License-File: LICENSES/CC-BY-NC-4.0.txt
+ChemPESLib supplies a new Cartesian evaluator and imports the fitted data locally during build preparation.
+The authors' terms apply to those data and standalone exports containing them.

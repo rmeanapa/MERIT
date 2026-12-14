@@ -36,6 +36,8 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"H2O_ESA_1988"), "First-band H₂O photodissociation to H + OH, Engel–Schinke–Staemmler A-state"),
+    (re.compile(r"HeH2p_AP_LR_2024"), "H + HeH⁺ ⇌ H₂⁺ + He, long-range corrected Aguado–Paniagua"),
     (re.compile(r"H2O_PS_1997"), "H₂O ⇌ OH + H, Partridge–Schwenke empirical monomer"),
     (re.compile(r"CH2_3App_NN_2026"), "C(³P) + H₂ ⇌ CH + H, coupled first and second triplet A″ states"),
     (re.compile(r"CH2BrCl_VT_2012"), "Spin-coupled Valero–Truhlar bromochloromethane photodissociation"),

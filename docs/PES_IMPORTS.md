@@ -1452,3 +1452,26 @@ check against that specific release, including its energy convention.
 [2009 dissociation fit](https://doi.org/10.1063/1.3273207) ·
 [2018 POKAZATEL paper](https://doi.org/10.1093/mnras/sty1877) ·
 [POKAZATEL deposit](https://zenodo.org/records/5722861)
+
+## HeH₂⁺ proton exchange and excited-state water photodissociation
+
+The comparisons below ran with GNU Fortran 16.2 on macOS ARM64 and Linux x86-64. The table gives the larger error across the two platforms.
+
+| Model | Original Fortran comparison | Largest absolute difference |
+| --- | --- | --- |
+| `HeH2p_AP_LR_2024` | 18 energies and 162 analytic Cartesian gradient components for H + HeH⁺ ⇌ H₂⁺ + He | 1.16 × 10⁻¹³ eV and 4.63 × 10⁻¹³ eV/Å |
+| `H2O_ESA_1988` | 19 energies on the first excited singlet surface leading to H + OH | 1.24 × 10⁻¹³ eV. The release provides energies only. |
+
+The 2024 HeH₂⁺ fit uses Cartesian atoms H, H, He. The reference driver passes the two He–H lengths followed by H–H in bohr, then converts the released hartree energy and three radial derivatives to eV and Cartesian eV/Å. The geometries include the authors’ collinear example, the two fragment channels and exchanged H atoms. The unmodified original at `-O0` agrees with a bounds-checked copy that defines the unused power at index −1 in the zero-exponent derivative terms. A five-point difference of the original energies checks the analytic gradients independently. [Sahoo et al. paper](https://doi.org/10.1063/5.0233558) · [Original Fortran archive](https://doi.org/10.60893/figshare.jcp.27092059.v1)
+
+The water reference takes H–H, O–H and O–H in bohr. Its public initialization stub is empty. The driver calls the released `POTI` entry once to initialize the five-angle interpolation before evaluating energies. ChemPESLib prepares that interpolation at build time and preserves the fit’s published internal scale factors. The geometries include the Franck–Condon region, both sides of the switching interval and either H atom separating. [Engel, Schinke and Staemmler paper](https://doi.org/10.1063/1.454645) · [Original Fortran file](https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f)
+
+To reproduce both comparisons, run the following from the repository root with GNU Fortran and NumPy installed. In a fresh checkout, preparation caches the pinned author releases and checks their SHA-256 hashes. If the parameter modules are already prepared, pass the original downloads linked above directly to the verification script. The offline tests use an absolute tolerance of 2 × 10⁻¹¹ in the stated units to allow for compiler rounding in polynomial evaluation. Each model also has nine catalog regression geometries.
+
+```bash
+python scripts/prepare_reactive_pes.py --download --download-directory /tmp/chempeslib-authors
+python tests/verify_sahoo_esa.py /tmp/chempeslib-authors/HeH2p-2024.tar /tmp/chempeslib-authors/HHO_ESA.f
+python -m unittest tests.test_sahoo_esa -v
+```
+
+The CO₂²⁺ dissociation surface remains a candidate. Its authors offer their Fortran subroutine on request. An original evaluator is needed for a numerical comparison. [Sharma et al. paper](https://doi.org/10.1021/jp070257k)

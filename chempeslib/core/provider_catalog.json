@@ -2733,6 +2733,16 @@
     },
     {
       "system_name": "H2O",
+      "surface_name": "H2O_ESA_1988",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
       "surface_name": "H2O_HOT_WAT_2020",
       "entry_point": "pes",
       "atom_count": 3,
@@ -3318,6 +3328,16 @@
       "atom_count": 3,
       "state_count": 4,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeH2p",
+      "surface_name": "HeH2p_AP_LR_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
