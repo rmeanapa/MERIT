@@ -9,11 +9,11 @@ module merit_lih2p_hernandez
 
     !> @brief Evaluate one LiH2+ adiabat from its pair curves and H-exchange-symmetric three-body terms.
     subroutine evaluate_state( x, igrad, p, g, d, status, lih, hh, pair_decay, tri, decay, a, b, h, multiplicity )
-        use merit_geometry,             only: ordered_pair_distances, ordered_pair_distance_jacobian
-        use merit_internal_coordinates, only: finalize_legacy_triatomic_surface
-        use merit_status,               only: merit_status_t, status_invalid_input, status_derivative_unavailable
-        use merit_units,                only: bohr_to_angstrom
-        use, intrinsic :: ieee_arithmetic,   only: ieee_is_finite, ieee_value, ieee_quiet_nan
+        use merit_geometry,                only: ordered_pair_distances, ordered_pair_distance_jacobian
+        use merit_internal_coordinates,    only: finalize_legacy_triatomic_surface
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_units,                   only: bohr_to_angstrom
+        use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         real(wp), intent(in)  :: x(3,3), lih(:), hh(:), pair_decay(2,2), tri(:), decay(3)
         integer, intent(in)   :: igrad, a(:), b(:), h(:), multiplicity(:)
         real(wp), intent(out) :: p(1), g(1,3,3), d(1,1,3,3)

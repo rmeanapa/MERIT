@@ -252,8 +252,8 @@ end subroutine o3pes
 
 !> @brief Evaluate coord_convt.
 subroutine coord_convt( x )
-    use merit_geometry, only: all_pair_distances
-    use o3_2_5ap_zv_par,     only: r
+    use merit_geometry,  only: all_pair_distances
+    use o3_2_5ap_zv_par, only: r
     !  Program to calculate the six interatomic distance
     !  from the Cartesian coordinate array
     use merit_kinds, only: wp
@@ -349,8 +349,8 @@ end subroutine evv
 
 !> @brief Evaluate EvdVdX.
 subroutine evdvdx( x, dvdx )
-    use merit_geometry, only: transform_internal_gradient_to_cartesian
-    use o3_2_5ap_zv_par,     only: drdx, dvdr
+    use merit_geometry,  only: transform_internal_gradient_to_cartesian
+    use o3_2_5ap_zv_par, only: drdx, dvdr
     ! Subroutine to evaluate dRdX for given R and X
     ! R:            R(3), 3 bond lengths
     ! X:            X(9), 9 Cartesian coordinates
@@ -710,8 +710,8 @@ end subroutine evdvdr
 
 !> @brief Evaluate EvdRdX.
 subroutine evdrdx( x )
-    use merit_geometry, only: ordered_pair_distance_jacobian
-    use o3_2_5ap_zv_par,     only: drdx, r
+    use merit_geometry,  only: ordered_pair_distance_jacobian
+    use o3_2_5ap_zv_par, only: drdx, r
     ! Subroutine to evaluate dRdX for given R and X
     ! R:            R(3), 3 bond lengths
     ! X:            X(9), 9 Cartesian coordinates

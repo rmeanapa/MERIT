@@ -12,7 +12,7 @@
 
 !> @brief Evaluate HCN to HNC isomerization on the corrected 2018 global surface.
 module merit_cnh_makhnev_2018_pes
-    use merit_kinds,              only: wp
+    use merit_kinds,                   only: wp
     use, intrinsic :: iso_fortran_env, only: real32
     implicit none
     private

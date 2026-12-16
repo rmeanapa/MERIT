@@ -8,7 +8,7 @@ end module
 
 !> @brief Evaluate pot.
 subroutine pot( rvp, evp, dvp )
-    use zmasses,          only: zmass1, zmass2
+    use zmasses,     only: zmass1, zmass2
     use merit_kinds, only: wp
     implicit none
     interface
@@ -1992,7 +1992,7 @@ end
 
 !> @brief Evaluate fcn.
 real(wp) function fcn( x )
-    use zmasses,          only: zmass1, zmass2
+    use zmasses,     only: zmass1, zmass2
     use merit_kinds, only: wp
     implicit none
     interface

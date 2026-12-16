@@ -292,7 +292,7 @@ end subroutine pot
 
 !> @brief Evaluate one H3 CCI geometry.
 subroutine potcbs( r1x, r2x, r3x, eee )
-    use ccidata,                  only: ald, beta, betad, epscem, epslon, eshift, maxi2a, maxi2b, rnought, xlin1, xlin2, xlin3, xlin4
+    use ccidata,             only: ald, beta, betad, epscem, epslon, eshift, maxi2a, maxi2b, rnought, xlin1, xlin2, xlin3, xlin4
     use merit_h3_2002_basis, only: get_h3_basis_term
     use merit_kinds,         only: wp
     implicit none

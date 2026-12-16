@@ -34,10 +34,10 @@ module merit_hn2_ksw_1991_pes
 
     !> @brief Interpolate the three Morse parameters in H-to-N2 distance and folded Jacobi angle.
     subroutine energy( x, values, status )
-        use merit_geometry,           only: all_pair_distances
-        use merit_units,              only: bohr_to_angstrom, hartree_to_electronvolt
-        use merit_status,             only: merit_status_t, status_invalid_input
-        use merit_hn2_ant_parameters, only: radius_grid, angle_grid, spline
+        use merit_geometry,                only: all_pair_distances
+        use merit_units,                   only: bohr_to_angstrom, hartree_to_electronvolt
+        use merit_status,                  only: merit_status_t, status_invalid_input
+        use merit_hn2_ant_parameters,      only: radius_grid, angle_grid, spline
         use, intrinsic :: iso_fortran_env, only: real32
         real(wp), intent(in)  :: x(:,:)
         real(wp), intent(out) :: values(:)

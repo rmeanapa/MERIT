@@ -21,7 +21,7 @@ module merit_nh3_mbmw_1984_pes
 
     !> @brief Evaluate NH3_MBMW_1984 in eV and eV/angstrom.
     subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 4, nstates = 1
         integer, intent(in)   :: igrad

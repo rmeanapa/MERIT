@@ -20,10 +20,10 @@ module merit_lifh_ap_iitk_pes
 
     !> @brief Evaluate the Li + HF ground-state energy and transform its radial derivatives to Cartesian gradients.
     subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_geometry,             only: all_pair_distances
-        use merit_internal_coordinates, only: prepare_legacy_triatomic_coordinates, finalize_legacy_triatomic_surface
-        use merit_status,               only: merit_status_t, status_invalid_input, status_derivative_unavailable
-        use, intrinsic :: ieee_arithmetic,   only: ieee_is_finite, ieee_value, ieee_quiet_nan
+        use merit_geometry,                only: all_pair_distances
+        use merit_internal_coordinates,    only: prepare_legacy_triatomic_coordinates, finalize_legacy_triatomic_surface
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 3, nstates = 1
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)

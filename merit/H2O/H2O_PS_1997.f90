@@ -304,7 +304,7 @@ module merit_h2o_ps_1997_pes
         use merit_geometry, only: all_pair_distances
         use merit_status,   only: merit_status_t, status_invalid_input, &
             & status_numerical_error, status_derivative_unavailable
-        use merit_units,              only: electronvolt_to_kilocalorie_per_mole
+        use merit_units,                   only: electronvolt_to_kilocalorie_per_mole
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
         integer, parameter    :: natoms = 3, nstates = 1
         integer, intent(in)   :: igrad

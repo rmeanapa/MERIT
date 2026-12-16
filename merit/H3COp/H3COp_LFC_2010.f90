@@ -23,8 +23,8 @@ module merit_h3cop_lfc_2010_pes
     subroutine evaluate( x, igrad, p, g, d, status )
         use merit_geometry, only: all_pair_distances, all_pair_distance_jacobian, &
             & transform_internal_gradient_to_cartesian
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
-        use merit_units,              only: bohr_to_angstrom, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_units,                   only: bohr_to_angstrom, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
         type(merit_status_t), intent(out), optional :: status
         integer, parameter    :: natoms = 5, nstates = 1

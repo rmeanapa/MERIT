@@ -1,6 +1,6 @@
 !> @brief Provide dependency-free POSIX TCP framing and binary64 array encoding.
 module merit_socket_wire
-    use merit_status,           only: merit_status_t, status_internal_error, status_invalid_input
+    use merit_status,                only: merit_status_t, status_internal_error, status_invalid_input
     use, intrinsic :: iso_c_binding, only: c_char, c_int, c_int16_t, c_int32_t, c_intptr_t, &
         c_loc, c_null_ptr, c_ptr, c_signed_char, c_size_t, c_sizeof
     use, intrinsic :: iso_fortran_env, only: int8, int64, real64

@@ -2141,7 +2141,7 @@ end subroutine pes
 
 !> @brief Evaluate pot.
 subroutine pot( xyz, v )
-    use bemsa,            only: evaluate_fit
+    use bemsa,       only: evaluate_fit
     use merit_kinds, only: wp
     implicit none
     real(wp), intent(in)    :: xyz(5,3)

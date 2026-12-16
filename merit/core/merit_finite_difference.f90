@@ -1,7 +1,7 @@
 !> @brief Provide reusable centered finite-difference validation for Cartesian PES evaluators.
 module merit_finite_difference
-    use merit_kinds,              only: wp
-    use merit_status,             only: merit_status_t, status_invalid_input, status_numerical_error
+    use merit_kinds,                   only: wp
+    use merit_status,                  only: merit_status_t, status_invalid_input, status_numerical_error
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     implicit none
     private
@@ -23,7 +23,7 @@ module merit_finite_difference
 
     !> @brief Evaluate a scalar Cartesian PES and expose invalid inputs through status and quiet NaNs.
     subroutine evaluate_scalar_cartesian( evaluator, coordinates, derivative_order, energy, gradient, status, step_angstrom )
-        use merit_status,             only: status_derivative_unavailable
+        use merit_status,                  only: status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
         procedure(pes_value_evaluator) :: evaluator
         real(wp), intent(in)  :: coordinates(:,:)

@@ -1292,7 +1292,7 @@ module merit_ch3oh_pip_pes
     !> @brief Evaluate the CH3OH_PIP potential energy surface for CH3OH.
     subroutine evaluate( x, igrad, path, p, g, d, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
-        use pes_shell,         only: calcpot
+        use pes_shell,    only: calcpot
         use merit_units,  only: bohr_to_angstrom, hartree_to_electronvolt
         use merit_kinds,  only: wp
         implicit none

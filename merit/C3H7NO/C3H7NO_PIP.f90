@@ -27559,7 +27559,7 @@ module merit_c3h7no_pip_pes
     subroutine evaluate( x, igrad, potential, gradient_out, dvec, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
         use merit_units,  only: hartree_per_bohr_to_ev_per_angstrom
-        use pes_shell,         only: bemsav, dbemsav, demsav, devmono, devpoly, emsav, evmono, evpoly, f, g
+        use pes_shell,    only: bemsav, dbemsav, demsav, devmono, devpoly, emsav, evmono, evpoly, f, g
         use merit_units,  only: bohr_to_angstrom, hartree_to_electronvolt
         use merit_kinds,  only: wp
         implicit none

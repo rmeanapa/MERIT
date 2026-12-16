@@ -249,7 +249,7 @@ end subroutine n4pes
 
 !> @brief Evaluate coord_convt.
 subroutine coord_convt( x )
-    use merit_geometry, only: all_pair_distances
+    use merit_geometry,      only: all_pair_distances
     use n4_1a_meg2_2020_par, only: r
     !  Program to calculate the six interatomic distance
     !  from the Cartesian coordinate array
@@ -346,7 +346,7 @@ end subroutine evv
 
 !> @brief Evaluate EvdVdX.
 subroutine evdvdx( x, dvdx )
-    use merit_geometry, only: transform_internal_gradient_to_cartesian
+    use merit_geometry,      only: transform_internal_gradient_to_cartesian
     use n4_1a_meg2_2020_par, only: drdx, dvdr
     ! Subroutine to evaluate dRdX for given R and X
     ! R:        R(6), 6 bond lengths
@@ -1059,9 +1059,9 @@ end subroutine evdvdr
 
 !> @brief Evaluate EvdRdX.
 subroutine evdrdx( x )
-    use merit_geometry, only: all_pair_distance_jacobian
+    use merit_geometry,      only: all_pair_distance_jacobian
     use n4_1a_meg2_2020_par, only: drdx, r
-    use merit_kinds,    only: wp
+    use merit_kinds,         only: wp
     implicit none
     real(wp), intent(in) :: x(12)
     call all_pair_distance_jacobian(x, r, drdx)

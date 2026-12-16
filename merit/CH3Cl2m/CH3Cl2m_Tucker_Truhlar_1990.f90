@@ -824,7 +824,7 @@ module merit_ch3cl2m_tucker_truhlar_1990_pes
         use merit_geometry, only: flatten_cartesian_coordinates
         use merit_status,   only: merit_status_t, status_derivative_unavailable, status_invalid_input, &
             status_numerical_error
-        use merit_units,              only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
+        use merit_units,                   only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
         implicit none
         integer, parameter    :: natoms = 6, nstates = 1

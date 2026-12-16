@@ -6,7 +6,7 @@ module merit_socket_server
     use merit_provider_registry, only: pes_provider_t
     use merit_socket_wire,       only: accept_tcp, close_socket, decode_real64_array, &
         encode_real64_array, listen_tcp, receive_message, send_message
-    use merit_status,             only: merit_status_t, status_invalid_input
+    use merit_status,                  only: merit_status_t, status_invalid_input
     use, intrinsic :: iso_c_binding,   only: c_int
     use, intrinsic :: iso_fortran_env, only: real64
     implicit none

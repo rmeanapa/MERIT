@@ -20,10 +20,10 @@ module merit_hbr_vtj_2008_pes
 
     !> @brief Switch between the Gaussian fits and dispersion tails and differentiate each radial curve.
     subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_geometry,           only: cartesian_distance, all_pair_distances_and_jacobian
-        use merit_geometry,           only: transform_internal_gradient_to_cartesian
-        use merit_hbr_ant_parameters, only: amplitude, width, center, switch
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_geometry,                only: cartesian_distance, all_pair_distances_and_jacobian
+        use merit_geometry,                only: transform_internal_gradient_to_cartesian
+        use merit_hbr_ant_parameters,      only: amplitude, width, center, switch
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         use, intrinsic :: iso_fortran_env, only: real32
         integer, intent(in)   :: igrad

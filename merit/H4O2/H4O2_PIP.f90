@@ -235,7 +235,7 @@ subroutine getvec( ms, mr, xn, vec )
 
         !> @brief Evaluate mg42_base.
         subroutine mg42_base( mxd, x, w )
-            use inv_mg42_t,       only: mg42_ivb, mg42_ivs, mg42_nr
+            use inv_mg42_t,  only: mg42_ivb, mg42_ivs, mg42_nr
             use merit_kinds, only: wp
             implicit none
             integer, intent (in) :: mxd
@@ -320,7 +320,7 @@ subroutine mg42_base( mxd, x, w )
     interface
         !> @brief Evaluate inv_base.
         subroutine inv_base( mxd, u, v, w )
-            use inv_mg42_t,       only: mg42_ivb, mg42_ivp, mg42_ivs
+            use inv_mg42_t,  only: mg42_ivb, mg42_ivp, mg42_ivs
             use merit_kinds, only: wp
             implicit none
             integer, intent (in) :: mxd
@@ -331,7 +331,7 @@ subroutine mg42_base( mxd, x, w )
 
         !> @brief Evaluate mg42_prims.
         subroutine mg42_prims( x, u )
-            use inv_mg42_t,       only: mg42_nr
+            use inv_mg42_t,  only: mg42_nr
             use merit_kinds, only: wp
             implicit none
             integer, parameter :: m = 4, n=2, m2=m*(m-1)/2, n2=n*(n-1)/2
@@ -344,7 +344,7 @@ subroutine mg42_base( mxd, x, w )
 
         !> @brief Evaluate mg42_secs.
         subroutine mg42_secs( mxd, x, v )
-            use inv_mg42_t,       only: mg42_ivs, mg42_nr
+            use inv_mg42_t,  only: mg42_ivs, mg42_nr
             use merit_kinds, only: wp
             implicit none
             integer, parameter :: m = 4, n=2, nk=6, npv=107, &

@@ -20,10 +20,10 @@ module merit_na2rb2_pipnn_2022_pes
 
     !> @brief Evaluate Na2Rb2_PIPNN_2022 for Cartesian coordinates in angstrom and return energies in eV.
     recursive subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
-        use merit_na2rb2_liu_fit,     only: pes_interface
-        use merit_units,              only: angstrom_to_bohr, electronvolt_to_inverse_centimeter
+        use merit_na2rb2_liu_fit,          only: pes_interface
+        use merit_units,                   only: angstrom_to_bohr, electronvolt_to_inverse_centimeter
         integer, parameter    :: natoms = 4, nstates = 1
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)

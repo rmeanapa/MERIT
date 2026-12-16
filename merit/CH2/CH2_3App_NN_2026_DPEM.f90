@@ -21,10 +21,10 @@ module merit_ch2_3app_nn_2026_dpem_pes
 
     !> @brief Return the diabatic matrix and an optional numerical Cartesian gradient.
     subroutine evaluate( x, igrad, u, ug, status )
-        use merit_finite_difference,  only: central_finite_difference_gradient
-        use merit_status,             only: merit_status_t, status_derivative_unavailable
+        use merit_finite_difference,       only: central_finite_difference_gradient
+        use merit_status,                  only: merit_status_t, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
-        use merit_geometry,           only: cross_product_3d
+        use merit_geometry,                only: cross_product_3d
         integer, parameter    :: natoms = 3, nstates = 2
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)
@@ -75,12 +75,12 @@ module merit_ch2_3app_nn_2026_dpem_pes
 
     !> @brief Apply the fitted network and signed angular constraint in the authors' electronic basis.
     subroutine evaluate_matrix_ev( coordinates, values, status )
-        use merit_geometry,               only: all_pair_distances, cross_product_3d
-        use merit_neural_network,         only: evaluate_two_hidden_tanh_outputs
-        use merit_ch2_triplet_parameters, only: w1, b1, w2, b2, w3, b3
-        use merit_units,                  only: bohr_to_angstrom, hartree_to_electronvolt
-        use merit_status,                 only: merit_status_t, status_invalid_input
-        use, intrinsic :: ieee_arithmetic,     only: ieee_is_finite
+        use merit_geometry,                only: all_pair_distances, cross_product_3d
+        use merit_neural_network,          only: evaluate_two_hidden_tanh_outputs
+        use merit_ch2_triplet_parameters,  only: w1, b1, w2, b2, w3, b3
+        use merit_units,                   only: bohr_to_angstrom, hartree_to_electronvolt
+        use merit_status,                  only: merit_status_t, status_invalid_input
+        use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
         real(wp), intent(in)  :: coordinates(:,:)
         real(wp), intent(out) :: values(:)
         type(merit_status_t), intent(inout) :: status

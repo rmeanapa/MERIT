@@ -19,9 +19,9 @@ module merit_psb3_marsili_2020_dpem_pes
 
     !> @brief Project the two-state Hamiltonian derivatives onto ordered Cartesian coordinates.
     subroutine evaluate( x, igrad, u, ug )
-        use merit_geometry,           only: ordered_pair_distances
-        use merit_units,              only: angstrom_to_bohr, hartree_to_electronvolt
-        use merit_psb3_hamiltonian,   only: diabatic_hamiltonian
+        use merit_geometry,                only: ordered_pair_distances
+        use merit_units,                   only: angstrom_to_bohr, hartree_to_electronvolt
+        use merit_psb3_hamiltonian,        only: diabatic_hamiltonian
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 14, nstates=2
         integer, intent(in)   :: igrad

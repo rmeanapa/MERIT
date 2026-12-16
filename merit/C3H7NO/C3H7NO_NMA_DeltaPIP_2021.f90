@@ -22,7 +22,7 @@ module merit_c3h7no_nma_deltapip_2021_pes
     recursive subroutine evaluate( x, igrad, p, g, d, status )
         use merit_status, only: merit_status_t, status_invalid_input, &
             status_derivative_unavailable
-        use, intrinsic :: ieee_arithmetic,           only: ieee_is_finite, ieee_quiet_nan, ieee_value
+        use, intrinsic :: ieee_arithmetic,      only: ieee_is_finite, ieee_quiet_nan, ieee_value
         use merit_c3h7no_nma_deltapip_2021_fit, only: product_rules, pointer_count, term_count, basis, coef
         use merit_generated_pip,                only: evaluate_morse_pip
         integer, parameter    :: natoms = 12, nstates = 1

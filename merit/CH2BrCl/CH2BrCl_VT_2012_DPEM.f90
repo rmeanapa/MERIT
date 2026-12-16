@@ -21,9 +21,9 @@ module merit_ch2brcl_vt_2012_dpem_pes
 
     !> @brief Return the spin-coupled matrix (eV) and optional centered Cartesian derivatives (eV/angstrom).
     recursive subroutine evaluate( x, igrad, u, ug, status )
-        use merit_status,             only: merit_status_t, status_derivative_unavailable
-        use merit_ch2brcl_vt,         only: matrix_values
-        use merit_finite_difference,  only: central_finite_difference_gradient
+        use merit_status,                  only: merit_status_t, status_derivative_unavailable
+        use merit_ch2brcl_vt,              only: matrix_values
+        use merit_finite_difference,       only: central_finite_difference_gradient
         use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 5, nstates = 24
         integer, intent(in)   :: igrad

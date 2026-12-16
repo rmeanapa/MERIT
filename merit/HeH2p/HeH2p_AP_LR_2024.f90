@@ -26,7 +26,7 @@ module merit_heh2p_ap_lr_2024_pes
         use merit_heh2p_sahoo_parameters, only: heh, hh
         use merit_status,                 only: merit_status_t, status_derivative_unavailable, status_invalid_input, &
             status_numerical_error
-        use merit_units,              only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
+        use merit_units,                   only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 3, nstates = 1
         integer, intent(in)   :: igrad

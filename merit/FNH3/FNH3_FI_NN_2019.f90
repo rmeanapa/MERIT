@@ -23,9 +23,9 @@ module merit_fnh3_fi_nn_2019_pes
     subroutine evaluate( x, igrad, p, g, d, status )
         use merit_fnh3_finn_parameters, only: weights_1, biases_1, weights_2, biases_2, weights_3, biases_3, &
             input_range, output_range
-        use merit_geometry,           only: all_pair_distances
-        use merit_neural_network,     only: evaluate_minmax_two_hidden_tanh_network
-        use merit_status,             only: merit_status_t, status_derivative_unavailable, status_invalid_input
+        use merit_geometry,                only: all_pair_distances
+        use merit_neural_network,          only: evaluate_minmax_two_hidden_tanh_network
+        use merit_status,                  only: merit_status_t, status_derivative_unavailable, status_invalid_input
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
         implicit none
         integer, parameter    :: natoms = 5, nstates = 1

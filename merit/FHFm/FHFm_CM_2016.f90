@@ -20,11 +20,11 @@ module merit_fhfm_cm_2016_pes
 
     !> @brief Evaluate FHFm_CM_2016 for Cartesian coordinates in angstrom and return energies in eV.
     recursive subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
-        use merit_fhfm_cm_fit,        only: fhfm
-        use merit_units,              only: electronvolt_to_inverse_centimeter
-        use merit_constants,          only: PI
+        use merit_fhfm_cm_fit,             only: fhfm
+        use merit_units,                   only: electronvolt_to_inverse_centimeter
+        use merit_constants,               only: PI
         integer, parameter    :: natoms = 3, nstates = 1
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)

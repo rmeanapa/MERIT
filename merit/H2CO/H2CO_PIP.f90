@@ -10,13 +10,13 @@ end module shell
 
 !> @brief Evaluate getpot.
 subroutine getpot( cood, v )
-    use shell,            only: cof, coff
+    use shell,       only: cof, coff
     use merit_kinds, only: wp
     implicit none
     interface
         !> @brief Evaluate basis.
         subroutine basis( bas, y )
-            use shell,            only: coff
+            use shell,       only: coff
             use merit_kinds, only: wp
             implicit none
             real(wp), intent(out) :: bas(coff)
@@ -102,7 +102,7 @@ end subroutine edis
 
 !> @brief Evaluate basis.
 subroutine basis( bas, y )
-    use shell,            only: coff, power
+    use shell,       only: coff, power
     use merit_kinds, only: wp
     implicit none
     real(wp), intent(out) :: bas(coff)

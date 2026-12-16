@@ -22,9 +22,9 @@ module merit_ch2brcl_vt_2012_pes
 
     !> @brief Return the ordered energies (eV) and optional centered Cartesian derivatives (eV/angstrom).
     recursive subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,             only: merit_status_t, status_derivative_unavailable
-        use merit_ch2brcl_vt,         only: energy_values
-        use merit_finite_difference,  only: central_finite_difference_gradient
+        use merit_status,                  only: merit_status_t, status_derivative_unavailable
+        use merit_ch2brcl_vt,              only: energy_values
+        use merit_finite_difference,       only: central_finite_difference_gradient
         use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
         integer, parameter    :: natoms = 5, nstates = 24
         integer, intent(in)   :: igrad

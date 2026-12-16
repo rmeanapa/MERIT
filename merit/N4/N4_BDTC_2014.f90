@@ -129,7 +129,7 @@ subroutine assemble_model_parameters( )
         & parameter_rwfb => rwfb
     use falcons_vars_eval, only: aji, qi
     use falcons_vars_main, only: aa, cmap, crc, crcmult, epsnu, eta, i, j, l, m, mcrc, moltype, n, nall, nitcrc, nma, nmincrc, nplmax, ntar, ntarmax, ntarmin, pesform, pnu, ps, qeq, qp, qps, qr, rwfa, rwfb, t, y
-    use merit_kinds,  only: wp
+    use merit_kinds,       only: wp
     implicit none
     interface
         !> @brief Evaluate cartesian2rawdist.
@@ -221,7 +221,7 @@ end subroutine assemble_model_parameters
 !> @brief Evaluate pot.
 subroutine pot( x_, y_, z_, e_, dedx_, dedy_, dedz_ )
     use falcons_vars_main, only: aa, cgmeth, cmap, crc, dedy, e, epsu, eta, l, m, mcrc, moltype, n, np, ps, pu, pwonly, q, qeq, qp, qps, qr, r, sd, x, xr, y
-    use merit_kinds,  only: wp
+    use merit_kinds,       only: wp
     implicit none
     interface
         !> @brief Evaluate calccoordinates.
@@ -300,7 +300,7 @@ end subroutine pot
 subroutine evaluatesurface( cg, y, qr, xr, q, x, moltype, pwonly, &
         & cmap, qp, qps, mcrc, crc, n, m, eta, ps, pu, epsu, aa, r, np, e, dedy )
     use falcons_vars_eval, only: aji, qi
-    use merit_kinds,  only: wp
+    use merit_kinds,       only: wp
     implicit none
     interface
         !> @brief Evaluate calcbj.

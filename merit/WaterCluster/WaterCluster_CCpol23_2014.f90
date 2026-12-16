@@ -25,8 +25,8 @@ module merit_watercluster_ccpol23_2014_pes
 
     !> @brief Return CCpol23+ energies in eV and optional central Cartesian gradients in eV/angstrom.
     subroutine evaluate( x, natoms, igrad, p, g, d, status )
-        use merit_finite_difference,  only: evaluate_scalar_cartesian
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_finite_difference,       only: evaluate_scalar_cartesian
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
         integer, parameter    :: nstates = 1
         integer, intent(in)   :: natoms, igrad
@@ -51,8 +51,8 @@ module merit_watercluster_ccpol23_2014_pes
 
     !> @brief Sum the pair energy, nonadditive three-body fit, and all-monomer induction at one rigid geometry.
     subroutine cluster_energy( x, values, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_numerical_error
-        use merit_units,              only: angstrom_to_bohr, hartree_to_electronvolt
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_numerical_error
+        use merit_units,                   only: angstrom_to_bohr, hartree_to_electronvolt
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
         real(wp), intent(in)  :: x(:,:)
         real(wp), intent(out) :: values(:)
@@ -130,8 +130,8 @@ module merit_watercluster_ccpol23_2014_pes
 
     !> @brief Sum the revised damped exponential, electrostatic, and dispersion site-pair terms in hartree.
     function pair_energy( a, b ) result(energy)
-        use merit_ccpol23_parameters, only: par => pair_parameters, coef => pair_coefficients, pair_exponent, site_class
-        use merit_dispersion,         only: tang_toennies_damping
+        use merit_ccpol23_parameters,      only: par => pair_parameters, coef => pair_coefficients, pair_exponent, site_class
+        use merit_dispersion,              only: tang_toennies_damping
         use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
         real(wp), intent(in) :: a(3,nsites), b(3,nsites)
         integer, parameter   :: charge_damping(3,3) = reshape([28, 29, 31, 29, 30, 32, 31, 32, 33], [3, 3])
@@ -171,8 +171,8 @@ module merit_watercluster_ccpol23_2014_pes
 
     !> @brief Solve the release's self-consistent induced dipoles at the oxygen and two hydrogen sites.
     function induction_energy( sites ) result(energy)
-        use merit_ccpol23_parameters, only: par => pair_parameters, site_class
-        use merit_dispersion,         only: tang_toennies_damping
+        use merit_ccpol23_parameters,      only: par => pair_parameters, site_class
+        use merit_dispersion,              only: tang_toennies_damping
         use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan, ieee_is_finite
         real(wp), intent(in)  :: sites(:,:,:)
         real(wp), parameter   :: alpha(3) = [6.5186_wp, 1.5507_wp, 1.5507_wp]

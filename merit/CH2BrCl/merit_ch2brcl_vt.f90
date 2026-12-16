@@ -1,8 +1,8 @@
 !> @brief Spin-coupled Valero–Truhlar bromochloromethane photodissociation Hamiltonian.
 module merit_ch2brcl_vt
-    use merit_geometry,           only: cartesian_distance, bond_angle, cross_product_3d
-    use merit_kinds,              only: wp
-    use merit_status,             only: merit_status_t, status_invalid_input, status_numerical_error
+    use merit_geometry,                only: cartesian_distance, bond_angle, cross_product_3d
+    use merit_kinds,                   only: wp
+    use merit_status,                  only: merit_status_t, status_invalid_input, status_numerical_error
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     use, intrinsic :: iso_fortran_env, only: sp => real32
     implicit none

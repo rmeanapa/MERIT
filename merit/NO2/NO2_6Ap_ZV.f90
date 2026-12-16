@@ -268,7 +268,7 @@ end subroutine no2pes
 !> @brief Evaluate coord_convt.
 subroutine coord_convt( x )
     use merit_geometry, only: all_pair_distances
-    use no2_6ap_zv_par,      only: r
+    use no2_6ap_zv_par, only: r
     !  This subroutine calculates the three interatomic distances
     !  from the XYZ coordinates
     !  r1 = r(O1O2)
@@ -371,7 +371,7 @@ end subroutine evv
 !> @brief Evaluate EvdVdX.
 subroutine evdvdx( x, dvdx )
     use merit_geometry, only: transform_internal_gradient_to_cartesian
-    use no2_6ap_zv_par,      only: drdx, dvdr
+    use no2_6ap_zv_par, only: drdx, dvdr
     ! This subroutine evaluates dRdX for given R and X
     ! R:            R(3), 3 bond lengths
     ! X:            X(9), 12 Cartesian coordinates
@@ -1007,7 +1007,7 @@ end subroutine evdvdr
 !> @brief Evaluate EvdRdX.
 subroutine evdrdx( x )
     use merit_geometry, only: ordered_pair_distance_jacobian
-    use no2_6ap_zv_par,      only: drdx, r
+    use no2_6ap_zv_par, only: drdx, r
     ! Subroutine to evaluate dRdX for given R and X
     ! R:            R(3), 3 bond lengths
     ! X:            X(9), 9 Cartesian coordinates

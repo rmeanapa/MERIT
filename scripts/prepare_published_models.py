@@ -66,7 +66,7 @@ RELEASES = {
 OUTPUTS = {
     "HOO_Xie_Guo_1Delta": ("HOO/merit_hoo_excited_fit.f90", "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5"),
     "Ar2Hp_Koner_PIP": ("Ar2Hp/merit_ar2hp_fit.f90",
-        "0241eedc58cdb9fab6a1e8c4a331a7027b1ea3912fdf8faa6e2afd2e7ddfa52b"),
+        "cdedaa737d8ebfa45a198d88f360ac28301c6c03adbddc0a12bc8b6628fb0f53"),
     "H3p_MiZATeP_2017": ("H3p/merit_mizatep_parameters.f90",
         "b55ebd8f8a7e85eeb5c6892ac96d6ba1179bcc60debc8fd820fc39d2b9504d03"),
     "H2O_ESA_1988": ("H2O/merit_h2o_esa_parameters.f90",
@@ -116,11 +116,11 @@ OUTPUTS = {
     "CH5p_Qu_PIP_2024": ("CH5p/merit_ch5p_qu_pip_2024_fit.f90",
         "a6b95f50c0d6dffb4f2cbbbad58c0533dc1851efa06435f0f4a9d732bf0343d9"),
     "N2Op_Quartet_PIPNN_2026": ("N2Op/merit_n2op_quartet_fit.f90",
-        "a6d2685870c0008dbd6518be32a9a878a47ae86aa41f65c7daa3574d97af0ada"),
+        "b0a2d9426571d87a369c6730de896f4db12b8849903fe3fb5d1613db675e550a"),
     "FHFm_CM_2016": ("FHFm/merit_fhfm_cm_fit.f90",
-        "0b23d05afad75a0df5e3b10b5e74792d6eb35a754159885878ee06372fb8a349"),
+        "e592295bdfce7d4cc090d18ac448bddd7ce31d3d26fa3f408cb384d7974f7cfd"),
     "Na2Rb2_PIPNN_2022": ("Na2Rb2/merit_na2rb2_liu_fit.f90",
-        "fc1819653d2c842c48182b85e319adf7b26a0931324c70896ee244f3ddead82e"),
+        "adf52eb5b81516af9d1ce5ab3eed68e0c672a0927cbf67210b74aa7c6e25bc56"),
     "HeH2p_ADT_2023_DPEM": ("HeH2p/merit_heh2p_adt_grid.f90",
         "edc60f15cdd0a7d27dbef150bf41e5785e9bedb074ca83588a0775e3716beb7f"),
 }

@@ -21,10 +21,10 @@ module merit_n2op_quartet_pipnn_2026_pes
 
     !> @brief Evaluate N2Op_Quartet_PIPNN_2026 for Cartesian coordinates in angstrom and return energies in eV.
     recursive subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
-        use merit_n2op_quartet_fit,   only: energy_at
-        use merit_units,              only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
+        use merit_n2op_quartet_fit,        only: energy_at
+        use merit_units,                   only: angstrom_to_bohr, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         integer, parameter    :: natoms = 3, nstates = 1
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)

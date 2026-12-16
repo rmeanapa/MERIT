@@ -20,11 +20,11 @@ module merit_heh2p_adt_2023_dpem_pes
 
     !> @brief Evaluate HeH2p_ADT_2023_DPEM for Cartesian coordinates in angstrom and return energies in eV.
     recursive subroutine evaluate( x, igrad, u, ug, status )
-        use merit_status,             only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
-        use merit_heh2p_adt_grid,     only: rho_grid, grid_row
-        use merit_units,              only: angstrom_to_bohr
-        use merit_constants,          only: PI
+        use merit_heh2p_adt_grid,          only: rho_grid, grid_row
+        use merit_units,                   only: angstrom_to_bohr
+        use merit_constants,               only: PI
         use iso_fortran_env,               only: int64
         integer, parameter    :: natoms = 3, nstates = 4
         integer, intent(in)   :: igrad

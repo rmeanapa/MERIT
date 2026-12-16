@@ -20,10 +20,10 @@ module merit_hc2o4m_pip_2026_pes
 
     !> @brief Evaluate HC2O4m_PIP_2026 for Cartesian coordinates in angstrom and return energies in eV.
     recursive subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_status,              only: merit_status_t, status_invalid_input, status_derivative_unavailable
-        use, intrinsic :: ieee_arithmetic,  only: ieee_is_finite, ieee_quiet_nan, ieee_value
-        use merit_hc2o4m_pip_2026_fit, only: product_rules, pointer_count, term_count, basis, coef
-        use merit_generated_pip,       only: evaluate_morse_pip
+        use merit_status,                  only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
+        use merit_hc2o4m_pip_2026_fit,     only: product_rules, pointer_count, term_count, basis, coef
+        use merit_generated_pip,           only: evaluate_morse_pip
         integer, parameter    :: natoms = 7, nstates = 1
         integer, intent(in)   :: igrad
         real(wp), intent(in)  :: x(natoms,3)

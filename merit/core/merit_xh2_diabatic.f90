@@ -14,7 +14,7 @@ module merit_xh2_diabatic
 
     !> @brief Return a two-state Cartesian DPEM and its optional centered gradient.
     subroutine evaluate_xh2_dpem( matrix_at, x, igrad, u, ug, status )
-        use merit_finite_difference,  only: central_finite_difference_gradient, pes_value_evaluator
+        use merit_finite_difference,       only: central_finite_difference_gradient, pes_value_evaluator
         use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
         procedure(pes_value_evaluator) :: matrix_at
         real(wp), intent(in)  :: x(3,3)
