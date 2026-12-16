@@ -3043,6 +3043,16 @@
     },
     {
       "system_name": "H3p",
+      "surface_name": "H3p_MiZATeP_2017",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H3p",
       "surface_name": "H3p_PPKT_Fit2_2000",
       "entry_point": "pes",
       "atom_count": 3,

@@ -49,3 +49,4 @@ build
 
 /chempeslib/HeH2p/chempeslib_heh2p_sahoo_parameters.f90
 /chempeslib/H2O/chempeslib_h2o_esa_parameters.f90
+chempeslib/H3p/chempeslib_mizatep_parameters.f90

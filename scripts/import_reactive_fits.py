@@ -285,3 +285,29 @@ def h2o_esa(source_path):
             "    implicit none\n    private\n    public :: short_fit, angular_fit\n"
             +array("short_fit",data("c",50))+array("angular_fit",fitted)
             +"end module chempeslib_h2o_esa_parameters\n")
+
+
+def mizatep(archive_path):
+    """Extract the ground-state polynomial and pair parameters at author precision."""
+    with tarfile.open(archive_path) as archive:
+        source = archive.extractfile("1H3_p__MiZATeP_PES.f").read().decode().lower()
+        adiabatic = archive.extractfile("f.31.symAC").read().decode().splitlines()
+    def table(label, text, pattern):
+        values = re.findall(pattern, text)
+        return array(label, [float(v.replace("d", "e")) if "d" in v else float(np.float32(v)) for v in values])
+    def literals(section):
+        return re.findall(r"[-+]?\d*\.\d+(?:[ed][-+]?\d+)?", section)
+    def data_block(label, section):
+        return array(label, [float(np.float32(v)) for v in literals(section)])
+    body = data_block("three", source.split("data x /")[1].split("/")[0])
+    body += data_block("rel", "-" + source.split("data cv/-")[1].split("/")[0])
+    body += array("adi", [float(row[:20]) for row in adiabatic[:98]])
+    for label, marker in (("neutral", "function pothhx(r)"), ("ion", "function xh2pd(r)")):
+        section = source.split(marker)[1].split("      return")[0]
+        body += table(label+"_ai", section, r"(?m)^\s*ai\(\d+\)\s*=\s*([^\s]+)")
+        body += table(label+"_c", section, r"(?m)^\s*c\(\d+\)\s*=\s*([^\s]+)")
+    section = source.split("function ah2pd(r)")[1].split("v=coef")[0]
+    body += table("gap", section, r"(?m)^\s*coef\(\s*\d+\s*\)\s*=\s*([^\s]+)")
+    return ("module chempeslib_mizatep_parameters\n    use chempeslib_kinds, only: wp\n"
+            "    implicit none\n    private\n    public :: three, rel, adi, neutral_ai, neutral_c, ion_ai, ion_c, gap\n"
+            + body + "end module chempeslib_mizatep_parameters\n")

@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**186 supported systems · 561 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**186 supported systems · 562 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 12 systems</summary>
@@ -184,7 +184,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>SiN</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub></td><td align="center">11</td></tr>
-<tr><td>H<sub>3</sub><sup>+</sup></td><td align="center">3</td></tr>
+<tr><td>H<sub>3</sub><sup>+</sup></td><td align="center">4</td></tr>
 <tr><td>H<sub>3</sub>Cl</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>ClO</td><td align="center">2</td></tr>
 <tr><td>H<sub>3</sub>CO<sup>+</sup></td><td align="center">1</td></tr>
@@ -693,7 +693,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **561 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **562 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -1003,7 +1003,8 @@ The catalog exposes **561 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub><sup>−</sup></strong></td><td><code>H3m_AS_2004</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>O<sub>2</sub><sup>−</sup></strong></td><td><code>H3O2m_sGDML_2024</code></td><td>Symmetric gradient-domain machine-learning potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>O<sup>+</sup></strong></td><td><code>H3Op_eXeL_2020</code></td><td>Hydronium umbrella inversion (eXeL) potential</td><td align="center">1</td></tr>
-<tr><td rowspan="3" valign="top"><strong>H<sub>3</sub><sup>+</sup></strong></td><td><code>H3p_KBNN_2002</code></td><td>Analytic potential</td><td align="center">3</td></tr>
+<tr><td rowspan="4" valign="top"><strong>H<sub>3</sub><sup>+</sup></strong></td><td><code>H3p_MiZATeP_2017</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>H3p_KBNN_2002</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td><code>H3p_UNO_2001</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td><code>H3p_PPKT_Fit2_2000</code></td><td>Global H₃⁺ ground-state potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>S</strong></td><td><code>H3S_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>

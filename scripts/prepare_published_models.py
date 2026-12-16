@@ -14,6 +14,8 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "mizatep": ("mizatep.tar.gz", "e3b77b0bc8355c251bf2983553faebb765249026d588211c3c73cbea31a774f0",
+        "https://www.exomol.com/db/H3_p/1H3_p/MiZATeP/1H3_p__MiZATeP_model.tar.gz"),
     "h2o_esa": ("HHO_ESA.f", "7a4a23c9be3286054e1840696482c61784c707265b3331730c247b342b315279",
         "https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f"),
     "heh2p_sahoo": ("HeH2p-2024.tar", "79dc59d5ccb848e85b563abb312be1dab15ddecabfda900b7314b189708ec12b",
@@ -52,6 +54,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "H3p_MiZATeP_2017": ("H3p/chempeslib_mizatep_parameters.f90",
+        "192e796205f86d79541fbd62e03fae0bb48ea529895eef2dddb831dfee94e2a7"),
     "H2O_ESA_1988": ("H2O/chempeslib_h2o_esa_parameters.f90",
         "f7446943c41545d7e4d5bab78cf5f8ec3dd2340ee0a5b7c24a901c0ec4f9febd"),
     "HeH2p_AP_LR_2024": ("HeH2p/chempeslib_heh2p_sahoo_parameters.f90",
@@ -202,6 +206,8 @@ def prepare(package, cache):
                 out.write_text(import_lifh_ap.parameters(release("lifh_ap")))
             elif name == "CNH_Makhnev_2018":
                 out.write_text(import_cnh_makhnev.parameters(release("cnh")))
+            elif name == "H3p_MiZATeP_2017":
+                out.write_text(import_reactive_fits.mizatep(release("mizatep")))
             elif name == "H2O_ESA_1988":
                 out.write_text(import_reactive_fits.h2o_esa(release("h2o_esa")))
             elif name == "HeH2p_AP_LR_2024":
