@@ -1,8 +1,6 @@
-# MERIT
+# MERIT - Molecular energy surfaces, ready for simulations
 
 **Molecular Energy-Surface Repository, Interface and Toolkit**
-
-MERIT - Molecular energy surfaces, ready for simulations.
 
 **A self-contained Python and modern Fortran library of validated potential-energy surfaces and diabatic potential-energy matrices**
 
