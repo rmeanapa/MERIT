@@ -30,9 +30,9 @@ FNH3_URL = ("https://raw.githubusercontent.com/apmtcc/AB-CDE/"
             "cf80441fe5d67993c1fd824d6f1c800f67bdb4b6/PES/fnh3_finn.f")
 FNH3_SHA = "52791b5e5f1ff1f79858fb9d1b570ae3f0b9b66b31c98a8370d485ab1f47a3f5"
 MODULES = {
-    "FH2/merit_fh2_abc_parameters.f90": "1f34cc63f728d5f33a0117fca7b81dcf1d1cd15b3418372ee837a190d3250db6",
-    "ClH2/merit_clh2_abc_parameters.f90": "05e864e3850db7b999244a5984bc286faf6d990148ddf91a73d5475d5a61d6d8",
-    "FNH3/merit_fnh3_finn_parameters.f90": "92c019f40bfd1afc3e6c6f4e1ef9085f0e78705c3da994910110f87772e2f8d8",
+    "FH2/merit_fh2_abc_parameters.f90": "1fbbdd0fe90c7bb3da8fdde1b2ecfe3dfd52bbe91c21550eeb96a57c93b2faf1",
+    "ClH2/merit_clh2_abc_parameters.f90": "66b551c528db54b6190455dddd63adaa2d410405dd2e6c4c83abe547a890ec3b",
+    "FNH3/merit_fnh3_finn_parameters.f90": "924647e4f240e1e0f826c05d44fe68cca2c384962cab76af68ebd7dd119a5429",
 }
 ABC_MODULES = tuple(name for name in MODULES if not name.startswith("FNH3/"))
 FNH3_MODULE = "FNH3/merit_fnh3_finn_parameters.f90"

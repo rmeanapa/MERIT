@@ -120,7 +120,7 @@ class OriginalFortranTest(unittest.TestCase):
 
         parameters = ROOT / "merit/FNH3" / (PARAMETER_MODULE + ".f90")
         self.assertEqual(hashlib.sha256(parameters.read_bytes()).hexdigest(),
-                         "92c019f40bfd1afc3e6c6f4e1ef9085f0e78705c3da994910110f87772e2f8d8")
+                         "924647e4f240e1e0f826c05d44fe68cca2c384962cab76af68ebd7dd119a5429")
         with self.assertRaisesRegex(ValueError, "Missing fitted parameter"):
             parameter_arrays("")
         with tempfile.TemporaryDirectory() as directory:
