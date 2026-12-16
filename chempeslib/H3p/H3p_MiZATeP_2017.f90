@@ -10,8 +10,8 @@
 ! Notes:                         Equal proton masses in the released adiabatic correction.
 
 module chempeslib_h3p_mizatep_2017_pes
-    use chempeslib_kinds, only: wp, real32
-    use chempeslib_mizatep_parameters
+    use chempeslib_kinds,               only: wp, real32
+    use chempeslib_mizatep_parameters,  only: three, gap, adi, rel, neutral_ai, ion_ai, neutral_c, ion_c
     use chempeslib_mizatep_corrections, only: mizatep_correction
     implicit none
     private
