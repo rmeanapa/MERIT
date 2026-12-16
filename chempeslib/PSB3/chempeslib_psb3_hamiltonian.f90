@@ -1,6 +1,6 @@
 ! Two-state, three-mode protonated Schiff base Hamiltonian (QuantumModelLib PSB3 option 1).
 module chempeslib_psb3_hamiltonian
-    use chempeslib_kinds, only: wp
+    use chempeslib_kinds,        only: wp
     use chempeslib_legacy_units, only: energy => published_hartree_to_kcal_mol
     implicit none
     private

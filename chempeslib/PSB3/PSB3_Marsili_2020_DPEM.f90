@@ -86,7 +86,7 @@ module chempeslib_psb3_marsili_2020_dpem_pes
     end subroutine torsion_jacobian
 end module chempeslib_psb3_marsili_2020_dpem_pes
 
-!> @brief Return PSB3 diabatic energies and Cartesian matrix gradients in eV and eV/angstrom.
+!> @brief Expose the PSB3 matrix and Cartesian derivatives through the Python-facing DPEM entry point.
 subroutine dpem( x, igrad, u, ug )
     use chempeslib_psb3_marsili_2020_dpem_pes, only: evaluate
     use chempeslib_kinds,                      only: wp

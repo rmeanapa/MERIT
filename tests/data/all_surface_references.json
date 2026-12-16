@@ -27303,7 +27303,7 @@
       "natoms": 14,
       "nstates": 2,
       "signature": "x,igrad,u,ug",
-      "source_sha256": "d5dd83ad219e76dbdaa36b86ad632019ee9f554374aaac8cc23e58c388e9dce7",
+      "source_sha256": "9938f67fcb664f5c7db89f4cc5df0cd6e97b9efcb1b853772c44c6e872e6535c",
       "values": [
         "1.51014702755351826E+000",
         "1.03832548946540681E+000",

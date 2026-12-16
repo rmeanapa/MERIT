@@ -64,7 +64,7 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
-    "HOO_Xie_Guo_1Delta": ("HOO/chempeslib_hoo_excited_fit.f90", "4a3e0cb7226da1fcba29c60f2a63314c5c3431c89fe85bb2447e12c4cafe1fed"),
+    "HOO_Xie_Guo_1Delta": ("HOO/chempeslib_hoo_excited_fit.f90", "3bd206239ca2f79980d5687d9e5850b37eaf1b8b8632de0802118e942fae4c00"),
     "Ar2Hp_Koner_PIP": ("Ar2Hp/chempeslib_ar2hp_fit.f90",
         "a71aff984d9cc9ef1f12b978b0716b14c6e0e3bed1fba231cc224d827b773567"),
     "H3p_MiZATeP_2017": ("H3p/chempeslib_mizatep_parameters.f90",

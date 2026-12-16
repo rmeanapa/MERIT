@@ -128,5 +128,11 @@ def generate(source, grid, long_range):
     code = code.replace('real(wp), parameter :: angstrom=0.52917706d0','',1)
     code = re.sub(r'(?<![a-z0-9_])(\d+\.?\d*|\.\d+)d([+-]?\d+)',r'\1e\2_wp',code)
     code = re.sub(r'\bd(acos|sin|cos|sqrt)\(',r'\1(',code)
-    return ('module chempeslib_hoo_excited_fit\nuse chempeslib_kinds, only: wp\nimplicit none\nprivate\npublic :: ho2excsmooth\n'
-            +'\n'.join(constants)+'\n\ncontains\n\n'+format_source_text(code)+'\nend module\n')
+    # Use the core cubic spline on the occupied prefix of each work array.
+    code = re.sub(r'(?ms)^subroutine (?:spline|splint)\(.*?^end$', '', code)
+    code = re.sub(r'call spline\((\w+),(\w+),(\w+),(\w+),(\w+),(\w+)\)',
+                  r'call cubic_spline_coefficients(\1(:\3),\2(:\3),\4,\5,\6(:\3))', code)
+    code = re.sub(r'call splint\((\w+),(\w+),(\w+),(\w+),',
+                  r'call evaluate_cubic_spline(\1(:\4),\2(:\4),\3(:\4),', code)
+    return format_source_text('module chempeslib_hoo_excited_fit\nuse chempeslib_kinds, only: wp\nuse chempeslib_interpolation, only: cubic_spline_coefficients, evaluate_cubic_spline\nimplicit none\nprivate\npublic :: ho2excsmooth\n'
+            +'\n'.join(constants)+'\n\ncontains\n\n'+code+'\nend module\n')
