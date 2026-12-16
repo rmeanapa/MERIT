@@ -752,6 +752,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "Ar2Hp",
+      "surface_name": "Ar2Hp_Koner_PIP",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ArN2",
       "surface_name": "ArN2_Klos_2019",
       "entry_point": "pes",

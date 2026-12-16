@@ -311,3 +311,24 @@ def mizatep(archive_path):
     return ("module chempeslib_mizatep_parameters\n    use chempeslib_kinds, only: wp\n"
             "    implicit none\n    private\n    public :: three, rel, adi, neutral_ai, neutral_c, ion_ai, ion_c, gap\n"
             + body + "end module chempeslib_mizatep_parameters\n")
+
+
+def ar2hp(source, coefficients):
+    """Embed the ordered PIP table and encapsulate Koner's radial evaluator."""
+    rows = [line.split() for line in coefficients.read_text().splitlines() if line.strip()]
+    if len(rows) != 255 or [int(row[0]) for row in rows] != list(range(1, 256)):
+        raise ValueError("Unexpected Ar2H+ polynomial table")
+    constants = "    integer, parameter :: nc = 255\n"
+    constants += array("a", [float(row[4]) for row in rows])
+    indices = ", ".join(str(int(v)) for row in rows for v in row[1:4])
+    constants += "    integer, parameter :: indx(3,nc) = reshape([ &\n" + " &\n".join(
+        "        " + row for row in textwrap.wrap(indices, 96)) + " ], [3,nc])\n"
+    body = source.read_text().lower().split("subroutine ar2hpes", 1)[1]
+    body = "subroutine ar2hpes" + body.replace("use triatomic", "")
+    body = re.sub(r"real\*8,dimension\(:\)([^:\n]*)::", r"real(wp)\1 ::", body)
+    body = body.replace("real*8", "real(wp)").replace("dexp(", "exp(").replace("dfloat(", "real(")
+    body = re.sub(r"(\d)d0\b", r"\1_wp", body)
+    body = body.replace("x1, f2n,", "x1,").replace("dylong, df2n,", "dylong,")
+    body = body.replace(",fact,sum2", ",sum2").replace("sum1,fact", "sum1")
+    body = body.replace("integer::i,j\n", "integer::i\n")
+    return module("chempeslib_ar2hp_fit", "ar2hpes", constants, body)

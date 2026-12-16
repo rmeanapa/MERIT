@@ -42,10 +42,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**186 supported systems · 562 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**187 supported systems · 563 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 12 systems</summary>
+<summary><strong>A–B</strong> — 13 systems</summary>
 
 <table>
 <thead>
@@ -57,6 +57,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>Al<sub>m</sub>H<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>Al<sub>n</sub></td><td align="center">59</td></tr>
 <tr><td>Ar<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>Ar<sub>2</sub>H<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>ArN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>ArNO</td><td align="center">2</td></tr>
 <tr><td>AsH<sub>3</sub></td><td align="center">3</td></tr>
@@ -693,7 +694,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **562 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **563 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -775,6 +776,7 @@ The catalog exposes **562 callable surfaces**. Within each system, surface names
 <tr><td><code>Aln_StrM</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>Aln_SutC</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Ar<sub>2</sub></strong></td><td><code>Ar2_Buckingham_1938</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>Ar<sub>2</sub>H<sup>+</sup></strong></td><td><code>Ar2Hp_Koner_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ArN<sub>2</sub></strong></td><td><code>ArN2_Klos_2019</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>ArNO</strong></td><td><code>ArNO_Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>ArNO_App_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>

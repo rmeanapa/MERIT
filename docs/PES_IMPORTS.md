@@ -1475,3 +1475,9 @@ python -m unittest tests.test_sahoo_esa -v
 ```
 
 The CO₂²⁺ dissociation surface remains a candidate. Its authors offer their Fortran subroutine on request. An original evaluator is needed for a numerical comparison. [Sharma et al. paper](https://doi.org/10.1021/jp070257k)
+
+### Ar₂H⁺ proton exchange
+
+`Ar2Hp_Koner_PIP` uses the [Koner Fortran release](https://github.com/dkoner/Ar2HplusPES/tree/c325a6b977d9543a85b7acefdc5dc79f10e719ae). Preparation embeds the 255-term polynomial and pair fits. Cartesian input is H, Ar, Ar. The release specifies the ArH⁺ + Ar asymptote as its energy zero. Below an Ar–Ar distance of four bohr it clamps the energy to 50 kcal/mol and returns derivatives of the underlying unclamped fit. A trajectory requiring a conservative force should stay above this cutoff.
+
+The independent fixture uses `gfortran -O2` on the unmodified release. Call `triatomic_coeff` once in the directory containing `coeff.dat`; pass the H–Ar, H–Ar, Ar–Ar distances in bohr to `ar2hpes`. Project each returned slope onto the corresponding Cartesian unit displacement with opposite signs on the two atoms. Nine geometries include both arrangements, the linear configuration, a distant fragment and both sides of the cutoff. Run `python -m unittest tests.test_ar2hp_koner` after model preparation.

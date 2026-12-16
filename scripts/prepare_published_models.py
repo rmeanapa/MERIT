@@ -14,6 +14,10 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "ar2h_coef": ("ar2hp-coeff.dat", "29db9f70180bf933a0a37d46de6c4811d58c82464889dedafd1f971304895dcc",
+        "https://raw.githubusercontent.com/dkoner/Ar2HplusPES/c325a6b977d9543a85b7acefdc5dc79f10e719ae/coeff.dat"),
+    "ar2h_src": ("ar2hp-Ar2H+.f90", "74b03132856fd1cfbbd06eac91f5121ebbd4e1335cda55b0207a58a91f312d3f",
+        "https://raw.githubusercontent.com/dkoner/Ar2HplusPES/c325a6b977d9543a85b7acefdc5dc79f10e719ae/Ar2H+.f90"),
     "mizatep": ("mizatep.tar.gz", "e3b77b0bc8355c251bf2983553faebb765249026d588211c3c73cbea31a774f0",
         "https://www.exomol.com/db/H3_p/1H3_p/MiZATeP/1H3_p__MiZATeP_model.tar.gz"),
     "h2o_esa": ("HHO_ESA.f", "7a4a23c9be3286054e1840696482c61784c707265b3331730c247b342b315279",
@@ -54,6 +58,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "Ar2Hp_Koner_PIP": ("Ar2Hp/chempeslib_ar2hp_fit.f90",
+        "9d87eecd29bdf35b311423a50548724267d5a57f93d94cb7203682d724c1e833"),
     "H3p_MiZATeP_2017": ("H3p/chempeslib_mizatep_parameters.f90",
         "192e796205f86d79541fbd62e03fae0bb48ea529895eef2dddb831dfee94e2a7"),
     "H2O_ESA_1988": ("H2O/chempeslib_h2o_esa_parameters.f90",
@@ -206,6 +212,8 @@ def prepare(package, cache):
                 out.write_text(import_lifh_ap.parameters(release("lifh_ap")))
             elif name == "CNH_Makhnev_2018":
                 out.write_text(import_cnh_makhnev.parameters(release("cnh")))
+            elif name == "Ar2Hp_Koner_PIP":
+                out.write_text(import_reactive_fits.ar2hp(release("ar2h_src"), release("ar2h_coef")))
             elif name == "H3p_MiZATeP_2017":
                 out.write_text(import_reactive_fits.mizatep(release("mizatep")))
             elif name == "H2O_ESA_1988":
