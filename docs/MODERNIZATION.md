@@ -1,8 +1,8 @@
-# ChemPESLib modernization
+# MERIT modernization
 
 This document records the architecture, source modernization, constants,
 precision policy, and catalog-wide validation used by
-[ChemPESLib](https://github.com/rmeanapa/chempeslib), the independently
+[MERIT](https://github.com/rmeanapa/merit), the independently
 maintained successor to ChemPotPy. It keeps
 maintainer-level implementation detail separate from the user-focused
 [README](../README.md).
@@ -18,11 +18,11 @@ Related contracts and evidence:
 Project lineage
 ---------------
 
-This repository develops ChemPESLib under the maintenance of Ruben
+This repository develops MERIT under the maintenance of Ruben
 Meana-Paneda. It retains the original ChemPotPy scientific authors, Git
 history, and citation listed in the README while providing a self-contained,
 modern library and runtime. The active package, command, Fortran, build, and
-transport namespaces are all owned by ChemPESLib; no former namespace alias is
+transport namespaces are all owned by MERIT; no former namespace alias is
 installed.
 
 The comparison below is against
@@ -48,14 +48,14 @@ the following changes:
   geometry, coordinate flattening and reshaping,
   internal-to-Cartesian gradient transformations, centered finite-difference
   validation, reusable internal-coordinate adapters, BLAS operations, and
-  symmetric eigensolution. The core keeps ChemPESLib
+  symmetric eigensolution. The core keeps MERIT
   independent of external MKL, LAPACK, and BLAS libraries.
 * Added a Python core contract, adapters, surface registry, runtime dispatch,
   and unit utilities. Python implementations are organized under
-  `chempeslib/core/python`; Fortran core modules live directly under
-  `chempeslib/core`.
+  `merit/core/python`; Fortran core modules live directly under
+  `merit/core`.
 * Kept system- or fit-family support beside its PES sources. For example,
-  `chempeslib/H3/chempeslib_h3_2002_basis.f90` owns the shared basis used by the
+  `merit/H3/merit_h3_2002_basis.f90` owns the shared basis used by the
   A2, A3, A4, and CCI H3 2002 surfaces and is bundled automatically.
 * Standardized the Fortran source format: four-space indentation, compact array
   subscripts, consistent declarations and assignments, `elseif`/`endif` and
@@ -80,10 +80,10 @@ the following changes:
 Mathematical constants and unit conversions
 -------------------------------------------
 
-The generated `chempeslib_constants` module provides one working-precision
+The generated `merit_constants` module provides one working-precision
 definition of `PI` together with the NIST CODATA 2022 universal physical
 constants. The authoritative CODATA decimal values and provenance are stored
-in `chempeslib/core/codata_2022.json`; compiled PES modules therefore do not
+in `merit/core/codata_2022.json`; compiled PES modules therefore do not
 read a data file at runtime. Run the following check after changing the
 manifest or generator:
 
@@ -104,7 +104,7 @@ All public PES boundary conversions use the resulting canonical factors:
 
 The source values are published in the
 [NIST CODATA 2022 extensive listing](https://physics.nist.gov/cuu/pdf/all.pdf).
-The module `chempeslib_legacy_units` remains available only for explicitly
+The module `merit_legacy_units` remains available only for explicitly
 requested reproduction of the formerly released rounded conversions. A
 conversion-like value that is part of a published PES fit remains local to its
 surface and is not replaced merely because it resembles a physical constant;
@@ -113,7 +113,7 @@ changing such a value would change the fitted model itself.
 Atomic element data
 -------------------
 
-The `chempeslib_atomic_elements` core module owns the 118 canonical element
+The `merit_atomic_elements` core module owns the 118 canonical element
 symbols, their atomic numbers, and standard atomic masses in unified atomic
 mass units. Its case-insensitive `atomic_number`, `atomic_symbol`, and
 `atomic_mass_u` queries return neutral values for invalid input so library
@@ -136,20 +136,20 @@ that scale as an explicitly named published-fit constant while using CODATA
 Fortran working precision
 -------------------------
 
-Modern numerical code imports `wp` from `chempeslib_kinds` and declares real
+Modern numerical code imports `wp` from `merit_kinds` and declares real
 values as `real(wp)` with explicit literals such as `1.0_wp`. The kinds module
 defines portable single, double, and quadruple requests with
 `selected_real_kind` and currently selects double precision:
 
 ```fortran
-use chempeslib_kinds, only: wp
+use merit_kinds, only: wp
 real(wp) :: energy
 
 energy = 0.0_wp
 ```
 
 The selector is the single `wp = dp` parameter in
-`chempeslib/core/chempeslib_kinds.f90`. The shared numerical core, high-level
+`merit/core/merit_kinds.f90`. The shared numerical core, high-level
 linear-algebra and interpolation APIs, private BLAS/DSYEV implementation,
 generated constants and parameter modules, and the maintained PES catalog now
 use this selector consistently. Package builds must
@@ -171,7 +171,7 @@ Declarations use `::`, constants use typed `parameter` declarations, and
 intrinsic kinds and character lengths use standard syntax. Source code is
 lowercase without changing comments or character literals. Library kernels are
 quiet: they contain no external `write`, `stop`, or `error stop` statements.
-The optional `chempeslib_status_t` result on each module-level `evaluate`
+The optional `merit_status_t` result on each module-level `evaluate`
 reports unsupported requests without changing the historical `pes` or `dpem`
 adapter ABI.
 
@@ -206,7 +206,7 @@ and architecture regression portion.
 Validating every potential energy surface
 -----------------------------------------
 
-CHEMPESLIB provides two complementary numerical regression paths. The Python
+MERIT provides two complementary numerical regression paths. The Python
 extension gate exercises the same compiled modules used by package users,
 while the direct-Fortran test independently compiles the authoritative source
 of every PES. Both paths evaluate nine deterministic geometries per surface and
@@ -221,7 +221,7 @@ envelope.
 Create the current conda-forge validation environment once, then activate it:
 
     conda env create --file environment.yml
-    conda activate chempeslib
+    conda activate merit
 
 From the repository root, run the complete Python extension gate with:
 
@@ -313,7 +313,7 @@ name. For example:
 
     python scripts/build_pes.py --surface H3_GEN_A2_2002
     python scripts/check_python_extensions.py \
-        --output-root chempeslib \
+        --output-root merit \
         --surface H3/H3_GEN_A2_2002
 
 Run every repository test with:

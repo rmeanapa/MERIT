@@ -46,7 +46,7 @@ def parameter_module(source, system, width, module):
         f"! Source: https://doi.org/{doi}",
         f"! Source SHA-256: {digest}",
         f"module {module}",
-        "    use chempeslib_kinds, only: wp",
+        "    use merit_kinds, only: wp",
         "    implicit none", "    private", "    public :: w1, b1, w2, b2, w3, b3",
     ]
     offset = 0
@@ -79,8 +79,8 @@ def main():
     for system, width, source in (
         ("BeH2", 45, args.beh2_docx), ("SiH2p", 40, args.sih2p_weights),
     ):
-        module = f"chempeslib_{system.lower()}_diabatic_parameters"
-        output = ROOT / "chempeslib" / system / (module + ".f90")
+        module = f"merit_{system.lower()}_diabatic_parameters"
+        output = ROOT / "merit" / system / (module + ".f90")
         content = parameter_module(source, system, width, module)
         if args.check:
             if output.read_text() != content:

@@ -2,11 +2,11 @@
 
 This living note records the contract, implementation status, independent
 evidence, and validation criteria for surfaces imported after the initial
-ChemPESLib modernization.
+MERIT modernization.
 
 ## Contract
 
-Imported surfaces use the public ChemPESLib angstrom/eV boundary, own their
+Imported surfaces use the public MERIT angstrom/eV boundary, own their
 published fit parameters, and reuse the core for kinds, constants, unit
 conversions, geometry operations, status reporting, and shared numerical
 algorithms. Released parameter files are converted into immutable Fortran
@@ -22,9 +22,9 @@ extension check, and a standalone-export check.
 
 `CH2_3App_NN_2026_DPEM` gives the signed, real 2 × 2 diabatic matrix for the first and second ³A″ states of C(³P) + H₂ ⇌ CH + H. Zhang, Chang, Li and Yan fit MRCI-F12/AVQZ calculations with a constrained 3–45–45–3 neural network. The earlier three-state CH₂⁺ entry is a different charge state and fit. The new evaluator embeds all 2,388 weights and biases from the CC BY 4.0 supplement. [Paper](https://doi.org/10.1063/5.0314304) · [Versioned original Fortran and parameters](https://doi.org/10.60893/figshare.jcp.31123900.v1)
 
-The native order is C,H₁,H₂. The original `chh3ppes` takes C–H₁, C–H₂ and H–H in bohr and returns hartree. Scanning its separated C + H₂ entrance channel places the H₂ minimum at 1.40 bohr. ChemPESLib returns the deposited energy zero and converts the original hartree output to eV. Exchanging the hydrogen labels reverses the sign of the off-diagonal coupling and preserves the two diagonal elements. Use the same hydrogen labeling across a trajectory. The angular factor is undefined when carbon sits at the hydrogen midpoint. At collinearity the coupling vanishes and its Cartesian derivative generally has a cusp, so the matrix alone is available there.
+The native order is C,H₁,H₂. The original `chh3ppes` takes C–H₁, C–H₂ and H–H in bohr and returns hartree. Scanning its separated C + H₂ entrance channel places the H₂ minimum at 1.40 bohr. MERIT returns the deposited energy zero and converts the original hartree output to eV. Exchanging the hydrogen labels reverses the sign of the off-diagonal coupling and preserves the two diagonal elements. Use the same hydrogen labeling across a trajectory. The angular factor is undefined when carbon sits at the hydrogen midpoint. At collinearity the coupling vanishes and its Cartesian derivative generally has a cusp, so the matrix alone is available there.
 
-The reference test compiles the original fixed-form Fortran with GNU Fortran and BLAS. It checks all three independent matrix entries at 16 geometries, including the nine catalog geometries, reactant and product channels, bent and hydrogen-exchanged methylene, a symmetric approach, and a near-collinear approach. The authors provide matrix values only. The independent gradient reference uses a five-point Cartesian stencil with 0.00012 Å spacing on the original evaluator. ChemPESLib uses a two-point central difference with 0.00001 Å spacing. On macOS ARM64, the largest absolute differences across the native and labeled Python interfaces were 2.85e-14 eV for the matrix and 6.58e-9 eV/Å for its derivatives. The tests allow 3e-12 eV and 4e-8 eV/Å for compiler and finite-difference roundoff.
+The reference test compiles the original fixed-form Fortran with GNU Fortran and BLAS. It checks all three independent matrix entries at 16 geometries, including the nine catalog geometries, reactant and product channels, bent and hydrogen-exchanged methylene, a symmetric approach, and a near-collinear approach. The authors provide matrix values only. The independent gradient reference uses a five-point Cartesian stencil with 0.00012 Å spacing on the original evaluator. MERIT uses a two-point central difference with 0.00001 Å spacing. On macOS ARM64, the largest absolute differences across the native and labeled Python interfaces were 2.85e-14 eV for the matrix and 6.58e-9 eV/Å for its derivatives. The tests allow 3e-12 eV and 4e-8 eV/Å for compiler and finite-difference roundoff.
 
 ```sh
 python scripts/build_pes.py --system CH2
@@ -46,7 +46,7 @@ python tests/verify_ch2_triplet.py "/path/to/supplemental material.docx"
 
 Hernández, Sanz, Enríquez, González and Paniagua published six global adiabatic fits for the H + LiH⁺ and H⁺ + LiH reaction system. Each fit has its own two-body curves and exchange-symmetric three-body expansion. The library keeps the separated-atom energy zero of each listing. For example, the first singlet A′ dissociates to Li⁺ + H + H, while the second singlet A′ uses Li + H + H⁺. Comparing absolute energies across states requires aligning their reference limits. These six fits are distinct from the two Martinazzo et al. 2003 surfaces. [Paper](https://doi.org/10.1039/D3CP02959J) · [Original Fortran, supplementary information pp. 21–54](https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf) · [Archived supplement](https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf)
 
-| Electronic state | ChemPESLib identifier | Max absolute energy error (eV) | Max Cartesian gradient error (eV/Å) |
+| Electronic state | MERIT identifier | Max absolute energy error (eV) | Max Cartesian gradient error (eV/Å) |
 | --- | --- | ---: | ---: |
 | 1 ¹A′ | `LiH2p_1_1Ap_2023` | 2.7e-15 | 1.8e-14 |
 | 2 ¹A′ | `LiH2p_2_1Ap_2023` | 1.7e-11 | 9.4e-12 |
@@ -78,7 +78,7 @@ Three neutral singlet AsH₃ models connect the two equivalent pyramids through 
 | `AsH3_AVQZ_DK_2019` | 16,396 | 0.01266 | 3.78 × 10⁻¹⁵ | 2.16 × 10⁻⁹ |
 | `AsH3_VQZ_PP_F12_2019` | 39,873 | 0.01312 | 3.56 × 10⁻¹⁵ | 2.17 × 10⁻⁹ |
 
-The native interface takes As,H,H,H Cartesian coordinates in Å and preserves the original fitted energy origin. The checksum-pinned build embeds all 184 parameters for each model. The source returns energies in cm⁻¹. ChemPESLib returns eV and supplies an optional numerical gradient in eV/Å. The compiled library and standalone exports evaluate the fits offline.
+The native interface takes As,H,H,H Cartesian coordinates in Å and preserves the original fitted energy origin. The checksum-pinned build embeds all 184 parameters for each model. The source returns energies in cm⁻¹. MERIT returns eV and supplies an optional numerical gradient in eV/Å. The compiled library and standalone exports evaluate the fits offline.
 
 The last two columns compare 16 geometries per model, covering nine catalog geometries, the two pyramids, the published planar geometry, displacements to either side of the plane, and asymmetric stretches and bends. The independent driver compiles the original function verbatim using GNU Fortran at `-O0`. Five-point differences at 0.0002 Å supply all 576 reference derivatives. The library uses centered differences at 0.00001 Å. The tests check native Fortran and the labeled Python interface with shuffled atoms.
 
@@ -131,7 +131,7 @@ Both models are gas-phase, ground-state spectroscopic fits to intact molecules. 
 | `H2O2_APTY_2016` | H,O,O,H, with each terminal H bonded to its adjacent O | 162 symmetrized stretch/bend and torsion terms. Preserves the original energy origin and TROVE’s internal scale of 219474.63067 cm⁻¹ per polynomial unit. | 18 |
 | `H3Op_eXeL_2020` | O,H,H,H | 307 model entries specify the equilibrium geometry, Morse range, and symmetry-adapted polynomial. Preserves the published equilibrium energy origin. | 16 |
 
-The build reads the active `POTEN` blocks of the ExoMol model downloads and checks their SHA-256 hashes. The potential blocks in the APTY step 1 and step 3 files agree. For eXeL the active potential uses the first value after each fitting flag in the list. The compiled evaluators accept Å and return eV, with all parameters embedded. Both original Fortran evaluators return energies in cm⁻¹. ChemPESLib adds a numerical Cartesian gradient in eV/Å using its shared centered-difference routine. [APTY model](https://www.exomol.com/models/H2O2/1H2-16O2/APTY/) · [eXeL model](https://www.exomol.com/models/H3O_p/1H3-16O_p/eXeL/)
+The build reads the active `POTEN` blocks of the ExoMol model downloads and checks their SHA-256 hashes. The potential blocks in the APTY step 1 and step 3 files agree. For eXeL the active potential uses the first value after each fitting flag in the list. The compiled evaluators accept Å and return eV, with all parameters embedded. Both original Fortran evaluators return energies in cm⁻¹. MERIT adds a numerical Cartesian gradient in eV/Å using its shared centered-difference routine. [APTY model](https://www.exomol.com/models/H2O2/1H2-16O2/APTY/) · [eXeL model](https://www.exomol.com/models/H3O_p/1H3-16O_p/eXeL/)
 
 The reference driver compiles the original TROVE function bodies with GNU Fortran at `-O0`, uses binary64 arithmetic, and reads the parameters directly from the author files. The peroxide tests include both minima, cis and trans planar geometries, intermediate torsions, and an asymmetric distortion. Hydronium tests include both pyramids, the planar midpoint, displacements on either side, and unequal O–H lengths and angles. Nine geometries per model are included in the catalog regression. Each Cartesian derivative was checked against a five-point stencil of original energies (0.0002 Å step), independently of the library’s two-point calculation (0.00001 Å step). These are fixed-geometry comparisons. [Original peroxide routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_abcd.f90) · [Original hydronium routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90)
 
@@ -186,7 +186,7 @@ python -m unittest -v tests.test_zundel_pes110k
 python tests/verify_zundel_pes110k.py /path/to/PES110K.zip --compiler ifx --release-objects
 ```
 
-Omitting `--release-objects` compiles the full original Fortran source. The distributed example uses 0.5291772083 Å/bohr for its printed diagnostic. The replay and regression use the ChemPESLib boundary values, 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
+Omitting `--release-objects` compiles the full original Fortran source. The distributed example uses 0.5291772083 Å/bohr for its printed diagnostic. The replay and regression use the MERIT boundary values, 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
 
 Two separate exchange surfaces remain candidates. Both papers describe Fortran supplements. The journal downloads available during this audit did not yield the source archives, so neither model has an independently verified import. [C + Si₂ → SiC + Si](https://doi.org/10.1093/mnras/stad1109) · [P + H₂ → PH + H](https://doi.org/10.1039/D2CP02690B)
 
@@ -228,7 +228,7 @@ The exported Fortran was also compared directly with both original evaluators on
 
 Only adiabatic energies and gradients are registered for HBr. The release explicitly flags its diabatic implementation as unverified. Its derivative-coupling assignments also leave the reverse of the (7,12) element zero when the forward element is nonzero. The ANT HOCO candidate remains pending because the archive includes `hoco.f` but omits its `traj.inc` include and interpolation inputs such as `IN_CNT`, `IN_ZMA` and `POT`.
 
-The ANT release also contains three H–X–X models (`HX2ad.f`, `HX2exb.f`, and `HX2OH.f`) designed to test nonadiabatic dynamics algorithms. Their X sites are placeholders. ChemPESLib excludes these benchmark models from the PES catalog.
+The ANT release also contains three H–X–X models (`HX2ad.f`, `HX2exb.f`, and `HX2OH.f`) designed to test nonadiabatic dynamics algorithms. Their X sites are placeholders. MERIT excludes these benchmark models from the PES catalog.
 
 Run the permanent comparison, or replay both original evaluators from the unpacked author release:
 
@@ -250,7 +250,7 @@ The HCN evaluator uses the 277-parameter global MRCI+P-r table, the isotopic dia
 
 The LiFH evaluator combines three diatomic curves with a seventh-degree, 98-term three-body expansion. The source wrapper accepts Li–F, Li–H and F–H distances in bohr. Its internal derivative routines return partials for Li–F, F–H and Li–H, which the comparison driver transforms independently to Cartesian coordinates. The source identifies this fit as `LiHF_AP`; the catalog preserves that identifier without assigning an AP generation. In the separate `LiHF_BO.f` candidate, the original initialization assigns `a3=a2e` with `a2e` undefined. The resulting HF repulsion exponent depends on that initialization. A GNU Fortran run with signaling NaNs and invalid-operation trapping stopped in setup. That fit remains deferred pending an authoritative parameter or corrected source. [IIT Kanpur Fortran collection](https://home.iitk.ac.in/~nsath/potentials.html)
 
-Each fixture includes all nine catalog geometries and eight additional physical configurations. HCN covers both near-linear wells, bent isomerization geometries and the short-CN wall. LiFH covers separated channels, a bent abstraction geometry, stretched HF, compression and linear exchange. The references were compiled with GNU Fortran 16.2 at `-O0`. HCN uses independent five-point differences at 0.00004 Å against ChemPESLib’s centered 0.00001 Å stencil. Cancellation near the HNC well limits gradient agreement. LiFH compares directly with analytic derivatives. Both replays use 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
+Each fixture includes all nine catalog geometries and eight additional physical configurations. HCN covers both near-linear wells, bent isomerization geometries and the short-CN wall. LiFH covers separated channels, a bent abstraction geometry, stretched HF, compression and linear exchange. The references were compiled with GNU Fortran 16.2 at `-O0`. HCN uses independent five-point differences at 0.00004 Å against MERIT’s centered 0.00001 Å stencil. Cancellation near the HNC well limits gradient agreement. LiFH compares directly with analytic derivatives. Both replays use 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
 
 The model-specific license records accompany the evaluators. The normal preparation command authenticates the two releases, then embeds the parameters locally for offline evaluation and standalone export. Run the permanent tests, or replay the original Fortran with downloaded originals:
 
@@ -263,7 +263,7 @@ python tests/verify_lifh_ap.py /path/to/LiHF_AP.f
 
 ## Dissociative adsorption and ammonia inversion in POLYRATE 17-C
 
-| ChemPESLib model | Coordinates and domain | Largest absolute energy / gradient component difference |
+| MERIT model | Coordinates and domain | Largest absolute energy / gradient component difference |
 |---|---|---|
 | `H2Ni_LD_LEPS_1986` | Two H atoms in the fixed Ni(100) substrate frame. The origin is a Ni site in the top layer, with vacuum along +z. The released 817-site fcc half-sphere is implicit. | 1.47 × 10⁻¹⁰ eV / 1.44 × 10⁻¹⁰ eV/Å |
 | `NH3_MBMW_1984` | N, H, H, H. Local vibrational and umbrella-inversion model through the planar structure joining the two equivalent pyramids. | 4.56 × 10⁻¹² eV / 4.83 × 10⁻¹¹ eV/Å |
@@ -279,9 +279,9 @@ python -m unittest tests.test_adsorption_inversion_fortran
 python tests/verify_polyrate17_adsorption_inversion.py /path/to/polyrate17
 ```
 
-The reference executables were built with GNU Fortran 16.2.0. The original driver reads bohr and returns hartree and hartree/bohr. The fixture converts to Å, eV, and eV/Å. GNU Fortran's `-fno-automatic` gives the old ammonia routine its expected static local arrays, including its partially assigned quartic-derivative array. The ChemPESLib routine computes all six polynomial derivatives explicitly.
+The reference executables were built with GNU Fortran 16.2.0. The original driver reads bohr and returns hartree and hartree/bohr. The fixture converts to Å, eV, and eV/Å. GNU Fortran's `-fno-automatic` gives the old ammonia routine its expected static local arrays, including its partially assigned quartic-derivative array. The MERIT routine computes all six polynomial derivatives explicitly.
 
-When both H atoms are outside all nickel cutoffs, the released embedding derivative divides by zero. ChemPESLib uses the zero-density limit there. A separate test verifies the shifted gas-phase Morse energy and all six gradient components against the closed form. That point is excluded from the original-Fortran error statistics.
+When both H atoms are outside all nickel cutoffs, the released embedding derivative divides by zero. MERIT uses the zero-density limit there. A separate test verifies the shifted gas-phase Morse energy and all six gradient components against the closed form. That point is excluded from the original-Fortran error statistics.
 
 ## Reactive surfaces with original Fortran references
 
@@ -750,7 +750,7 @@ module deliberately preserves the published decimal coefficients instead.
 ## HNi_EAM5_1995 independent evidence
 
 POTLIB distributes EAM5 as a variable-atom program plus three environment
-files. The fixed-size CHEMPESLIB adapter embeds the released `potfile1`
+files. The fixed-size MERIT adapter embeds the released `potfile1`
 Ni(111) environment: one active H atom and 698 fixed Ni atoms. The evaluator
 reconstructs the electron densities, piecewise nickel and hydrogen embedding
 energies, screened pair interaction, and analytic H gradient without COMMON
@@ -841,7 +841,7 @@ data files.
 The released `CO2-PESs` evaluators and RKHS toolkit were rebuilt with GNU
 Fortran for the `1A'`, `1A"`, `(2)1A'`, `3A'`, and `3A"` states. At the
 release's asymmetric `rOO=2.4`, `rOC=2.3`, and `rCO=4.5` bohr geometry, the
-largest difference between the immutable CHEMPESLIB energies and the released
+largest difference between the immutable MERIT energies and the released
 fast-cache evaluator is `2.0e-7` hartree; the largest distance-gradient
 difference is `8.2e-7` hartree/bohr. The difference is caused by replacing the
 large pre-summed binary cache with a compensated direct contraction of the
@@ -894,7 +894,7 @@ The authoritative POTLIB H7p archive was compiled with GNU Fortran on macOS.
 At the released `geom.xyz` geometry, its evaluator produced
 `-3.2966299861803634` hartree using the historical
 `0.5291772083` angstrom-per-bohr boundary factor. The modern evaluator produced
-`-3.2966299853096217` hartree using CHEMPESLIB's NIST CODATA 2022 conversion.
+`-3.2966299853096217` hartree using MERIT's NIST CODATA 2022 conversion.
 The difference is `8.71e-10` hartree and is entirely consistent with the
 boundary conversion update. The modern runtime retains the released 739 PIP
 coefficients and degree-seven invariant construction.
@@ -1123,7 +1123,7 @@ Neither evaluator initializes mutable state or reads files at runtime.
 
 The authors' unmodified evaluators were compiled separately and exercised at
 nine configurations per surface: the released minimum plus eight configurations
-distributed through each training set. CHEMPESLIB deliberately applies its
+distributed through each training set. MERIT deliberately applies its
 shared CODATA angstrom--bohr conversion instead of the release's rounded 2008
 factor. The largest resulting differences are `2.17e-9` hartree for the binary
 surface and `2.40e-9` hartree for the monohydrate. These comparisons are stored
@@ -1188,7 +1188,7 @@ The released fixed-form evaluator was rebuilt independently and evaluated at
 nine geometries, including the distributed transition-state geometry and
 controlled interpolations and distortions. On x86-64 Linux with GNU Fortran
 15.2, the released evaluator differs from its stored energies by up to
-`1.53e-11` hartree. ChemPESLib differs from the release rebuilt on that machine
+`1.53e-11` hartree. MERIT differs from the release rebuilt on that machine
 by at most `4.60e-12` hartree. The nine-geometry test uses an absolute tolerance
 of `2.0e-11` hartree to allow for rounding in the 227-term expansion.
 
@@ -1391,7 +1391,7 @@ Each original-Fortran fixture includes nine reaction-specific geometries and
 all nine catalog geometries. The methyl set exercises both asymptotic switches,
 the methyl well, the global fit and permutations of the isolated hydrogen.
 The release provides methyl energies only. Its reference gradients use a
-five-point stencil at 0.00004 Å, independent of ChemPESLib’s two-point
+five-point stencil at 0.00004 Å, independent of MERIT’s two-point
 0.00001 Å derivative. The 2 × 10⁻⁶ eV/Å test tolerance accommodates rounding
 in differences of the released 924-term fits. The RSW comparison uses all
 nine analytic Cartesian components returned by the original SURF and CHAIN3
@@ -1464,13 +1464,13 @@ The comparisons below ran with GNU Fortran 16.2 on macOS ARM64 and Linux x86-64.
 
 The 2024 HeH₂⁺ fit uses Cartesian atoms H, H, He. The reference driver passes the two He–H lengths followed by H–H in bohr, then converts the released hartree energy and three radial derivatives to eV and Cartesian eV/Å. The geometries include the authors’ collinear example, the two fragment channels and exchanged H atoms. The unmodified original at `-O0` agrees with a bounds-checked copy that defines the unused power at index −1 in the zero-exponent derivative terms. A five-point difference of the original energies checks the analytic gradients independently. [Sahoo et al. paper](https://doi.org/10.1063/5.0233558) · [Original Fortran archive](https://doi.org/10.60893/figshare.jcp.27092059.v1)
 
-The water reference takes H–H, O–H and O–H in bohr. Its public initialization stub is empty. The driver calls the released `POTI` entry once to initialize the five-angle interpolation before evaluating energies. ChemPESLib prepares that interpolation at build time and preserves the fit’s published internal scale factors. The geometries include the Franck–Condon region, both sides of the switching interval and either H atom separating. [Engel, Schinke and Staemmler paper](https://doi.org/10.1063/1.454645) · [Original Fortran file](https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f)
+The water reference takes H–H, O–H and O–H in bohr. Its public initialization stub is empty. The driver calls the released `POTI` entry once to initialize the five-angle interpolation before evaluating energies. MERIT prepares that interpolation at build time and preserves the fit’s published internal scale factors. The geometries include the Franck–Condon region, both sides of the switching interval and either H atom separating. [Engel, Schinke and Staemmler paper](https://doi.org/10.1063/1.454645) · [Original Fortran file](https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f)
 
 To reproduce both comparisons, run the following from the repository root with GNU Fortran and NumPy installed. In a fresh checkout, preparation caches the pinned author releases and checks their SHA-256 hashes. If the parameter modules are already prepared, pass the original downloads linked above directly to the verification script. The offline tests use an absolute tolerance of 2 × 10⁻¹¹ in the stated units to allow for compiler rounding in polynomial evaluation. Each model also has nine catalog regression geometries.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download --download-directory /tmp/chempeslib-authors
-python tests/verify_sahoo_esa.py /tmp/chempeslib-authors/HeH2p-2024.tar /tmp/chempeslib-authors/HHO_ESA.f
+python scripts/prepare_reactive_pes.py --download --download-directory /tmp/merit-authors
+python tests/verify_sahoo_esa.py /tmp/merit-authors/HeH2p-2024.tar /tmp/merit-authors/HHO_ESA.f
 python -m unittest tests.test_sahoo_esa -v
 ```
 
@@ -1510,4 +1510,4 @@ The independent fixture covers nine planar, twisted, and hydrogen-wagged geometr
 
 The reference driver compiled the unmodified `ho2expesfast_own_switch_2015_10_19_okk.f` with GNU Fortran, `-O0 -std=legacy -ffixed-line-length-none`. In the directory with the two original tables, call `ho2excsmooth(1,r,drv)` with O–O and the two O–H distances in Å. Project each slope along its bond onto the two Cartesian atoms with opposite signs. The fixture covers ten geometries in both oxygen orders, including bent, linear, smoothed, stretched and long-range configurations. Run `python -m unittest tests.test_hoo_excited`.
 
-The [Adhikari Path-6 F + H₂ release](https://github.com/AdhikariLAB/ADT-Program/tree/7cb550c4087a7bcfd516d8bc323871b31b8bd50c/test_runs/numerical_calculations/F%2BH2) tabulates a real three-state matrix at fixed hyperradius 10 bohr. Load the downloaded `ADT_numeric_6` directory with `from chempeslib.FH2.adt_fixed_radius import FixedRadiusADT`, then call `FixedRadiusADT(directory).evaluate(theta, phi)` using radians. The implementation interpolates the signed matrix entries bilinearly on the closed angular rectangle. The release's two phi endpoints differ for some matrix elements; each endpoint retains its own value. This reduced-coordinate interface supplies neither a radial derivative nor a full Cartesian PES. To verify the independent reconstruction, run `python tests/verify_adt_grid.py Adiabatic_PES.dat ADT_numeric_6` in the appropriate paths.
+The [Adhikari Path-6 F + H₂ release](https://github.com/AdhikariLAB/ADT-Program/tree/7cb550c4087a7bcfd516d8bc323871b31b8bd50c/test_runs/numerical_calculations/F%2BH2) tabulates a real three-state matrix at fixed hyperradius 10 bohr. Load the downloaded `ADT_numeric_6` directory with `from merit.FH2.adt_fixed_radius import FixedRadiusADT`, then call `FixedRadiusADT(directory).evaluate(theta, phi)` using radians. The implementation interpolates the signed matrix entries bilinearly on the closed angular rectangle. The release's two phi endpoints differ for some matrix elements; each endpoint retains its own value. This reduced-coordinate interface supplies neither a radial derivative nor a full Cartesian PES. To verify the independent reconstruction, run `python tests/verify_adt_grid.py Adiabatic_PES.dat ADT_numeric_6` in the appropriate paths.

@@ -28,18 +28,18 @@ def native_results(surface, natoms, calls, nstates=1):
     if not compiler:
         raise unittest.SkipTest("gfortran is required for the independent PES comparisons")
     system = surface.split("_")[0]
-    source = ROOT / "chempeslib" / system / (surface + ".f90")
+    source = ROOT / "merit" / system / (surface + ".f90")
     support = [source.with_name(name) for name in SUPPORT_SOURCES.get((system, surface), ())]
     dependencies = core_fortran_dependencies(source.read_text(), support)
     driver = f"""program compare_surface
-    use chempeslib_{surface.lower()}_pes, only: evaluate
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_kinds, only: wp
+    use merit_{surface.lower()}_pes, only: evaluate
+    use merit_status, only: merit_status_t
+    use merit_kinds, only: wp
     implicit none
     integer, parameter :: n = {natoms}, ns = {nstates}
     real(wp) :: x(n,3), p(ns), g(ns,n,3), d(ns,ns,n,3)
     integer :: i, state, igrad, ios
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) igrad, (x(i,:), i=1,n)
         if (ios /= 0) exit
@@ -116,9 +116,9 @@ class OriginalFortranTest(unittest.TestCase):
         self.compare(FNH3)
 
     def test_fluorine_ammonia_parameter_integrity(self):
-        from chempeslib.FNH3.import_release import PARAMETER_MODULE, materialize, parameter_arrays
+        from merit.FNH3.import_release import PARAMETER_MODULE, materialize, parameter_arrays
 
-        parameters = ROOT / "chempeslib/FNH3" / (PARAMETER_MODULE + ".f90")
+        parameters = ROOT / "merit/FNH3" / (PARAMETER_MODULE + ".f90")
         self.assertEqual(hashlib.sha256(parameters.read_bytes()).hexdigest(),
                          "92c019f40bfd1afc3e6c6f4e1ef9085f0e78705c3da994910110f87772e2f8d8")
         with self.assertRaisesRegex(ValueError, "Missing fitted parameter"):
@@ -137,7 +137,7 @@ class OriginalFortranTest(unittest.TestCase):
                                            (FNH3, ("H","H","H","N","F"), ("N","H","F","H","H"))]:
             with self.subTest(surface=surface):
                 system = surface.split("_")[0]
-                helper = import_module("chempeslib." + system)
+                helper = import_module("merit." + system)
                 geom = [[s, float(i), 0., 0.] for i, s in enumerate(supplied)]
                 xyz, rank = helper.check(system, surface, geom)
                 self.assertEqual(tuple(rank[:, 0]), symbols)

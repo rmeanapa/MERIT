@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import and numerically validate every built CHEMPESLIB extension."""
+"""Import and numerically validate every built MERIT extension."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ import numpy as np
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempeslib.core.registry import discover_surface_sources  # noqa: E402
+from merit.core.registry import discover_surface_sources  # noqa: E402
 from scripts.capture_library_references import (  # noqa: E402
     REGRESSION_GEOMETRY_COUNT,
     SURFACE_GEOMETRY_SYSTEMS,
@@ -32,7 +32,7 @@ from scripts.check_numerical_regression import (  # noqa: E402
 )
 
 
-RESULT_PREFIX = "CHEMPESLIB_PYTHON_EXTENSION_RESULT "
+RESULT_PREFIX = "MERIT_PYTHON_EXTENSION_RESULT "
 
 
 def extension_artifact(
@@ -177,7 +177,7 @@ def validate_one(output_root: Path, key: str, record: dict) -> dict:
     )
     module = load_extension(artifact, surface_name)
     unexpected_modules = sorted(
-        name for name in dir(module) if name.startswith("chempeslib_")
+        name for name in dir(module) if name.startswith("merit_")
     )
     if unexpected_modules:
         raise RuntimeError(

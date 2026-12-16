@@ -25,7 +25,7 @@ class QuantumModelLibArgonImportTests(unittest.TestCase):
     def test_python_adapter_requires_two_argon_atoms(self) -> None:
         """Accept Ar2 without reordering and reject a different composition."""
 
-        module = importlib.import_module("chempeslib.Ar2")
+        module = importlib.import_module("merit.Ar2")
         coordinates, rank = module.check(
             "Ar2", "Ar2_Buckingham_1938", [["Ar", 0.0, 0.0, 0.0], ["Ar", 3.7, 0.0, 0.0]]
         )
@@ -42,9 +42,9 @@ class QuantumModelLibArgonImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         driver_source = """
 program test_qml_ar2_buckingham_import
-    use chempeslib_ar2_buckingham_1938_pes, only: evaluate
-    use chempeslib_kinds,                       only: wp
-    use chempeslib_units,                       only: bohr_to_angstrom, hartree_to_electronvolt
+    use merit_ar2_buckingham_1938_pes, only: evaluate
+    use merit_kinds,                       only: wp
+    use merit_units,                       only: bohr_to_angstrom, hartree_to_electronvolt
     implicit none
     real(wp), parameter :: step_bohr = 1.0e-4_wp
     real(wp) :: coupling(1,1,2,3), coordinates(2,3), energy(1), gradient(1,2,3)
@@ -65,17 +65,17 @@ program test_qml_ar2_buckingham_import
         & (forward_derivative-backward_derivative)/(2.0_wp*step_bohr)
 end program test_qml_ar2_buckingham_import
 """
-        core = self.repository/"chempeslib/core"
-        source = self.repository/"chempeslib/Ar2/Ar2_Buckingham_1938.f90"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-ar2-") as temporary:
+        core = self.repository/"merit/core"
+        source = self.repository/"merit/Ar2/Ar2_Buckingham_1938.f90"
+        with tempfile.TemporaryDirectory(prefix="merit-qml-ar2-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
             executable = directory/"test_qml_ar2"
             driver.write_text(driver_source)
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
-                 str(core/"chempeslib_kinds.f90"), str(core/"chempeslib_constants.f90"),
-                 str(core/"chempeslib_units.f90"), str(core/"chempeslib_geometry.f90"),
+                 str(core/"merit_kinds.f90"), str(core/"merit_constants.f90"),
+                 str(core/"merit_units.f90"), str(core/"merit_geometry.f90"),
                  str(source), str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

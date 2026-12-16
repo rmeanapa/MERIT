@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.contract import (
+from merit.core.contract import (
     PESCapabilities,
     PESMetadata,
     PESRequest,
@@ -16,8 +16,8 @@ from chempeslib.core.contract import (
     Representation,
     validate_coordinates,
 )
-from chempeslib.core.derivatives import evaluate_with_numerical_hessian
-from chempeslib.core.socket_transport import (
+from merit.core.derivatives import evaluate_with_numerical_hessian
+from merit.core.socket_transport import (
     PESWireProtocolError,
     PROTOCOL_NAME,
     PROTOCOL_VERSION,
@@ -104,7 +104,7 @@ class SocketTransportTests( unittest.TestCase ):
         self.assertTrue(self.client.metadata.capabilities.gradient)
 
     def test_clean_break_protocol_identity( self ) -> None:
-        self.assertEqual(PROTOCOL_NAME, "chempeslib-pes")
+        self.assertEqual(PROTOCOL_NAME, "merit-pes")
         self.assertEqual(PROTOCOL_VERSION, 2)
 
     def test_evaluates_adiabatic_energy_and_gradient( self ) -> None:
@@ -227,7 +227,7 @@ class TCPTransportTests( unittest.TestCase ):
 class UnixTransportTests( unittest.TestCase ):
     def test_unix_listener_serves_and_removes_its_socket( self ) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            socket_path = Path(temporary_directory) / "chempeslib.sock"
+            socket_path = Path(temporary_directory) / "merit.sock"
             server = SocketPESServer.listen_unix(
                 QuadraticSurface(), str(socket_path)
             )

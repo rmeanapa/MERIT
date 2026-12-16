@@ -1,0 +1,9 @@
+CH2_3App_NN_2026_DPEM
+Yong Zhang, Hanwen Chang, Wentao Li and Yangyang Yan. J. Chem. Phys. 164, 064304 (2026).
+Paper https://doi.org/10.1063/5.0314304
+Fortran listing and 2,388 fitted parameters https://doi.org/10.60893/figshare.jcp.31123900.v1
+Source SHA-256 2503ace5b5508ca7eaff750df8c3e599118291e3cbc30af0a5adcd2440330884
+The supplement is licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/ (see LICENSES/CC-BY-4.0.txt).
+MERIT embeds the parameters, evaluates the angular factor in Cartesian coordinates,
+converts the released hartree matrix to eV and adds numerical matrix derivatives.

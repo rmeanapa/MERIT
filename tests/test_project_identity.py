@@ -1,4 +1,4 @@
-"""Tests for the clean-break ChemPESLib project identity."""
+"""Tests for the clean-break MERIT project identity."""
 
 import unittest
 from pathlib import Path
@@ -10,7 +10,7 @@ PROVENANCE_FILES = {
     Path("CITATION.cff"),
     Path("HISTORY.txt"),
     Path("README.md"),
-    Path("chempeslib/__init__.py"),
+    Path("merit/__init__.py"),
     Path("docs/EXTERNAL_DATA_MIGRATION.md"),
     Path("docs/MODERNIZATION.md"),
     Path("docs/PROJECT_IDENTITY.md"),
@@ -43,10 +43,10 @@ def is_generated_path( path: Path ) -> bool:
 
 class ProjectIdentityTests( unittest.TestCase ):
     def test_package_exposes_release_version( self ) -> None:
-        import chempeslib
-        from chempeslib._version import __version__
+        import merit
+        from merit._version import __version__
 
-        self.assertEqual(chempeslib.__version__, __version__)
+        self.assertEqual(merit.__version__, __version__)
 
     def test_no_tracked_path_uses_the_former_namespace( self ) -> None:
         offenders = [

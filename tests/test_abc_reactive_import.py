@@ -14,7 +14,7 @@ from scripts.capture_library_references import compile_dependencies, coordinates
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = """
 program compare
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
     integer :: ios
@@ -40,7 +40,7 @@ class ABCReactiveSurfaceTests(unittest.TestCase):
         for i, point in enumerate(points[:9], 1):
             self.assertEqual(point["label"], f"catalog_{i}")
             np.testing.assert_array_equal(point["xyz_angstrom"], coordinates(3, i, system_name=f"ABC_{system}"))
-        source = ROOT / "chempeslib" / system / f"{surface}.f90"
+        source = ROOT / "merit" / system / f"{surface}.f90"
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             driver = path / "driver.f90"

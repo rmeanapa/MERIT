@@ -17,7 +17,7 @@ class HeNOKlosImportTests(unittest.TestCase):
     def test_python_adapter_orders_he_n_o(self) -> None:
         """Put the rare-gas atom first and retain the N-to-O bond direction."""
 
-        from chempeslib.HeNO import check
+        from merit.HeNO import check
 
         geometry = [
             ["O", 0.0, 0.0, 0.6],
@@ -41,8 +41,8 @@ class HeNOKlosImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_heno_klos_import
-    use chempeslib_heno_klos_2000_pes, only: evaluate_components
-    use chempeslib_kinds,               only: wp
+    use merit_heno_klos_2000_pes, only: evaluate_components
+    use merit_kinds,               only: wp
     implicit none
     real(wp) :: cosine_theta, distance_bohr, v_difference, v_sum
     integer  :: input_status
@@ -54,9 +54,9 @@ program test_heno_klos_import
     enddo
 end program test_heno_klos_import
 """
-        core = repository / "chempeslib" / "core"
-        source = repository / "chempeslib" / "HeNO" / "HeNO_Klos_2000.f90"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-heno-klos-") as temporary:
+        core = repository / "merit" / "core"
+        source = repository / "merit" / "HeNO" / "HeNO_Klos_2000.f90"
+        with tempfile.TemporaryDirectory(prefix="merit-heno-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_heno_klos"
@@ -72,13 +72,13 @@ end program test_heno_klos_import
                     "-Wno-unused-dummy-argument",
                     "-Wno-compare-reals",
                     "-ffree-line-length-none",
-                    str(core / "chempeslib_kinds.f90"),
-                    str(core / "chempeslib_constants.f90"),
-                    str(core / "chempeslib_units.f90"),
-                    str(core / "chempeslib_atomic_elements.f90"),
-                    str(core / "chempeslib_geometry.f90"),
-                    str(core / "chempeslib_internal_coordinates.f90"),
-                    str(core / "chempeslib_dispersion.f90"),
+                    str(core / "merit_kinds.f90"),
+                    str(core / "merit_constants.f90"),
+                    str(core / "merit_units.f90"),
+                    str(core / "merit_atomic_elements.f90"),
+                    str(core / "merit_geometry.f90"),
+                    str(core / "merit_internal_coordinates.f90"),
+                    str(core / "merit_dispersion.f90"),
                     str(source),
                     str(driver),
                     "-o",

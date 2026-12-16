@@ -1,10 +1,10 @@
 # Finding and importing potential energy models
 
-Use this procedure when the maintainer asks to find and add models to ChemPESLib. For an open-ended import batch, carry each viable candidate through implementation and validation. If the request is for a shortlist or a review first, return the evidence for that decision.
+Use this procedure when the maintainer asks to find and add models to MERIT. For an open-ended import batch, carry each viable candidate through implementation and validation. If the request is for a shortlist or a review first, return the evidence for that decision.
 
 ## Find a genuinely new fit
 
-1. Read the current [provider catalog](chempeslib/core/provider_catalog.json) and [import history](docs/PES_IMPORTS.md). Check previous alias audits, deferred candidates, and recently added systems.
+1. Read the current [provider catalog](merit/core/provider_catalog.json) and [import history](docs/PES_IMPORTS.md). Check previous alias audits, deferred candidates, and recently added systems.
 2. Start with submissions to this repository, POTLIB, the Bowman group’s releases, and authors’ Zenodo, Figshare, or source repositories. Follow the paper’s data-availability statement to the primary release. Prefer reactive fits with runnable original Fortran and accessible parameters. A published table or a separately maintained evaluator can also supply an independent reference.
 3. Identify a fit by composition, charge, spin and electronic state, fitted data or coefficients, method, and release version. Compare those details across aliases. Singlet and triplet surfaces for the same reaction can be distinct models. A renamed copy of the same coefficient set is already covered.
 4. Inspect the actual release. Record the paper DOI, versioned source URL or commit, parameter files, atom order, coordinate domain, units, energy zero, and available outputs. Identify component-specific redistribution terms in the adjacent surface license record. Where appropriate, use the existing author-download procedure with pinned input checksums and local, build-time parameter generation.

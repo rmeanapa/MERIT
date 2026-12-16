@@ -10,7 +10,7 @@ import unittest
 
 import numpy as np
 
-from chempeslib.core.units import BOHR_TO_ANGSTROM, EV_TO_HARTREE, EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR
+from merit.core.units import BOHR_TO_ANGSTROM, EV_TO_HARTREE, EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR
 from scripts.export_standalone import combined_source, select_surface
 
 
@@ -26,7 +26,7 @@ class XH2DiabaticImportTests(unittest.TestCase):
         compiler = shutil.which("gfortran")
         if compiler is None:
             raise unittest.SkipTest("gfortran is unavailable")
-        cls.temporary = tempfile.TemporaryDirectory(prefix="chempeslib-xh2-release-")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="merit-xh2-release-")
         cls.addClassCleanup(cls.temporary.cleanup)
         root = Path(cls.temporary.name)
         cls.records = json.loads(FIXTURE.read_text())["records"]
@@ -37,12 +37,12 @@ class XH2DiabaticImportTests(unittest.TestCase):
             (work / "surface.f90").write_text(combined_source(select_surface(surface)))
             (work / "driver.f90").write_text(f"""
 program check_xh2
-    use chempeslib_{surface.lower()}_pes, only: evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_{surface.lower()}_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     implicit none
     real(wp) :: x(3,3), u(2,2), ug(2,2,3,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: i, j, a, d, ios
     do
         read(*,*,iostat=ios) ((x(a,d),d=1,3),a=1,3)
@@ -117,7 +117,7 @@ end program
     def test_labeled_atom_order(self):
         """Python canonicalizes the heavy atom while retaining the ordered hydrogen labels."""
         for system, surface in SURFACES.items():
-            adapter = importlib.import_module(f"chempeslib.{system}")
+            adapter = importlib.import_module(f"merit.{system}")
             heavy, _, _ = adapter.ATOM_SYMBOLS
             geom = [["H", 1., 0., 0.], [heavy, 2., 0., 0.], ["H", 3., 0., 0.]]
             x, rank = adapter.check(system, surface, geom)

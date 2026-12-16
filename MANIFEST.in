@@ -2,43 +2,43 @@ include docs/PES_IMPORTS.md
 include scripts/prepare_reactive_pes.py scripts/generate_abc_parameters.py
 
 # These parameter modules are regenerated locally from the authors' releases.
-exclude chempeslib/ClH2/chempeslib_clh2_abc_parameters.f90
-exclude chempeslib/FH2/chempeslib_fh2_abc_parameters.f90
-exclude chempeslib/FNH3/chempeslib_fnh3_finn_parameters.f90
+exclude merit/ClH2/merit_clh2_abc_parameters.f90
+exclude merit/FH2/merit_fh2_abc_parameters.f90
+exclude merit/FNH3/merit_fnh3_finn_parameters.f90
 
 include scripts/format_fortran.py scripts/import_reactive_pips.py scripts/import_reactive_fits.py scripts/import_heh2p_grid.py scripts/prepare_published_models.py
-exclude chempeslib/C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90
-exclude chempeslib/C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90
-exclude chempeslib/HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90
-exclude chempeslib/CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90
-exclude chempeslib/N2Op/chempeslib_n2op_quartet_fit.f90
-exclude chempeslib/FHFm/chempeslib_fhfm_cm_fit.f90
-exclude chempeslib/Na2Rb2/chempeslib_na2rb2_liu_fit.f90
-exclude chempeslib/HeH2p/chempeslib_heh2p_adt_grid.f90
+exclude merit/C3H7NO/merit_c3h7no_nma_deltapip_2021_fit.f90
+exclude merit/C2H6O/merit_c2h6o_ethanol_deltapip_2022_fit.f90
+exclude merit/HC2O4m/merit_hc2o4m_pip_2026_fit.f90
+exclude merit/CH5p/merit_ch5p_qu_pip_2024_fit.f90
+exclude merit/N2Op/merit_n2op_quartet_fit.f90
+exclude merit/FHFm/merit_fhfm_cm_fit.f90
+exclude merit/Na2Rb2/merit_na2rb2_liu_fit.f90
+exclude merit/HeH2p/merit_heh2p_adt_grid.f90
 include scripts/import_cnh_makhnev.py scripts/import_lifh_ap.py
-exclude chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
-exclude chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90
-exclude chempeslib/H2O2/chempeslib_h2o2_apty_2016_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_1_1ap_2023_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_2_1ap_2023_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_1_1app_2023_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_1_3ap_2023_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_2_3ap_2023_fit.f90
-exclude chempeslib/LiH2p/chempeslib_lih2p_1_3app_2023_fit.f90
-exclude chempeslib/AsH3/chempeslib_ash3_avqz_dk_2019_fit.f90
-exclude chempeslib/AsH3/chempeslib_ash3_vqz_pp_f12_2019_fit.f90
-exclude chempeslib/AsH3/chempeslib_ash3_cyt18_2019_fit.f90
-exclude chempeslib/PH3/chempeslib_ph3_salty_2015_fit.f90
-exclude chempeslib/core/chempeslib_xy3_morbid_basis.f90
-exclude chempeslib/NH3/chempeslib_nh3_byte_2011_fit.f90
-exclude chempeslib/NH3/chempeslib_nh3_coyute_2019_fit.f90
-exclude chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90
+exclude merit/CNH/merit_cnh_makhnev_parameters.f90
+exclude merit/LiFH/merit_lifh_ap_parameters.f90
+exclude merit/H2O2/merit_h2o2_apty_2016_fit.f90
+exclude merit/LiH2p/merit_lih2p_1_1ap_2023_fit.f90
+exclude merit/LiH2p/merit_lih2p_2_1ap_2023_fit.f90
+exclude merit/LiH2p/merit_lih2p_1_1app_2023_fit.f90
+exclude merit/LiH2p/merit_lih2p_1_3ap_2023_fit.f90
+exclude merit/LiH2p/merit_lih2p_2_3ap_2023_fit.f90
+exclude merit/LiH2p/merit_lih2p_1_3app_2023_fit.f90
+exclude merit/AsH3/merit_ash3_avqz_dk_2019_fit.f90
+exclude merit/AsH3/merit_ash3_vqz_pp_f12_2019_fit.f90
+exclude merit/AsH3/merit_ash3_cyt18_2019_fit.f90
+exclude merit/PH3/merit_ph3_salty_2015_fit.f90
+exclude merit/core/merit_xy3_morbid_basis.f90
+exclude merit/NH3/merit_nh3_byte_2011_fit.f90
+exclude merit/NH3/merit_nh3_coyute_2019_fit.f90
+exclude merit/H3Op/merit_h3op_exel_2020_fit.f90
 include scripts/import_lih2p_hernandez.py
 include scripts/import_xy3_inversions.py
 include scripts/import_exomol_inversions.py
 
-exclude chempeslib/HeH2p/chempeslib_heh2p_sahoo_parameters.f90
-exclude chempeslib/H2O/chempeslib_h2o_esa_parameters.f90
-exclude chempeslib/H3p/chempeslib_mizatep_parameters.f90
-exclude chempeslib/Ar2Hp/chempeslib_ar2hp_fit.f90
-exclude chempeslib/HOO/chempeslib_hoo_excited_fit.f90
+exclude merit/HeH2p/merit_heh2p_sahoo_parameters.f90
+exclude merit/H2O/merit_h2o_esa_parameters.f90
+exclude merit/H3p/merit_mizatep_parameters.f90
+exclude merit/Ar2Hp/merit_ar2hp_fit.f90
+exclude merit/HOO/merit_hoo_excited_fit.f90

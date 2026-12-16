@@ -30,8 +30,8 @@ def generate(archive, target):
             def line(text):
                 print(text, file=output)
             line("! Generated from the released HeH2+ adiabatic energies and six transformation angles.")
-            line("module chempeslib_heh2p_adt_grid")
-            line("    use chempeslib_kinds, only: wp")
+            line("module merit_heh2p_adt_grid")
+            line("    use merit_kinds, only: wp")
             line("    implicit none\n    private\n    public :: rho_grid, grid_row")
             line("    real(wp), parameter :: rho_grid(50) = [ &")
             for i in range(0, 50, 5):
@@ -66,7 +66,7 @@ def generate(archive, target):
                 line("            " + ", ".join(names) + (", &" if i+5 < 50 else " ]"))
             line("        row = table((ir-1)*91+it)")
             line("    end subroutine grid_row")
-            line("end module chempeslib_heh2p_adt_grid")
+            line("end module merit_heh2p_adt_grid")
         os.replace(generated, target)
 
 

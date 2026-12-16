@@ -16,7 +16,7 @@ class NeNOKlosImportTests(unittest.TestCase):
     def test_python_adapter_orders_ne_n_o(self) -> None:
         """Put the rare-gas atom first and retain the N-to-O bond direction."""
 
-        from chempeslib.NeNO import check
+        from merit.NeNO import check
 
         geometry = [
             ["O", 0.0, 0.0, 0.6],
@@ -43,8 +43,8 @@ class NeNOKlosImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_neno_klos_import
-    use chempeslib_kinds,        only: wp
-    use chempeslib_neno_runtime, only: evaluate_neno_vibrational_components
+    use merit_kinds,        only: wp
+    use merit_neno_runtime, only: evaluate_neno_vibrational_components
     implicit none
     real(wp) :: angle_degree, distance_bohr, v_difference, v_sum
     integer  :: input_status, vibrational_index
@@ -57,9 +57,9 @@ program test_neno_klos_import
     enddo
 end program test_neno_klos_import
 """
-        core = repository / "chempeslib" / "core"
-        source = repository / "chempeslib" / "NeNO"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-neno-klos-") as temporary:
+        core = repository / "merit" / "core"
+        source = repository / "merit" / "NeNO"
+        with tempfile.TemporaryDirectory(prefix="merit-neno-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_neno_klos"
@@ -74,13 +74,13 @@ end program test_neno_klos_import
                     "-Werror",
                     "-Wno-compare-reals",
                     "-ffree-line-length-none",
-                    str(core / "chempeslib_kinds.f90"),
-                    str(core / "chempeslib_constants.f90"),
-                    str(core / "chempeslib_interpolation.f90"),
-                    str(core / "chempeslib_quadrature.f90"),
-                    str(core / "chempeslib_special_functions.f90"),
-                    str(source / "chempeslib_neno_parameters.f90"),
-                    str(source / "chempeslib_neno_runtime.f90"),
+                    str(core / "merit_kinds.f90"),
+                    str(core / "merit_constants.f90"),
+                    str(core / "merit_interpolation.f90"),
+                    str(core / "merit_quadrature.f90"),
+                    str(core / "merit_special_functions.f90"),
+                    str(source / "merit_neno_parameters.f90"),
+                    str(source / "merit_neno_runtime.f90"),
                     str(driver),
                     "-o",
                     str(executable),

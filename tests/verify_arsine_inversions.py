@@ -73,7 +73,7 @@ end program
 
 def verify_published_grid(model, directory):
     """Compare every published fitted energy to the installed Cartesian entry point."""
-    pes = import_module(f"chempeslib.AsH3.{model}").pes
+    pes = import_module(f"merit.AsH3.{model}").pes
     with zipfile.ZipFile(directory / "arsine-supplement.zip") as archive:
         deck = archive.read(DECKS[model]).decode("ascii")
         report = archive.read(DECKS[model].replace(".inp", ".out")).decode("ascii")

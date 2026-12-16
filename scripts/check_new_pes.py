@@ -19,8 +19,8 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempeslib.core.catalog import RENAMED_SURFACE_KEYS
-from chempeslib.core.registry import (
+from merit.core.catalog import RENAMED_SURFACE_KEYS
+from merit.core.registry import (
     ENTRY_POINT_PATTERN,
     SurfaceSource,
     discover_surface_sources,
@@ -56,7 +56,7 @@ REQUIRED_METADATA = (
     ("Notes", r"Notes"),
 )
 PLACEHOLDER_PATTERN = re.compile(
-    r"CHEMPESLIB_IMPLEMENTATION_REQUIRED|{{[A-Z0-9_]+}}|\b(?:TODO|TBD)\b",
+    r"MERIT_IMPLEMENTATION_REQUIRED|{{[A-Z0-9_]+}}|\b(?:TODO|TBD)\b",
     re.IGNORECASE,
 )
 FORBIDDEN_SOURCE_PATTERNS = (
@@ -152,8 +152,8 @@ def source_contract_violations(path: Path) -> List[str]:
                 path.parent.name
             )
         )
-    if "use chempeslib_kinds" not in source_text.lower():
-        violations.append("use chempeslib_kinds and real(wp)")
+    if "use merit_kinds" not in source_text.lower():
+        violations.append("use merit_kinds and real(wp)")
     if re.search(r"^\s*implicit\s+none\b", source_text, re.I | re.M) is None:
         violations.append("declare IMPLICIT NONE")
     if re.search(r"^\s*private\s*$", source_text, re.I | re.M) is None:
@@ -291,7 +291,7 @@ def standalone_validation_error(source: SurfaceSource) -> str:
             source, geometry_count=1, difference_step=1.0e-3
         )
         with tempfile.TemporaryDirectory(
-            prefix="chempeslib-new-pes-standalone-"
+            prefix="merit-new-pes-standalone-"
         ) as temporary_directory:
             directory = Path(temporary_directory)
             source_path = directory / "surface.f90"

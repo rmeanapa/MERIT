@@ -1,11 +1,11 @@
-"""Tests for automatic CHEMPESLIB surface discovery."""
+"""Tests for automatic MERIT surface discovery."""
 
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from chempeslib.core.registry import (
+from merit.core.registry import (
     discover_surface_sources,
     duplicate_surface_sources,
 )

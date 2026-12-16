@@ -16,7 +16,7 @@ DIGESTS = {
 CM_PER_HARTREE = Decimal("219474.63")
 KCAL_PER_HARTREE = Decimal("627.51")
 ANGSTROM_PER_BOHR = Decimal("0.529177249")
-OUTPUT = Path(__file__).resolve().parents[1] / "chempeslib/HeH2O/chempeslib_heh2o_sapt_parameters.f90"
+OUTPUT = Path(__file__).resolve().parents[1] / "merit/HeH2O/merit_heh2o_sapt_parameters.f90"
 
 
 def parameter(name, values, dims, integer=False):
@@ -72,12 +72,12 @@ def generate(directory):
         parameter("dispersion_induction", [long_range[l, m, n] for n in range(6, 13) for l, m in harmonics], [25, 7]),
     ]
     return """!> @brief Store the angular and radial parameters of the Patkowski rigid-water–helium fit.
-module chempeslib_heh2o_sapt_parameters
-    use chempeslib_kinds, only: wp
+module merit_heh2o_sapt_parameters
+    use merit_kinds, only: wp
     implicit none
     private
     public :: degree, order, exponent_index, exponent, polynomial_index, polynomial, dispersion_induction
-""" + "\n".join(arrays) + "\nend module chempeslib_heh2o_sapt_parameters\n"
+""" + "\n".join(arrays) + "\nend module merit_heh2o_sapt_parameters\n"
 
 
 if __name__ == "__main__":

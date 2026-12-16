@@ -19,12 +19,12 @@ BOHR_ANGSTROM = 0.529177210544
 HARTREE_EV = 27.211386245981
 DRIVER = """program compare
     use SURFACE, only: evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     implicit none
     integer, parameter :: n = ATOM_COUNT
     real(wp) :: x(n,3), p(1), g(1,n,3), d(1,1,n,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: ios, igrad
     do
         read(*,*,iostat=ios) igrad, x
@@ -49,9 +49,9 @@ class ReleasedFortranTest(unittest.TestCase):
             np.testing.assert_allclose(points[index - 1]["xyz_angstrom"], coordinates(n, index, system_name=system),
                                        rtol=0., atol=1.e-13)
         xyz = np.asarray([point["xyz_angstrom"] for point in points])
-        source = ROOT / "chempeslib" / system / (surface + ".f90")
+        source = ROOT / "merit" / system / (surface + ".f90")
         support = [source.parent / (support_name + ".f90")]
-        script = DRIVER.replace("SURFACE", "chempeslib_" + surface.lower() + "_pes").replace("ATOM_COUNT", str(n))
+        script = DRIVER.replace("SURFACE", "merit_" + surface.lower() + "_pes").replace("ATOM_COUNT", str(n))
         samples = fixture.get("published_grid", [])
         if system == "HCO":
             self.assertEqual([point["row"] for point in samples], list(range(100, 4401, 100)))
@@ -97,14 +97,14 @@ class ReleasedFortranTest(unittest.TestCase):
         self.assertNotEqual(rows[-1, 0], 0)
 
     def test_h3cop_lfc(self):
-        self.compare("H3COp", "H3COp_LFC_2010", "chempeslib_h3cop_lfc_parameters", 3.e-11)
+        self.compare("H3COp", "H3COp_LFC_2010", "merit_h3cop_lfc_parameters", 3.e-11)
 
     def test_hco_song(self):
-        self.compare("HCO", "HCO_Song_2013", "chempeslib_hco_song_parameters", 2.e-7)
+        self.compare("HCO", "HCO_Song_2013", "merit_hco_song_parameters", 2.e-7)
 
     def test_atom_order(self):
         for system, surface in [("H3COp", "H3COp_LFC_2010"), ("HCO", "HCO_Song_2013")]:
-            module = import_module("chempeslib." + system)
+            module = import_module("merit." + system)
             atoms = list(reversed(module.ATOM_SYMBOLS))
             xyz, rank = module.check(system, surface, [(s, i, 0., 0.) for i, s in enumerate(atoms)])
             self.assertEqual([atoms[int(i)] for i in xyz[:, 0]], list(module.ATOM_SYMBOLS))

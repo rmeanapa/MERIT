@@ -36,7 +36,7 @@ class OriginalFortranTests(unittest.TestCase):
                 self.compare(name, release, Path(directory))
 
     def compare(self, name, release, work):
-        source = ROOT / "chempeslib" / release["system"] / (name + ".f90")
+        source = ROOT / "merit" / release["system"] / (name + ".f90")
         points = release["points"]
         n = len(points[0]["coordinates_angstrom"])
         matrix = "matrix_ev" in points[0]
@@ -46,7 +46,7 @@ class OriginalFortranTests(unittest.TestCase):
         outputs = "u" if matrix else "p,transpose(g(1,:,:))" if analytic_or_native_gradient else "p"
         driver = work / "compare.f90"
         driver.write_text(f"""program compare_original
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x({n},3), p(1), g(1,{n},3), d(1,1,{n},3), u(4,4), ug(4,4,{n},3)
     integer :: i

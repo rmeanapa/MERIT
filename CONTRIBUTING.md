@@ -1,6 +1,6 @@
 # Contributing a potential energy surface
 
-Every ChemPESLib potential energy surface (PES) is independently usable, but it
+Every MERIT potential energy surface (PES) is independently usable, but it
 must obey the same public contract, core-library ownership rules, and numerical
 regression policy as the released catalog. A new surface is not complete when
 it merely compiles: its scientific provenance and independently verified
@@ -10,7 +10,7 @@ outputs are part of the contribution.
 
 Scientific contributors do not need to fork the repository or modernize legacy
 code. Open the
-[new PES submission form](https://github.com/rmeanapa/chempeslib/issues/new?template=new-pes.yml)
+[new PES submission form](https://github.com/rmeanapa/merit/issues/new?template=new-pes.yml)
 and provide the available source, parameters, citation, interface information,
 and reference results. The maintainers will triage the submission and create
 the integration pull request. The concise checklist is in
@@ -33,7 +33,7 @@ support file and reference fixture, record the rights holder, source URL and
 revision or release, and the applicable license or written permission. Group
 files that share the same source and terms. Include the required notices and
 identify any modifications. Keep the surface-specific record beside the
-implementation in `chempeslib/<SYSTEM>/<SURFACE>.license` so downstream
+implementation in `merit/<SYSTEM>/<SURFACE>.license` so downstream
 users receive it with the model.
 
 If terms are unclear, open an issue with a citation or public source link.
@@ -61,19 +61,19 @@ not exist yet, also provide its canonical atom order, for example
 helpers as well as its Fortran source. Existing files are never overwritten.
 
 The generated source deliberately contains
-`CHEMPESLIB_IMPLEMENTATION_REQUIRED`. Replace the scaffold evaluator with the
+`MERIT_IMPLEMENTATION_REQUIRED`. Replace the scaffold evaluator with the
 published model and remove that marker; CI rejects an unfinished scaffold.
 
 ## 2. Implement the owning module
 
-The source belongs at `chempeslib/<SYSTEM>/<SURFACE>.f90` and begins with the
+The source belongs at `merit/<SYSTEM>/<SURFACE>.f90` and begins with the
 standard metadata block. Keep the owning module `private` by default and expose
 only its `evaluate` procedure. Preserve the historical Python-facing `pes` or
 `dpem` wrapper expected by the build system.
 
 Add the surface name, capabilities, reference, and atom-order information to
 the system's `__init__.py` descriptions. For a completely new system, also add
-it to the user-facing system list in `chempeslib/__init__.py`; the scaffolded
+it to the user-facing system list in `merit/__init__.py`; the scaffolded
 geometry helpers provide the initial validation and reverse-ordering contract.
 
 Required implementation rules:
@@ -89,34 +89,34 @@ Required implementation rules:
 - Do not introduce `COMMON`, `DATA`, mutable `SAVE`, `ENTRY`, `BLOCK DATA`,
   setup/prepotential entry points, `GOTO`, numbered loops, or writes to global
   logical units.
-- Return diagnostics through `chempeslib_status_t`; never terminate the caller.
+- Return diagnostics through `merit_status_t`; never terminate the caller.
 - When the evaluator computes first derivatives by finite differences, include
   `! Gradient method: numerical` in its header so the provider reports its capability accurately.
-- Keep the public boundary in angstrom/eV units used by ChemPESLib and document
+- Keep the public boundary in angstrom/eV units used by MERIT and document
   any published-fit compatibility constant that intentionally differs from a
   current core conversion.
 
 ## 3. Reuse the core
 
-Reusable numerical operations belong in `chempeslib/core`, not in a PES. Check
+Reusable numerical operations belong in `merit/core`, not in a PES. Check
 the existing owner before adding a helper:
 
 | Need | Core owner |
 | --- | --- |
-| Working precision | `chempeslib_kinds` |
-| Mathematical and physical constants | `chempeslib_constants` |
-| Unit conversions | `chempeslib_units` |
-| Status values | `chempeslib_status` |
-| Cartesian geometry and array reshaping | `chempeslib_geometry` |
-| Internal coordinates and chain rules | `chempeslib_internal_coordinates` |
-| Legacy internal-coordinate adapters | `chempeslib_legacy_coordinates` |
-| Vector and matrix operations | `chempeslib_blas` |
-| Symmetric eigensolution | `chempeslib_linear_algebra` |
-| Splines | `chempeslib_interpolation` |
-| Neural-network activation/evaluation | `chempeslib_neural_network` |
-| D3 dispersion | `chempeslib_dispersion` |
-| Finite-difference validation | `chempeslib_finite_difference` |
-| PES request/result/metadata types | `chempeslib_contract` |
+| Working precision | `merit_kinds` |
+| Mathematical and physical constants | `merit_constants` |
+| Unit conversions | `merit_units` |
+| Status values | `merit_status` |
+| Cartesian geometry and array reshaping | `merit_geometry` |
+| Internal coordinates and chain rules | `merit_internal_coordinates` |
+| Legacy internal-coordinate adapters | `merit_legacy_coordinates` |
+| Vector and matrix operations | `merit_blas` |
+| Symmetric eigensolution | `merit_linear_algebra` |
+| Splines | `merit_interpolation` |
+| Neural-network activation/evaluation | `merit_neural_network` |
+| D3 dispersion | `merit_dispersion` |
+| Finite-difference validation | `merit_finite_difference` |
+| PES request/result/metadata types | `merit_contract` |
 
 PES-specific coefficients remain local even when their numerical values look
 like general constants. Promote an algorithm to the core only when it is
@@ -135,12 +135,12 @@ published tabulated values, or a separately maintained reference program.
 Record the origin, compiler, units, and any expected precision loss in the pull
 request. Do not use the new implementation as its own scientific authority.
 
-After that comparison succeeds, capture ChemPESLib's nine deterministic
+After that comparison succeeds, capture MERIT's nine deterministic
 regression geometries:
 
 ```bash
 python scripts/capture_library_references.py \
-    chempeslib/H3/H3_EXAMPLE_2026.f90 \
+    merit/H3/H3_EXAMPLE_2026.f90 \
     --output build/H3_EXAMPLE_2026-reference.json
 ```
 
@@ -166,10 +166,10 @@ replace them with the values produced during the workflow.
 Run the focused onboarding, build, extension, and standalone checks:
 
 ```bash
-python scripts/check_new_pes.py chempeslib/H3/H3_EXAMPLE_2026.f90
+python scripts/check_new_pes.py merit/H3/H3_EXAMPLE_2026.f90
 python scripts/build_pes.py --surface H3_EXAMPLE_2026
 python scripts/check_python_extensions.py \
-    --output-root chempeslib \
+    --output-root merit \
     --surface H3/H3_EXAMPLE_2026
 python scripts/export_standalone.py \
     --surface H3/H3_EXAMPLE_2026 \

@@ -24,7 +24,7 @@ MODEL_PATH = (
 )
 OUTPUT_PATH = (
     REPOSITORY_ROOT
-    / "chempeslib/H3O2m/chempeslib_h3o2m_sgdml_parameters.f90"
+    / "merit/H3O2m/merit_h3o2m_sgdml_parameters.f90"
 )
 CHUNK_SIZE = 300
 
@@ -192,8 +192,8 @@ def generated_source() -> str:
         "!",
         "! Generated from the released authors' h3o2m_traindata-unknown-train3000-sym12.npz.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_h3o2m_sgdml_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_h3o2m_sgdml_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: descriptor_coefficients, descriptor_permutations, energy_offset, energy_scale",
@@ -231,7 +231,7 @@ def generated_source() -> str:
         "descriptor_count,training_count",
         coefficient_chunks,
     ))
-    lines.append("end module chempeslib_h3o2m_sgdml_parameters")
+    lines.append("end module merit_h3o2m_sgdml_parameters")
     return format_generated_source("\n".join(lines)+"\n")
 
 

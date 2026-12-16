@@ -9,8 +9,8 @@ import unittest
 
 import numpy as np
 
-from chempeslib.Li2H import SURFACES, check
-from chempeslib.core.units import BOHR_TO_ANGSTROM, HARTREE_TO_EV, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM
+from merit.Li2H import SURFACES, check
+from merit.core.units import BOHR_TO_ANGSTROM, HARTREE_TO_EV, HARTREE_PER_BOHR_TO_EV_PER_ANGSTROM
 from scripts.build_pes import core_fortran_dependencies
 
 
@@ -21,7 +21,7 @@ class Li2HGlobalSurfaceTests(unittest.TestCase):
         if compiler is None:
             raise unittest.SkipTest("gfortran is not available")
         root = Path(__file__).resolve().parents[1]
-        source = root / "chempeslib/Li2H/Li2H_Global_MSA_2019.f90"
+        source = root / "merit/Li2H/Li2H_Global_MSA_2019.f90"
         cls.records = json.loads((root / "tests/data/li2h_global_msa_2019_release.json").read_text())["records"]
         workspace = tempfile.TemporaryDirectory(prefix="li2h-global-")
         cls.addClassCleanup(workspace.cleanup)
@@ -30,12 +30,12 @@ class Li2HGlobalSurfaceTests(unittest.TestCase):
         driver = directory / "driver.f90"
         driver.write_text("""
 program check_li2h
-    use chempeslib_kinds,                    only: wp
-    use chempeslib_li2h_global_msa_2019_pes, only: evaluate
-    use chempeslib_status,                   only: chempeslib_status_t
+    use merit_kinds,                    only: wp
+    use merit_li2h_global_msa_2019_pes, only: evaluate
+    use merit_status,                   only: merit_status_t
     implicit none
     real(wp) :: x(3,3), energy(1), gradient(1,3,3), coupling(1,1,3,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: atom, axis, io, request
     do
         read(*,*,iostat=io) request, ((x(atom,axis),axis=1,3),atom=1,3)

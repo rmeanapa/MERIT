@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.format_fortran import format_source_text
 
 SOURCE = ROOT / "tests" / "data" / "external_parameters" / "NH3"
-OUTPUT = ROOT / "chempeslib" / "NH3" / "chempeslib_nh3_surfgen_parameters.f90"
+OUTPUT = ROOT / "merit" / "NH3" / "merit_nh3_surfgen_parameters.f90"
 
 
 def format_generated_source(source: str) -> str:
@@ -120,8 +120,8 @@ def generated_document() -> str:
     for name in ("coord.in", "hd.data", "irrep.in", "surfgen.in", "nh3_surfgen_contract.txt"):
         output.append(f"! {name} SHA-256: {sha256(SOURCE/name)}")
     output.extend([
-        "module chempeslib_nh3_surfgen_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_nh3_surfgen_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: atom_indices, coordinate_parameters, coordinate_types, scaling_types",
@@ -155,7 +155,7 @@ def generated_document() -> str:
         integer_array("coefficient_column", coefficient_column),
         integer_array("coefficient_term", coefficient_term),
         real_array("coefficient_value", coefficient_value),
-        "end module chempeslib_nh3_surfgen_parameters",
+        "end module merit_nh3_surfgen_parameters",
         "",
     ])
     return format_generated_source("\n".join(output))

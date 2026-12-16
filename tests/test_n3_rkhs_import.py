@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.units import EV_TO_HARTREE
+from merit.core.units import EV_TO_HARTREE
 
 
 class N3RKHSImportTests(unittest.TestCase):
@@ -27,8 +27,8 @@ class N3RKHSImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_n3_rkhs_import
-    use chempeslib_n3_4app_rkhs_2024_pes, only: evaluate
-    use chempeslib_kinds,                 only: wp
+    use merit_n3_4app_rkhs_2024_pes, only: evaluate
+    use merit_kinds,                 only: wp
     implicit none
     real(wp) :: coupling(1,1,3,3), coordinates(3,3), energy(1), gradient(1,3,3)
     integer  :: atom, direction, input_status
@@ -40,26 +40,26 @@ program test_n3_rkhs_import
     enddo
 end program test_n3_rkhs_import
 """
-        core = repository / "chempeslib" / "core"
-        surface_directory = repository / "chempeslib" / "N3"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-n3-rkhs-") as temporary:
+        core = repository / "merit" / "core"
+        surface_directory = repository / "merit" / "N3"
+        with tempfile.TemporaryDirectory(prefix="merit-n3-rkhs-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_n3_rkhs"
             driver.write_text(driver_source)
             sources = [
-                core / "chempeslib_kinds.f90",
-                core / "chempeslib_status.f90",
-                core / "chempeslib_constants.f90",
-                core / "chempeslib_units.f90",
-                core / "chempeslib_geometry.f90",
-                core / "chempeslib_internal_coordinates.f90",
-                core / "chempeslib_finite_difference.f90",
-                core / "chempeslib_rkhs.f90",
-                surface_directory / "chempeslib_n3_4app_rkhs_1_parameters.f90",
-                surface_directory / "chempeslib_n3_4app_rkhs_2_parameters.f90",
-                surface_directory / "chempeslib_n3_4app_rkhs_3_parameters.f90",
-                surface_directory / "chempeslib_n3_4app_rkhs_runtime.f90",
+                core / "merit_kinds.f90",
+                core / "merit_status.f90",
+                core / "merit_constants.f90",
+                core / "merit_units.f90",
+                core / "merit_geometry.f90",
+                core / "merit_internal_coordinates.f90",
+                core / "merit_finite_difference.f90",
+                core / "merit_rkhs.f90",
+                surface_directory / "merit_n3_4app_rkhs_1_parameters.f90",
+                surface_directory / "merit_n3_4app_rkhs_2_parameters.f90",
+                surface_directory / "merit_n3_4app_rkhs_3_parameters.f90",
+                surface_directory / "merit_n3_4app_rkhs_runtime.f90",
                 surface_directory / "N3_4App_RKHS_2024.f90",
                 driver,
             ]

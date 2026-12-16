@@ -20,7 +20,7 @@ class FortranFormatMigrationTests(unittest.TestCase):
     def test_pi_parameters_are_replaced_by_core_import(self) -> None:
         source = """\
 module first_surface
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
 contains
     subroutine evaluate
@@ -36,29 +36,29 @@ end module unrelated_surface
         converted = centralize_pi_constants(source)
         self.assertIn(
             "module first_surface\n"
-            "    use chempeslib_constants, only: PI\n",
+            "    use merit_constants, only: PI\n",
             converted,
         )
         self.assertNotIn("parameter :: pi", converted)
         self.assertNotIn(
             "module unrelated_surface\n"
-            "    use chempeslib_constants",
+            "    use merit_constants",
             converted,
         )
 
     def test_canonical_constants_module_keeps_pi_definition(self) -> None:
         source = """\
-module chempeslib_constants
-    use chempeslib_kinds, only: wp
+module merit_constants
+    use merit_kinds, only: wp
     real(wp), parameter, public :: PI = 3.141592653589793_wp
-end module chempeslib_constants
+end module merit_constants
 """
         self.assertEqual(centralize_pi_constants(source), source)
 
     def test_runtime_pi_construction_is_replaced_in_external_procedure(self) -> None:
         source = """\
 subroutine evaluate( angle )
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp), intent(out) :: angle
     real(wp)              :: pi, scale
@@ -69,7 +69,7 @@ end subroutine evaluate
         converted = centralize_pi_constants(source)
         self.assertIn(
             "subroutine evaluate( angle )\n"
-            "    use chempeslib_constants, only: PI\n",
+            "    use merit_constants, only: PI\n",
             converted,
         )
         self.assertIn("real(wp)              :: scale", converted)
@@ -91,7 +91,7 @@ end module polynomial
     def test_shared_pi_is_uppercase_without_renaming_local_accumulator(self) -> None:
         source = """\
 module surface
-    use chempeslib_constants, only: pi
+    use merit_constants, only: pi
 contains
     subroutine constant_user( angle )
         real(wp), intent(out) :: angle
@@ -357,7 +357,7 @@ end module example
 
     def test_pes_documentation_names_surface_and_system(self) -> None:
         source = """\
-!> @modern CHEMPESLIB modern Fortran style is enforced for this file.
+!> @modern MERIT modern Fortran style is enforced for this file.
 !> @brief Own the public evaluator for this potential energy surface.
 module example
 contains
@@ -367,7 +367,7 @@ contains
 end module example
 """
         converted = specialize_pes_documentation(
-            source, Path("chempeslib/H3/H3_GEN_A2_2002.f90")
+            source, Path("merit/H3/H3_GEN_A2_2002.f90")
         )
         self.assertNotIn("@modern", converted)
         self.assertIn(
@@ -386,7 +386,7 @@ module example
 end module example
 """
         converted = specialize_pes_documentation(
-            source, Path("chempeslib/BrH2/BrH2_LEPS_LTBZ2_1995_DPEM.f90")
+            source, Path("merit/BrH2/BrH2_LEPS_LTBZ2_1995_DPEM.f90")
         )
         self.assertIn(
             "!> @brief Implement BrH2_LEPS_LTBZ2_1995, "

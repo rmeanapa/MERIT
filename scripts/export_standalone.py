@@ -12,11 +12,11 @@ from typing import Optional, Sequence
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempeslib.core.catalog import (
+from merit.core.catalog import (
     get_surface_record,
     resolve_atom_symbols,
 )
-from chempeslib.core.registry import SurfaceSource, discover_surface_sources
+from merit.core.registry import SurfaceSource, discover_surface_sources
 from scripts.capture_library_references import (
     REGRESSION_GEOMETRY_COUNT,
     SURFACE_GEOMETRY_SYSTEMS,
@@ -81,19 +81,19 @@ def standalone_sources(
     source_text = source.path.read_text(errors="replace")
     if include_validation:
         source_text = (
-            "use chempeslib_finite_difference, "
+            "use merit_finite_difference, "
             "only: central_finite_difference\n"+source_text
         )
     ordered = [*compile_dependencies(source.path, source_text), source.path]
     if include_socket_server:
         socket_sources = (
-            "chempeslib_status.f90",
-            "chempeslib_contract.f90",
-            "chempeslib_provider_registry.f90",
-            "chempeslib_socket_wire.f90",
-            "chempeslib_socket_server.f90",
+            "merit_status.f90",
+            "merit_contract.f90",
+            "merit_provider_registry.f90",
+            "merit_socket_wire.f90",
+            "merit_socket_server.f90",
         )
-        core_directory = REPOSITORY_ROOT / "chempeslib" / "core"
+        core_directory = REPOSITORY_ROOT / "merit" / "core"
         ordered.extend(core_directory / name for name in socket_sources)
     unique = []
     seen = set()
@@ -150,7 +150,7 @@ def combined_source(
         include_validation,
         include_socket_server,
     )
-    header = "! ChemPESLib standalone source for {}/{}.".format(
+    header = "! MERIT standalone source for {}/{}.".format(
         source.system_name, source.surface_name
     )
     if not source.path.with_suffix(".license").is_file():
@@ -180,7 +180,7 @@ def native_provider_registry(
     record = get_surface_record(source.system_name, source.surface_name)
     symbols = resolve_atom_symbols(record, atom_symbols)
     if atom_symbols is not None and not record.variable_atom_count:
-        system_module = importlib.import_module(f"chempeslib.{source.system_name}")
+        system_module = importlib.import_module(f"merit.{source.system_name}")
         native_order = getattr(system_module, "SURFACE_ATOM_SYMBOLS", {}).get(
             source.surface_name, getattr(system_module, "ATOM_SYMBOLS", None)
         )
@@ -226,13 +226,13 @@ def native_provider_registry(
         species_counts,
     )
     return """\
-!> @brief Register {system}/{surface} with the native CHEMPESLIB provider contract.
-module chempeslib_generated_provider_registry
-    use chempeslib_contract, only: pes_metadata_t, pes_request_t, pes_result_t
-    use chempeslib_kinds, only: wp
-    use chempeslib_provider_registry, only: pes_provider_evaluator, pes_provider_t
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_units, only: bohr_to_angstrom, electronvolt_to_hartree, &
+!> @brief Register {system}/{surface} with the native MERIT provider contract.
+module merit_generated_provider_registry
+    use merit_contract, only: pes_metadata_t, pes_request_t, pes_result_t
+    use merit_kinds, only: wp
+    use merit_provider_registry, only: pes_provider_evaluator, pes_provider_t
+    use merit_status, only: merit_status_t
+    use merit_units, only: bohr_to_angstrom, electronvolt_to_hartree, &
         ev_per_angstrom_to_hartree_per_bohr
     implicit none
     private
@@ -245,7 +245,7 @@ module chempeslib_generated_provider_registry
     !> @brief Bind the generated PES metadata and normalized evaluator.
     subroutine create_registered_provider( provider, status )
         type(pes_provider_t), intent(out)        :: provider
-        type(chempeslib_status_t), intent(inout)  :: status
+        type(merit_status_t), intent(inout)  :: status
         type(pes_metadata_t)                     :: metadata
         procedure(pes_provider_evaluator), pointer :: evaluator
         metadata%system_name                        = '{system}'
@@ -266,12 +266,12 @@ module chempeslib_generated_provider_registry
         real(wp), intent(in)                    :: coordinates(:,:)
         type(pes_request_t), intent(in)         :: request
         type(pes_result_t), intent(inout)       :: result
-        type(chempeslib_status_t), intent(inout) :: status
+        type(merit_status_t), intent(inout) :: status
         real(wp)                                :: coordinates_angstrom(natoms,3)
 {interface}
 {body}
     end subroutine evaluate_registered_surface
-end module chempeslib_generated_provider_registry
+end module merit_generated_provider_registry
 """.format(
         system=source.system_name,
         surface=source.surface_name,
@@ -411,15 +411,15 @@ def native_server_program() -> str:
     """Return a small native TCP listener for the generated provider."""
 
     return """\
-!> @brief Serve the statically linked PES through ChemPESLib protocol version 2.
-program chempeslib_native_socket_server
-    use chempeslib_generated_provider_registry, only: create_registered_provider
-    use chempeslib_provider_registry, only: pes_provider_t
-    use chempeslib_socket_server, only: serve_native_provider
-    use chempeslib_status, only: chempeslib_status_t
+!> @brief Serve the statically linked PES through MERIT protocol version 2.
+program merit_native_socket_server
+    use merit_generated_provider_registry, only: create_registered_provider
+    use merit_provider_registry, only: pes_provider_t
+    use merit_socket_server, only: serve_native_provider
+    use merit_status, only: merit_status_t
     implicit none
     type(pes_provider_t)       :: provider
-    type(chempeslib_status_t)   :: status
+    type(merit_status_t)   :: status
     character(len=64)          :: argument
     character(len=128)         :: host
     integer                    :: maximum_clients, port
@@ -441,7 +441,7 @@ program chempeslib_native_socket_server
         write(*, '(a)') trim(status%message)
         error stop 1
     endif
-end program chempeslib_native_socket_server
+end program merit_native_socket_server
 """
 
 
@@ -614,15 +614,15 @@ def example_driver(
 """
     value_label = "energy" if entry_point == "pes" else "diabatic_matrix_element"
     return """\
-! ChemPESLib example for {system}/{surface}.
+! MERIT example for {system}/{surface}.
 ! The companion {surface}_standalone.f90 includes the PES and dependency notices.
 
 {notices}
 
-program chempeslib_standalone_example
-    use chempeslib_finite_difference, only: central_finite_difference
-    use chempeslib_kinds,             only: wp
-    use chempeslib_status,            only: chempeslib_status_t
+program merit_standalone_example
+    use merit_finite_difference, only: central_finite_difference
+    use merit_kinds,             only: wp
+    use merit_status,            only: merit_status_t
     implicit none
     integer, parameter :: natoms  = {atom_count}
     integer, parameter :: nstates = {state_count}
@@ -635,7 +635,7 @@ program chempeslib_standalone_example
         implicit none
         real(wp), intent(in)                    :: coordinates(:,:)
         real(wp), intent(out)                   :: values(:)
-        type(chempeslib_status_t), intent(inout) :: status
+        type(merit_status_t), intent(inout) :: status
 {evaluator_interface}
 {evaluator_body}
         if( status%failed() ) values = 0.0_wp
@@ -648,7 +648,7 @@ program chempeslib_standalone_example
         real(wp)                               :: base(nvalues)
         real(wp), allocatable                  :: numerical_gradient(:,:)
         real(wp), allocatable                  :: numerical_hessian(:,:,:)
-        type(chempeslib_status_t)               :: status
+        type(merit_status_t)               :: status
         integer                                :: coordinate_i, coordinate_j, value_index
         allocate(numerical_gradient(nvalues,3*natoms), numerical_hessian(nvalues,3*natoms,3*natoms))
         call central_finite_difference(evaluate_values, coordinates, difference_step, base, numerical_gradient, &
@@ -670,7 +670,7 @@ program chempeslib_standalone_example
             enddo
         enddo
     end subroutine report_geometry
-end program chempeslib_standalone_example
+end program merit_standalone_example
 """.format(
         system=source.system_name,
         surface=source.surface_name,

@@ -1,4 +1,4 @@
-"""Tests for the unified runtime used by all CHEMPESLIB surfaces."""
+"""Tests for the unified runtime used by all MERIT surfaces."""
 
 import types
 import unittest
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.runtime import LegacyRuntime, SurfaceRuntimeError
+from merit.core.runtime import LegacyRuntime, SurfaceRuntimeError
 
 
 class RuntimeTests( unittest.TestCase ):
@@ -51,8 +51,8 @@ class RuntimeTests( unittest.TestCase ):
     def _runtime( self, surface_name, extension, **categories ):
         system_module = self._system_module()
         modules = {
-            "chempeslib.Test": system_module,
-            "chempeslib.Test.{}".format(surface_name): extension,
+            "merit.Test": system_module,
+            "merit.Test.{}".format(surface_name): extension,
         }
         runtime = LegacyRuntime(
             importer=modules.__getitem__,

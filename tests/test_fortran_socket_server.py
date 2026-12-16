@@ -10,8 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.python.contract import PESRequest
-from chempeslib.core.python.socket_transport import (
+from merit.core.python.contract import PESRequest
+from merit.core.python.socket_transport import (
     PROTOCOL_NAME,
     PROTOCOL_VERSION,
     SocketPESClient,
@@ -21,20 +21,20 @@ from chempeslib.core.python.socket_transport import (
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CORE = REPOSITORY_ROOT / "chempeslib" / "core"
+CORE = REPOSITORY_ROOT / "merit" / "core"
 
 
 DRIVER_SOURCE = r"""
 program test_native_socket_server
-    use chempeslib_contract, only: pes_metadata_t, pes_request_t, pes_result_t
-    use chempeslib_kinds, only: wp
-    use chempeslib_provider_registry, only: pes_provider_evaluator, pes_provider_t
-    use chempeslib_socket_server, only: serve_native_provider
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_contract, only: pes_metadata_t, pes_request_t, pes_result_t
+    use merit_kinds, only: wp
+    use merit_provider_registry, only: pes_provider_evaluator, pes_provider_t
+    use merit_socket_server, only: serve_native_provider
+    use merit_status, only: merit_status_t
     implicit none
     type(pes_metadata_t)                   :: metadata
     type(pes_provider_t)                   :: provider
-    type(chempeslib_status_t)               :: status
+    type(merit_status_t)               :: status
     procedure(pes_provider_evaluator), pointer :: evaluator
     character(len=32)                      :: argument
     integer                                :: port
@@ -64,7 +64,7 @@ program test_native_socket_server
         real(wp), intent(in)                       :: coordinates(:,:)
         type(pes_request_t), intent(in)            :: request
         type(pes_result_t), intent(inout)          :: result
-        type(chempeslib_status_t), intent(inout)    :: evaluation_status
+        type(merit_status_t), intent(inout)    :: evaluation_status
         integer                                    :: atom, direction
         if( evaluation_status%failed() ) return
         allocate(result%energy(1))
@@ -102,12 +102,12 @@ class FortranSocketServerTests(unittest.TestCase):
                 "-Werror",
                 "-J",
                 str(directory),
-                str(CORE / "chempeslib_kinds.f90"),
-                str(CORE / "chempeslib_status.f90"),
-                str(CORE / "chempeslib_contract.f90"),
-                str(CORE / "chempeslib_provider_registry.f90"),
-                str(CORE / "chempeslib_socket_wire.f90"),
-                str(CORE / "chempeslib_socket_server.f90"),
+                str(CORE / "merit_kinds.f90"),
+                str(CORE / "merit_status.f90"),
+                str(CORE / "merit_contract.f90"),
+                str(CORE / "merit_provider_registry.f90"),
+                str(CORE / "merit_socket_wire.f90"),
+                str(CORE / "merit_socket_server.f90"),
                 str(driver),
                 "-o",
                 str(cls.executable),

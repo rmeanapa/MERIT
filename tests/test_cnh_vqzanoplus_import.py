@@ -18,14 +18,14 @@ class VQZANOplusImportTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         root = Path(__file__).resolve().parents[1]
-        source = root / "chempeslib/CNH/CNH_VQZANOplus_2001.f90"
+        source = root / "merit/CNH/CNH_VQZANOplus_2001.f90"
         fixture = json.loads((root / "tests/data/cnh_vqzanoplus_2001_release.json").read_text())
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             driver.write_text("""
 program compare_vqzanoplus
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
     integer  :: ios, igrad

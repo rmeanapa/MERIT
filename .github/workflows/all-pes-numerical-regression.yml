@@ -14,8 +14,8 @@ concurrency:
     cancel-in-progress: true
 
 env:
-    CHEMPESLIB_JOBS: "4"
-    CHEMPESLIB_COMPILER_TEST_JOBS: "1"
+    MERIT_JOBS: "4"
+    MERIT_COMPILER_TEST_JOBS: "1"
 
 jobs:
     unit-tests:
@@ -72,8 +72,8 @@ jobs:
             - name: Run unittest modules concurrently
               run: |
                   python scripts/run_parallel_tests.py \
-                      --jobs "$CHEMPESLIB_JOBS" \
-                      --compiler-jobs "$CHEMPESLIB_COMPILER_TEST_JOBS" \
+                      --jobs "$MERIT_JOBS" \
+                      --compiler-jobs "$MERIT_COMPILER_TEST_JOBS" \
                       --shard-index "${{ matrix.shard_index }}" \
                       --shard-count "${{ matrix.shard_count }}"
 
@@ -199,7 +199,7 @@ jobs:
                       base_sha="$(git rev-parse HEAD^)"
                   fi
                   fixture="${RUNNER_TEMP}/all_surface_references.base.json"
-                  base_checkout="${RUNNER_TEMP}/chempeslib-base"
+                  base_checkout="${RUNNER_TEMP}/merit-base"
                   git worktree add --detach "$base_checkout" "$base_sha"
                   trap 'git worktree remove --force "$base_checkout" >/dev/null 2>&1 || true' EXIT
                   (
@@ -207,11 +207,11 @@ jobs:
                       # Earlier base revisions already contain every parameter module they require.
                       if [[ -f scripts/prepare_reactive_pes.py ]]; then
                           python scripts/prepare_reactive_pes.py --download \
-                              --download-directory "$RUNNER_TEMP/chempeslib-upstream"
+                              --download-directory "$RUNNER_TEMP/merit-upstream"
                       fi
                       python scripts/capture_library_references.py \
                           --all \
-                          --jobs "$CHEMPESLIB_JOBS" \
+                          --jobs "$MERIT_JOBS" \
                           --output "$fixture"
                   )
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
@@ -221,7 +221,7 @@ jobs:
             - name: Prepare tested revision with its own verified parameter generator
               run: |
                   python scripts/prepare_reactive_pes.py --download \
-                      --download-directory "$RUNNER_TEMP/chempeslib-upstream"
+                      --download-directory "$RUNNER_TEMP/merit-upstream"
 
             - name: Validate new PES onboarding
               env:
@@ -241,7 +241,7 @@ jobs:
                   output="${RUNNER_TEMP}/numerical-regression.txt"
                   python scripts/check_numerical_regression.py \
                       --baseline "${{ steps.baseline.outputs.fixture }}" \
-                      --jobs "$CHEMPESLIB_JOBS" 2>&1 | tee "$output"
+                      --jobs "$MERIT_JOBS" 2>&1 | tee "$output"
                   status=${PIPESTATUS[0]}
                   {
                       echo "## All PES numerical regression"

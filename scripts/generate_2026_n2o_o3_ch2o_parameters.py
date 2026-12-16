@@ -158,8 +158,8 @@ def refined_n2o_module(surface: str, provenance_name: str, coefficient_name: str
         "! Generated from the released authoritative Ames evaluator and coefficient data.",
         "! n2opes2.f90 SHA-256: {}".format(digest(source_path)),
         "! {} SHA-256: {}".format(coefficient_name, digest(coefficient_path)),
-        "module chempeslib_{}_parameters".format(module_stem),
-        "    use chempeslib_kinds, only: wp",
+        "module merit_{}_parameters".format(module_stem),
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: alpha, coefficients, damping_parameters, dissociation_parameters, exponents, &",
@@ -176,7 +176,7 @@ def refined_n2o_module(surface: str, provenance_name: str, coefficient_name: str
     output.extend(real_array("damping_parameters", damping))
     output.extend(integer_matrix("exponents", exponents))
     output.extend(chunked_real_array("coefficients", coefficients))
-    output.append("end module chempeslib_{}_parameters".format(module_stem))
+    output.append("end module merit_{}_parameters".format(module_stem))
     return "\n".join(output)+"\n"
 
 
@@ -258,8 +258,8 @@ def o3_module() -> str:
         "! Generated from the released authoritative repository revision 550dc9a6b848c1d8818e69a7fa7a4c9e82510a22.",
         "! pes11.kernel SHA-256: {}".format(digest(kernel_path)),
         "! asymp.dat SHA-256: {}".format(digest(asymptotic_path)),
-        "module chempeslib_o3_1ap_rkhs_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_o3_1ap_rkhs_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: angular_grid, asymptotic_coefficients, asymptotic_grid, diatomic_grid, jacobi_grid, &",
@@ -283,7 +283,7 @@ def o3_module() -> str:
         "        & reshape(asymptotic_coefficients_flat, [128,3])",
     ])
     output.extend(lookup_accessor([format(value, ".17e") for value in lookup_sums]))
-    output.append("end module chempeslib_o3_1ap_rkhs_parameters")
+    output.append("end module merit_o3_1ap_rkhs_parameters")
     return "\n".join(output)+"\n"
 
 
@@ -309,8 +309,8 @@ def ch2o_module() -> str:
         "! training.f90 SHA-256: {}".format(digest(fitting_path)),
         "! rkhs_pes.f90 SHA-256: {}".format(digest(evaluator_path)),
         "! coeff.dat SHA-256: {}".format(digest(coefficient_path)),
-        "module chempeslib_ch2o_rkhs_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_ch2o_rkhs_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: coefficients, training_distances",
@@ -321,7 +321,7 @@ def ch2o_module() -> str:
         "    real(wp), parameter :: training_distances(3200,6) = &\n"
         "        & reshape(training_distances_flat, [3200,6])"
     )
-    output.append("end module chempeslib_ch2o_rkhs_parameters")
+    output.append("end module merit_ch2o_rkhs_parameters")
     return "\n".join(output)+"\n"
 
 
@@ -329,25 +329,25 @@ def generated_files() -> dict[Path, str]:
     """Return every deterministic generated output currently available."""
 
     return {
-        ROOT/"chempeslib/N2O/chempeslib_n2o_ames_b1b_2025_parameters.f90": format_generated_source(
+        ROOT/"merit/N2O/merit_n2o_ames_b1b_2025_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_Ames_B1b_2025", "N2O_Ames_B1b", "n2opes2.coeff.dat.B1b"
             )
         ),
-        ROOT/"chempeslib/N2O/chempeslib_n2o_d2n_2026_parameters.f90": format_generated_source(
+        ROOT/"merit/N2O/merit_n2o_d2n_2026_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_D2n_2026", "N2O_D2n", "n2opes2.coeff.dat.D2n"
             )
         ),
-        ROOT/"chempeslib/N2O/chempeslib_n2o_d2nb_2026_parameters.f90": format_generated_source(
+        ROOT/"merit/N2O/merit_n2o_d2nb_2026_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_D2nB_2026", "N2O_D2nB", "n2opes2.coeff.dat.D2nB"
             )
         ),
-        ROOT/"chempeslib/O3/chempeslib_o3_1ap_rkhs_parameters.f90": format_generated_source(
+        ROOT/"merit/O3/merit_o3_1ap_rkhs_parameters.f90": format_generated_source(
             o3_module()
         ),
-        ROOT/"chempeslib/CH2O/chempeslib_ch2o_rkhs_parameters.f90": format_generated_source(
+        ROOT/"merit/CH2O/merit_ch2o_rkhs_parameters.f90": format_generated_source(
             ch2o_module()
         ),
     }

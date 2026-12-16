@@ -40,18 +40,18 @@ def main():
         fit_archive = io.BytesIO(outer.extractfile("mod/pes-gr-090210.pax").read())
     with tarfile.open(fileobj=fit_archive) as files:
         for spin in ("singlet", "triplet"):
-            module = f"chempeslib_c2h2o_grb_{spin}_parameters"
+            module = f"merit_c2h2o_grb_{spin}_parameters"
             folder = f"pes-gr-090210/h2c2o1{spin[0]}-avtz-rccpt-fit"
             pairs = [v for pair in PAIR_FILES for v in read_coefficients(files, f"{folder}/pcf-{pair}.dat", 3)]
             many_body = read_coefficients(files, f"{folder}/pcf-x2y2z1.dat", 2304)
             header = [f"!> @brief Immutable two- and five-body coefficients of the 2013 GRB {spin} O + acetylene PES.",
                       f"! CCL pes.tar.gz SHA-256: {SHA256}", f"module {module}",
-                      "    use chempeslib_kinds, only: wp", "    implicit none", "    private",
+                      "    use merit_kinds, only: wp", "    implicit none", "    private",
                       "    public :: pair_coefficients, coefficients"]
             lines = header + real_shaped_array("pair_coefficients", "3,5", pairs)
             lines += chunked_real_shaped_array("coefficients", "2304", many_body) + [f"end module {module}"]
             text = stable_format("\n".join(lines) + "\n")
-            output = ROOT / "chempeslib" / "C2H2O" / (module + ".f90")
+            output = ROOT / "merit" / "C2H2O" / (module + ".f90")
             if args.check:
                 if output.read_text() != text:
                     parser.exit(1, f"{output} is out of date\n")

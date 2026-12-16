@@ -8,7 +8,7 @@ import struct
 import textwrap
 
 
-ROOT = Path(__file__).resolve().parents[1] / "chempeslib"
+ROOT = Path(__file__).resolve().parents[1] / "merit"
 HASHES = {
     "SW.2p": "0aca577d9d2d7fb712286d9a26e2635c8d4b47d6122fda4a935c50e224956812",
     "SW.3p": "817e9c45ea1e85640f78ed748173ae71056dab6210083909d500ca97f9dc48d7",
@@ -40,7 +40,7 @@ def generate(directory, output_root=ROOT):
             data = re.search(r"(?ims)^      data p/([^/]+)/", source["pot.f"]).group(1)
             literals = "".join(line[6:] if i else line for i, line in enumerate(data.splitlines())).split(",")
             pair = [repr(struct.unpack("f", struct.pack("f", float(v.strip())))[0]) for v in literals]
-        module = f"chempeslib_{system.lower()}_abc_parameters"
+        module = f"merit_{system.lower()}_abc_parameters"
         powers = initializer([p for row in terms for p in row[1:4]])
         coefficients = initializer([row[4]+"_wp" for row in terms])
         fixed = initializer([row[4]+"_wp" for row in nonlinear])
@@ -49,7 +49,7 @@ def generate(directory, output_root=ROOT):
         target.write_text(f"""!> @brief Embed the ABC {fit} fitted parameters for {system} from ADMX v1.0.
 ! Generated from the released ABC parameters by scripts/generate_abc_parameters.py.
 module {module}
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     private
     public :: powers, coefficients, nonlinear, pair_parameters

@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 from tests.verify_ant_dissociation import FIXTURE
@@ -50,13 +50,13 @@ class ANTReferenceTests(unittest.TestCase):
         for model, rows in REFERENCES.items():
             system = model.split("_")[0]
             with self.subTest(model=model):
-                if importlib.util.find_spec(f"chempeslib.{system}.{model}") is None:
+                if importlib.util.find_spec(f"merit.{system}.{model}") is None:
                     self.skipTest(f"Build {model} for the labeled-atom extension comparison")
                 symbols = SYMBOLS[system]
                 perm = list(reversed(range(len(symbols))))
                 for r in rows:
                     geom = [[symbols[i], *r["xyz"][i]] for i in perm]
-                    p,g = chempeslib.pg(system, model, geom)
+                    p,g = merit.pg(system, model, geom)
                     e_tol = 1e-9 if r["region"] == "outer fitting limit" else 2e-10
                     np.testing.assert_allclose(p, r["energy"], atol=e_tol, rtol=0)
                     np.testing.assert_allclose(g, np.asarray(r["gradient"])[:,perm], atol=2e-8, rtol=0)

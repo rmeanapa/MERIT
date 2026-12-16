@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 from tests.verify_lih2p_hernandez import FIXTURE
@@ -55,11 +55,11 @@ class LithiumExchangeTest(unittest.TestCase):
     def test_python_atom_order_and_hydrogen_exchange(self):
         for model, points in self.data["models"].items():
             with self.subTest(model=model):
-                if importlib.util.find_spec("chempeslib.LiH2p." + model) is None:
+                if importlib.util.find_spec("merit.LiH2p." + model) is None:
                     self.skipTest("Build the Python extension for " + model)
                 for xyz, energy, gradient in zip(self.xyz, points["energy_ev"], points["gradient_ev_per_angstrom"]):
                     order = [2,1,0]
                     geometry = [[self.data["atom_order"][i], *xyz[i]] for i in order]
-                    value, derivative = chempeslib.pg("LiH2p", model, geometry)
+                    value, derivative = merit.pg("LiH2p", model, geometry)
                     self.assertAlmostEqual(value[0], energy, delta=ENERGY_TOL)
                     np.testing.assert_allclose(derivative[0], np.array(gradient)[order], atol=GRADIENT_TOL, rtol=0)

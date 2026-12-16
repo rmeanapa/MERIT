@@ -38,7 +38,7 @@ class RemainingKlosImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_klos_import
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     use {module_name},   only: {evaluator}
     implicit none
     real(wp) :: angle_degree, cosine_theta, distance_bohr
@@ -57,8 +57,8 @@ end program test_klos_import
             component_declarations=component_declarations,
             call=call,
         )
-        core = self.repository / "chempeslib" / "core"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-klos-import-") as temporary:
+        core = self.repository / "merit" / "core"
+        with tempfile.TemporaryDirectory(prefix="merit-klos-import-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_klos_import"
@@ -73,14 +73,14 @@ end program test_klos_import
                     "-Werror",
                     "-Wno-unused-dummy-argument",
                     "-ffree-line-length-none",
-                    str(core / "chempeslib_kinds.f90"),
-                    str(core / "chempeslib_constants.f90"),
-                    str(core / "chempeslib_units.f90"),
-                    str(core / "chempeslib_atomic_elements.f90"),
-                    str(core / "chempeslib_geometry.f90"),
-                    str(core / "chempeslib_internal_coordinates.f90"),
-                    str(core / "chempeslib_rkhs.f90"),
-                    str(core / "chempeslib_special_functions.f90"),
+                    str(core / "merit_kinds.f90"),
+                    str(core / "merit_constants.f90"),
+                    str(core / "merit_units.f90"),
+                    str(core / "merit_atomic_elements.f90"),
+                    str(core / "merit_geometry.f90"),
+                    str(core / "merit_internal_coordinates.f90"),
+                    str(core / "merit_rkhs.f90"),
+                    str(core / "merit_special_functions.f90"),
                     str(source),
                     str(driver),
                     "-o",
@@ -117,9 +117,9 @@ end program test_klos_import
     def test_python_adapters_order_published_atoms(self) -> None:
         """Place each rare gas first and preserve the published diatom direction."""
 
-        from chempeslib.ArN2 import check as check_arn2
-        from chempeslib.HeCH import check as check_hech
-        from chempeslib.HeCrH import check as check_hecrh
+        from merit.ArN2 import check as check_arn2
+        from merit.HeCH import check as check_hech
+        from merit.HeCrH import check as check_hecrh
 
         cases = (
             (
@@ -160,8 +160,8 @@ end program test_klos_import
 
         records = self.release_records("arn2_klos_2019_release.json")
         actual = self.compile_and_evaluate(
-            self.repository / "chempeslib" / "ArN2" / "ArN2_Klos_2019.f90",
-            "chempeslib_arn2_klos_2019_pes",
+            self.repository / "merit" / "ArN2" / "ArN2_Klos_2019.f90",
+            "merit_arn2_klos_2019_pes",
             "evaluate_fit",
             records,
         )[:, 0]
@@ -175,8 +175,8 @@ end program test_klos_import
 
         records = self.release_records("hech_klos_2015_release.json")
         actual = self.compile_and_evaluate(
-            self.repository / "chempeslib" / "HeCH" / "HeCH_Klos_2015.f90",
-            "chempeslib_hech_klos_2015_pes",
+            self.repository / "merit" / "HeCH" / "HeCH_Klos_2015.f90",
+            "merit_hech_klos_2015_pes",
             "evaluate_components",
             records,
         )
@@ -197,10 +197,10 @@ end program test_klos_import
         records = self.release_records("hecrh_klos_2016_rccsdt_release.json")
         actual = self.compile_and_evaluate(
             self.repository
-            / "chempeslib"
+            / "merit"
             / "HeCrH"
             / "HeCrH_Klos_2016_RCCSDT.f90",
-            "chempeslib_hecrh_klos_2016_rccsdt_pes",
+            "merit_hecrh_klos_2016_rccsdt_pes",
             "evaluate_fit",
             records,
         )[:, 0]
@@ -215,10 +215,10 @@ end program test_klos_import
         records = self.release_records("hecrh_klos_2016_mrcisdq_release.json")
         actual = self.compile_and_evaluate(
             self.repository
-            / "chempeslib"
+            / "merit"
             / "HeCrH"
             / "HeCrH_Klos_2016_MRCISDQ.f90",
-            "chempeslib_hecrh_klos_2016_mrcisdq_pes",
+            "merit_hecrh_klos_2016_mrcisdq_pes",
             "evaluate_fit",
             records,
         )[:, 0]

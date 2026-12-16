@@ -8,7 +8,7 @@ import unittest
 
 import numpy as np
 
-from chempeslib.PSB3 import ATOM_SYMBOLS, check, reverse_order_dpem
+from merit.PSB3 import ATOM_SYMBOLS, check, reverse_order_dpem
 from scripts.build_pes import core_fortran_dependencies
 
 
@@ -20,13 +20,13 @@ NAME = "PSB3_Marsili_2020_DPEM"
 class CartesianPSB3Tests(unittest.TestCase):
     def test_matrix_and_gradient(self):
         fixture = json.loads((ROOT / "tests/data/psb3_qml.json").read_text())
-        system = ROOT / "chempeslib/PSB3"
+        system = ROOT / "merit/PSB3"
         source = system / (NAME + ".f90")
-        support = [system / "chempeslib_psb3_hamiltonian.f90"]
+        support = [system / "merit_psb3_hamiltonian.f90"]
         core = core_fortran_dependencies(source.read_text(), support)
         driver = """program compare
-    use chempeslib_psb3_marsili_2020_dpem_pes, only: evaluate
-    use chempeslib_kinds, only: wp
+    use merit_psb3_marsili_2020_dpem_pes, only: evaluate
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x(14,3), u(2,2), ug(2,2,14,3)
     integer :: i, ios

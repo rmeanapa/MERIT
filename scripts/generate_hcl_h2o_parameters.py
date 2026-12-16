@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.format_fortran import format_source_text
 
 SOURCE = ROOT / "tests" / "data" / "external_parameters" / "HClH2O"
-OUTPUT = ROOT / "chempeslib" / "H3ClO" / "chempeslib_hcl_h2o_pip_parameters.f90"
+OUTPUT = ROOT / "merit" / "H3ClO" / "merit_hcl_h2o_pip_parameters.f90"
 
 
 def format_generated_source(source: str) -> str:
@@ -78,8 +78,8 @@ def generated_document() -> str:
     ]
     output.extend(f"! {name} SHA-256: {sha256(SOURCE/name)}" for name in files)
     output.extend([
-        "module chempeslib_hcl_h2o_pip_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_hcl_h2o_pip_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: five_body_coefficients, hcl_coefficients, hh_coefficients, ho_coefficients, ocl_coefficients",
@@ -89,7 +89,7 @@ def generated_document() -> str:
         "    public :: five_body_cutoff_radius, pair_cutoff_radius, pair_morse_length",
     ])
     output.extend(real_array(name, values) for name, values in arrays.items())
-    output.extend(["end module chempeslib_hcl_h2o_pip_parameters", ""])
+    output.extend(["end module merit_hcl_h2o_pip_parameters", ""])
     return format_generated_source("\n".join(output))
 
 

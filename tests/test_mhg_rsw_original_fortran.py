@@ -18,7 +18,7 @@ FIXTURE = Path(__file__).parent / "data" / "mhg_rsw_original_fortran.json"
 class OriginalSurfaceTests(unittest.TestCase):
     def compare(self, name, energy_tol, gradient_tol):
         system = name.split("_")[0]
-        adapter = import_module("chempeslib." + system)
+        adapter = import_module("merit." + system)
         symbols = adapter.ATOM_SYMBOLS
         points = json.loads(FIXTURE.read_text())[name]
         self.assertEqual(len(points), 9 + len(REGRESSION_GEOMETRY_NAMES))

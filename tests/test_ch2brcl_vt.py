@@ -9,25 +9,25 @@ import unittest
 
 import numpy as np
 
-import chempeslib
-from chempeslib.core.catalog import get_surface_record
+import merit
+from merit.core.catalog import get_surface_record
 from scripts.build_pes import core_fortran_dependencies
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.verify_ch2brcl_vt import FIXTURE, TOLERANCES
 
 SYSTEM = "CH2BrCl"
 MODEL = "CH2BrCl_VT_2012"
-SOURCES = Path(__file__).resolve().parents[1]/"chempeslib"/SYSTEM
+SOURCES = Path(__file__).resolve().parents[1]/"merit"/SYSTEM
 UPPER = np.triu_indices(24)
 OFF_DIAGONAL = np.triu_indices(24, k=1)
 DRIVER = """program compare
-    use chempeslib_ch2brcl_vt_2012_pes, only: ad => evaluate
-    use chempeslib_ch2brcl_vt_2012_dpem_pes, only: di => evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_ch2brcl_vt_2012_pes, only: ad => evaluate
+    use merit_ch2brcl_vt_2012_dpem_pes, only: di => evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     use, intrinsic :: ieee_arithmetic, only: ieee_is_nan
     implicit none
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     real(wp) :: x(5,3), p(24), g(24,5,3), d(24,24,5,3), u(24,24), ug(24,24,5,3)
     integer :: i,j,a,ios
     open(10,file='values.bin',access='stream',form='unformatted',status='replace')
@@ -74,7 +74,7 @@ def native_results(xyz):
     if compiler is None:
         raise unittest.SkipTest("gfortran is required for native CH2BrCl verification")
     pes, dpem = [SOURCES/(MODEL+suffix+".f90") for suffix in ("", "_DPEM")]
-    kernel = SOURCES/"chempeslib_ch2brcl_vt.f90"
+    kernel = SOURCES/"merit_ch2brcl_vt.f90"
     dependencies = core_fortran_dependencies(pes.read_text()+dpem.read_text(), [kernel])
     flags = [compiler, "-std=f2018", "-O2", "-fcheck=all"]
     with tempfile.TemporaryDirectory() as directory:
@@ -100,15 +100,15 @@ class BromochloromethaneTests(unittest.TestCase):
 
     def test_python_atom_order(self):
         for suffix in ("", "_DPEM"):
-            if importlib.util.find_spec(f"chempeslib.{SYSTEM}.{MODEL}{suffix}") is None:
+            if importlib.util.find_spec(f"merit.{SYSTEM}.{MODEL}{suffix}") is None:
                 self.skipTest("Build both CH2BrCl extensions for the labeled-atom checks")
         order = [3,2,4,0,1]
         symbols = ["Br","C","Cl","H","H"]
         with np.load(FIXTURE, allow_pickle=False) as ref:
             for i,x in enumerate(ref["xyz"]):
                 geom = [[symbols[j],*x[j]] for j in order]
-                e,g,d = chempeslib.pgd(SYSTEM, MODEL, geom)
-                u,ug = chempeslib.ug(SYSTEM, MODEL+"_DPEM", geom)
+                e,g,d = merit.pgd(SYSTEM, MODEL, geom)
+                u,ug = merit.ug(SYSTEM, MODEL+"_DPEM", geom)
                 results = dict(energy=e, gradient=g, coupling=d[OFF_DIAGONAL], matrix=u[UPPER], matrix_gradient=ug[UPPER])
                 for key, actual in results.items():
                     target = ref[key][i]

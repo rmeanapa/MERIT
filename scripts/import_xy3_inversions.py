@@ -10,10 +10,10 @@ def basis(source):
     """Generate the shared polynomial, retaining TROVE's coefficient-count truncation."""
     return format_source_text(
         "! Generated from the released TROVE pot_xy3.f90, function poten_xy3_morbid_10 (GPL-3.0).\n"
-        "module chempeslib_xy3_morbid_basis\n    use chempeslib_kinds, only: wp\n"
+        "module merit_xy3_morbid_basis\n    use merit_kinds, only: wp\n"
         "    implicit none\n    private\n    public :: umbrella_polynomial\n\n    contains\n\n"
         "    !> @brief Contract the symmetry-adapted TROVE pyramidal inversion polynomial.\n"
-        + polynomial_body(source, fixed_size=False) + "end module chempeslib_xy3_morbid_basis\n"
+        + polynomial_body(source, fixed_size=False) + "end module merit_xy3_morbid_basis\n"
     )
 
 
@@ -36,8 +36,8 @@ def parameters(model, deck, roman=None):
     count = 109 if roman is None else 305
     if int(header[1]) != count or len(entries) != count:
         raise ValueError(f"Wrong parameter count for {model}")
-    module = f"chempeslib_{model.lower()}_fit"
-    code = (f"module {module}\n    use chempeslib_kinds, only: wp\n    implicit none\n    private\n"
+    module = f"merit_{model.lower()}_fit"
+    code = (f"module {module}\n    use merit_kinds, only: wp\n    implicit none\n    private\n"
             f"    real(wp), parameter, public :: re = {re_angstrom}, alpha = {angle_deg}, beta = {beta}\n")
     code += constant_array("coeff", [literal(row[2]) for row in entries[:304]], "real(wp)")
     if roman is not None:
@@ -63,9 +63,9 @@ def arsine_parameters(model, deck):
     eighth = coeff[8]
     coeff[8] = "0.0_wp"
     coeff[1] = format(-float(rows[4][2]), ".17e") + "_wp"
-    module = f"chempeslib_{model.lower()}_fit"
+    module = f"merit_{model.lower()}_fit"
     rho, re_angstrom, beta = (row[2] + "_wp" for row in rows[:3])
-    code = (f"module {module}\n    use chempeslib_constants, only: PI\n    use chempeslib_kinds, only: wp\n"
+    code = (f"module {module}\n    use merit_constants, only: PI\n    use merit_kinds, only: wp\n"
             f"    implicit none\n    private\n    real(wp), parameter :: rho = {rho} * PI / 180.0_wp\n"
             f"    real(wp), parameter, public :: re = {re_angstrom}, beta = {beta}, eighth = {eighth}\n"
             "    real(wp), parameter, public :: alpha = asin(sqrt(3.0_wp)*sin(rho)/2.0_wp)*360.0_wp/PI\n")

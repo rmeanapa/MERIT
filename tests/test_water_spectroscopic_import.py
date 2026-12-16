@@ -10,19 +10,19 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.python.units import BOHR_TO_ANGSTROM, HARTREE_TO_EV
+from merit.core.python.units import BOHR_TO_ANGSTROM, HARTREE_TO_EV
 from scripts.build_pes import SUPPORT_SOURCES, core_fortran_dependencies
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 DRIVER = """
 program compare_water
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_SURFACE_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
+    use merit_SURFACE_pes, only: evaluate
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: ios
     do
         read(*,*,iostat=ios) x
@@ -53,7 +53,7 @@ class SpectroscopicWaterTests(unittest.TestCase):
         gradient_point = fixture["gradient_ev_per_angstrom"]
         xyz = np.asarray(gradient_point["coordinates_angstrom"])
         geometries.extend([xyz, xyz[[0, 2, 1]]])
-        source = REPOSITORY / "chempeslib/H2O" / (surface + ".f90")
+        source = REPOSITORY / "merit/H2O" / (surface + ".f90")
         support = [source.parent / item for item in SUPPORT_SOURCES[("H2O", surface)]]
         with tempfile.TemporaryDirectory(prefix="water-release-") as directory:
             driver = Path(directory) / "driver.f90"

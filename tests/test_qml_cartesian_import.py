@@ -16,8 +16,8 @@ class QuantumModelLibCartesianImportTests(unittest.TestCase):
     def test_python_adapters_validate_and_reorder(self) -> None:
         """Expose deterministic O-N-H-O and N-O-O-O atom ordering."""
 
-        from chempeslib.HNO2 import check as check_hno2
-        from chempeslib.NO3 import check as check_no3
+        from merit.HNO2 import check as check_hno2
+        from merit.NO3 import check as check_no3
 
         hono, _ = check_hno2(
             "HNO2", "HNO2_Richter_2004",
@@ -44,9 +44,9 @@ class QuantumModelLibCartesianImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_qml_cartesian_import
-    use chempeslib_hono_polynomial, only: evaluate_hono_internal
-    use chempeslib_kinds, only: wp
-    use chempeslib_no3_jcp2017_kernel, only: evaluate_no3_diabatic_hartree
+    use merit_hono_polynomial, only: evaluate_hono_internal
+    use merit_kinds, only: wp
+    use merit_no3_jcp2017_kernel, only: evaluate_no3_diabatic_hartree
     implicit none
     real(wp) :: coordinates(0:3,3), energy, matrix(2,2), q(6)
     integer  :: point
@@ -71,20 +71,20 @@ end program test_qml_cartesian_import
             coordinates = np.asarray(record["coordinates_bohr"], dtype=float)
             input_rows.append(" ".join(str(value) for value in coordinates.ravel(order="F")))
             expected.extend(np.asarray(record["matrix_hartree"], dtype=float).ravel(order="F"))
-        core = repository / "chempeslib" / "core"
-        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-cartesian-") as temporary:
+        core = repository / "merit" / "core"
+        with tempfile.TemporaryDirectory(prefix="merit-qml-cartesian-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_qml_cartesian_import"
             driver.write_text(driver_source)
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
-                 str(core / "chempeslib_kinds.f90"),
-                 str(core / "chempeslib_constants.f90"),
-                 str(core / "chempeslib_dsyev.f90"),
-                 str(core / "chempeslib_linear_algebra.f90"),
-                 str(repository / "chempeslib" / "HNO2" / "chempeslib_hono_polynomial.f90"),
-                 str(repository / "chempeslib" / "NO3" / "chempeslib_no3_jcp2017_kernel.f90"),
+                 str(core / "merit_kinds.f90"),
+                 str(core / "merit_constants.f90"),
+                 str(core / "merit_dsyev.f90"),
+                 str(core / "merit_linear_algebra.f90"),
+                 str(repository / "merit" / "HNO2" / "merit_hono_polynomial.f90"),
+                 str(repository / "merit" / "NO3" / "merit_no3_jcp2017_kernel.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, SURFACE_GEOMETRY_SYSTEMS, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 from tests.verify_zundel_pes110k import ENERGY_ATOL, FIXTURE, GRADIENT_ATOL
@@ -32,12 +32,12 @@ class ZundelPES110KTests(unittest.TestCase):
         self.assertTrue(np.isnan(rows[-2:,1]).all())
 
     def test_labeled_atoms_and_permutations(self):
-        if importlib.util.find_spec(f"chempeslib.{SYSTEM}.{MODEL}") is None:
+        if importlib.util.find_spec(f"merit.{SYSTEM}.{MODEL}") is None:
             self.skipTest("Build H5O2p_PES110K to check the Python extension")
         order = [5,1,6,2,0,4,3]
         for point in POINTS:
             geometry = [["OOHHHHH"[i], *point["xyz_angstrom"][i]] for i in order]
-            energy, gradient = chempeslib.pg(SYSTEM, MODEL, geometry)
+            energy, gradient = merit.pg(SYSTEM, MODEL, geometry)
             with self.subTest(region=point["region"]):
                 self.assertAlmostEqual(energy[0], point["energy_ev"], delta=ENERGY_ATOL)
                 np.testing.assert_allclose(gradient[0], np.asarray(point["gradient_ev_per_angstrom"])[order],

@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from chempeslib.core.catalog import get_surface_record, resolve_atom_symbols, surface_catalog
+from merit.core.catalog import get_surface_record, resolve_atom_symbols, surface_catalog
 
 
 class ProviderCatalogTests(unittest.TestCase):

@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/data/external_parameters/H2_H2O20/H2_H2On_m.f90"
-OUTPUT = ROOT / "chempeslib/H2_H2O20/chempeslib_h2_h2o20_parameters.f90"
+OUTPUT = ROOT / "merit/H2_H2O20/merit_h2_h2o20_parameters.f90"
 
 
 def generated_source() -> str:
@@ -33,8 +33,8 @@ def generated_source() -> str:
         "!> @brief Store the immutable SPC/E 20-water clathrate cage.",
         "! Generated from QuantumModelLib revision 64d14d724dc5c5fc6350c837d93c3b2c35bca4ee.",
         "! H2_H2On_m.f90 SHA-256: {}".format(digest),
-        "module chempeslib_h2_h2o20_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_h2_h2o20_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: cage_coordinates_bohr",
@@ -45,7 +45,7 @@ def generated_source() -> str:
         lines.append("        & "+record+(", &" if start+3 < len(values) else " &"))
     lines.extend([
         "        ], [3, 60])",
-        "end module chempeslib_h2_h2o20_parameters",
+        "end module merit_h2_h2o20_parameters",
         "",
     ])
     return "\n".join(lines)

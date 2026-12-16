@@ -22,8 +22,8 @@ concurrency:
     cancel-in-progress: true
 
 env:
-    CHEMPESLIB_JOBS: "3"
-    CHEMPESLIB_COMPILER_TEST_JOBS: "1"
+    MERIT_JOBS: "3"
+    MERIT_COMPILER_TEST_JOBS: "1"
 
 jobs:
     macos-arm64:
@@ -63,11 +63,11 @@ jobs:
             - name: Run unittest modules concurrently
               run: |
                   python scripts/run_parallel_tests.py \
-                      --jobs "$CHEMPESLIB_JOBS" \
-                      --compiler-jobs "$CHEMPESLIB_COMPILER_TEST_JOBS"
+                      --jobs "$MERIT_JOBS" \
+                      --compiler-jobs "$MERIT_COMPILER_TEST_JOBS"
 
             - name: Compile and compare every PES
               run: |
                   python scripts/check_numerical_regression.py \
                       --baseline tests/data/all_surface_references.json \
-                      --jobs "$CHEMPESLIB_JOBS"
+                      --jobs "$MERIT_JOBS"

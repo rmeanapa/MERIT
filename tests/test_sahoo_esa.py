@@ -9,7 +9,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.build_pes import SUPPORT_SOURCES, core_fortran_dependencies
 from scripts.capture_library_references import coordinates
 from tests.verify_sahoo_esa import FIXTURE, HELIUM, WATER
@@ -19,13 +19,13 @@ SYSTEMS = {HELIUM: "HeH2p", WATER: "H2O"}
 TOLERANCE = 2e-11
 
 DRIVER = """program check
-    use chempeslib_MODEL_pes, only: evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_MODEL_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
     integer :: ios, atom, order
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) order, (x(atom,:),atom=1,3)
         if (ios /= 0) exit
@@ -57,7 +57,7 @@ class ReactiveReleaseTests(unittest.TestCase):
         for model, system in SYSTEMS.items():
             with self.subTest(model=model), tempfile.TemporaryDirectory() as tmp:
                 directory = Path(tmp)
-                source = ROOT / "chempeslib" / system / (model+".f90")
+                source = ROOT / "merit" / system / (model+".f90")
                 support = [source.with_name(name) for name in SUPPORT_SOURCES[system,model]]
                 deps = core_fortran_dependencies(source.read_text(),support)
                 (directory/"check.f90").write_text(DRIVER.replace("MODEL",model.lower()))
@@ -81,15 +81,15 @@ class ReactiveReleaseTests(unittest.TestCase):
     def test_python_atoms_and_derivatives(self):
         for model, system in SYSTEMS.items():
             with self.subTest(model=model):
-                if not importlib.util.find_spec(f"chempeslib.{system}.{model}"):
+                if not importlib.util.find_spec(f"merit.{system}.{model}"):
                     self.skipTest("Build the extension to exercise the labeled-atom interface")
                 record = self.reference[model]
                 for x,row in zip(record["xyz_angstrom"],record["outputs"]):
                     for order in ([1,0,2],[2,1,0]):
                         atoms = [[record["atom_order"][i],*x[i]] for i in order]
                         if model == HELIUM:
-                            p,g = chempeslib.pg(system,model,atoms)
+                            p,g = merit.pg(system,model,atoms)
                             np.testing.assert_allclose(g[0], np.reshape(row[1:],(3,3))[order],rtol=0,atol=TOLERANCE)
                         else:
-                            p = chempeslib.p(system,model,atoms)
+                            p = merit.p(system,model,atoms)
                         np.testing.assert_allclose(p,row[0],rtol=0,atol=TOLERANCE)

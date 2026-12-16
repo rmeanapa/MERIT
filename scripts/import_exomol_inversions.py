@@ -27,9 +27,9 @@ def generate(model, deck, kernel=None):
     expected = 166 if peroxide else 307
     if len(rows) != expected or int(re.search(r"NPARAM\s+(\d+)", block, re.I)[1]) != expected:
         raise ValueError(f"Unexpected parameter count for {model}")
-    module = f"chempeslib_{model.lower()}_fit"
+    module = f"merit_{model.lower()}_fit"
     code = (f"! Generated from released model data for {model}.\nmodule {module}\n"
-            "    use chempeslib_kinds, only: wp\n    implicit none\n    private\n")
+            "    use merit_kinds, only: wp\n    implicit none\n    private\n")
     values = [row[8 if peroxide else 2].lower().replace("d", "e") + "_wp" for row in rows]
     code += constant_array("coeff", values, "real(wp)")
     if peroxide:

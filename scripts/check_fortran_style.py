@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enforce CHEMPESLIB style on every free-form Fortran source."""
+"""Enforce MERIT style on every free-form Fortran source."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ except ModuleNotFoundError:  # Direct execution from the scripts directory.
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_ROOT = REPOSITORY_ROOT / "chempeslib"
+PACKAGE_ROOT = REPOSITORY_ROOT / "merit"
 PROCEDURE_PATTERN = re.compile(
     r"^\s*(?:(?:pure|elemental|recursive|impure)\s+)*"
     r"(?:[a-z][a-z0-9_]*(?:\([^)]*\))?\s+)?"
@@ -219,14 +219,14 @@ def check_source(path: Path) -> Sequence[StyleViolation]:
             relative_path,
             source_text.count("\n", 0, match.start())+1,
             "duplicated-cartesian-flattening",
-            "use chempeslib_geometry flatten_cartesian_coordinates",
+            "use merit_geometry flatten_cartesian_coordinates",
         ))
     if has_duplicated_gradient_chain_rule(source_text):
         violations.append(StyleViolation(
             relative_path,
             1,
             "duplicated-gradient-chain-rule",
-            "use chempeslib_geometry transform_internal_gradient_to_cartesian",
+            "use merit_geometry transform_internal_gradient_to_cartesian",
         ))
     modules = []
     for line_number, line in enumerate(lines, start=1):
@@ -254,7 +254,7 @@ def check_source(path: Path) -> Sequence[StyleViolation]:
             r"^\s*!>\s*@brief\s+(?:Own the (?:public evaluator|complete implementation) "
             r"for this potential energy surface\.|Evaluate this (?:surface|PES) through "
             r"the modern module contract\.|Evaluate the surface through the common "
-            r"CHEMPESLIB Cartesian contract\.|Preserve the historical Python-facing "
+            r"MERIT Cartesian contract\.|Preserve the historical Python-facing "
             r"(?:PES|DPEM) entry point\.)\s*$",
             line,
             flags=re.IGNORECASE,

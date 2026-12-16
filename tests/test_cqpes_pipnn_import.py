@@ -26,49 +26,49 @@ class CQPESPIPNNImportTests(unittest.TestCase):
         surfaces = {
             "CH3CN_CC_PIPNN_2025": (
                 "CH3CN",
-                "chempeslib_ch3cn_cc_pipnn_2025_pes",
-                "chempeslib_ch3cn_cc_pipnn_2025_parameters.f90",
-                "chempeslib_ch3cn_cc_pipnn_2025_basis.f90",
+                "merit_ch3cn_cc_pipnn_2025_pes",
+                "merit_ch3cn_cc_pipnn_2025_parameters.f90",
+                "merit_ch3cn_cc_pipnn_2025_basis.f90",
             ),
             "H4O_CC_MRCI_PIPNN_2022": (
                 "H4O",
-                "chempeslib_h4o_cc_mrci_pipnn_2022_pes",
-                "chempeslib_h4o_cc_mrci_pipnn_2022_parameters.f90",
-                "chempeslib_h4o_cc_mrci_pipnn_2022_basis.f90",
+                "merit_h4o_cc_mrci_pipnn_2022_pes",
+                "merit_h4o_cc_mrci_pipnn_2022_parameters.f90",
+                "merit_h4o_cc_mrci_pipnn_2022_basis.f90",
             ),
             "H4S2_CC_PIPNN_2024": (
                 "H4S2",
-                "chempeslib_h4s2_cc_pipnn_2024_pes",
-                "chempeslib_h4s2_cc_pipnn_2024_parameters.f90",
-                "chempeslib_h4s2_cc_pipnn_2024_basis.f90",
+                "merit_h4s2_cc_pipnn_2024_pes",
+                "merit_h4s2_cc_pipnn_2024_parameters.f90",
+                "merit_h4s2_cc_pipnn_2024_basis.f90",
             ),
             "CH5O_CC_PIPNN_2020": (
                 "CH5O",
-                "chempeslib_ch5o_cc_pipnn_2020_pes",
-                "chempeslib_ch5o_cc_pipnn_2020_parameters.f90",
-                "chempeslib_ch5o_cc_pipnn_2020_basis.f90",
+                "merit_ch5o_cc_pipnn_2020_pes",
+                "merit_ch5o_cc_pipnn_2020_parameters.f90",
+                "merit_ch5o_cc_pipnn_2020_basis.f90",
             ),
             "NH4m_CC_PIPNN_2022": (
                 "NH4m",
-                "chempeslib_nh4m_cc_pipnn_2022_pes",
-                "chempeslib_nh4m_cc_pipnn_2022_parameters.f90",
-                "chempeslib_nh4m_cc_pipnn_2022_basis.f90",
+                "merit_nh4m_cc_pipnn_2022_pes",
+                "merit_nh4m_cc_pipnn_2022_parameters.f90",
+                "merit_nh4m_cc_pipnn_2022_basis.f90",
             ),
         }
-        core = repository / "chempeslib" / "core"
+        core = repository / "merit" / "core"
         core_sources = [
-            core / "chempeslib_kinds.f90",
-            core / "chempeslib_constants.f90",
-            core / "chempeslib_units.f90",
-            core / "chempeslib_status.f90",
-            core / "chempeslib_geometry.f90",
-            core / "chempeslib_finite_difference.f90",
-            core / "chempeslib_neural_network.f90",
+            core / "merit_kinds.f90",
+            core / "merit_constants.f90",
+            core / "merit_units.f90",
+            core / "merit_status.f90",
+            core / "merit_geometry.f90",
+            core / "merit_finite_difference.f90",
+            core / "merit_neural_network.f90",
         ]
         driver_template = """
 program test_cqpes_pipnn_import
     use {module_name}, only: evaluate
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     integer, parameter :: natoms = {atom_count}
     real(wp)           :: coupling(1,1,natoms,3), coordinates(natoms,3)
@@ -95,7 +95,7 @@ end program test_cqpes_pipnn_import
                 for geometry in reference["geometries_angstrom"]
             ]
             with self.subTest(surface=surface_name), tempfile.TemporaryDirectory(
-                prefix="chempeslib-cqpes-pipnn-"
+                prefix="merit-cqpes-pipnn-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"
@@ -106,7 +106,7 @@ end program test_cqpes_pipnn_import
                         atom_count=atom_count,
                     )
                 )
-                surface_directory = repository / "chempeslib" / system_name
+                surface_directory = repository / "merit" / system_name
                 compiled = subprocess.run(
                     [
                         compiler,

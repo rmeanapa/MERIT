@@ -15,15 +15,15 @@ class InternalLinearAlgebraTests( unittest.TestCase ):
         repository = Path(__file__).resolve().parents[1]
         implementation = (
             repository
-            / "chempeslib"
+            / "merit"
             / "core"
-            / "chempeslib_dsyev.f90"
+            / "merit_dsyev.f90"
         )
         kinds = (
             repository
-            / "chempeslib"
+            / "merit"
             / "core"
-            / "chempeslib_kinds.f90"
+            / "merit_kinds.f90"
         )
         driver_source = """
 program test_dsyev
@@ -73,7 +73,7 @@ program test_dsyev
         error stop 'eigenvectors not orthogonal'
 end program test_dsyev
 """
-        with tempfile.TemporaryDirectory(prefix="chempeslib-dsyev-test-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="merit-dsyev-test-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_dsyev"

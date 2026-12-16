@@ -20,7 +20,7 @@ def parameters(path):
     if len(decay) != 3:
         raise ValueError("Unexpected LiFH AP damping factors")
     lines = ["! Parameters from the original IIT Kanpur LiHF_AP.f release.",
-             "module chempeslib_lifh_ap_parameters", "    use chempeslib_kinds, only: wp",
+             "module merit_lifh_ap_parameters", "    use merit_kinds, only: wp",
              "    implicit none", "    private",
              "    public :: coef, powers, cf0, cf1, cf2, cf3, alfa, beta, decay",
              array("coef", values([t[1] for t in terms])).rstrip(), array("decay", values(decay)).rstrip()]
@@ -31,4 +31,4 @@ def parameters(path):
         block = terms[i:i+8]
         suffix = ", &" if i+len(block)<98 else " ], [3, 98])"
         lines.append("        "+", ".join(", ".join(t[k] for k in (3,5,7)) for t in block)+suffix)
-    return "\n".join(lines+["end module chempeslib_lifh_ap_parameters", ""])
+    return "\n".join(lines+["end module merit_lifh_ap_parameters", ""])

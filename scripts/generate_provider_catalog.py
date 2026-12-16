@@ -13,16 +13,16 @@ import sys
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempeslib.core.registry import discover_surface_sources
+from merit.core.registry import discover_surface_sources
 
 
 REFERENCE_CATALOG = (
     REPOSITORY_ROOT / "tests" / "data" / "all_surface_references.json"
 )
 PACKAGE_CATALOG = (
-    REPOSITORY_ROOT / "chempeslib" / "core" / "provider_catalog.json"
+    REPOSITORY_ROOT / "merit" / "core" / "provider_catalog.json"
 )
-LEGACY_API = REPOSITORY_ROOT / "chempeslib" / "__init__.py"
+LEGACY_API = REPOSITORY_ROOT / "merit" / "__init__.py"
 AVAILABILITY_PATTERN = re.compile(
     r"(?m)^\s*\d+\.\s+(?:[SMZ]\d+\.\s+)?"
     r"([A-Za-z0-9_]+):?\s+.*?\b(P(?:/G)?(?:/D)?|U(?:/UG)?)\s*$"
@@ -92,7 +92,7 @@ def main() -> int:
     rendered = json.dumps(generated_catalog(), indent=2) + "\n"
     if arguments.check:
         if not PACKAGE_CATALOG.is_file() or PACKAGE_CATALOG.read_text() != rendered:
-            print("outdated: chempeslib/core/provider_catalog.json")
+            print("outdated: merit/core/provider_catalog.json")
             return 1
     else:
         PACKAGE_CATALOG.write_text(rendered)

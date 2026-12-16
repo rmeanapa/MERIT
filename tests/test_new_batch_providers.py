@@ -11,9 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.contract import PESRequest
-from chempeslib.core.socket_transport import SocketPESClient
-from chempeslib.core.units import ANGSTROM_TO_BOHR, ELECTRONVOLT_TO_INVERSE_CENTIMETER, EV_TO_HARTREE
+from merit.core.contract import PESRequest
+from merit.core.socket_transport import SocketPESClient
+from merit.core.units import ANGSTROM_TO_BOHR, ELECTRONVOLT_TO_INVERSE_CENTIMETER, EV_TO_HARTREE
 from scripts.export_standalone import export_surface, native_provider_registry, select_surface
 from tests.test_watercluster_ccpol23_import import cartesian
 

@@ -21,7 +21,7 @@ def parameters(archive_path):
         if [int(term[0]) for term in powers] != list(range(1, 247)):
             raise ValueError("Unexpected correction polynomial")
     lines = ["! Makhnev et al., doi:10.1021/acs.jpca.7b10483.s004, CC BY-NC 4.0.",
-             "module chempeslib_cnh_makhnev_parameters", "    use chempeslib_kinds, only: wp",
+             "module merit_cnh_makhnev_parameters", "    use merit_kinds, only: wp",
              "    implicit none", "    private", "    public :: fit, dboc, dboc_d, dboc_c13, mvd1, powers",
              array("fit", main).rstrip()]
     for name, column in zip(("dboc", "dboc_d", "dboc_c13", "mvd1"), corrections):
@@ -31,4 +31,4 @@ def parameters(archive_path):
         chunk = powers[start:start+8]
         suffix = ", &" if start+len(chunk) < len(powers) else " ], [3, 246])"
         lines.append("        "+", ".join(", ".join(term[1:]) for term in chunk)+suffix)
-    return "\n".join(lines+["end module chempeslib_cnh_makhnev_parameters", ""])
+    return "\n".join(lines+["end module merit_cnh_makhnev_parameters", ""])

@@ -35,8 +35,8 @@ def parameters(model, listing):
     bodies = re.split(r"(?m)^subroutine\s+(?:diat12|diat23|triabb)\s*\(", listing)
     if len(bodies) != 4:
         raise ValueError(f"Incomplete Fortran listing for {model}")
-    module = "chempeslib_" + model.lower() + "_fit"
-    code = f"module {module}\n    use chempeslib_kinds, only: wp\n    implicit none\n    private\n"
+    module = "merit_" + model.lower() + "_fit"
+    code = f"module {module}\n    use merit_kinds, only: wp\n    implicit none\n    private\n"
     for key, body in zip(("lih", "hh", "tri"), bodies[1:]):
         # Page and column wrapping change whitespace within the printed DATA records.
         body = re.sub(r"(?m)^\d+$", "", body.split("\nend\n", 1)[0])

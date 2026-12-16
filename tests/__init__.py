@@ -1,1 +1,1 @@
-"""ChemPESLib source-tree regression tests."""
+"""MERIT source-tree regression tests."""

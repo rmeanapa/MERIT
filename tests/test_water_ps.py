@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.build_pes import core_fortran_dependencies
 from scripts.capture_library_references import coordinates
 from tests.verify_water_ps import FIXTURE, MODEL
@@ -17,13 +17,13 @@ from tests.verify_water_ps import FIXTURE, MODEL
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 2e-12
 DRIVER = """program check
-    use chempeslib_h2o_ps_1997_pes, only: evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_h2o_ps_1997_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
     integer :: ios, atom, order
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) order, (x(atom,:),atom=1,3)
         if (ios /= 0) exit
@@ -43,7 +43,7 @@ class WaterDissociationTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("gfortran"), "requires GNU Fortran")
     def test_fortran(self):
-        source = ROOT / "chempeslib" / "H2O" / (MODEL + ".f90")
+        source = ROOT / "merit" / "H2O" / (MODEL + ".f90")
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             (directory / "check.f90").write_text(DRIVER)
@@ -69,11 +69,11 @@ class WaterDissociationTests(unittest.TestCase):
         values = np.asarray(catalog["H2O/"+MODEL]["values"], dtype=float)
         np.testing.assert_allclose(values, self.expected[:9,0], rtol=0, atol=TOLERANCE)
 
-    @unittest.skipUnless(importlib.util.find_spec("chempeslib.H2O."+MODEL), "requires the built H2O extension")
+    @unittest.skipUnless(importlib.util.find_spec("merit.H2O."+MODEL), "requires the built H2O extension")
     def test_python_atom_order(self):
         for x, expected in zip(self.xyz, self.expected):
             for order in ([1,0,2], [2,1,0]):
                 atoms = [[("O","H","H")[i], *x[i]] for i in order]
-                p, g = chempeslib.pg("H2O", MODEL, atoms)
+                p, g = merit.pg("H2O", MODEL, atoms)
                 np.testing.assert_allclose(p, expected[0], rtol=0, atol=TOLERANCE)
                 np.testing.assert_allclose(g[0], expected[1:].reshape(3,3)[order], rtol=0, atol=TOLERANCE)

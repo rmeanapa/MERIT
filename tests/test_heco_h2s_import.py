@@ -26,15 +26,15 @@ class HeCOH2SImportTests(unittest.TestCase):
             self.skipTest("gfortran is unavailable")
         fixture = REPOSITORY / "tests/data" / (name.lower() + "_release.json")
         points = json.loads(fixture.read_text())["points"]
-        source = REPOSITORY / "chempeslib" / system / (name + ".f90")
+        source = REPOSITORY / "merit" / system / (name + ".f90")
         driver_source = """
 program check_release
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_SURFACE_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
+    use merit_SURFACE_pes, only: evaluate
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: ios
     do
         read(*,*,iostat=ios) x
@@ -45,7 +45,7 @@ program check_release
     enddo
 end program check_release
 """.replace("SURFACE", name.lower())
-        with tempfile.TemporaryDirectory(prefix="chempeslib-release-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="merit-release-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             driver.write_text(driver_source)

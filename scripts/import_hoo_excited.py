@@ -134,5 +134,5 @@ def generate(source, grid, long_range):
                   r'call cubic_spline_coefficients(\1(:\3),\2(:\3),\4,\5,\6(:\3))', code)
     code = re.sub(r'call splint\((\w+),(\w+),(\w+),(\w+),',
                   r'call evaluate_cubic_spline(\1(:\4),\2(:\4),\3(:\4),', code)
-    return format_source_text('module chempeslib_hoo_excited_fit\nuse chempeslib_kinds, only: wp\nuse chempeslib_interpolation, only: cubic_spline_coefficients, evaluate_cubic_spline\nimplicit none\nprivate\npublic :: ho2excsmooth\n'
+    return format_source_text('module merit_hoo_excited_fit\nuse merit_kinds, only: wp\nuse merit_interpolation, only: cubic_spline_coefficients, evaluate_cubic_spline\nimplicit none\nprivate\npublic :: ho2excsmooth\n'
             +'\n'.join(constants)+'\n\ncontains\n\n'+code+'\nend module\n')

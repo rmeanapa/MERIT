@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture deterministic outputs from the remaining CHEMPESLIB interfaces."""
+"""Capture deterministic outputs from the remaining MERIT interfaces."""
 
 from __future__ import annotations
 
@@ -1462,7 +1462,7 @@ def standard_driver(
         call = "call pes( x, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
+            "'MERIT_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1480,7 +1480,7 @@ def standard_driver(
         call = "call pes( x, 0, data_path, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
+            "'MERIT_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1493,7 +1493,7 @@ def standard_driver(
         call = "call pes( x, {natoms}, 0, p, g, d )".format(natoms=natoms)
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
+            "'MERIT_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1506,7 +1506,7 @@ def standard_driver(
         call = "call dpem( x, 0, u, ug )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, u({1},{2})".format(
+            "'MERIT_REF', {0}, u({1},{2})".format(
                 (row - 1)*nstates + column, row, column
             )
             for row in range(1, nstates + 1)
@@ -1524,7 +1524,7 @@ def standard_driver(
         call = "call dpem( x, 0, v, tg, td, t, u, ug )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, u({1},{2})".format(
+            "'MERIT_REF', {0}, u({1},{2})".format(
                 (row - 1)*nstates + column, row, column
             )
             for row in range(1, nstates + 1)
@@ -1541,7 +1541,7 @@ def standard_driver(
         call = "call pes( xyz, 1, 2, 3, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
+            "'MERIT_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "xyz"
@@ -1555,7 +1555,7 @@ def standard_driver(
         call = "call pes( xyz, 1, 1, 1, 3, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
+            "'MERIT_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "xyz"
@@ -1687,7 +1687,7 @@ def capture_source(
             signature,
             natoms,
             nstates,
-            REPOSITORY_ROOT / "chempeslib",
+            REPOSITORY_ROOT / "merit",
             selected_geometry_system,
         ))
         form_flags = (
@@ -1769,7 +1769,7 @@ def capture_source(
         values = [
             line.split()[-1]
             for line in completed.stdout.splitlines()
-            if line.startswith("CHEMPESLIB_REF ")
+            if line.startswith("MERIT_REF ")
         ]
         expected_count = REGRESSION_GEOMETRY_COUNT*(
             nstates*nstates if entry_point == "dpem" else nstates
@@ -1825,7 +1825,7 @@ def main() -> int:
     if not args.all and not args.sources:
         parser.error("provide sources or --all")
     if args.all:
-        from chempeslib.core.registry import discover_surface_sources
+        from merit.core.registry import discover_surface_sources
 
         args.sources = [
             item.path for item in discover_surface_sources() if item.is_surface
@@ -1834,7 +1834,7 @@ def main() -> int:
     if compiler is None:
         parser.error("gfortran is required")
     sources = tuple(sorted(path.resolve() for path in args.sources))
-    with tempfile.TemporaryDirectory(prefix="chempeslib-library-reference-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="merit-library-reference-") as tmp:
         work_root = Path(tmp)
         with concurrent.futures.ThreadPoolExecutor(
             max_workers=args.jobs

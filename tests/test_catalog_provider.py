@@ -4,13 +4,13 @@ import unittest
 
 import numpy as np
 
-from chempeslib.core.catalog import CatalogSurfaceRecord
-from chempeslib.core.contract import PESRequest, Representation
-from chempeslib.core.providers import (
+from merit.core.catalog import CatalogSurfaceRecord
+from merit.core.contract import PESRequest, Representation
+from merit.core.providers import (
     CatalogPotentialEnergySurface,
     evaluate_state,
 )
-from chempeslib.core.units import (
+from merit.core.units import (
     EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR,
     EV_TO_HARTREE,
 )

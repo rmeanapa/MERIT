@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 from tests.verify_arsine_inversions import FIXTURE as ARSINE_FIXTURE
@@ -53,7 +53,7 @@ class ExomolInversionTests(unittest.TestCase):
         for model, points in inversion_models():
             system = model.split("_")[0]
             with self.subTest(model=model):
-                if importlib.util.find_spec(f"chempeslib.{system}.{model}") is None:
+                if importlib.util.find_spec(f"merit.{system}.{model}") is None:
                     self.skipTest("Build the Python extension for " + model)
                 atoms = {"H2O2": "HOOH", "H3Op": "OHHH", "NH3": "NHHH", "PH3": "PHHH",
                          "AsH3": ("As", "H", "H", "H")}[system]
@@ -61,7 +61,7 @@ class ExomolInversionTests(unittest.TestCase):
                 for point in points:
                     order = rng.permutation(4)
                     geom = [[atoms[i], *point["xyz_angstrom"][i]] for i in order]
-                    energy, gradient = chempeslib.pg(system, model, geom)
+                    energy, gradient = merit.pg(system, model, geom)
                     self.assertAlmostEqual(energy[0], point["energy_ev"], delta=1e-11)
                     np.testing.assert_allclose(gradient[0], np.asarray(point["gradient_ev_per_angstrom"])[order],
                                                rtol=0, atol=3e-8)

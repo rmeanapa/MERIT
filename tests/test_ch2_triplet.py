@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.build_pes import SUPPORT_SOURCES, core_fortran_dependencies
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.verify_ch2_triplet import FIXTURE, MODEL
@@ -19,13 +19,13 @@ MATRIX_TOL = 3e-12
 DERIVATIVE_TOL = 4e-8
 
 DRIVER = """program compare
-    use chempeslib_ch2_3app_nn_2026_dpem_pes, only: evaluate
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_kinds, only: wp
+    use merit_ch2_3app_nn_2026_dpem_pes, only: evaluate
+    use merit_status, only: merit_status_t
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x(3,3), u(2,2), ug(2,2,3,3)
     integer :: order, ios, i, j, atom
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) order, (x(i,:),i=1,3)
         if (ios /= 0) exit
@@ -37,7 +37,7 @@ end program
 
 
 def native(calls):
-    source = ROOT/"chempeslib"/"CH2"/(MODEL+".f90")
+    source = ROOT/"merit"/"CH2"/(MODEL+".f90")
     support = [source.with_name(name) for name in SUPPORT_SOURCES["CH2",MODEL]]
     deps = core_fortran_dependencies(source.read_text(), support)
     compiler = shutil.which("gfortran")
@@ -82,12 +82,12 @@ class TripletMethyleneTests(unittest.TestCase):
         self.assertTrue(np.isnan(rows[n+2:,1:]).all())
 
     def test_python_diabatic_basis_and_atom_order(self):
-        if importlib.util.find_spec("chempeslib.CH2."+MODEL) is None:
+        if importlib.util.find_spec("merit.CH2."+MODEL) is None:
             self.skipTest("Build the CH2 extension for the Python comparison")
         for x,u,g in zip(self.xyz,self.ev,self.grad):
             for order,phase in (([1,0,2],1),([2,0,1],-1)):
                 atoms = [[self.ref["atom_order"][i],*x[i]] for i in order]
-                m,grad = chempeslib.ug("CH2",MODEL,atoms)
+                m,grad = merit.ug("CH2",MODEL,atoms)
                 signs = np.array([1,phase,phase,1])
                 np.testing.assert_allclose(m.ravel(),u[[0,1,1,2]]*signs,rtol=0,atol=MATRIX_TOL)
                 expected = g[[0,1,1,2]][:,order,:]*signs[:,None,None]

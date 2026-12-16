@@ -25,13 +25,13 @@ SURFACES = {
 DRIVER = """
 program check_geometry
     use, intrinsic :: ieee_arithmetic, only: ieee_is_nan, ieee_is_finite
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_SURFACE_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
+    use merit_SURFACE_pes, only: evaluate
     implicit none
     integer :: ios, derivative
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) derivative,x
         if(ios /= 0) exit

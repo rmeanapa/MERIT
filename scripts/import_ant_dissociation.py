@@ -80,10 +80,10 @@ def hbr(source):
 
 
 def generate(system, source):
-    owner = "chempeslib_"+system.lower()+"_ant_parameters"
+    owner = "merit_"+system.lower()+"_ant_parameters"
     public, tables = (hn2 if system == "HN2" else hbr)(source)
     return "\n".join(["! Generated from the released ANT 2023 revision B "+source.name+" (Apache-2.0).",
-        "module "+owner, "    use chempeslib_kinds, only: wp", "    implicit none", "    private",
+        "module "+owner, "    use merit_kinds, only: wp", "    implicit none", "    private",
         "    public :: "+public, *tables, "end module "+owner, ""])
 
 
@@ -92,5 +92,5 @@ if __name__ == "__main__":
     parser.add_argument("pot_directory", type=Path)
     args = parser.parse_args()
     for system in RELEASE:
-        dest = Path(__file__).resolve().parents[1]/"chempeslib"/system/f"chempeslib_{system.lower()}_ant_parameters.f90"
+        dest = Path(__file__).resolve().parents[1]/"merit"/system/f"merit_{system.lower()}_ant_parameters.f90"
         dest.write_text(generate(system, released_source(args.pot_directory, system)))

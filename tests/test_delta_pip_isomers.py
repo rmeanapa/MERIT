@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 from tests.verify_delta_pip_isomers import ENERGY_ATOL, FIXTURE, GRADIENT_ATOL
@@ -42,14 +42,14 @@ class DeltaPIPIsomerTests(unittest.TestCase):
         for model, record in json.loads(FIXTURE.read_text()).items():
             with self.subTest(model=model):
                 system = model.split("_")[0]
-                if importlib.util.find_spec(f"chempeslib.{system}.{model}") is None:
+                if importlib.util.find_spec(f"merit.{system}.{model}") is None:
                     self.skipTest("Build the Python extension for " + model)
                 rng = np.random.default_rng(173)
                 atoms = record["atom_order"]
                 for point in record["points"]:
                     order = rng.permutation(len(atoms))
                     geom = [[atoms[i], *point["xyz_angstrom"][i]] for i in order]
-                    energy, gradient = chempeslib.pg(system, model, geom)
+                    energy, gradient = merit.pg(system, model, geom)
                     self.assertAlmostEqual(energy[0], point["energy_ev"], delta=ENERGY_ATOL)
                     np.testing.assert_allclose(gradient[0], np.asarray(point["gradient_ev_per_angstrom"])[order],
                                                rtol=0, atol=GRADIENT_ATOL)

@@ -13,7 +13,7 @@ from scripts.format_fortran import format_source_text, normalize_procedures, rem
 
 def module(name, entry, constants, procedures):
     source = (f"! Generated from the authors' release; see the adjacent surface license.\nmodule {name}\n"
-            "    use chempeslib_kinds, only: wp\n"
+            "    use merit_kinds, only: wp\n"
             "    use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value\n"
             f"    implicit none\n    private\n    public :: {entry}\n{constants}\n    contains\n\n"
             f"{procedures}\nend module {name}\n")
@@ -80,7 +80,7 @@ def fhf(pdf):
         procedures.append("    !> @brief Evaluate a term of the Cornaton–Marquardt bifluoride fit.\n    "+header
                           +"\n        real(wp) :: "+declarations+"\n"+("        integer :: i\n" if "i" in words else "")
                           +"\n".join("        "+l for l in body)+"\n    end "+("function" if "function" in header else "subroutine"))
-    return module("chempeslib_fhfm_cm_fit", "fhfm", "", "\n\n".join(procedures))
+    return module("merit_fhfm_cm_fit", "fhfm", "", "\n\n".join(procedures))
 
 
 def n2op(archive):
@@ -115,7 +115,7 @@ def n2op(archive):
         energy = (network_n2o([(y(1)+y(2))/2,y(1)*y(2),y(3)])*product(switch) + &
             network_noplus(r(1:1))+network_noplus(r(2:2))+network_n2(r(3:3)))*real(0.03674931,wp)
     end function energy_at""")
-    return module("chempeslib_n2op_quartet_fit", "energy_at", constants, "\n\n".join(procedures))
+    return module("merit_n2op_quartet_fit", "energy_at", constants, "\n\n".join(procedures))
 
 
 def working_precision(statement):
@@ -150,7 +150,7 @@ def narb(archive):
         constants += array("x_"+key, xy[:,0])+array("y_"+key,xy[:,1])
         procedures.append(f"""    !> @brief Interpolate the published {key} dimer potential.
     function v_{key}( r ) result(energy)
-        use chempeslib_interpolation, only: cubic_spline_coefficients, evaluate_cubic_spline
+        use merit_interpolation, only: cubic_spline_coefficients, evaluate_cubic_spline
         real(wp), intent(in) :: r
         real(wp) :: energy, second(size(x_{key}))
         call cubic_spline_coefficients(x_{key},y_{key},1.e30_wp,1.e30_wp,second)
@@ -210,7 +210,7 @@ def narb(archive):
                 lines.append("\n    !> @brief Evaluate the "+l.split("(")[0].split()[1]+" part of the sodium-rubidium fit.")
             lines.append("        "+working_precision(l))
         procedures.append("\n".join(lines))
-    return module("chempeslib_na2rb2_liu_fit","pes_interface",constants,"\n\n".join(procedures))
+    return module("merit_na2rb2_liu_fit","pes_interface",constants,"\n\n".join(procedures))
 
 
 def heh2p_sahoo(archive_path):
@@ -225,7 +225,7 @@ def heh2p_sahoo(archive_path):
         return [s for _, s in matches]
 
     lines = ["! Fit data from Sahoo et al.; see HeH2p_AP_LR_2024.license.",
-             "module chempeslib_heh2p_sahoo_parameters", "    use chempeslib_kinds, only: wp",
+             "module merit_heh2p_sahoo_parameters", "    use merit_kinds, only: wp",
              "    implicit none", "    private",
              "    public :: heh, hh, powers, copies, coefficients, decay"]
     for name, routine in (("heh", "heh"), ("hh", "h2")):
@@ -247,7 +247,7 @@ def heh2p_sahoo(archive_path):
         raise ValueError("Expected two three-body damping exponents")
     for name, table in (("coefficients", values), ("decay", [decay[0], decay[0], decay[1]])):
         lines.append(array(name, [float(np.float32(v)) for v in table]).rstrip())
-    return "\n".join(lines)+"\nend module chempeslib_heh2p_sahoo_parameters\n"
+    return "\n".join(lines)+"\nend module merit_heh2p_sahoo_parameters\n"
 
 
 def h2o_esa(source_path):
@@ -281,10 +281,10 @@ def h2o_esa(source_path):
     # Round well below the precision of the released angular interpolation.
     fitted = [float(f"{v:.11f}") for v in fitted.ravel(order="F")]
     return ("! Engel-Schinke-Staemmler fit. See H2O_ESA_1988.license.\n"
-            "module chempeslib_h2o_esa_parameters\n    use chempeslib_kinds, only: wp\n"
+            "module merit_h2o_esa_parameters\n    use merit_kinds, only: wp\n"
             "    implicit none\n    private\n    public :: short_fit, angular_fit\n"
             +array("short_fit",data("c",50))+array("angular_fit",fitted)
-            +"end module chempeslib_h2o_esa_parameters\n")
+            +"end module merit_h2o_esa_parameters\n")
 
 
 def mizatep(archive_path):
@@ -308,9 +308,9 @@ def mizatep(archive_path):
         body += table(label+"_c", section, r"(?m)^\s*c\(\d+\)\s*=\s*([^\s]+)")
     section = source.split("function ah2pd(r)")[1].split("v=coef")[0]
     body += table("gap", section, r"(?m)^\s*coef\(\s*\d+\s*\)\s*=\s*([^\s]+)")
-    return ("module chempeslib_mizatep_parameters\n    use chempeslib_kinds, only: wp\n"
+    return ("module merit_mizatep_parameters\n    use merit_kinds, only: wp\n"
             "    implicit none\n    private\n    public :: three, rel, adi, neutral_ai, neutral_c, ion_ai, ion_c, gap\n"
-            + body + "end module chempeslib_mizatep_parameters\n")
+            + body + "end module merit_mizatep_parameters\n")
 
 
 def ar2hp(source, coefficients):
@@ -332,6 +332,6 @@ def ar2hp(source, coefficients):
     body = body.replace(",fact,sum2", ",sum2").replace("sum1,fact", "sum1")
     body = body.replace("integer::i,j\n", "integer::i\n")
     body = body.replace("subroutine ar2_pes(x,ener,der1)", "subroutine ar2_pes(x,ener,der1)\n"
-                        "use chempeslib_legacy_units, only: published_hartree_to_kcal_mol")
+                        "use merit_legacy_units, only: published_hartree_to_kcal_mol")
     body = body.replace("627.509_wp", "published_hartree_to_kcal_mol")
-    return module("chempeslib_ar2hp_fit", "ar2hpes", constants, body)
+    return module("merit_ar2hp_fit", "ar2hpes", constants, body)

@@ -4,13 +4,13 @@ import unittest
 
 import numpy as np
 
-from chempeslib.core.contract import (
+from merit.core.contract import (
     PESCapabilities,
     PESMetadata,
     PESRequest,
     PESResult,
 )
-from chempeslib.core.mdi import MDIEngine
+from merit.core.mdi import MDIEngine
 
 
 class QuadraticSurface:

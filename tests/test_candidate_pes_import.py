@@ -24,7 +24,7 @@ class CandidatePotentialImportTests(unittest.TestCase):
         fixture = cls.repository/"tests/data/candidate_pes_release.json"
         cls.reference = json.loads(fixture.read_text())
         cls.build_directory = tempfile.TemporaryDirectory(
-            prefix="chempeslib-candidate-pes-"
+            prefix="merit-candidate-pes-"
         )
         cls.executables = {}
 
@@ -44,7 +44,7 @@ class CandidatePotentialImportTests(unittest.TestCase):
         driver_source = """
 program test_candidate_pes
     use {module_name}, only: evaluate
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x({atom_count},3), p(1), g(1,{atom_count},3), d(1,1,{atom_count},3)
     integer  :: atom, ios
@@ -61,22 +61,22 @@ end program test_candidate_pes
             atom_count=atom_count,
             igrad=1 if gradient else 0,
         )
-        core = self.repository/"chempeslib/core"
-        system_directory = self.repository/"chempeslib"/system
+        core = self.repository/"merit/core"
+        system_directory = self.repository/"merit"/system
         parameter_source = {
-            "CO2CO_FINN_2025": "chempeslib_co2co_finn_2025_parameters.f90",
-            "OH3_CXZ_2013": "chempeslib_oh3_cxz_2013_parameters.f90",
+            "CO2CO_FINN_2025": "merit_co2co_finn_2025_parameters.f90",
+            "OH3_CXZ_2013": "merit_oh3_cxz_2013_parameters.f90",
         }[surface]
         sources = [
-            core/"chempeslib_kinds.f90",
-            core/"chempeslib_constants.f90",
-            core/"chempeslib_units.f90",
-            core/"chempeslib_status.f90",
-            core/"chempeslib_geometry.f90",
-            core/"chempeslib_neural_network.f90",
+            core/"merit_kinds.f90",
+            core/"merit_constants.f90",
+            core/"merit_units.f90",
+            core/"merit_status.f90",
+            core/"merit_geometry.f90",
+            core/"merit_neural_network.f90",
         ]
         if surface == "OH3_CXZ_2013":
-            sources.append(core/"chempeslib_finite_difference.f90")
+            sources.append(core/"merit_finite_difference.f90")
         sources.extend([
             system_directory/parameter_source,
             system_directory/(surface+".f90"),
@@ -128,7 +128,7 @@ end program test_candidate_pes
             energy, gradient = self._evaluate(
                 "CO2CO",
                 "CO2CO_FINN_2025",
-                "chempeslib_co2co_finn_2025_pes",
+                "merit_co2co_finn_2025_pes",
                 point["coordinates_angstrom"],
                 gradient=True,
             )
@@ -152,7 +152,7 @@ end program test_candidate_pes
             energy, _ = self._evaluate(
                 "OH3",
                 "OH3_CXZ_2013",
-                "chempeslib_oh3_cxz_2013_pes",
+                "merit_oh3_cxz_2013_pes",
                 coordinates,
             )
             expected = point["energy_hartree_release"]*27.2116

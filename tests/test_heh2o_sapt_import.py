@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EV_PER_CM = 6.62607015e-34 * 299792458 * 100 / 1.602176634e-19
 DRIVER = """
 program heh2o_parity
-    use chempeslib_kinds, only: wp
+    use merit_kinds, only: wp
     implicit none
     real(wp) :: x(4,3), p(1), g(1,4,3), d(1,1,4,3)
     integer :: ios
@@ -39,7 +39,7 @@ class HeWaterImportTests(unittest.TestCase):
         skew = next(i for i, point in enumerate(points) if point["name"] == "skew")
         rotation = np.array([[0., 1., 0.], [0., 0., 1.], [1., 0., 0.]])
         geometries.extend([geometries[skew][[0, 1, 3, 2]] @ rotation + [3., -2., .7], np.zeros((4, 3))])
-        with tempfile.TemporaryDirectory(prefix="chempeslib-heh2o-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="merit-heh2o-") as tmp:
             directory = Path(tmp)
             (surface,) = select_surfaces("HeH2O", "HeH2O_SAPT_2002")
             (directory / "model.f90").write_text(combined_source(surface))

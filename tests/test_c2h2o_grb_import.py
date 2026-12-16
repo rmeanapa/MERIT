@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib import C2H2O
+from merit import C2H2O
 from scripts.build_pes import core_fortran_dependencies
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, SURFACE_GEOMETRY_SYSTEMS, coordinates
 
@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 HARTREE_EV = 27.211386245981
 DRIVER = """program check_grb
     use SURFACE, only: evaluate
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
     implicit none
     real(wp) :: xyz(5,3), p(1), g(1,5,3), d(1,1,5,3)
     integer :: ios, igrad
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) igrad, xyz
         if (ios /= 0) exit
@@ -39,9 +39,9 @@ class GrbReleaseTest(unittest.TestCase):
             self.skipTest("gfortran is unavailable")
         fixture = json.loads((ROOT / "tests/data/c2h2o_grb_2013_release.json").read_text())
         surface = f"C2H2O_GRB_{spin.title()}_2013"
-        model = ROOT / "chempeslib/C2H2O"
+        model = ROOT / "merit/C2H2O"
         source = model / (surface + ".f90")
-        support = [model / f"chempeslib_c2h2o_grb_{spin}_parameters.f90", model / "chempeslib_c2h2o_grb.f90"]
+        support = [model / f"merit_c2h2o_grb_{spin}_parameters.f90", model / "merit_c2h2o_grb.f90"]
         geometries = [(0, np.asarray(point[1])) for point in fixture["points"]]
         # Fail if any of the nine catalog inputs changes without updating the original-Fortran references.
         system = SURFACE_GEOMETRY_SYSTEMS.get(("C2H2O", surface), "C2H2O")
@@ -53,7 +53,7 @@ class GrbReleaseTest(unittest.TestCase):
         geometries.extend([(1, xyz), (1, xyz[exchange]), (1, np.zeros_like(xyz))])
         with tempfile.TemporaryDirectory(prefix="grb-reference-") as directory:
             driver = Path(directory) / "driver.f90"
-            driver.write_text(DRIVER.replace("SURFACE", f"chempeslib_{surface.lower()}_pes"))
+            driver.write_text(DRIVER.replace("SURFACE", f"merit_{surface.lower()}_pes"))
             exe = Path(directory) / "driver"
             core = core_fortran_dependencies(source.read_text(), support)
             subprocess.run([compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror", *map(str, core),

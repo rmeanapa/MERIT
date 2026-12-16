@@ -1,13 +1,13 @@
-"""Cross-project regression for the CHEMPESLIB/POLYRATE CH5 J1 surface."""
+"""Cross-project regression for the MERIT/POLYRATE CH5 J1 surface."""
 
 import types
 import unittest
 
 import numpy as np
 
-from chempeslib.CH5.adapters import create_ch5_j1_surface
-from chempeslib.core import PESRequest
-from chempeslib.core.units import (
+from merit.CH5.adapters import create_ch5_j1_surface
+from merit.core import PESRequest
+from merit.core.units import (
     BOHR_TO_ANGSTROM,
 )
 

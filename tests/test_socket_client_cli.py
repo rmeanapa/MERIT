@@ -10,8 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from chempeslib.core.socket_transport import SocketPESServer
-from chempeslib.core.python.socket_client_cli import main, read_xyz
+from merit.core.socket_transport import SocketPESServer
+from merit.core.python.socket_client_cli import main, read_xyz
 from tests.test_socket_transport import QuadraticSurface
 
 

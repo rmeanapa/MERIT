@@ -14,10 +14,10 @@ from unittest.mock import patch
 
 import numpy as np
 
-from chempeslib.core.contract import PESRequest, Representation
-from chempeslib.core.socket_transport import SocketPESClient
-from chempeslib.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
-from chempeslib.core.registry import discover_surface_sources
+from merit.core.contract import PESRequest, Representation
+from merit.core.socket_transport import SocketPESClient
+from merit.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
+from merit.core.registry import discover_surface_sources
 from scripts.capture_library_references import coordinates
 from scripts.export_standalone import (
     combined_source,
@@ -61,7 +61,7 @@ class ExportStandaloneTests(unittest.TestCase):
 
     def test_all_recorded_notices_have_fortran_sources_and_complete_texts(self) -> None:
         root = Path(__file__).resolve().parents[1]
-        records = sorted((root / "chempeslib").rglob("*.license"))
+        records = sorted((root / "merit").rglob("*.license"))
         self.assertTrue(records)
         for record in records:
             with self.subTest(record=record.relative_to(root)):
@@ -95,7 +95,7 @@ class ExportStandaloneTests(unittest.TestCase):
                 driver = example_driver(
                     source, geometry_count=1, difference_step=1.0e-3
                 )
-                self.assertIn("program chempeslib_standalone_example", driver)
+                self.assertIn("program merit_standalone_example", driver)
 
     def test_every_callable_surface_can_generate_a_native_registry(self) -> None:
         for source in discover_surface_sources():
@@ -118,7 +118,7 @@ class ExportStandaloneTests(unittest.TestCase):
             ):
                 registry = native_provider_registry(source, atoms)
                 self.assertIn(
-                    "module chempeslib_generated_provider_registry",
+                    "module merit_generated_provider_registry",
                     registry,
                 )
 
@@ -129,51 +129,51 @@ class ExportStandaloneTests(unittest.TestCase):
             "! No separate license record is on file for this evaluator." in combined,
             not source.path.with_suffix(".license").is_file(),
         )
-        self.assertIn("module chempeslib_legacy_coordinates", combined)
-        self.assertIn("module chempeslib_h3_2002_basis", combined)
-        self.assertIn("module chempeslib_h3_gen_a2_2002_pes", combined)
+        self.assertIn("module merit_legacy_coordinates", combined)
+        self.assertIn("module merit_h3_2002_basis", combined)
+        self.assertIn("module merit_h3_gen_a2_2002_pes", combined)
         self.assertLess(
-            combined.index("module chempeslib_legacy_coordinates"),
-            combined.index("module chempeslib_h3_2002_basis"),
+            combined.index("module merit_legacy_coordinates"),
+            combined.index("module merit_h3_2002_basis"),
         )
         self.assertLess(
-            combined.index("module chempeslib_h3_2002_basis"),
-            combined.index("module chempeslib_h3_gen_a2_2002_pes"),
+            combined.index("module merit_h3_2002_basis"),
+            combined.index("module merit_h3_gen_a2_2002_pes"),
         )
 
     def test_co2_export_orders_rkhs_dependencies(self) -> None:
         source = select_surface("CO2/CO2_1Ap_RKHS")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempeslib_rkhs"),
-            combined.index("module chempeslib_co2_rkhs_runtime"),
+            combined.index("module merit_rkhs"),
+            combined.index("module merit_co2_rkhs_runtime"),
         )
         self.assertLess(
-            combined.index("module chempeslib_co2_rkhs_runtime"),
-            combined.index("module chempeslib_co2_1ap_rkhs_pes"),
+            combined.index("module merit_co2_rkhs_runtime"),
+            combined.index("module merit_co2_1ap_rkhs_pes"),
         )
 
     def test_formic_acid_dimer_export_orders_invariant_dependencies(self) -> None:
         source = select_surface("C2H4O4/C2H4O4_FAD_PIP")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempeslib_c2h4o4_parameters"),
-            combined.index("module chempeslib_c2h4o4_fad_pip_pes"),
+            combined.index("module merit_c2h4o4_parameters"),
+            combined.index("module merit_c2h4o4_fad_pip_pes"),
         )
         self.assertLess(
-            combined.index("module chempeslib_c2h4o4_invariants"),
-            combined.index("module chempeslib_c2h4o4_fad_pip_pes"),
+            combined.index("module merit_c2h4o4_invariants"),
+            combined.index("module merit_c2h4o4_fad_pip_pes"),
         )
 
     def test_h5o2p_export_orders_pip_dependencies(self) -> None:
         combined = combined_source(select_surface("H5O2p/H5O2p_PIP_2005"))
-        owner = combined.index("module chempeslib_h5o2p_pip_2005_pes")
+        owner = combined.index("module merit_h5o2p_pip_2005_pes")
         self.assertLess(
-            combined.index("module chempeslib_h5o2p_pip_parameters"),
+            combined.index("module merit_h5o2p_pip_parameters"),
             owner,
         )
         self.assertLess(
-            combined.index("module chempeslib_h5o2p_pip_basis"),
+            combined.index("module merit_h5o2p_pip_basis"),
             owner,
         )
 
@@ -184,10 +184,10 @@ class ExportStandaloneTests(unittest.TestCase):
         combined = combined_source(source)
         self.assertLess(
             combined.index(
-                "module chempeslib_malonaldehyde_mht_parameters"
+                "module merit_malonaldehyde_mht_parameters"
             ),
             combined.index(
-                "module chempeslib_malonaldehyde_mht_2014_pes"
+                "module merit_malonaldehyde_mht_2014_pes"
             ),
         )
 
@@ -195,30 +195,30 @@ class ExportStandaloneTests(unittest.TestCase):
         source = select_surface("HNi/HNi_EAM5_1995")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempeslib_hni_eam5_parameters"),
-            combined.index("module chempeslib_hni_eam5_1995_pes"),
+            combined.index("module merit_hni_eam5_parameters"),
+            combined.index("module merit_hni_eam5_1995_pes"),
         )
         self.assertLess(
-            combined.index("module chempeslib_hni_ni111_parameters"),
-            combined.index("module chempeslib_hni_eam5_1995_pes"),
+            combined.index("module merit_hni_ni111_parameters"),
+            combined.index("module merit_hni_eam5_1995_pes"),
         )
 
     def test_hni_eam67_exports_order_runtime_dependencies(self) -> None:
         for surface_name, module_name in (
-            ("HNi/HNi_EAM6_1996", "chempeslib_hni_eam6_1996_pes"),
-            ("HNi/HNi_EAM7_1998", "chempeslib_hni_eam7_1998_pes"),
+            ("HNi/HNi_EAM6_1996", "merit_hni_eam6_1996_pes"),
+            ("HNi/HNi_EAM7_1998", "merit_hni_eam7_1998_pes"),
         ):
             combined = combined_source(select_surface(surface_name))
             self.assertLess(
-                combined.index("module chempeslib_hni_eam67_parameters"),
-                combined.index("module chempeslib_hni_eam67_runtime"),
+                combined.index("module merit_hni_eam67_parameters"),
+                combined.index("module merit_hni_eam67_runtime"),
             )
             self.assertLess(
-                combined.index("module chempeslib_hni_eam67_runtime"),
+                combined.index("module merit_hni_eam67_runtime"),
                 combined.index("module {}".format(module_name)),
             )
             self.assertLess(
-                combined.index("module chempeslib_hni_ni111_parameters"),
+                combined.index("module merit_hni_ni111_parameters"),
                 combined.index("module {}".format(module_name)),
             )
 
@@ -227,16 +227,16 @@ class ExportStandaloneTests(unittest.TestCase):
             "CH4Ni/CH4Ni_EAM6_J1_1996"
         ))
         self.assertLess(
-            combined.index("module chempeslib_ch4ni_ni111_parameters"),
-            combined.index("module chempeslib_ch4ni_runtime"),
+            combined.index("module merit_ch4ni_ni111_parameters"),
+            combined.index("module merit_ch4ni_runtime"),
         )
         self.assertLess(
-            combined.index("module chempeslib_ch4ni_runtime"),
-            combined.index("module chempeslib_ch4ni_eam6_j1_1996_pes"),
+            combined.index("module merit_ch4ni_runtime"),
+            combined.index("module merit_ch4ni_eam6_j1_1996_pes"),
         )
         self.assertLess(
-            combined.index("module chempeslib_finite_difference"),
-            combined.index("module chempeslib_ch4ni_eam6_j1_1996_pes"),
+            combined.index("module merit_finite_difference"),
+            combined.index("module merit_ch4ni_eam6_j1_1996_pes"),
         )
 
     def test_example_reports_numerical_gradient_and_hessian(self) -> None:
@@ -270,7 +270,7 @@ class ExportStandaloneTests(unittest.TestCase):
             self.assertEqual(len(outputs), 2)
             self.assertTrue(all(path.is_file() for path in outputs))
             self.assertIn(
-                "module chempeslib_finite_difference",
+                "module merit_finite_difference",
                 outputs[0].read_text(),
             )
             for output in outputs:
@@ -280,13 +280,13 @@ class ExportStandaloneTests(unittest.TestCase):
                     source.path.with_suffix(".license"), root / "LICENSES/CC-BY-4.0.txt",
                 ):
                     self.assert_notice_embedded(generated, path)
-                self.assertNotIn("! Notice from chempeslib/KrNO/", generated)
+                self.assertNotIn("! Notice from merit/KrNO/", generated)
             self.assertIn(outputs[0].name, outputs[1].read_text())
             self.assertNotIn("! No separate license record is on file", outputs[0].read_text())
 
     def test_shared_dependency_notice_travels_with_bare_and_socket_source(self) -> None:
         source = select_surface("NeNO/NeNO_Klos_2016_v0")
-        record = source.path.with_name("chempeslib_neno_parameters.license")
+        record = source.path.with_name("merit_neno_parameters.license")
         mit_license = Path(__file__).resolve().parents[1] / "LICENSES/MIT.txt"
         for with_socket in (False, True):
             with self.subTest(socket_server=with_socket):
@@ -316,10 +316,10 @@ class ExportStandaloneTests(unittest.TestCase):
             )
             generated = outputs[0].read_text()
             self.assertIn(
-                "module chempeslib_generated_provider_registry",
+                "module merit_generated_provider_registry",
                 generated,
             )
-            self.assertIn("program chempeslib_native_socket_server", generated)
+            self.assertIn("program merit_native_socket_server", generated)
             compiled = subprocess.run(
                 [
                     compiler,

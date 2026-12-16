@@ -56,8 +56,8 @@ def f2h2_module() -> str:
         "!",
         "! Generated from the released bjkkl.par model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_f2h2_jbkkl_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_f2h2_jbkkl_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: jbkkl_coefficients",
@@ -70,7 +70,7 @@ def f2h2_module() -> str:
         lines.append("        "+chunk+suffix)
     lines.extend([
         "        ]",
-        "end module chempeslib_f2h2_jbkkl_parameters",
+        "end module merit_f2h2_jbkkl_parameters",
     ])
     return stable_format("\n".join(lines)+"\n")
 
@@ -235,8 +235,8 @@ def arno_module() -> str:
         "!",
         "! Generated from the released spline.dat model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_arno_spline_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_arno_spline_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: bvcut_vcut, pesa_ind, pesa_roh1, pesa_roh2, pesa_thth, pesa_ve",
@@ -253,7 +253,7 @@ def arno_module() -> str:
     lines.extend(real_shaped_array(
         "pesa_ve", "state_count,nroh1,nth,nroh2", energy_values
     ))
-    lines.append("end module chempeslib_arno_spline_parameters")
+    lines.append("end module merit_arno_spline_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -281,8 +281,8 @@ def hobr_module() -> str:
         "!",
         "! Generated from the released o_hbr_a_pp.par model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_hobr_3app_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_hobr_3app_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: phi_oh, phi_hbr, rkhs_x_1, rkhs_x_2, rkhs_y_1, &",
@@ -290,7 +290,7 @@ def hobr_module() -> str:
     ]
     for name, array in arrays.items():
         lines.extend(real_array(name, array))
-    lines.append("end module chempeslib_hobr_3app_parameters")
+    lines.append("end module merit_hobr_3app_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -330,8 +330,8 @@ def coco_module() -> str:
         "!",
         "! Generated from the released nn_ococ_w20.txt model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_coco_pipnn_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_coco_pipnn_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: input_weights, hidden_1_biases, hidden_weights, &",
@@ -350,7 +350,7 @@ def coco_module() -> str:
     )
     lines.extend(real_shaped_array("input_ranges", "2,7", input_ranges))
     lines.extend(real_array("output_range", output_range))
-    lines.append("end module chempeslib_coco_pipnn_parameters")
+    lines.append("end module merit_coco_pipnn_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -369,14 +369,14 @@ def c3h7no_module() -> str:
         "!",
         "! Generated from the released coeff.dat model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_c3h7no_pip_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_c3h7no_pip_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: pip_coefficients",
     ]
     lines.extend(real_array("pip_coefficients", values))
-    lines.append("end module chempeslib_c3h7no_pip_parameters")
+    lines.append("end module merit_c3h7no_pip_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -396,14 +396,14 @@ def h4o2_module() -> str:
         "!",
         "! Generated from the released h4o2.pes4.coeff.dat model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_h4o2_pip_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_h4o2_pip_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: pip_coefficients",
     ]
     lines.extend(real_array("pip_coefficients", values))
-    lines.append("end module chempeslib_h4o2_pip_parameters")
+    lines.append("end module merit_h4o2_pip_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -460,8 +460,8 @@ def h2co_module() -> str:
         "!",
         "! Generated from the released H2CO model data.",
         *digest_lines,
-        "module chempeslib_h2co_pip_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_h2co_pip_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: aa, easym, fitted_coefficients, gnhc, gnco, gnwin, gwhc, gwco, gwwin, &",
@@ -478,7 +478,7 @@ def h2co_module() -> str:
     lines.extend(real_shaped_array("powers", "1561,6", powers))
     lines.extend(real_shaped_array("kk", "230,2", kk_columns[0]+kk_columns[1]))
     lines.extend(real_shaped_array("aa", "132,2", aa_columns[0]+aa_columns[1]))
-    lines.append("end module chempeslib_h2co_pip_parameters")
+    lines.append("end module merit_h2co_pip_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -547,8 +547,8 @@ def ch4_module() -> str:
         "!",
         "! Generated from the released ch4pes model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_ch4_t8_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_ch4_t8_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: a02, a03, a04, a06, a08, beta, beta0, cb, coefficients, constant, &",
@@ -583,7 +583,7 @@ def ch4_module() -> str:
     lines.extend(integer_shaped_array(
         "coordinate_indices", str(len(coordinate_indices)), coordinate_indices
     ))
-    lines.append("end module chempeslib_ch4_t8_parameters")
+    lines.append("end module merit_ch4_t8_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -627,8 +627,8 @@ def n4_bdtc_module() -> str:
         "!",
         "! Generated from the released pes.dat model data.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_n4_bdtc_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_n4_bdtc_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: coefficient_value, crc, crcmult, epsnu, eta, equilibrium_distances, &",
@@ -681,7 +681,7 @@ def n4_bdtc_module() -> str:
         "        case default; value = 0.0_wp",
         "        end select",
         "    end function coefficient_value",
-        "end module chempeslib_n4_bdtc_parameters",
+        "end module merit_n4_bdtc_parameters",
     ])
     return stable_format("\n".join(lines)+"\n")
 
@@ -723,8 +723,8 @@ def h2sp_nn_module() -> str:
         "! Extracted from ACS supporting-information PDF SHA-256:",
         "! 2ef7f2641628796bcd7bced4423648a1a384585c993e198fc3ad3ab476680bff",
         "! Extracted parameter SHA-256: {}".format(digest),
-        "module chempeslib_h2sp_2qapp_nn_2025_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_h2sp_2qapp_nn_2025_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: hidden_1_biases, hidden_2_biases, hidden_output_weights, &",
@@ -739,7 +739,7 @@ def h2sp_nn_module() -> str:
                 lines.extend(real_shaped_array(name, dimensions, array))
         else:
             lines.extend(real_array(name, array))
-    lines.append("end module chempeslib_h2sp_2qapp_nn_2025_parameters")
+    lines.append("end module merit_h2sp_2qapp_nn_2025_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -798,8 +798,8 @@ def nah2_nn_module() -> str:
         "!",
         "! Generated from the released NaH2.f evaluator.",
         "! Source SHA-256: {}".format(digest),
-        "module chempeslib_nah2_nn_2024_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_nah2_nn_2024_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: hidden_1_biases, hidden_2_biases, hidden_output_weights, &",
@@ -814,7 +814,7 @@ def nah2_nn_module() -> str:
             lines.extend(real_shaped_array(name, dimensions, array))
         else:
             lines.extend(real_array(name, array))
-    lines.append("end module chempeslib_nah2_nn_2024_parameters")
+    lines.append("end module merit_nah2_nn_2024_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -841,8 +841,8 @@ def hosi_mbe_module() -> str:
         "! Extracted from ACS supporting-information PDF SHA-256:",
         "! cbf4d606b45713356b5dc6d9fd7d20e84b03f7b73491663cb8b38faa2c1d3b03",
         "! Extracted coefficient SHA-256: {}".format(digest),
-        "module chempeslib_hosi_mbe_2024_parameters",
-        "    use chempeslib_kinds, only: wp",
+        "module merit_hosi_mbe_2024_parameters",
+        "    use merit_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: hsi_coefficients, oh_coefficients, osi_coefficients, &",
@@ -850,7 +850,7 @@ def hosi_mbe_module() -> str:
     ]
     for name, array in arrays:
         lines.extend(real_array(name, array))
-    lines.append("end module chempeslib_hosi_mbe_2024_parameters")
+    lines.append("end module merit_hosi_mbe_2024_parameters")
     return stable_format("\n".join(lines)+"\n")
 
 
@@ -858,40 +858,40 @@ def generated_documents() -> dict[Path, str]:
     """Return every generated miscellaneous PES parameter module."""
 
     return {
-        REPOSITORY_ROOT / "chempeslib/ArNO/chempeslib_arno_spline_parameters.f90": (
+        REPOSITORY_ROOT / "merit/ArNO/merit_arno_spline_parameters.f90": (
             arno_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/F2H2/chempeslib_f2h2_jbkkl_parameters.f90": (
+        REPOSITORY_ROOT / "merit/F2H2/merit_f2h2_jbkkl_parameters.f90": (
             f2h2_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/HOBr/chempeslib_hobr_3app_parameters.f90": (
+        REPOSITORY_ROOT / "merit/HOBr/merit_hobr_3app_parameters.f90": (
             hobr_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/COCO/chempeslib_coco_pipnn_parameters.f90": (
+        REPOSITORY_ROOT / "merit/COCO/merit_coco_pipnn_parameters.f90": (
             coco_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/C3H7NO/chempeslib_c3h7no_pip_parameters.f90": (
+        REPOSITORY_ROOT / "merit/C3H7NO/merit_c3h7no_pip_parameters.f90": (
             c3h7no_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/H4O2/chempeslib_h4o2_pip_parameters.f90": (
+        REPOSITORY_ROOT / "merit/H4O2/merit_h4o2_pip_parameters.f90": (
             h4o2_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/H2CO/chempeslib_h2co_pip_parameters.f90": (
+        REPOSITORY_ROOT / "merit/H2CO/merit_h2co_pip_parameters.f90": (
             h2co_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/CH4/chempeslib_ch4_t8_parameters.f90": (
+        REPOSITORY_ROOT / "merit/CH4/merit_ch4_t8_parameters.f90": (
             ch4_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/N4/chempeslib_n4_bdtc_parameters.f90": (
+        REPOSITORY_ROOT / "merit/N4/merit_n4_bdtc_parameters.f90": (
             n4_bdtc_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/H2Sp/chempeslib_h2sp_2qapp_nn_2025_parameters.f90": (
+        REPOSITORY_ROOT / "merit/H2Sp/merit_h2sp_2qapp_nn_2025_parameters.f90": (
             h2sp_nn_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/NaH2/chempeslib_nah2_nn_2024_parameters.f90": (
+        REPOSITORY_ROOT / "merit/NaH2/merit_nah2_nn_2024_parameters.f90": (
             nah2_nn_module()
         ),
-        REPOSITORY_ROOT / "chempeslib/SiOH/chempeslib_hosi_mbe_2024_parameters.f90": (
+        REPOSITORY_ROOT / "merit/SiOH/merit_hosi_mbe_2024_parameters.f90": (
             hosi_mbe_module()
         ),
     }

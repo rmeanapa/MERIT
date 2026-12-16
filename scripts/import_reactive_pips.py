@@ -112,10 +112,10 @@ def write_fit(name, source_label, indices, coefficients, first, left, right, tar
             stop = min(start+8000, len(data))
             constants += constant_array(label, data[start:stop], "integer").replace(", public", "")
             assignments.append(f"        {key}({start+1}:{stop}) = {label}")
-    owner = f"chempeslib_{name.lower()}_fit"
+    owner = f"merit_{name.lower()}_fit"
     target.write_text(
         f"! Generated from the released ordered product rules of {source_label}.\nmodule {owner}\n"
-        "    use chempeslib_kinds, only: wp\n    implicit none\n    private\n    public :: product_rules\n"
+        "    use merit_kinds, only: wp\n    implicit none\n    private\n    public :: product_rules\n"
         f"    integer, parameter, public :: pointer_count = {len(first)}, term_count = {len(left)}\n"
         + constants + "\n    contains\n\n"
         "    !> @brief Assemble the immutable fit rules into contiguous evaluator workspaces.\n"

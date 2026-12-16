@@ -1,18 +1,18 @@
     **************************************************************************
-                              ChemPESLib Manual
+                              MERIT Manual
     **************************************************************************
 
-    ChemPESLib: A Python and modern Fortran library of potential energy
+    MERIT: A Python and modern Fortran library of potential energy
                 surfaces and diabatic potential energy matrices
 
     Authors: Yinan Shu, Zoltan Varga, and Donald G. Truhlar
              University of Minnesota, Minneapolis, MN 55455-0431, USA
 
-    ChemPESLib contains subroutines for global and semiglobal representation of
+    MERIT contains subroutines for global and semiglobal representation of
     molecular potential energies, gradients, and surface couplings as
     functions of nuclear coordinates.
 
-    The input to ChemPESLib is ALWAYS Cartesian coordinates in angstroms.
+    The input to MERIT is ALWAYS Cartesian coordinates in angstroms.
     The output units are ALWAYS potential energies in eV, gradients in
     eV/angstrom, and nonadiabatic coupling vectors in 1/angstrom.
     The zero of energy (the reference geometry for which the potential is set
@@ -20,7 +20,7 @@
 
     History and references:
     The literature reference for each potential is given with that potential.
-    Many of the potentials in ChemPESLib are taken from the Potlib library;
+    Many of the potentials in MERIT are taken from the Potlib library;
     others are taken from the literature.
     The potentials in PotLib are mainly from previous work in the Truhlar
     group and from contributions to the PotLib library by
@@ -39,7 +39,7 @@
 
     ====Alphabetical List of Systems====
     To show the list of Systems, use:
-      chempeslib.system()
+      merit.system()
 
     ALC AlmHn Aln ArNO
     BrH2 BrHCl
@@ -84,44 +84,44 @@
 
     ====List of Surface Names for Each System===
     To show the SHORT list of surfaces for each system, use:
-      chempeslib.list(system)
+      merit.list(system)
     For example:
       system='O3'
-      chempeslib.list(system)
+      merit.list(system)
 
     To show the DETAILED list of surfaces for each system, use:
-      chempeslib.detail(system)
+      merit.detail(system)
 
     In the detailed list, all information including the fitting
     functional form and corresponding references are described.
 
     ====Basic Usage====
     First, specify your system, surface, and geometry.
-    Then call chempeslib working functions as follows:
+    Then call merit working functions as follows:
 
     For potential energy only:
-      v=chempeslib.p(system, name, geom)
+      v=merit.p(system, name, geom)
 
     For both potential energy and ANALYTIC gradient:
-      v,g=chempeslib.pg(system, name, geom)
+      v,g=merit.pg(system, name, geom)
 
     For both potential energy and NUMERICAL gradient:
-      v,g=chempeslib.pn(system, name, geom)
+      v,g=merit.pn(system, name, geom)
 
     For potential energy, gradient, and nonadiabatic coupling:
-      v,g,d=chempeslib.pgd(system, name, geom)
+      v,g,d=merit.pgd(system, name, geom)
 
     For diabatic potential energy matrix (DPEM) element:
-      u=chempeslib.u(system, name, geom)
+      u=merit.u(system, name, geom)
 
     For DPEM element and ANALYTICAL gradient:
-      u,ug=chempeslib.ug(system, name, geom)
+      u,ug=merit.ug(system, name, geom)
 
     For DPEM element and NUMERICAL gradient:
-      u,un=chempeslib.un(system, name, geom)
+      u,un=merit.un(system, name, geom)
 
     Note that for single-state surfaces, one will not be able to compute
-    nonadiabatic coupling vectors. Therefore, if one calls chempeslib.pdg
+    nonadiabatic coupling vectors. Therefore, if one calls merit.pdg
     working function anyway, one will receive error message.
     For multi-state surfaces, the resulting v is an array of potential
     Energies. Suppose one has Nstates of electronic states, and Natoms of
@@ -167,7 +167,7 @@
     nonadiabatic coupling: 1/angstrom
 
     If the original subroutine output units are different from those above,
-    CHEMPESLIB uses the versioned NIST CODATA 2022 conversion contract:
+    MERIT uses the versioned NIST CODATA 2022 conversion contract:
 
     1 bohr = 0.529177210544 angstrom
     1 hartree = 27.211386245981 eV
@@ -179,20 +179,20 @@
 
     ====A Complete Example====
     Input:
-    import chempeslib
+    import merit
     geom=[['Y',0.8,2.0,1.0],
           ['H',1.5,1.0,0.5],
           ['R',2.6,2.0,2.0]]
     system='YRH'
     name='YRH_LEPS_ModelSurface'
-    v=chempeslib.p(system, name, geom)
-    v,n=chempeslib.pn(system, name, geom)
-    v,g=chempeslib.pg(system, name, geom)
-    v,g,d=chempeslib.pgd(system, name, geom)
+    v=merit.p(system, name, geom)
+    v,n=merit.pn(system, name, geom)
+    v,g=merit.pg(system, name, geom)
+    v,g,d=merit.pgd(system, name, geom)
     name='YRH_LEPS_ModelSurface_DPEM'
-    u=chempeslib.u(system, name, geom)
-    u,ug=chempeslib.ug(system, name, geom)
-    u,un=chempeslib.un(system, name, geom)
+    u=merit.u(system, name, geom)
+    u,ug=merit.ug(system, name, geom)
+    u,un=merit.un(system, name, geom)
 
     Results:
     v[0]=0.52403335; v[1]=4.35878037

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build discovered CHEMPESLIB f2py extensions with structured results."""
+"""Build discovered MERIT f2py extensions with structured results."""
 
 from __future__ import annotations
 
@@ -21,129 +21,129 @@ from typing import List, Optional, Sequence
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempeslib.core.registry import SurfaceSource, discover_surface_sources
+from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
-    ("PSB3", "PSB3_Marsili_2020_DPEM"): ("chempeslib_psb3_hamiltonian.f90",),
-    ("HOO", "HOO_Xie_Guo_1Delta"): ("chempeslib_hoo_excited_fit.f90",),
-    ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("chempeslib_ar2hp_fit.f90",),
-    ("H3p", "H3p_MiZATeP_2017"): ("chempeslib_mizatep_parameters.f90", "chempeslib_mizatep_corrections.f90"),
-    ("CH2BrCl", "CH2BrCl_VT_2012"): ("chempeslib_ch2brcl_vt.f90",),
-    ("CH2BrCl", "CH2BrCl_VT_2012_DPEM"): ("chempeslib_ch2brcl_vt.f90",),
-    ("HN2", "HN2_KSW_1991"): ("chempeslib_hn2_ant_parameters.f90",),
-    ("HBr", "HBr_VTJ_2008"): ("chempeslib_hbr_ant_parameters.f90",),
-    ("LiFH", "LiFH_AP_IITK"): ("chempeslib_lifh_ap_parameters.f90",),
-    ("HeH2p", "HeH2p_AP_LR_2024"): ("chempeslib_heh2p_sahoo_parameters.f90",),
-    ("H2O", "H2O_ESA_1988"): ("chempeslib_h2o_esa_parameters.f90",),
-    ("CNH", "CNH_Makhnev_2018"): ("chempeslib_cnh_makhnev_parameters.f90",),
-    ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("chempeslib_na2rb2_liu_fit.f90",),
-    ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("chempeslib_n2op_quartet_fit.f90",),
-    ("FHFm", "FHFm_CM_2016"): ("chempeslib_fhfm_cm_fit.f90",),
-    ("HeH2p", "HeH2p_ADT_2023_DPEM"): ("chempeslib_heh2p_adt_grid.f90",),
-    ("C2H6O", "C2H6O_Ethanol_DeltaPIP_2022"): ("chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",),
-    ("C3H7NO", "C3H7NO_NMA_DeltaPIP_2021"): ("chempeslib_c3h7no_nma_deltapip_2021_fit.f90",),
-    ("H2O2", "H2O2_APTY_2016"): ("chempeslib_h2o2_apty_2016_fit.f90",),
-    ("LiH2p", "LiH2p_1_1Ap_2023"): ("chempeslib_lih2p_1_1ap_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("LiH2p", "LiH2p_2_1Ap_2023"): ("chempeslib_lih2p_2_1ap_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("LiH2p", "LiH2p_1_1App_2023"): ("chempeslib_lih2p_1_1app_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("LiH2p", "LiH2p_1_3Ap_2023"): ("chempeslib_lih2p_1_3ap_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("LiH2p", "LiH2p_2_3Ap_2023"): ("chempeslib_lih2p_2_3ap_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("LiH2p", "LiH2p_1_3App_2023"): ("chempeslib_lih2p_1_3app_2023_fit.f90", "chempeslib_lih2p_hernandez.f90"),
-    ("AsH3", "AsH3_AVQZ_DK_2019"): ("chempeslib_ash3_avqz_dk_2019_fit.f90",),
-    ("AsH3", "AsH3_VQZ_PP_F12_2019"): ("chempeslib_ash3_vqz_pp_f12_2019_fit.f90",),
-    ("AsH3", "AsH3_CYT18_2019"): ("chempeslib_ash3_cyt18_2019_fit.f90",),
-    ("PH3", "PH3_SAlTY_2015"): ("chempeslib_ph3_salty_2015_fit.f90",),
+    ("PSB3", "PSB3_Marsili_2020_DPEM"): ("merit_psb3_hamiltonian.f90",),
+    ("HOO", "HOO_Xie_Guo_1Delta"): ("merit_hoo_excited_fit.f90",),
+    ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("merit_ar2hp_fit.f90",),
+    ("H3p", "H3p_MiZATeP_2017"): ("merit_mizatep_parameters.f90", "merit_mizatep_corrections.f90"),
+    ("CH2BrCl", "CH2BrCl_VT_2012"): ("merit_ch2brcl_vt.f90",),
+    ("CH2BrCl", "CH2BrCl_VT_2012_DPEM"): ("merit_ch2brcl_vt.f90",),
+    ("HN2", "HN2_KSW_1991"): ("merit_hn2_ant_parameters.f90",),
+    ("HBr", "HBr_VTJ_2008"): ("merit_hbr_ant_parameters.f90",),
+    ("LiFH", "LiFH_AP_IITK"): ("merit_lifh_ap_parameters.f90",),
+    ("HeH2p", "HeH2p_AP_LR_2024"): ("merit_heh2p_sahoo_parameters.f90",),
+    ("H2O", "H2O_ESA_1988"): ("merit_h2o_esa_parameters.f90",),
+    ("CNH", "CNH_Makhnev_2018"): ("merit_cnh_makhnev_parameters.f90",),
+    ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("merit_na2rb2_liu_fit.f90",),
+    ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("merit_n2op_quartet_fit.f90",),
+    ("FHFm", "FHFm_CM_2016"): ("merit_fhfm_cm_fit.f90",),
+    ("HeH2p", "HeH2p_ADT_2023_DPEM"): ("merit_heh2p_adt_grid.f90",),
+    ("C2H6O", "C2H6O_Ethanol_DeltaPIP_2022"): ("merit_c2h6o_ethanol_deltapip_2022_fit.f90",),
+    ("C3H7NO", "C3H7NO_NMA_DeltaPIP_2021"): ("merit_c3h7no_nma_deltapip_2021_fit.f90",),
+    ("H2O2", "H2O2_APTY_2016"): ("merit_h2o2_apty_2016_fit.f90",),
+    ("LiH2p", "LiH2p_1_1Ap_2023"): ("merit_lih2p_1_1ap_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("LiH2p", "LiH2p_2_1Ap_2023"): ("merit_lih2p_2_1ap_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("LiH2p", "LiH2p_1_1App_2023"): ("merit_lih2p_1_1app_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("LiH2p", "LiH2p_1_3Ap_2023"): ("merit_lih2p_1_3ap_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("LiH2p", "LiH2p_2_3Ap_2023"): ("merit_lih2p_2_3ap_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("LiH2p", "LiH2p_1_3App_2023"): ("merit_lih2p_1_3app_2023_fit.f90", "merit_lih2p_hernandez.f90"),
+    ("AsH3", "AsH3_AVQZ_DK_2019"): ("merit_ash3_avqz_dk_2019_fit.f90",),
+    ("AsH3", "AsH3_VQZ_PP_F12_2019"): ("merit_ash3_vqz_pp_f12_2019_fit.f90",),
+    ("AsH3", "AsH3_CYT18_2019"): ("merit_ash3_cyt18_2019_fit.f90",),
+    ("PH3", "PH3_SAlTY_2015"): ("merit_ph3_salty_2015_fit.f90",),
     ("NH3", "NH3_BYTe_2011"): (
-        "chempeslib_nh3_byte_2011_fit.f90",
+        "merit_nh3_byte_2011_fit.f90",
     ),
     ("NH3", "NH3_CoYuTe_2019"): (
-        "chempeslib_nh3_coyute_2019_fit.f90",
+        "merit_nh3_coyute_2019_fit.f90",
     ),
-    ("H3Op", "H3Op_eXeL_2020"): ("chempeslib_h3op_exel_2020_fit.f90",),
-    ("H5O2p", "H5O2p_PES110K"): ("chempeslib_h5o2p_pes110k_fit.f90",),
-    ("H5O2p", "H5O2p_PES60K"): ("chempeslib_h5o2p_pes60k_fit.f90",),
-    ("CH5p", "CH5p_Qu_PIP_2024"): ("chempeslib_ch5p_qu_pip_2024_fit.f90",),
-    ("HC2O4m", "HC2O4m_PIP_2026"): ("chempeslib_hc2o4m_pip_2026_fit.f90",),
-    ("FNH3", "FNH3_FI_NN_2019"): ("chempeslib_fnh3_finn_parameters.f90",),
-    ("FH2", "FH2_SW_1996"): ("chempeslib_fh2_abc_parameters.f90",),
-    ("ClH2", "ClH2_BW4_ABC_2000"): ("chempeslib_clh2_abc_parameters.f90",),
-    ("H3COp", "H3COp_LFC_2010"): ("chempeslib_h3cop_lfc_parameters.f90",),
-    ("HCO", "HCO_Song_2013"): ("chempeslib_hco_song_parameters.f90",),
+    ("H3Op", "H3Op_eXeL_2020"): ("merit_h3op_exel_2020_fit.f90",),
+    ("H5O2p", "H5O2p_PES110K"): ("merit_h5o2p_pes110k_fit.f90",),
+    ("H5O2p", "H5O2p_PES60K"): ("merit_h5o2p_pes60k_fit.f90",),
+    ("CH5p", "CH5p_Qu_PIP_2024"): ("merit_ch5p_qu_pip_2024_fit.f90",),
+    ("HC2O4m", "HC2O4m_PIP_2026"): ("merit_hc2o4m_pip_2026_fit.f90",),
+    ("FNH3", "FNH3_FI_NN_2019"): ("merit_fnh3_finn_parameters.f90",),
+    ("FH2", "FH2_SW_1996"): ("merit_fh2_abc_parameters.f90",),
+    ("ClH2", "ClH2_BW4_ABC_2000"): ("merit_clh2_abc_parameters.f90",),
+    ("H3COp", "H3COp_LFC_2010"): ("merit_h3cop_lfc_parameters.f90",),
+    ("HCO", "HCO_Song_2013"): ("merit_hco_song_parameters.f90",),
     ("He4", "He4_4B_NA_GP_2023"): (
-        "chempeslib_he4_classifier.f90",
-        "chempeslib_he4_gp_parameters.f90",
+        "merit_he4_classifier.f90",
+        "merit_he4_gp_parameters.f90",
     ),
     ("H6", "H6_paraH2_3B_RKHS_2022"): (
-        "chempeslib_h6_parah2_parameters.f90",
+        "merit_h6_parah2_parameters.f90",
     ),
     ("H8", "H8_paraH2_4B_NN_2024"): (
-        "chempeslib_h8_parah2_parameters.f90",
+        "merit_h8_parah2_parameters.f90",
     ),
     ("HDCO_H2", "HDCO_H2_VLM_2026"): (
-        "chempeslib_hdco_h2_parameters.f90",
+        "merit_hdco_h2_parameters.f90",
     ),
     ("D2CO_H2", "D2CO_H2_VLM_2026"): (
-        "chempeslib_d2co_h2_parameters.f90",
+        "merit_d2co_h2_parameters.f90",
     ),
     ("H2BN", "H2BN_Ortho_PIPNN_2025"): (
-        "chempeslib_h2bn_ortho_parameters.f90",
-        "chempeslib_h2bn_ortho_runtime.f90",
+        "merit_h2bn_ortho_parameters.f90",
+        "merit_h2bn_ortho_runtime.f90",
     ),
     ("C2H2O", "C2H2O_GRB_Singlet_2013"): (
-        "chempeslib_c2h2o_grb_singlet_parameters.f90", "chempeslib_c2h2o_grb.f90",
+        "merit_c2h2o_grb_singlet_parameters.f90", "merit_c2h2o_grb.f90",
     ),
     ("C2H2O", "C2H2O_GRB_Triplet_2013"): (
-        "chempeslib_c2h2o_grb_triplet_parameters.f90", "chempeslib_c2h2o_grb.f90",
+        "merit_c2h2o_grb_triplet_parameters.f90", "merit_c2h2o_grb.f90",
     ),
-    ("HeH2O", "HeH2O_SAPT_2002"): ("chempeslib_heh2o_sapt_parameters.f90",),
-    ("WaterCluster", "WaterCluster_CCpol23_2014"): ("chempeslib_ccpol23_parameters.f90",),
+    ("HeH2O", "HeH2O_SAPT_2002"): ("merit_heh2o_sapt_parameters.f90",),
+    ("WaterCluster", "WaterCluster_CCpol23_2014"): ("merit_ccpol23_parameters.f90",),
     ("nAlkane", "nAlkane_MB_PIP_2024"): (
-        "chempeslib_nalkane_bemsa2.f90",
-        "chempeslib_nalkane_bemsa3.f90",
-        "chempeslib_nalkane_bemsa21.f90",
-        "chempeslib_nalkane_bemsa4.f90",
-        "chempeslib_nalkane_bemsa31.f90",
-        "chempeslib_nalkane_bemsa22.f90",
-        "chempeslib_nalkane_parameters.f90",
-        "chempeslib_nalkane_runtime.f90",
+        "merit_nalkane_bemsa2.f90",
+        "merit_nalkane_bemsa3.f90",
+        "merit_nalkane_bemsa21.f90",
+        "merit_nalkane_bemsa4.f90",
+        "merit_nalkane_bemsa31.f90",
+        "merit_nalkane_bemsa22.f90",
+        "merit_nalkane_parameters.f90",
+        "merit_nalkane_runtime.f90",
     ),
-    ("nAlkane", "chempeslib_nalkane_runtime"): (
-        "chempeslib_nalkane_bemsa2.f90",
-        "chempeslib_nalkane_bemsa3.f90",
-        "chempeslib_nalkane_bemsa21.f90",
-        "chempeslib_nalkane_bemsa4.f90",
-        "chempeslib_nalkane_bemsa31.f90",
-        "chempeslib_nalkane_bemsa22.f90",
-        "chempeslib_nalkane_parameters.f90",
+    ("nAlkane", "merit_nalkane_runtime"): (
+        "merit_nalkane_bemsa2.f90",
+        "merit_nalkane_bemsa3.f90",
+        "merit_nalkane_bemsa21.f90",
+        "merit_nalkane_bemsa4.f90",
+        "merit_nalkane_bemsa31.f90",
+        "merit_nalkane_bemsa22.f90",
+        "merit_nalkane_parameters.f90",
     ),
     ("NOH2p", "NOH2p_4D_RKHS_2020"): (
-        "chempeslib_noh2p_4d_rkhs_parameters.f90",
+        "merit_noh2p_4d_rkhs_parameters.f90",
     ),
     ("SO2", "SO2_X_CCSDTF12_2016"): (
-        "chempeslib_so2_spline_runtime.f90",
-        "chempeslib_so2_x_ccsdtf12_parameters.f90",
+        "merit_so2_spline_runtime.f90",
+        "merit_so2_x_ccsdtf12_parameters.f90",
     ),
     ("SO2", "SO2_X_MRCIF12_2016"): (
-        "chempeslib_so2_spline_runtime.f90",
-        "chempeslib_so2_x_mrcif12_parameters.f90",
+        "merit_so2_spline_runtime.f90",
+        "merit_so2_x_mrcif12_parameters.f90",
     ),
     ("SO2", "SO2_C_MRCIF12_2016"): (
-        "chempeslib_so2_spline_runtime.f90",
-        "chempeslib_so2_c_mrcif12_parameters.f90",
+        "merit_so2_spline_runtime.f90",
+        "merit_so2_c_mrcif12_parameters.f90",
     ),
     ("C2OHe", "C2OHe_RANGE_2025"): (
-        "chempeslib_c2ohe_range_parameters.f90",
+        "merit_c2ohe_range_parameters.f90",
     ),
     ("Rb2", "Rb2_3Su_RPRKHS_2021"): (
-        "chempeslib_rb2_rprkhs_parameters.f90",
+        "merit_rb2_rprkhs_parameters.f90",
     ),
     ("Rb3", "Rb3_4A2p_RPRKHS_2021"): (
-        "chempeslib_rb3_rprkhs_parameters.f90",
+        "merit_rb3_rprkhs_parameters.f90",
     ),
     **{
         ("C6H6O", surface): (
-            "chempeslib_phenol_lan_2005.f90",
+            "merit_phenol_lan_2005.f90",
         )
         for surface in (
             "C6H6O_Phenol_Lan_2005",
@@ -151,20 +151,20 @@ SUPPORT_SOURCES = {
         )
     },
     ("H2_H2O20", "H2_H2O20_SPCE_2005"): (
-        "chempeslib_h2_h2o20_parameters.f90",
+        "merit_h2_h2o20_parameters.f90",
     ),
     ("C4H4N2O2", "C4H4N2O2_Uracil_VCM_2015_DPEM"): (
-        "chempeslib_uracil_vcm_parameters.f90",
+        "merit_uracil_vcm_parameters.f90",
     ),
     ("HNO2", "HNO2_Richter_2004"): (
-        "chempeslib_hono_polynomial.f90",
+        "merit_hono_polynomial.f90",
     ),
     ("NO3", "NO3_2Epp_Viel_2017_DPEM"): (
-        "chempeslib_no3_jcp2017_kernel.f90",
+        "merit_no3_jcp2017_kernel.f90",
     ),
     **{
         ("ClH2p", surface): (
-            "chempeslib_clh2p_botschwina_support.f90",
+            "merit_clh2p_botschwina_support.f90",
         )
         for surface in (
             "ClH2p_Botschwina_CEPA1_1988",
@@ -172,20 +172,20 @@ SUPPORT_SOURCES = {
         )
     },
     ("ClH2p", "ClH2p_CCSDT_F12_2023"): (
-        "chempeslib_clh2p_ccsdt_f12_parameters.f90",
+        "merit_clh2p_ccsdt_f12_parameters.f90",
     ),
     ("H2SiN", "H2SiN_RCCSDT_F12a_2011"): (
-        "chempeslib_h2sin_f12a_parameters.f90",
+        "merit_h2sin_f12a_parameters.f90",
     ),
     ("H2NSi", "H2NSi_RCCSDT_F12a_2011"): (
-        "chempeslib_h2nsi_f12a_parameters.f90",
+        "merit_h2nsi_f12a_parameters.f90",
     ),
     ("HNNHp", "HNNHp_CC5_2009"): (
-        "chempeslib_hnnhp_cc5_parameters.f90",
+        "merit_hnnhp_cc5_parameters.f90",
     ),
     **{
         ("C3", surface): (
-            "chempeslib_c3_rocha_dmbe_support.f90",
+            "merit_c3_rocha_dmbe_support.f90",
         )
         for surface in (
             "C3_1Ap_DMBEII_2018",
@@ -195,7 +195,7 @@ SUPPORT_SOURCES = {
     },
     **{
         ("C3", surface): (
-            "chempeslib_c3_rocha_chipr_support.f90",
+            "merit_c3_rocha_chipr_support.f90",
         )
         for surface in (
             "C3_3Ap_CHIPR_2019",
@@ -203,89 +203,89 @@ SUPPORT_SOURCES = {
         )
     },
     ("SiC2", "SiC2_1Ap_CHIPR_2022"): (
-        "chempeslib_sic2_rocha_chipr_support.f90",
+        "merit_sic2_rocha_chipr_support.f90",
     ),
     ("C4", "C4_3Ag_DMBE_2018"): (
-        "chempeslib_c4_rocha_dmbe_support.f90",
+        "merit_c4_rocha_dmbe_support.f90",
     ),
     ("C3H", "C3H_2Ap_CHIPR_2019"): (
-        "chempeslib_c3h_rocha_chipr_support.f90",
+        "merit_c3h_rocha_chipr_support.f90",
     ),
-    ("CH2", "CH2_3App_NN_2026_DPEM"): ("chempeslib_ch2_triplet_parameters.f90",),
+    ("CH2", "CH2_3App_NN_2026_DPEM"): ("merit_ch2_triplet_parameters.f90",),
     ("CH2p", "CH2p_3x3_DPEM_2025"): (
-        "chempeslib_ch2p_long_range.f90",
+        "merit_ch2p_long_range.f90",
     ),
     ("NeNO", "NeNO_Klos_2016_v0"): (
-        "chempeslib_neno_parameters.f90",
-        "chempeslib_neno_runtime.f90",
+        "merit_neno_parameters.f90",
+        "merit_neno_runtime.f90",
     ),
     ("NeNO", "NeNO_Klos_2016_v2"): (
-        "chempeslib_neno_parameters.f90",
-        "chempeslib_neno_runtime.f90",
+        "merit_neno_parameters.f90",
+        "merit_neno_runtime.f90",
     ),
-    ("NeNO", "chempeslib_neno_runtime"): (
-        "chempeslib_neno_parameters.f90",
+    ("NeNO", "merit_neno_runtime"): (
+        "merit_neno_parameters.f90",
     ),
     ("H3FO", "H3FO_Tew_2022"): (
-        "chempeslib_h3fo_tew_parameters.f90",
+        "merit_h3fo_tew_parameters.f90",
     ),
     ("H3O2m", "H3O2m_sGDML_2024"): (
-        "chempeslib_h3o2m_sgdml_parameters.f90",
+        "merit_h3o2m_sgdml_parameters.f90",
     ),
     ("BeH2", "BeH2_2state_NN_2025_DPEM"): (
-        "chempeslib_beh2_diabatic_parameters.f90",
+        "merit_beh2_diabatic_parameters.f90",
     ),
     ("SiH2p", "SiH2p_2state_NN_2024_DPEM"): (
-        "chempeslib_sih2p_diabatic_parameters.f90",
+        "merit_sih2p_diabatic_parameters.f90",
     ),
     ("H2Sp", "H2Sp_2QApp_NN_2025_DPEM"): (
-        "chempeslib_h2sp_2qapp_nn_2025_parameters.f90",
+        "merit_h2sp_2qapp_nn_2025_parameters.f90",
     ),
     ("H4", "H4_PIPNN_2024"): (
-        "chempeslib_h4_pipnn_2024_parameters.f90",
+        "merit_h4_pipnn_2024_parameters.f90",
     ),
     ("NaH2", "NaH2_NN_2024"): (
-        "chempeslib_nah2_nn_2024_parameters.f90",
+        "merit_nah2_nn_2024_parameters.f90",
     ),
     ("SiOH", "HOSi_MBE_2024"): (
-        "chempeslib_hosi_mbe_2024_parameters.f90",
+        "merit_hosi_mbe_2024_parameters.f90",
     ),
     ("CH4Ni", "CH4Ni_EAM6_J1_1996"): (
-        "chempeslib_ch4ni_ni111_parameters.f90",
-        "chempeslib_ch4ni_runtime.f90",
+        "merit_ch4ni_ni111_parameters.f90",
+        "merit_ch4ni_runtime.f90",
     ),
-    ("CH4Ni", "chempeslib_ch4ni_runtime"): (
-        "chempeslib_ch4ni_ni111_parameters.f90",
+    ("CH4Ni", "merit_ch4ni_runtime"): (
+        "merit_ch4ni_ni111_parameters.f90",
     ),
     ("HNi", "HNi_EAM5_1995"): (
-        "chempeslib_hni_ni111_parameters.f90",
-        "chempeslib_hni_eam5_parameters.f90",
+        "merit_hni_ni111_parameters.f90",
+        "merit_hni_eam5_parameters.f90",
     ),
     ("HNi", "HNi_EAM6_1996"): (
-        "chempeslib_hni_ni111_parameters.f90",
-        "chempeslib_hni_eam67_parameters.f90",
-        "chempeslib_hni_eam67_runtime.f90",
+        "merit_hni_ni111_parameters.f90",
+        "merit_hni_eam67_parameters.f90",
+        "merit_hni_eam67_runtime.f90",
     ),
     ("HNi", "HNi_EAM7_1998"): (
-        "chempeslib_hni_ni111_parameters.f90",
-        "chempeslib_hni_eam67_parameters.f90",
-        "chempeslib_hni_eam67_runtime.f90",
+        "merit_hni_ni111_parameters.f90",
+        "merit_hni_eam67_parameters.f90",
+        "merit_hni_eam67_runtime.f90",
     ),
-    ("HNi", "chempeslib_hni_eam67_runtime"): (
-        "chempeslib_hni_eam67_parameters.f90",
+    ("HNi", "merit_hni_eam67_runtime"): (
+        "merit_hni_eam67_parameters.f90",
     ),
     ("malonaldehyde", "malonaldehyde_MHT_2014"): (
-        "chempeslib_malonaldehyde_mht_parameters.f90",
+        "merit_malonaldehyde_mht_parameters.f90",
     ),
     ("C2H4O4", "C2H4O4_FAD_PIP"): (
-        "chempeslib_c2h4o4_parameters.f90",
-        "chempeslib_c2h4o4_invariants.f90",
+        "merit_c2h4o4_parameters.f90",
+        "merit_c2h4o4_invariants.f90",
     ),
     **{
         ("CO2", surface): (
-            "chempeslib_co2_{}_parameters.f90".format(key),
-            "chempeslib_co2_asymptotic_parameters.f90",
-            "chempeslib_co2_rkhs_runtime.f90",
+            "merit_co2_{}_parameters.f90".format(key),
+            "merit_co2_asymptotic_parameters.f90",
+            "merit_co2_rkhs_runtime.f90",
         )
         for surface, key in (
             ("CO2_1Ap_RKHS", "1ap"),
@@ -295,182 +295,182 @@ SUPPORT_SOURCES = {
             ("CO2_3App_RKHS", "3app"),
         )
     },
-    ("CO2", "chempeslib_co2_rkhs_runtime"): (
-        "chempeslib_co2_asymptotic_parameters.f90",
+    ("CO2", "merit_co2_rkhs_runtime"): (
+        "merit_co2_asymptotic_parameters.f90",
     ),
     ("CO2CO", "CO2CO_FINN_2025"): (
-        "chempeslib_co2co_finn_2025_parameters.f90",
+        "merit_co2co_finn_2025_parameters.f90",
     ),
     ("OH3", "OH3_CXZ_2013"): (
-        "chempeslib_oh3_cxz_2013_parameters.f90",
+        "merit_oh3_cxz_2013_parameters.f90",
     ),
     ("CH2OH", "CH2OH_Surfgen_2state_2018"): (
-        "chempeslib_ch2oh_surfgen_basis.f90",
-        "chempeslib_ch2oh_2state_parameters.f90",
-        "chempeslib_ch2oh_surfgen_runtime.f90",
+        "merit_ch2oh_surfgen_basis.f90",
+        "merit_ch2oh_2state_parameters.f90",
+        "merit_ch2oh_surfgen_runtime.f90",
     ),
     ("CH2OH", "CH2OH_Surfgen_2state_2018_DPEM"): (
-        "chempeslib_ch2oh_surfgen_basis.f90",
-        "chempeslib_ch2oh_2state_parameters.f90",
-        "chempeslib_ch2oh_surfgen_runtime.f90",
+        "merit_ch2oh_surfgen_basis.f90",
+        "merit_ch2oh_2state_parameters.f90",
+        "merit_ch2oh_surfgen_runtime.f90",
     ),
     ("CH2OH", "CH2OH_Surfgen_3state_2017"): (
-        "chempeslib_ch2oh_surfgen_basis.f90",
-        "chempeslib_ch2oh_3state_parameters.f90",
-        "chempeslib_ch2oh_surfgen_runtime.f90",
+        "merit_ch2oh_surfgen_basis.f90",
+        "merit_ch2oh_3state_parameters.f90",
+        "merit_ch2oh_surfgen_runtime.f90",
     ),
     ("CH2OH", "CH2OH_Surfgen_3state_2017_DPEM"): (
-        "chempeslib_ch2oh_surfgen_basis.f90",
-        "chempeslib_ch2oh_3state_parameters.f90",
-        "chempeslib_ch2oh_surfgen_runtime.f90",
+        "merit_ch2oh_surfgen_basis.f90",
+        "merit_ch2oh_3state_parameters.f90",
+        "merit_ch2oh_surfgen_runtime.f90",
     ),
-    ("CH2OH", "chempeslib_ch2oh_surfgen_runtime"): (
-        "chempeslib_ch2oh_surfgen_basis.f90",
+    ("CH2OH", "merit_ch2oh_surfgen_runtime"): (
+        "merit_ch2oh_surfgen_basis.f90",
     ),
     ("NH3", "NH3_Surfgen_2state_2012"): (
-        "chempeslib_nh3_surfgen_parameters.f90",
-        "chempeslib_nh3_surfgen_runtime.f90",
+        "merit_nh3_surfgen_parameters.f90",
+        "merit_nh3_surfgen_runtime.f90",
     ),
     ("NH3", "NH3_Surfgen_2state_2012_DPEM"): (
-        "chempeslib_nh3_surfgen_parameters.f90",
-        "chempeslib_nh3_surfgen_runtime.f90",
+        "merit_nh3_surfgen_parameters.f90",
+        "merit_nh3_surfgen_runtime.f90",
     ),
-    ("NH3", "chempeslib_nh3_surfgen_runtime"): (
-        "chempeslib_nh3_surfgen_parameters.f90",
+    ("NH3", "merit_nh3_surfgen_runtime"): (
+        "merit_nh3_surfgen_parameters.f90",
     ),
     ("C2H2N2O", "C2H2N2O_PIPNN"): (
-        "chempeslib_c2h2n2o_pipnn_parameters.f90",
+        "merit_c2h2n2o_pipnn_parameters.f90",
     ),
     ("C2H2O", "C2H2O_PIPNN"): (
-        "chempeslib_c2h2o_pipnn_parameters.f90",
+        "merit_c2h2o_pipnn_parameters.f90",
     ),
     ("CH3CN", "CH3CN_CC_PIPNN_2025"): (
-        "chempeslib_ch3cn_cc_pipnn_2025_parameters.f90",
-        "chempeslib_ch3cn_cc_pipnn_2025_basis.f90",
+        "merit_ch3cn_cc_pipnn_2025_parameters.f90",
+        "merit_ch3cn_cc_pipnn_2025_basis.f90",
     ),
     ("H4O", "H4O_CC_MRCI_PIPNN_2022"): (
-        "chempeslib_h4o_cc_mrci_pipnn_2022_parameters.f90",
-        "chempeslib_h4o_cc_mrci_pipnn_2022_basis.f90",
+        "merit_h4o_cc_mrci_pipnn_2022_parameters.f90",
+        "merit_h4o_cc_mrci_pipnn_2022_basis.f90",
     ),
     ("H4S2", "H4S2_CC_PIPNN_2024"): (
-        "chempeslib_h4s2_cc_pipnn_2024_parameters.f90",
-        "chempeslib_h4s2_cc_pipnn_2024_basis.f90",
+        "merit_h4s2_cc_pipnn_2024_parameters.f90",
+        "merit_h4s2_cc_pipnn_2024_basis.f90",
     ),
     ("CH5O", "CH5O_CC_PIPNN_2020"): (
-        "chempeslib_ch5o_cc_pipnn_2020_parameters.f90",
-        "chempeslib_ch5o_cc_pipnn_2020_basis.f90",
+        "merit_ch5o_cc_pipnn_2020_parameters.f90",
+        "merit_ch5o_cc_pipnn_2020_basis.f90",
     ),
     ("NH4m", "NH4m_CC_PIPNN_2022"): (
-        "chempeslib_nh4m_cc_pipnn_2022_parameters.f90",
-        "chempeslib_nh4m_cc_pipnn_2022_basis.f90",
+        "merit_nh4m_cc_pipnn_2022_parameters.f90",
+        "merit_nh4m_cc_pipnn_2022_basis.f90",
     ),
     ("ClH4N", "NH3_HCl_FI_NN_2026"): (
-        "chempeslib_nh3_hcl_fi_nn_parameters.f90",
-        "chempeslib_nh3_hcl_fi_basis.f90",
+        "merit_nh3_hcl_fi_nn_parameters.f90",
+        "merit_nh3_hcl_fi_basis.f90",
     ),
     ("ClH6NO", "NH3_HCl_H2O_FI_NN_2026"): (
-        "chempeslib_nh3_hcl_h2o_fi_nn_parameters.f90",
-        "chempeslib_nh3_hcl_h2o_fi_basis.f90",
+        "merit_nh3_hcl_h2o_fi_nn_parameters.f90",
+        "merit_nh3_hcl_h2o_fi_basis.f90",
     ),
     ("ArNO", "ArNO_Ap_PIPNN"): (
-        "chempeslib_arno_spline_parameters.f90",
+        "merit_arno_spline_parameters.f90",
     ),
     ("ArNO", "ArNO_App_PIPNN"): (
-        "chempeslib_arno_spline_parameters.f90",
+        "merit_arno_spline_parameters.f90",
     ),
-    ("H3", "H3_GEN_A2_2002"): ("chempeslib_h3_2002_basis.f90",),
-    ("H3", "H3_GEN_A3_2002"): ("chempeslib_h3_2002_basis.f90",),
-    ("H3", "H3_GEN_A4_2002"): ("chempeslib_h3_2002_basis.f90",),
-    ("H3", "H3_GEN_CCI_2002"): ("chempeslib_h3_2002_basis.f90",),
+    ("H3", "H3_GEN_A2_2002"): ("merit_h3_2002_basis.f90",),
+    ("H3", "H3_GEN_A3_2002"): ("merit_h3_2002_basis.f90",),
+    ("H3", "H3_GEN_A4_2002"): ("merit_h3_2002_basis.f90",),
+    ("H3", "H3_GEN_CCI_2002"): ("merit_h3_2002_basis.f90",),
     ("H2CO", "H2CO_PIP"): (
-        "chempeslib_h2co_pip_parameters.f90",
+        "merit_h2co_pip_parameters.f90",
     ),
     ("CH4", "CH4_GEN_SP_2001"): (
-        "chempeslib_ch4_t8_parameters.f90",
+        "merit_ch4_t8_parameters.f90",
         "ch4_t8.f90",
     ),
     ("CH4", "CH4_MRCI_PIPNN_2015"): (
-        "chempeslib_ch4_mrci_pipnn_2015_parameters.f90",
-        "chempeslib_ch4_mrci_pipnn_2015_basis.f90",
+        "merit_ch4_mrci_pipnn_2015_parameters.f90",
+        "merit_ch4_mrci_pipnn_2015_basis.f90",
     ),
     ("CH4", "ch4_t8"): (
-        "chempeslib_ch4_t8_parameters.f90",
+        "merit_ch4_t8_parameters.f90",
     ),
     ("CH2O", "CH2O_PIPNN"): (
-        "chempeslib_ch2o_pipnn_parameters.f90",
+        "merit_ch2o_pipnn_parameters.f90",
     ),
     ("CH2O2", "CH2O2_PIPNN"): (
-        "chempeslib_ch2o2_pipnn_parameters.f90",
+        "merit_ch2o2_pipnn_parameters.f90",
     ),
     ("CH2O2", "CH2O2_LOCAL_PIPNN"): (
-        "chempeslib_ch2o2_local_pipnn_parameters.f90",
+        "merit_ch2o2_local_pipnn_parameters.f90",
     ),
     ("CH4OCl", "CH4OCl_PIPNN"): (
-        "chempeslib_ch4ocl_pipnn_parameters.f90",
+        "merit_ch4ocl_pipnn_parameters.f90",
     ),
     ("CH4OF", "CH4OF_PIPNN"): (
-        "chempeslib_ch4of_pipnn_parameters.f90",
+        "merit_ch4of_pipnn_parameters.f90",
     ),
     ("H4SiCl", "H4SiCl_CC_PIPNN_2022"): (
-        "chempeslib_h4sicl_cc_pipnn_2022_parameters.f90",
-        "chempeslib_h4sicl_cc_pipnn_2022_basis.f90",
+        "merit_h4sicl_cc_pipnn_2022_parameters.f90",
+        "merit_h4sicl_cc_pipnn_2022_basis.f90",
     ),
     ("C2N", "C2N_PIPNN_Ap"): (
-        "chempeslib_c2n_pipnn_ap_parameters.f90",
+        "merit_c2n_pipnn_ap_parameters.f90",
     ),
     ("C2N", "C2N_PIPNN_App"): (
-        "chempeslib_c2n_pipnn_app_parameters.f90",
+        "merit_c2n_pipnn_app_parameters.f90",
     ),
     ("ClH2O", "ClH2O_PIPNN"): (
-        "chempeslib_clh2o_pipnn_parameters.f90",
+        "merit_clh2o_pipnn_parameters.f90",
     ),
-    ("C3H7NO", "C3H7NO_PIP"): ("chempeslib_c3h7no_pip_parameters.f90",),
-    ("COCO", "COCO_PIPNN"): ("chempeslib_coco_pipnn_parameters.f90",),
-    ("FH2O", "FH2O_PIPNN"): ("chempeslib_fh2o_pipnn_parameters.f90",),
+    ("C3H7NO", "C3H7NO_PIP"): ("merit_c3h7no_pip_parameters.f90",),
+    ("COCO", "COCO_PIPNN"): ("merit_coco_pipnn_parameters.f90",),
+    ("FH2O", "FH2O_PIPNN"): ("merit_fh2o_pipnn_parameters.f90",),
     ("FH2O", "FH2O_SOC_PIPNN"): (
-        "chempeslib_fh2o_pipnn_parameters.f90",
+        "merit_fh2o_pipnn_parameters.f90",
     ),
     ("F2H2", "F2H2_GEN_JBKKL_1990"): (
-        "chempeslib_f2h2_jbkkl_parameters.f90",
+        "merit_f2h2_jbkkl_parameters.f90",
     ),
-    ("N4", "N4_1A_PIPNN"): ("chempeslib_n4_pipnn_parameters.f90",),
-    ("N4", "N4_BDTC_2014"): ("chempeslib_n4_bdtc_parameters.f90",),
+    ("N4", "N4_1A_PIPNN"): ("merit_n4_pipnn_parameters.f90",),
+    ("N4", "N4_BDTC_2014"): ("merit_n4_bdtc_parameters.f90",),
     ("N3", "N3_4App_RKHS_2024"): (
-        "chempeslib_n3_4app_rkhs_1_parameters.f90",
-        "chempeslib_n3_4app_rkhs_2_parameters.f90",
-        "chempeslib_n3_4app_rkhs_3_parameters.f90",
-        "chempeslib_n3_4app_rkhs_runtime.f90",
+        "merit_n3_4app_rkhs_1_parameters.f90",
+        "merit_n3_4app_rkhs_2_parameters.f90",
+        "merit_n3_4app_rkhs_3_parameters.f90",
+        "merit_n3_4app_rkhs_runtime.f90",
     ),
-    ("N3", "chempeslib_n3_4app_rkhs_runtime"): (
-        "chempeslib_n3_4app_rkhs_1_parameters.f90",
-        "chempeslib_n3_4app_rkhs_2_parameters.f90",
-        "chempeslib_n3_4app_rkhs_3_parameters.f90",
+    ("N3", "merit_n3_4app_rkhs_runtime"): (
+        "merit_n3_4app_rkhs_1_parameters.f90",
+        "merit_n3_4app_rkhs_2_parameters.f90",
+        "merit_n3_4app_rkhs_3_parameters.f90",
     ),
     **{
         ("N2O", surface): (
-            "chempeslib_n2o_3ap_n2_parameters.f90",
-            "chempeslib_n2o_3ap_no_parameters.f90",
-            "chempeslib_n2o_3app_n2_parameters.f90",
-            "chempeslib_n2o_3app_no_parameters.f90",
-            "chempeslib_n2o_rkhs_runtime.f90",
+            "merit_n2o_3ap_n2_parameters.f90",
+            "merit_n2o_3ap_no_parameters.f90",
+            "merit_n2o_3app_n2_parameters.f90",
+            "merit_n2o_3app_no_parameters.f90",
+            "merit_n2o_rkhs_runtime.f90",
         )
         for surface in ("N2O_3Ap_RKHS_2020", "N2O_3App_RKHS_2020")
     },
-    ("N2O", "chempeslib_n2o_rkhs_runtime"): (
-        "chempeslib_n2o_3ap_n2_parameters.f90",
-        "chempeslib_n2o_3ap_no_parameters.f90",
-        "chempeslib_n2o_3app_n2_parameters.f90",
-        "chempeslib_n2o_3app_no_parameters.f90",
+    ("N2O", "merit_n2o_rkhs_runtime"): (
+        "merit_n2o_3ap_n2_parameters.f90",
+        "merit_n2o_3ap_no_parameters.f90",
+        "merit_n2o_3app_n2_parameters.f90",
+        "merit_n2o_3app_no_parameters.f90",
     ),
     **{
         ("NO2", surface): (
-            "chempeslib_no2_2ap_o2_parameters.f90",
-            "chempeslib_no2_2ap_no_parameters.f90",
-            "chempeslib_no2_4ap_o2_parameters.f90",
-            "chempeslib_no2_4ap_no_parameters.f90",
-            "chempeslib_no2_2app_o2_parameters.f90",
-            "chempeslib_no2_2app_no_parameters.f90",
-            "chempeslib_no2_rkhs_runtime.f90",
+            "merit_no2_2ap_o2_parameters.f90",
+            "merit_no2_2ap_no_parameters.f90",
+            "merit_no2_4ap_o2_parameters.f90",
+            "merit_no2_4ap_no_parameters.f90",
+            "merit_no2_2app_o2_parameters.f90",
+            "merit_no2_2app_no_parameters.f90",
+            "merit_no2_rkhs_runtime.f90",
         )
         for surface in (
             "NO2_2Ap_RKHS_2020",
@@ -478,26 +478,26 @@ SUPPORT_SOURCES = {
             "NO2_2App_RKHS_2020",
         )
     },
-    ("NO2", "chempeslib_no2_rkhs_runtime"): (
-        "chempeslib_no2_2ap_o2_parameters.f90",
-        "chempeslib_no2_2ap_no_parameters.f90",
-        "chempeslib_no2_4ap_o2_parameters.f90",
-        "chempeslib_no2_4ap_no_parameters.f90",
-        "chempeslib_no2_2app_o2_parameters.f90",
-        "chempeslib_no2_2app_no_parameters.f90",
+    ("NO2", "merit_no2_rkhs_runtime"): (
+        "merit_no2_2ap_o2_parameters.f90",
+        "merit_no2_2ap_no_parameters.f90",
+        "merit_no2_4ap_o2_parameters.f90",
+        "merit_no2_4ap_no_parameters.f90",
+        "merit_no2_2app_o2_parameters.f90",
+        "merit_no2_2app_no_parameters.f90",
     ),
     **{
         ("CNO", surface): (
-            "chempeslib_cno_2ap_cn_parameters.f90",
-            "chempeslib_cno_2ap_no_parameters.f90",
-            "chempeslib_cno_2ap_co_parameters.f90",
-            "chempeslib_cno_2app_cn_parameters.f90",
-            "chempeslib_cno_2app_no_parameters.f90",
-            "chempeslib_cno_2app_co_parameters.f90",
-            "chempeslib_cno_4app_cn_parameters.f90",
-            "chempeslib_cno_4app_no_parameters.f90",
-            "chempeslib_cno_4app_co_parameters.f90",
-            "chempeslib_cno_rkhs_runtime.f90",
+            "merit_cno_2ap_cn_parameters.f90",
+            "merit_cno_2ap_no_parameters.f90",
+            "merit_cno_2ap_co_parameters.f90",
+            "merit_cno_2app_cn_parameters.f90",
+            "merit_cno_2app_no_parameters.f90",
+            "merit_cno_2app_co_parameters.f90",
+            "merit_cno_4app_cn_parameters.f90",
+            "merit_cno_4app_no_parameters.f90",
+            "merit_cno_4app_co_parameters.f90",
+            "merit_cno_rkhs_runtime.f90",
         )
         for surface in (
             "CNO_2Ap_RKHS_2018",
@@ -505,23 +505,23 @@ SUPPORT_SOURCES = {
             "CNO_4App_RKHS_2018",
         )
     },
-    ("CNO", "chempeslib_cno_rkhs_runtime"): (
-        "chempeslib_cno_2ap_cn_parameters.f90",
-        "chempeslib_cno_2ap_no_parameters.f90",
-        "chempeslib_cno_2ap_co_parameters.f90",
-        "chempeslib_cno_2app_cn_parameters.f90",
-        "chempeslib_cno_2app_no_parameters.f90",
-        "chempeslib_cno_2app_co_parameters.f90",
-        "chempeslib_cno_4app_cn_parameters.f90",
-        "chempeslib_cno_4app_no_parameters.f90",
-        "chempeslib_cno_4app_co_parameters.f90",
+    ("CNO", "merit_cno_rkhs_runtime"): (
+        "merit_cno_2ap_cn_parameters.f90",
+        "merit_cno_2ap_no_parameters.f90",
+        "merit_cno_2ap_co_parameters.f90",
+        "merit_cno_2app_cn_parameters.f90",
+        "merit_cno_2app_no_parameters.f90",
+        "merit_cno_2app_co_parameters.f90",
+        "merit_cno_4app_cn_parameters.f90",
+        "merit_cno_4app_no_parameters.f90",
+        "merit_cno_4app_co_parameters.f90",
     ),
     **{
         ("HeH2p", surface): (
-            "chempeslib_heh2p_fci_rkhs_parameters.f90",
-            "chempeslib_heh2p_mrciq_lr_rkhs_parameters.f90",
-            "chempeslib_heh2p_mp2_rkhs_parameters.f90",
-            "chempeslib_heh2p_rkhs_runtime.f90",
+            "merit_heh2p_fci_rkhs_parameters.f90",
+            "merit_heh2p_mrciq_lr_rkhs_parameters.f90",
+            "merit_heh2p_mp2_rkhs_parameters.f90",
+            "merit_heh2p_rkhs_runtime.f90",
         )
         for surface in (
             "HeH2p_FCI_RKHS_2019",
@@ -529,194 +529,194 @@ SUPPORT_SOURCES = {
             "HeH2p_MP2_RKHS_2023",
         )
     },
-    ("HeH2p", "chempeslib_heh2p_rkhs_runtime"): (
-        "chempeslib_heh2p_fci_rkhs_parameters.f90",
-        "chempeslib_heh2p_mrciq_lr_rkhs_parameters.f90",
-        "chempeslib_heh2p_mp2_rkhs_parameters.f90",
+    ("HeH2p", "merit_heh2p_rkhs_runtime"): (
+        "merit_heh2p_fci_rkhs_parameters.f90",
+        "merit_heh2p_mrciq_lr_rkhs_parameters.f90",
+        "merit_heh2p_mp2_rkhs_parameters.f90",
     ),
     ("NeH2p", "NeH2p_CCSDT_RKHS_2023"): (
-        "chempeslib_neh2p_ccsdt_rkhs_parameters.f90",
-        "chempeslib_neh2p_rkhs_runtime.f90",
+        "merit_neh2p_ccsdt_rkhs_parameters.f90",
+        "merit_neh2p_rkhs_runtime.f90",
     ),
-    ("NeH2p", "chempeslib_neh2p_rkhs_runtime"): (
-        "chempeslib_neh2p_ccsdt_rkhs_parameters.f90",
+    ("NeH2p", "merit_neh2p_rkhs_runtime"): (
+        "merit_neh2p_ccsdt_rkhs_parameters.f90",
     ),
     ("N3p", "N3p_CCSDT_F12b_aVQZ_2020"): (
-        "chempeslib_n3p_ccsdt_f12b_avqz_parameters.f90",
-        "chempeslib_n3p_rkhs_runtime.f90",
+        "merit_n3p_ccsdt_f12b_avqz_parameters.f90",
+        "merit_n3p_rkhs_runtime.f90",
     ),
     ("N3p", "N3p_CCSDT_F12b_aVTZ_2020"): (
-        "chempeslib_n3p_ccsdt_f12b_avtz_parameters.f90",
-        "chempeslib_n3p_rkhs_runtime.f90",
+        "merit_n3p_ccsdt_f12b_avtz_parameters.f90",
+        "merit_n3p_rkhs_runtime.f90",
     ),
     ("N3p", "N3p_MRCISD_F12_aVTZ_2020"): (
-        "chempeslib_n3p_mrcisd_f12_avtz_parameters.f90",
-        "chempeslib_n3p_rkhs_runtime.f90",
+        "merit_n3p_mrcisd_f12_avtz_parameters.f90",
+        "merit_n3p_rkhs_runtime.f90",
     ),
     ("N3p", "N3p_MRCISD_aVTZ_2020"): (
-        "chempeslib_n3p_mrcisd_avtz_parameters.f90",
-        "chempeslib_n3p_rkhs_runtime.f90",
+        "merit_n3p_mrcisd_avtz_parameters.f90",
+        "merit_n3p_rkhs_runtime.f90",
     ),
-    ("HOBr", "HOBr_3App_PIP"): ("chempeslib_hobr_3app_parameters.f90",),
+    ("HOBr", "HOBr_3App_PIP"): ("merit_hobr_3app_parameters.f90",),
     ("H3ClO", "H3ClO_PIPNN"): (
-        "chempeslib_h3clo_pipnn_parameters.f90",
+        "merit_h3clo_pipnn_parameters.f90",
     ),
     ("H3ClO", "H3ClO_PIP_2013"): (
-        "chempeslib_hcl_h2o_pip_parameters.f90",
-        "chempeslib_hcl_h2o_pip_basis.f90",
+        "merit_hcl_h2o_pip_parameters.f90",
+        "merit_hcl_h2o_pip_basis.f90",
     ),
     ("H3Cl", "H3Cl_PIPNN"): (
-        "chempeslib_h3cl_pipnn_parameters.f90",
+        "merit_h3cl_pipnn_parameters.f90",
     ),
     ("H3S", "H3S_PIPNN"): (
-        "chempeslib_h3s_pipnn_parameters.f90",
+        "merit_h3s_pipnn_parameters.f90",
     ),
     ("H4O2", "H4O2_PIP"): (
-        "chempeslib_h4o2_pip_parameters.f90",
+        "merit_h4o2_pip_parameters.f90",
     ),
     ("H5O2p", "H5O2p_PIP_2005"): (
-        "chempeslib_h5o2p_pip_parameters.f90",
-        "chempeslib_h5o2p_pip_basis.f90",
+        "merit_h5o2p_pip_parameters.f90",
+        "merit_h5o2p_pip_basis.f90",
     ),
     ("H7p", "H7p_PIP"): (
-        "chempeslib_h7p_pip_parameters.f90",
-        "chempeslib_h7p_pip_basis.f90",
+        "merit_h7p_pip_parameters.f90",
+        "merit_h7p_pip_basis.f90",
     ),
     ("HClOH", "HClOH_PIPNN"): (
-        "chempeslib_hcloh_pipnn_parameters.f90",
+        "merit_hcloh_pipnn_parameters.f90",
     ),
     ("HO3", "HO3_PIPNN"): (
-        "chempeslib_ho3_pipnn_parameters.f90",
+        "merit_ho3_pipnn_parameters.f90",
     ),
     ("K2Rb2", "K2Rb2_PIPNN"): (
-        "chempeslib_k2rb2_pipnn_parameters.f90",
+        "merit_k2rb2_pipnn_parameters.f90",
     ),
     ("N2HOCp", "N2HOCp_PIPNN"): (
-        "chempeslib_n2hocp_pipnn_parameters.f90",
+        "merit_n2hocp_pipnn_parameters.f90",
     ),
     ("NO2", "NO2_2Ap_PIPNN"): (
-        "chempeslib_no2_2ap_pipnn_parameters.f90",
+        "merit_no2_2ap_pipnn_parameters.f90",
     ),
     ("NO2", "NO2_4Ap_PIPNN"): (
-        "chempeslib_no2_4ap_pipnn_parameters.f90",
+        "merit_no2_4ap_pipnn_parameters.f90",
     ),
     ("NO2", "NO2_6Ap_PIPNN"): (
-        "chempeslib_no2_6ap_pipnn_parameters.f90",
+        "merit_no2_6ap_pipnn_parameters.f90",
     ),
     ("O2H3", "O2H3_PIPNN"): (
-        "chempeslib_o2h3_pipnn_parameters.f90",
+        "merit_o2h3_pipnn_parameters.f90",
     ),
     ("NaH2p", "NaH2p_3D_RKHS_2008"): (
-        "chempeslib_nah2p_3d_2008_parameters.f90",
+        "merit_nah2p_3d_2008_parameters.f90",
     ),
     ("AgAuHm", "AgAuHm_NN_2024"): (
-        "chempeslib_agauhm_nn_parameters.f90",
+        "merit_agauhm_nn_parameters.f90",
     ),
     ("N2O", "N2O_Ames1_2023"): (
-        "chempeslib_n2o_ames1_parameters.f90",
+        "merit_n2o_ames1_parameters.f90",
     ),
     ("N2O", "N2O_1Ap_RKHS_2020"): (
-        "chempeslib_n2o_1ap_rkhs_2020_parameters.f90",
+        "merit_n2o_1ap_rkhs_2020_parameters.f90",
     ),
     ("N2O", "N2O_Ames_B1b_2025"): (
-        "chempeslib_n2o_ames_b1b_2025_parameters.f90",
-        "chempeslib_n2o_refined_runtime.f90",
+        "merit_n2o_ames_b1b_2025_parameters.f90",
+        "merit_n2o_refined_runtime.f90",
     ),
     ("N2O", "N2O_D2n_2026"): (
-        "chempeslib_n2o_d2n_2026_parameters.f90",
-        "chempeslib_n2o_refined_runtime.f90",
+        "merit_n2o_d2n_2026_parameters.f90",
+        "merit_n2o_refined_runtime.f90",
     ),
     ("N2O", "N2O_D2nB_2026"): (
-        "chempeslib_n2o_d2nb_2026_parameters.f90",
-        "chempeslib_n2o_refined_runtime.f90",
+        "merit_n2o_d2nb_2026_parameters.f90",
+        "merit_n2o_refined_runtime.f90",
     ),
     ("CS2", "CS2_Ames1_2024"): (
-        "chempeslib_cs2_ames1_parameters.f90",
+        "merit_cs2_ames1_parameters.f90",
     ),
     ("OCS", "OCS_Ames1_2025"): (
-        "chempeslib_ocs_ames1_parameters.f90",
+        "merit_ocs_ames1_parameters.f90",
     ),
-    ("H2O", "H2O_PES15K_2018"): ("chempeslib_h2o_spectroscopic.f90",),
-    ("H2O", "H2O_HOT_WAT_2020"): ("chempeslib_h2o_spectroscopic.f90",),
+    ("H2O", "H2O_PES15K_2018"): ("merit_h2o_spectroscopic.f90",),
+    ("H2O", "H2O_HOT_WAT_2020"): ("merit_h2o_spectroscopic.f90",),
     ("HeCO2", "HeCO2_MB_PIP_2026"): (
-        "chempeslib_heco2_mb_pip_2026_parameters.f90",
+        "merit_heco2_mb_pip_2026_parameters.f90",
     ),
     ("O3", "O3_1Ap_RKHS"): (
-        "chempeslib_o3_1ap_rkhs_parameters.f90",
+        "merit_o3_1ap_rkhs_parameters.f90",
     ),
     ("CH2O", "CH2O_RKHS"): (
-        "chempeslib_ch2o_rkhs_parameters.f90",
+        "merit_ch2o_rkhs_parameters.f90",
     ),
 }
-CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "chempeslib" / "core"
+CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "merit" / "core"
 CORE_MODULE_SOURCES = {
-    "chempeslib_xy3_morbid": CORE_FORTRAN_ROOT / "chempeslib_xy3_morbid.f90",
-    "chempeslib_xy3_morbid_basis": CORE_FORTRAN_ROOT / "chempeslib_xy3_morbid_basis.f90",
-    "chempeslib_ames_spectroscopic": (
-        CORE_FORTRAN_ROOT / "chempeslib_ames_spectroscopic.f90"
+    "merit_xy3_morbid": CORE_FORTRAN_ROOT / "merit_xy3_morbid.f90",
+    "merit_xy3_morbid_basis": CORE_FORTRAN_ROOT / "merit_xy3_morbid_basis.f90",
+    "merit_ames_spectroscopic": (
+        CORE_FORTRAN_ROOT / "merit_ames_spectroscopic.f90"
     ),
-    "chempeslib_atomic_elements": (
-        CORE_FORTRAN_ROOT / "chempeslib_atomic_elements.f90"
+    "merit_atomic_elements": (
+        CORE_FORTRAN_ROOT / "merit_atomic_elements.f90"
     ),
-    "chempeslib_contract": CORE_FORTRAN_ROOT / "chempeslib_contract.f90",
-    "chempeslib_dispersion": CORE_FORTRAN_ROOT / "chempeslib_dispersion.f90",
-    "chempeslib_blas": CORE_FORTRAN_ROOT / "chempeslib_blas.f90",
-    "chempeslib_finite_difference": (
-        CORE_FORTRAN_ROOT / "chempeslib_finite_difference.f90"
+    "merit_contract": CORE_FORTRAN_ROOT / "merit_contract.f90",
+    "merit_dispersion": CORE_FORTRAN_ROOT / "merit_dispersion.f90",
+    "merit_blas": CORE_FORTRAN_ROOT / "merit_blas.f90",
+    "merit_finite_difference": (
+        CORE_FORTRAN_ROOT / "merit_finite_difference.f90"
     ),
-    "chempeslib_generated_pip": CORE_FORTRAN_ROOT / "chempeslib_generated_pip.f90",
-    "chempeslib_geometry": CORE_FORTRAN_ROOT / "chempeslib_geometry.f90",
-    "chempeslib_internal_coordinates": (
-        CORE_FORTRAN_ROOT / "chempeslib_internal_coordinates.f90"
+    "merit_generated_pip": CORE_FORTRAN_ROOT / "merit_generated_pip.f90",
+    "merit_geometry": CORE_FORTRAN_ROOT / "merit_geometry.f90",
+    "merit_internal_coordinates": (
+        CORE_FORTRAN_ROOT / "merit_internal_coordinates.f90"
     ),
-    "chempeslib_interpolation": (
-        CORE_FORTRAN_ROOT / "chempeslib_interpolation.f90"
+    "merit_interpolation": (
+        CORE_FORTRAN_ROOT / "merit_interpolation.f90"
     ),
-    "chempeslib_kinds": CORE_FORTRAN_ROOT / "chempeslib_kinds.f90",
-    "chempeslib_legacy_coordinates": (
-        CORE_FORTRAN_ROOT / "chempeslib_legacy_coordinates.f90"
+    "merit_kinds": CORE_FORTRAN_ROOT / "merit_kinds.f90",
+    "merit_legacy_coordinates": (
+        CORE_FORTRAN_ROOT / "merit_legacy_coordinates.f90"
     ),
-    "chempeslib_legacy_units": (
-        CORE_FORTRAN_ROOT / "chempeslib_legacy_units.f90"
+    "merit_legacy_units": (
+        CORE_FORTRAN_ROOT / "merit_legacy_units.f90"
     ),
-    "chempeslib_constants": (
-        CORE_FORTRAN_ROOT / "chempeslib_constants.f90"
+    "merit_constants": (
+        CORE_FORTRAN_ROOT / "merit_constants.f90"
     ),
-    "chempeslib_status": CORE_FORTRAN_ROOT / "chempeslib_status.f90",
-    "chempeslib_provider_registry": (
-        CORE_FORTRAN_ROOT / "chempeslib_provider_registry.f90"
+    "merit_status": CORE_FORTRAN_ROOT / "merit_status.f90",
+    "merit_provider_registry": (
+        CORE_FORTRAN_ROOT / "merit_provider_registry.f90"
     ),
-    "chempeslib_socket_server": (
-        CORE_FORTRAN_ROOT / "chempeslib_socket_server.f90"
+    "merit_socket_server": (
+        CORE_FORTRAN_ROOT / "merit_socket_server.f90"
     ),
-    "chempeslib_socket_wire": (
-        CORE_FORTRAN_ROOT / "chempeslib_socket_wire.f90"
+    "merit_socket_wire": (
+        CORE_FORTRAN_ROOT / "merit_socket_wire.f90"
     ),
-    "chempeslib_surfgen": CORE_FORTRAN_ROOT / "chempeslib_surfgen.f90",
-    "chempeslib_linear_algebra": (
-        CORE_FORTRAN_ROOT / "chempeslib_linear_algebra.f90"
+    "merit_surfgen": CORE_FORTRAN_ROOT / "merit_surfgen.f90",
+    "merit_linear_algebra": (
+        CORE_FORTRAN_ROOT / "merit_linear_algebra.f90"
     ),
-    "chempeslib_neural_network": (
-        CORE_FORTRAN_ROOT / "chempeslib_neural_network.f90"
+    "merit_neural_network": (
+        CORE_FORTRAN_ROOT / "merit_neural_network.f90"
     ),
-    "chempeslib_polynomials": CORE_FORTRAN_ROOT / "chempeslib_polynomials.f90",
-    "chempeslib_quadrature": CORE_FORTRAN_ROOT / "chempeslib_quadrature.f90",
-    "chempeslib_rkhs": CORE_FORTRAN_ROOT / "chempeslib_rkhs.f90",
-    "chempeslib_rigid_rotor_expansion": (
-        CORE_FORTRAN_ROOT / "chempeslib_rigid_rotor_expansion.f90"
+    "merit_polynomials": CORE_FORTRAN_ROOT / "merit_polynomials.f90",
+    "merit_quadrature": CORE_FORTRAN_ROOT / "merit_quadrature.f90",
+    "merit_rkhs": CORE_FORTRAN_ROOT / "merit_rkhs.f90",
+    "merit_rigid_rotor_expansion": (
+        CORE_FORTRAN_ROOT / "merit_rigid_rotor_expansion.f90"
     ),
-    "chempeslib_sgdml": CORE_FORTRAN_ROOT / "chempeslib_sgdml.f90",
-    "chempeslib_special_functions": (
-        CORE_FORTRAN_ROOT / "chempeslib_special_functions.f90"
+    "merit_sgdml": CORE_FORTRAN_ROOT / "merit_sgdml.f90",
+    "merit_special_functions": (
+        CORE_FORTRAN_ROOT / "merit_special_functions.f90"
     ),
-    "chempeslib_units": CORE_FORTRAN_ROOT / "chempeslib_units.f90",
-    "chempeslib_xh2_diabatic": CORE_FORTRAN_ROOT / "chempeslib_xh2_diabatic.f90",
+    "merit_units": CORE_FORTRAN_ROOT / "merit_units.f90",
+    "merit_xh2_diabatic": CORE_FORTRAN_ROOT / "merit_xh2_diabatic.f90",
 }
 INTERNAL_DSYEV = (
-    CORE_FORTRAN_ROOT / "chempeslib_dsyev.f90"
+    CORE_FORTRAN_ROOT / "merit_dsyev.f90"
 )
 CORE_MODULE_COMPANIONS = {
-    "chempeslib_linear_algebra": (INTERNAL_DSYEV,),
+    "merit_linear_algebra": (INTERNAL_DSYEV,),
 }
 USE_PATTERN = re.compile(
     r"^\s*use(?:\s*,[^:]*)?\s*(?:::\s*)?([a-z][a-z0-9_]*)",
@@ -1146,7 +1146,7 @@ def main() -> int:
                     f"missing Fortran support file {source.system_name}/{name}. "
                     "See the one-time author parameter preparation in README.md."
                 )
-    output_root = (args.output_root or (REPOSITORY_ROOT / "chempeslib")).resolve()
+    output_root = (args.output_root or (REPOSITORY_ROOT / "merit")).resolve()
     log_root = (args.log_root or (REPOSITORY_ROOT / "build" / "pes-logs")).resolve()
     report_path = args.report or (REPOSITORY_ROOT / "build" / "pes-build.json")
 
@@ -1165,7 +1165,7 @@ def main() -> int:
             if (source.system_name, source.surface_name) not in existing_keys
         )
 
-    with tempfile.TemporaryDirectory(prefix="chempeslib-f2py-build-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="merit-f2py-build-") as tmp:
         work_root = Path(tmp)
         with concurrent.futures.ThreadPoolExecutor(
             max_workers=args.jobs

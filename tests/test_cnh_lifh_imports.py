@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import coordinates, REGRESSION_GEOMETRY_NAMES, SURFACE_GEOMETRY_SYSTEMS
 from tests.test_chloride_ammonia_originals import native_results
 
@@ -45,11 +45,11 @@ class OriginalFortranTests(unittest.TestCase):
         for name, (fixture, symbols, e_tol, g_tol) in MODELS.items():
             system = name.split("_")[0]
             with self.subTest(model=name):
-                if importlib.util.find_spec(f"chempeslib.{system}.{name}") is None:
+                if importlib.util.find_spec(f"merit.{system}.{name}") is None:
                     self.skipTest(f"Build {name} to exercise its Python extension")
                 for r in json.loads((DATA / (fixture+".json")).read_text()):
                     perm = [2, 0, 1]
                     geom = [[symbols[i], *r["xyz_angstrom"][i]] for i in perm]
-                    e, g = chempeslib.pg(system, name, geom)
+                    e, g = merit.pg(system, name, geom)
                     self.assertAlmostEqual(e[0], r["energy_ev"], delta=e_tol)
                     np.testing.assert_allclose(g[0], np.asarray(r["gradient_ev_per_angstrom"])[perm], rtol=0, atol=g_tol)

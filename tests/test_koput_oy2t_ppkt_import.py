@@ -32,13 +32,13 @@ class SpectroscopicFitImportTests(unittest.TestCase):
             )
         driver_text = """
 program test_release
-    use chempeslib_kinds, only: wp
-    use chempeslib_status, only: chempeslib_status_t
-    use chempeslib_SURFACE_pes, only: evaluate
+    use merit_kinds, only: wp
+    use merit_status, only: merit_status_t
+    use merit_SURFACE_pes, only: evaluate
     implicit none
     integer, parameter :: natoms = NATOM
     real(wp) :: x(natoms,3), p(1), g(1,natoms,3), d(1,1,natoms,3)
-    type(chempeslib_status_t) :: status
+    type(merit_status_t) :: status
     integer :: ios
     do
         read(*,*,iostat=ios) x
@@ -56,8 +56,8 @@ program test_release
     if (any(abs(p)>0) .or. any(abs(g)>0) .or. any(abs(d)>0)) error stop 4
 end program test_release
 """.replace("NATOM", str(natoms)).replace("SURFACE", surface.lower())
-        src = ROOT / "chempeslib" / system / (surface + ".f90")
-        with tempfile.TemporaryDirectory(prefix="chempeslib-spectroscopic-release-") as tmp:
+        src = ROOT / "merit" / system / (surface + ".f90")
+        with tempfile.TemporaryDirectory(prefix="merit-spectroscopic-release-") as tmp:
             workdir = Path(tmp)
             driver = workdir / "driver.f90"
             driver.write_text(driver_text)

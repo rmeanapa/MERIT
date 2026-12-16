@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-import chempeslib
+import merit
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 
@@ -65,13 +65,13 @@ class AdsorptionInversionTests(unittest.TestCase):
         for model, (_, symbols, energy_tol, gradient_tol) in MODELS.items():
             system = model.split("_")[0]
             with self.subTest(model=model):
-                if importlib.util.find_spec(f"chempeslib.{system}.{model}") is None:
+                if importlib.util.find_spec(f"merit.{system}.{model}") is None:
                     self.skipTest(f"{model} extension has not been built")
                 permutation = np.arange(len(symbols))[::-1]
                 for record in json.loads(FIXTURE.read_text())[model]:
                     xyz = record["coordinates_angstrom"]
                     geometry = [[symbols[i], *xyz[i]] for i in permutation]
-                    energy, gradient = chempeslib.pg(system, model, geometry)
+                    energy, gradient = merit.pg(system, model, geometry)
                     self.assertAlmostEqual(energy[0], record["energy_ev"], delta=energy_tol)
                     np.testing.assert_allclose(gradient[0], np.array(record["gradient_ev_per_angstrom"])[permutation],
                                                rtol=0, atol=gradient_tol)
