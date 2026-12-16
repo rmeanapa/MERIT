@@ -8,6 +8,8 @@ module chempeslib_legacy_units
     public :: legacy_energy_to_electronvolt
     public :: legacy_gradient_to_electronvolt_per_angstrom
     public :: legacy_hartree_to_electronvolt
+    ! Energy scale embedded in the Koner and QuantumModelLib fitted Hamiltonians.
+    real(wp), parameter, public :: published_hartree_to_kcal_mol = 627.509_wp
     ! The released literals were default real and then promoted to wp.
     real(wp), parameter :: legacy_bohr_to_angstrom = &
         real(0.5291772_real32, wp)

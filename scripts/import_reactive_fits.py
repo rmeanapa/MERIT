@@ -331,4 +331,7 @@ def ar2hp(source, coefficients):
     body = body.replace("x1, f2n,", "x1,").replace("dylong, df2n,", "dylong,")
     body = body.replace(",fact,sum2", ",sum2").replace("sum1,fact", "sum1")
     body = body.replace("integer::i,j\n", "integer::i\n")
+    body = body.replace("subroutine ar2_pes(x,ener,der1)", "subroutine ar2_pes(x,ener,der1)\n"
+                        "use chempeslib_legacy_units, only: published_hartree_to_kcal_mol")
+    body = body.replace("627.509_wp", "published_hartree_to_kcal_mol")
     return module("chempeslib_ar2hp_fit", "ar2hpes", constants, body)
