@@ -103,7 +103,7 @@ class NewPESCheckTests(unittest.TestCase):
 
     def test_package_root_rename_does_not_reclassify_surfaces(self) -> None:
         surface_key = "H3/H3_TEST_2026"
-        renamed_path = Path("merit") / "H3" / "H3_TEST_2026.f90"
+        renamed_path = Path("src") / "H3" / "H3_TEST_2026.f90"
         self.assertEqual(
             uncatalogued_surface_paths(
                 {surface_key: {}},

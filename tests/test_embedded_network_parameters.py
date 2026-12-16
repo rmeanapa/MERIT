@@ -114,7 +114,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         provenance_names = {
             path.name.lower() for path in PARAMETER_ROOT.rglob("*") if path.is_file()
         }
-        for surface in REPOSITORY_ROOT.glob("merit/*/*PIPNN*.f90"):
+        for surface in REPOSITORY_ROOT.glob("src/*/*PIPNN*.f90"):
             if "parameters" in surface.name.lower():
                 continue
             with self.subTest(surface=surface.name):

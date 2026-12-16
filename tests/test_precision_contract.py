@@ -90,7 +90,7 @@ class PrecisionContractTests( unittest.TestCase ):
             r"dcmplx)\s*\(",
             flags=re.IGNORECASE,
         )
-        for source in sorted(self.repository.glob("merit/**/*.f90")):
+        for source in sorted(self.repository.glob("src/**/*.f90")):
             if source == self.core / "merit_kinds.f90":
                 continue
             if source.parent == self.core and source.name in WIRE_BINARY64_SOURCES:
@@ -125,7 +125,7 @@ class PrecisionContractTests( unittest.TestCase ):
         self,
     ) -> None:
         legacy_conversion = re.compile(r"(?<![A-Za-z0-9_])627\.509\d*")
-        for source in sorted(self.repository.glob("merit/**/*.f90")):
+        for source in sorted(self.repository.glob("src/**/*.f90")):
             if source.parent == self.core:
                 continue
             with self.subTest(source=str(source.relative_to(self.repository))):
