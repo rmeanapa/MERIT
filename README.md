@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**187 supported systems · 563 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**188 supported systems · 565 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 13 systems</summary>
@@ -71,7 +71,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 59 systems</summary>
+<summary><strong>C</strong> — 60 systems</summary>
 
 <table>
 <thead>
@@ -96,6 +96,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>3</sub>H<sub>7</sub>NO</td><td align="center">2</td></tr>
 <tr><td>C<sub>4</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>C<sub>5</sub>H<sub>8</sub>N<sup>+</sup> (PSB3)</td><td align="center">1</td></tr>
 <tr><td>C<sub>6</sub>H<sub>5</sub>SH</td><td align="center">2</td></tr>
 <tr><td>C<sub>6</sub>H<sub>6</sub>O</td><td align="center">4</td></tr>
 <tr><td>C<sub>7</sub>H<sub>8</sub>S</td><td align="center">16</td></tr>
@@ -224,7 +225,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HO<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>HOBr</td><td align="center">1</td></tr>
 <tr><td>HOCO·Ar</td><td align="center">1</td></tr>
-<tr><td>HOO</td><td align="center">1</td></tr>
+<tr><td>HOO</td><td align="center">2</td></tr>
 <tr><td>HOPO</td><td align="center">1</td></tr>
 </tbody>
 </table>
@@ -694,7 +695,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **563 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **565 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -1052,7 +1053,8 @@ The catalog exposes **563 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><code>HO3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><code>HOBr_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><code>HOCO_Ar_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>HOO</strong></td><td><code>HOO_DMBE_IV_1990</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>HOO</strong></td><td><code>HOO_DMBE_IV_1990</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
+<tr><td><code>HOO_Xie_Guo_1Delta</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOPO</strong></td><td><code>HOPO_Tew</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>I<sub>2</sub>H</strong></td><td><code>I2H_LEPS_KK_1981</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>I2H_LEPS_PT1_1971</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
@@ -1248,6 +1250,7 @@ The catalog exposes **563 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>OHCl</strong></td><td><code>OHCl_RSW_4C_1999</code></td><td>Triplet O + HCl ⇌ OH + Cl, RSW 4C potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>PH<sub>3</sub></strong></td><td><code>PH3_SAlTY_2015</code></td><td>Phosphine umbrella inversion (SAlTY spectroscopic fit) potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>PO<sub>2</sub></strong></td><td><code>PO2_CHIPR_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>5</sub>H<sub>8</sub>N<sup>+</sup> (PSB3)</strong></td><td><code>PSB3_Marsili_2020_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>2</sub></strong></td><td><code>Rb2_3Su_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>3</sub></strong></td><td><code>Rb3_4A2p_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>SiC<sub>2</sub></strong></td><td><code>SiC2_1Ap_CHIPR_2022</code></td><td>Analytic potential</td><td align="center">1</td></tr>

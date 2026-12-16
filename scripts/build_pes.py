@@ -25,6 +25,8 @@ from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("PSB3", "PSB3_Marsili_2020_DPEM"): ("chempeslib_psb3_hamiltonian.f90",),
+    ("HOO", "HOO_Xie_Guo_1Delta"): ("chempeslib_hoo_excited_fit.f90",),
     ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("chempeslib_ar2hp_fit.f90",),
     ("H3p", "H3p_MiZATeP_2017"): ("chempeslib_mizatep_parameters.f90", "chempeslib_mizatep_corrections.f90"),
     ("CH2BrCl", "CH2BrCl_VT_2012"): ("chempeslib_ch2brcl_vt.f90",),

@@ -1476,8 +1476,38 @@ python -m unittest tests.test_sahoo_esa -v
 
 The CO₂²⁺ dissociation surface remains a candidate. Its authors offer their Fortran subroutine on request. An original evaluator is needed for a numerical comparison. [Sharma et al. paper](https://doi.org/10.1021/jp070257k)
 
+### Deferred CHIPR fits for NH₂ and Si₂C
+
+For NH₂(X²A″), the [author release at revision f52a87b](https://github.com/dr-zhi-qin/Resource/tree/f52a87be1df338b2e8b0d1c80d0449d172fed6d1/NH2) supplies the ten switching parameters in Table 1 and the 247 coefficients in `CHIPR_TRIAT`. The Fortran evaluates the three-body contribution and its derivatives with respect to the three distances (H–H, N–H, N–H). The total energy in the paper also includes the switched nitrogen excitation energy and the experimentally refined H₂ and NH pair potentials. The archive contains no coefficient tables or evaluators for those two pair fits. [Li et al., sections 3.1–3.3](https://doi.org/10.1039/D2CP01961B)
+
+Compiled with GNU Fortran at `-O2`, the released three-body routine gave the following component energies. A five-point difference of the energy with step 0.00002 bohr checked all three radial derivatives at each point.
+
+| Distances (bohr) | Three-body energy (hartree) | Largest absolute derivative discrepancy (hartree/bohr) |
+|---|---:|---:|
+| 1.40, 10.00, 10.00 | −0.00074610805689 | 1.4 × 10⁻⁹ |
+| 2.80, 1.95, 2.15 | 0.05361041553083 | 1.7 × 10⁻⁷ |
+| 9.00, 1.96, 9.50 | 0.00123881670054 | 7.6 × 10⁻¹⁰ |
+
+For Si₂C(X¹A₁), the authors identify MNRAS supplementary data as the source of the Fortran evaluator. The publisher download could not be retrieved during this audit. The reported 4,080 electronic energies are the training set size. Verification requires the fitted model and its reference evaluator. [Li et al., data availability](https://doi.org/10.1093/mnras/stad1109)
+
 ### Ar₂H⁺ proton exchange
 
 `Ar2Hp_Koner_PIP` uses the [Koner Fortran release](https://github.com/dkoner/Ar2HplusPES/tree/c325a6b977d9543a85b7acefdc5dc79f10e719ae). Preparation embeds the 255-term polynomial and pair fits. Cartesian input is H, Ar, Ar. The release specifies the ArH⁺ + Ar asymptote as its energy zero. Below an Ar–Ar distance of four bohr it clamps the energy to 50 kcal/mol and returns derivatives of the underlying unclamped fit. A trajectory requiring a conservative force should stay above this cutoff.
 
 The independent fixture uses `gfortran -O2` on the unmodified release. Call `triatomic_coeff` once in the directory containing `coeff.dat`; pass the H–Ar, H–Ar, Ar–Ar distances in bohr to `ar2hpes`. Project each returned slope onto the corresponding Cartesian unit displacement with opposite signs on the two atoms. Nine geometries include both arrangements, the linear configuration, a distant fragment and both sides of the cutoff. Run `python -m unittest tests.test_ar2hp_koner` after model preparation.
+
+### PSB3 photoisomerization
+
+`PSB3_Marsili_2020_DPEM` implements [QuantumModelLib option 1](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/PSB3_m.f90) in its native three coordinates: bond-length alternation (bohr), torsion and hydrogen out-of-plane angle (radians). It returns the signed symmetric diabatic matrix (hartree) and its first internal-coordinate derivatives. At the [released reference point](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/Tests/RES_old/psb3.txt) the matrix agrees to printed precision and all twelve derivative entries agree within 7e-20 hartree per coordinate unit. The registered Cartesian interface accepts 14 atoms. Within each element, preserve the sequence C1 through C5 and H1, H2, H3, H4, H5a, H5b, HNa, HNb, with C1 adjacent to nitrogen. The repeated hydrogen and carbon labels alone cannot identify these sites.
+
+Following [Figure SI1](https://cris.unibo.it/retrieve/handle/11585/1028813/9a5b21c5-1cde-4ebb-b113-3769f9ca2019/jz5c01957_si_001.pdf), the bond-length alternation is the mean of C1–C2 and C3–C4 minus the mean of N–C1, C2–C3 and C4–C5. The signed C1–C2–C3–C4 torsion minus the H2–C2–C3–H3 torsion gives HOOP. Cartesian positions select the principal HOOP sheet (−π to π); a single geometry cannot encode winding onto the second sheet of the 4π-periodic model. Matrix derivatives at that sheet boundary are undefined.
+
+The independent fixture covers nine planar, twisted, and hydrogen-wagged geometries, including torsions of opposite sign near ±π. It uses QuantumModelLib revision 64d14d724dc5c5fc6350c837d93c3b2c35bca4ee compiled with GNU Fortran and `OMP=0 LAPACK=0`. The reference runs option 1 in atomic units and the diabatic basis. A five-point Cartesian difference of the original matrix with a 0.00003 Å step checks all entries of the analytic Cartesian derivative, including the signed off-diagonal. Largest differences were 3.2e-15 eV and 1.9e-10 eV/Å. A second check projected the original analytic internal-coordinate derivatives through an independently differenced coordinate Jacobian and agreed within 1.8e-10 eV/Å. Run `python -m unittest tests.test_psb3_qml` to compare against the frozen values.
+
+### Excited H + O₂ and the fixed-radius F + H₂ ADT grid
+
+`HOO_Xie_Guo_1Delta` uses the [Smite symmetrized excited-state fit](https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag). Preparation embeds the ragged angular knots, capped energies, clamped angular spline curvatures and long-range coefficients as immutable Fortran parameters. The public input is H, O, O in Å, with energy in eV relative to H + O₂. The original returns without assigning derivatives at its short-OH constant-energy guard; the adapter uses zero there. Elsewhere it preserves the released derivative conventions, including radial extrapolation and clipping.
+
+The reference driver compiled the unmodified `ho2expesfast_own_switch_2015_10_19_okk.f` with GNU Fortran, `-O0 -std=legacy -ffixed-line-length-none`. In the directory with the two original tables, call `ho2excsmooth(1,r,drv)` with O–O and the two O–H distances in Å. Project each slope along its bond onto the two Cartesian atoms with opposite signs. The fixture covers ten geometries in both oxygen orders, including bent, linear, smoothed, stretched and long-range configurations. Run `python -m unittest tests.test_hoo_excited`.
+
+The [Adhikari Path-6 F + H₂ release](https://github.com/AdhikariLAB/ADT-Program/tree/7cb550c4087a7bcfd516d8bc323871b31b8bd50c/test_runs/numerical_calculations/F%2BH2) tabulates a real three-state matrix at fixed hyperradius 10 bohr. Load the downloaded `ADT_numeric_6` directory with `from chempeslib.FH2.adt_fixed_radius import FixedRadiusADT`, then call `FixedRadiusADT(directory).evaluate(theta, phi)` using radians. The implementation interpolates the signed matrix entries bilinearly on the closed angular rectangle. The release's two phi endpoints differ for some matrix elements; each endpoint retains its own value. This reduced-coordinate interface supplies neither a radial derivative nor a full Cartesian PES. To verify the independent reconstruction, run `python tests/verify_adt_grid.py Adiabatic_PES.dat ADT_numeric_6` in the appropriate paths.

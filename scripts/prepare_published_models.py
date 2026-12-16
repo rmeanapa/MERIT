@@ -7,13 +7,19 @@ import tarfile
 import tempfile
 import zipfile
 
-from scripts import import_lih2p_hernandez
+from scripts import import_hoo_excited, import_lih2p_hernandez
 from scripts import import_xy3_inversions
 from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
 from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "hoo_lr": ("hoo-para-ex.txt", "40cb61c001499f3c27fd6926d947673695e39a712f357050eaee2d25200302e5",
+        "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/para-ex.txt"),
+    "hoo_grid": ("hoo-ho2pes-excited.dat", "9b6e12d99b315699841875f77360b54f26e73d370be44d87f298dfc3c35b37f4",
+        "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/ho2pes-excited.dat"),
+    "hoo_source": ("hoo-ho2expesfast_own_switch_2015_10_19_okk.f", "7217e8fdcb267248a660c22668163f5d85dcbda8aad08360733ee319a5aacce0",
+        "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/ho2expesfast_own_switch_2015_10_19_okk.f"),
     "ar2h_coef": ("ar2hp-coeff.dat", "29db9f70180bf933a0a37d46de6c4811d58c82464889dedafd1f971304895dcc",
         "https://raw.githubusercontent.com/dkoner/Ar2HplusPES/c325a6b977d9543a85b7acefdc5dc79f10e719ae/coeff.dat"),
     "ar2h_src": ("ar2hp-Ar2H+.f90", "74b03132856fd1cfbbd06eac91f5121ebbd4e1335cda55b0207a58a91f312d3f",
@@ -58,6 +64,7 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "HOO_Xie_Guo_1Delta": ("HOO/chempeslib_hoo_excited_fit.f90", "4a3e0cb7226da1fcba29c60f2a63314c5c3431c89fe85bb2447e12c4cafe1fed"),
     "Ar2Hp_Koner_PIP": ("Ar2Hp/chempeslib_ar2hp_fit.f90",
         "a71aff984d9cc9ef1f12b978b0716b14c6e0e3bed1fba231cc224d827b773567"),
     "H3p_MiZATeP_2017": ("H3p/chempeslib_mizatep_parameters.f90",
@@ -212,6 +219,8 @@ def prepare(package, cache):
                 out.write_text(import_lifh_ap.parameters(release("lifh_ap")))
             elif name == "CNH_Makhnev_2018":
                 out.write_text(import_cnh_makhnev.parameters(release("cnh")))
+            elif name == "HOO_Xie_Guo_1Delta":
+                out.write_text(import_hoo_excited.generate(release("hoo_source"), release("hoo_grid"), release("hoo_lr")))
             elif name == "Ar2Hp_Koner_PIP":
                 out.write_text(import_reactive_fits.ar2hp(release("ar2h_src"), release("ar2h_coef")))
             elif name == "H3p_MiZATeP_2017":

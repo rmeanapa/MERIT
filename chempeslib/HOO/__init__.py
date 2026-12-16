@@ -6,7 +6,7 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "O", "O")
-SURFACES = ("HOO_DMBE_IV_1990",)
+SURFACES = ("HOO_DMBE_IV_1990", "HOO_Xie_Guo_1Delta",)
 
 
 def intro():
@@ -18,7 +18,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
-    print("Pastrana-Quintales-Brandao-Varandas DMBE-IV surface for H + O2; P/G available.")
+    print("Pastrana-Quintales-Brandao-Varandas DMBE-IV surface for H + O2; P/G available. HOO_Xie_Guo_1Delta supplies the excited-state energy and gradient.")
 
 
 def check(system, surface, geometry):

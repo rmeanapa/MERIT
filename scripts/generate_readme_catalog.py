@@ -118,6 +118,7 @@ MODEL_FAMILIES = (
 )
 
 SPECIAL_COMPOSITIONS = {
+    "PSB3": "C<sub>5</sub>H<sub>8</sub>N<sup>+</sup> (PSB3)",
     "WaterCluster": "(H<sub>2</sub>O)<sub>n</sub>",
     "AlmHn": "Al<sub>m</sub>H<sub>n</sub>",
     "CH4_H2O_H2O": "CH<sub>4</sub>·(H<sub>2</sub>O)<sub>2</sub>",

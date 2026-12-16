@@ -41,3 +41,4 @@ exclude chempeslib/HeH2p/chempeslib_heh2p_sahoo_parameters.f90
 exclude chempeslib/H2O/chempeslib_h2o_esa_parameters.f90
 exclude chempeslib/H3p/chempeslib_mizatep_parameters.f90
 exclude chempeslib/Ar2Hp/chempeslib_ar2hp_fit.f90
+exclude chempeslib/HOO/chempeslib_hoo_excited_fit.f90

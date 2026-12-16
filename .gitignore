@@ -51,3 +51,4 @@ build
 /chempeslib/H2O/chempeslib_h2o_esa_parameters.f90
 chempeslib/H3p/chempeslib_mizatep_parameters.f90
 chempeslib/Ar2Hp/chempeslib_ar2hp_fit.f90
+chempeslib/HOO/chempeslib_hoo_excited_fit.f90
