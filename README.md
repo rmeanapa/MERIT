@@ -1,4 +1,6 @@
-# MERIT - Molecular energy surfaces, ready for simulations
+# MERIT 
+
+Molecular Energy-Surface Repository, Interface and Toolkit. Molecular energy surfaces, ready for simulations
 
 **Molecular Energy-Surface Repository, Interface and Toolkit**
 
