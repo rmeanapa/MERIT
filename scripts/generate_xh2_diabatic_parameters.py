@@ -80,7 +80,7 @@ def main():
         ("BeH2", 45, args.beh2_docx), ("SiH2p", 40, args.sih2p_weights),
     ):
         module = f"merit_{system.lower()}_diabatic_parameters"
-        output = ROOT / "merit" / system / (module + ".f90")
+        output = ROOT / "src" / system / (module + ".f90")
         content = parameter_module(source, system, width, module)
         if args.check:
             if output.read_text() != content:

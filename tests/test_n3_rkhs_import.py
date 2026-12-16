@@ -40,8 +40,8 @@ program test_n3_rkhs_import
     enddo
 end program test_n3_rkhs_import
 """
-        core = repository / "merit" / "core"
-        surface_directory = repository / "merit" / "N3"
+        core = repository / "src" / "core"
+        surface_directory = repository / "src" / "N3"
         with tempfile.TemporaryDirectory(prefix="merit-n3-rkhs-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

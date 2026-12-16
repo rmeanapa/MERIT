@@ -648,7 +648,7 @@ SUPPORT_SOURCES = {
         "merit_ch2o_rkhs_parameters.f90",
     ),
 }
-CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "merit" / "core"
+CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "src" / "core"
 CORE_MODULE_SOURCES = {
     "merit_xy3_morbid": CORE_FORTRAN_ROOT / "merit_xy3_morbid.f90",
     "merit_xy3_morbid_basis": CORE_FORTRAN_ROOT / "merit_xy3_morbid_basis.f90",
@@ -1146,7 +1146,7 @@ def main() -> int:
                     f"missing Fortran support file {source.system_name}/{name}. "
                     "See the one-time author parameter preparation in README.md."
                 )
-    output_root = (args.output_root or (REPOSITORY_ROOT / "merit")).resolve()
+    output_root = (args.output_root or (REPOSITORY_ROOT / "src")).resolve()
     log_root = (args.log_root or (REPOSITORY_ROOT / "build" / "pes-logs")).resolve()
     report_path = args.report or (REPOSITORY_ROOT / "build" / "pes-build.json")
 

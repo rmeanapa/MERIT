@@ -20,7 +20,7 @@ FORTRAN_CLIENT_SUPPORT = (
     / "merit_socket_client_support.f90"
 )
 FORTRAN_SOCKET_WIRE = (
-    REPOSITORY_ROOT / "merit" / "core" / "merit_socket_wire.f90"
+    REPOSITORY_ROOT / "src" / "core" / "merit_socket_wire.f90"
 )
 
 
@@ -46,8 +46,8 @@ class FortranSocketClientTests( unittest.TestCase ):
                 "-ffree-form",
                 "-J",
                 cls.temporary_directory.name,
-                str(REPOSITORY_ROOT / "merit" / "core" / "merit_status.f90"),
-                str(REPOSITORY_ROOT / "merit" / "core" / "merit_socket_wire.f90"),
+                str(REPOSITORY_ROOT / "src" / "core" / "merit_status.f90"),
+                str(REPOSITORY_ROOT / "src" / "core" / "merit_socket_wire.f90"),
                 str(FORTRAN_CLIENT_SUPPORT),
                 str(FORTRAN_CLIENT),
                 "-o",

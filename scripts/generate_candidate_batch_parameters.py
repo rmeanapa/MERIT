@@ -316,10 +316,10 @@ def generated_files() -> dict[Path, str]:
     """Return every deterministic generated output for this batch."""
 
     return {
-        ROOT / "merit/N2O/merit_n2o_1ap_rkhs_2020_parameters.f90": format_generated_source(
+        ROOT / "src/N2O/merit_n2o_1ap_rkhs_2020_parameters.f90": format_generated_source(
             n2o_module()
         ),
-        ROOT / "merit/HeCO2/merit_heco2_mb_pip_2026_parameters.f90": format_generated_source(
+        ROOT / "src/HeCO2/merit_heco2_mb_pip_2026_parameters.f90": format_generated_source(
             heco2_module()
         ),
     }

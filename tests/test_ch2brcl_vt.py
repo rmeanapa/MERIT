@@ -17,7 +17,7 @@ from tests.verify_ch2brcl_vt import FIXTURE, TOLERANCES
 
 SYSTEM = "CH2BrCl"
 MODEL = "CH2BrCl_VT_2012"
-SOURCES = Path(__file__).resolve().parents[1]/"merit"/SYSTEM
+SOURCES = Path(__file__).resolve().parents[1]/"src"/SYSTEM
 UPPER = np.triu_indices(24)
 OFF_DIAGONAL = np.triu_indices(24, k=1)
 DRIVER = """program compare

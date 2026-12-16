@@ -858,40 +858,40 @@ def generated_documents() -> dict[Path, str]:
     """Return every generated miscellaneous PES parameter module."""
 
     return {
-        REPOSITORY_ROOT / "merit/ArNO/merit_arno_spline_parameters.f90": (
+        REPOSITORY_ROOT / "src/ArNO/merit_arno_spline_parameters.f90": (
             arno_module()
         ),
-        REPOSITORY_ROOT / "merit/F2H2/merit_f2h2_jbkkl_parameters.f90": (
+        REPOSITORY_ROOT / "src/F2H2/merit_f2h2_jbkkl_parameters.f90": (
             f2h2_module()
         ),
-        REPOSITORY_ROOT / "merit/HOBr/merit_hobr_3app_parameters.f90": (
+        REPOSITORY_ROOT / "src/HOBr/merit_hobr_3app_parameters.f90": (
             hobr_module()
         ),
-        REPOSITORY_ROOT / "merit/COCO/merit_coco_pipnn_parameters.f90": (
+        REPOSITORY_ROOT / "src/COCO/merit_coco_pipnn_parameters.f90": (
             coco_module()
         ),
-        REPOSITORY_ROOT / "merit/C3H7NO/merit_c3h7no_pip_parameters.f90": (
+        REPOSITORY_ROOT / "src/C3H7NO/merit_c3h7no_pip_parameters.f90": (
             c3h7no_module()
         ),
-        REPOSITORY_ROOT / "merit/H4O2/merit_h4o2_pip_parameters.f90": (
+        REPOSITORY_ROOT / "src/H4O2/merit_h4o2_pip_parameters.f90": (
             h4o2_module()
         ),
-        REPOSITORY_ROOT / "merit/H2CO/merit_h2co_pip_parameters.f90": (
+        REPOSITORY_ROOT / "src/H2CO/merit_h2co_pip_parameters.f90": (
             h2co_module()
         ),
-        REPOSITORY_ROOT / "merit/CH4/merit_ch4_t8_parameters.f90": (
+        REPOSITORY_ROOT / "src/CH4/merit_ch4_t8_parameters.f90": (
             ch4_module()
         ),
-        REPOSITORY_ROOT / "merit/N4/merit_n4_bdtc_parameters.f90": (
+        REPOSITORY_ROOT / "src/N4/merit_n4_bdtc_parameters.f90": (
             n4_bdtc_module()
         ),
-        REPOSITORY_ROOT / "merit/H2Sp/merit_h2sp_2qapp_nn_2025_parameters.f90": (
+        REPOSITORY_ROOT / "src/H2Sp/merit_h2sp_2qapp_nn_2025_parameters.f90": (
             h2sp_nn_module()
         ),
-        REPOSITORY_ROOT / "merit/NaH2/merit_nah2_nn_2024_parameters.f90": (
+        REPOSITORY_ROOT / "src/NaH2/merit_nah2_nn_2024_parameters.f90": (
             nah2_nn_module()
         ),
-        REPOSITORY_ROOT / "merit/SiOH/merit_hosi_mbe_2024_parameters.f90": (
+        REPOSITORY_ROOT / "src/SiOH/merit_hosi_mbe_2024_parameters.f90": (
             hosi_mbe_module()
         ),
     }

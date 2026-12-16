@@ -15,13 +15,13 @@ class InternalLinearAlgebraTests( unittest.TestCase ):
         repository = Path(__file__).resolve().parents[1]
         implementation = (
             repository
-            / "merit"
+            / "src"
             / "core"
             / "merit_dsyev.f90"
         )
         kinds = (
             repository
-            / "merit"
+            / "src"
             / "core"
             / "merit_kinds.f90"
         )

@@ -10,7 +10,7 @@ PROVENANCE_FILES = {
     Path("CITATION.cff"),
     Path("HISTORY.txt"),
     Path("README.md"),
-    Path("merit/__init__.py"),
+    Path("src/__init__.py"),
     Path("docs/EXTERNAL_DATA_MIGRATION.md"),
     Path("docs/MODERNIZATION.md"),
     Path("docs/PROJECT_IDENTITY.md"),

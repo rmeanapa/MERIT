@@ -1687,7 +1687,7 @@ def capture_source(
             signature,
             natoms,
             nstates,
-            REPOSITORY_ROOT / "merit",
+            REPOSITORY_ROOT / "src",
             selected_geometry_system,
         ))
         form_flags = (

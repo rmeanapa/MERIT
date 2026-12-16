@@ -17,7 +17,7 @@ except ModuleNotFoundError:  # Direct execution from the scripts directory.
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_ROOT = REPOSITORY_ROOT / "merit"
+PACKAGE_ROOT = REPOSITORY_ROOT / "src"
 PROCEDURE_PATTERN = re.compile(
     r"^\s*(?:(?:pure|elemental|recursive|impure)\s+)*"
     r"(?:[a-z][a-z0-9_]*(?:\([^)]*\))?\s+)?"

@@ -46,7 +46,7 @@ class QuantumModelLibPolynomialImportTests(unittest.TestCase):
         fixture = json.loads(
             (repository / "tests" / "data" / "qml_polynomial_release.json").read_text()
         )
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         common_sources = [
             core / "merit_kinds.f90", core / "merit_constants.f90",
             core / "merit_units.f90", core / "merit_status.f90",
@@ -77,7 +77,7 @@ end program test_qml_polynomial
                     driver = directory / "driver.f90"
                     executable = directory / "test_qml_polynomial"
                     driver.write_text(driver_template.format(module=case["module"], natoms=natoms))
-                    system_directory = repository / "merit" / case["system"]
+                    system_directory = repository / "src" / case["system"]
                     compiled = subprocess.run(
                         [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                          "-Wno-unused-dummy-argument", *(str(path) for path in common_sources),

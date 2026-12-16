@@ -58,8 +58,8 @@ program test_po2_chipr_import
     enddo
 end program test_po2_chipr_import
 """
-        core = repository / "merit" / "core"
-        source = repository / "merit" / "PO2" / "PO2_CHIPR_2023.f90"
+        core = repository / "src" / "core"
+        source = repository / "src" / "PO2" / "PO2_CHIPR_2023.f90"
         with tempfile.TemporaryDirectory(prefix="merit-po2-chipr-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

@@ -18,7 +18,7 @@ PYTHON ?= $(shell \
 		printf '%s' python3; \
 	fi)
 BUILD_FLAGS ?=
-BUILD_OUTPUT ?= merit
+BUILD_OUTPUT ?= src
 NUMERICAL_BASELINE ?= tests/data/all_surface_references.json
 BASE_REF ?= HEAD^
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.logicalcpu 2>/dev/null || echo 4)

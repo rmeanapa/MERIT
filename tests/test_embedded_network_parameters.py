@@ -28,7 +28,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
             root = PARAMETER_ROOT / system
             weights = next(root.glob("weight*"))
             biases = next(root.glob("bias*"))
-            module = REPOSITORY_ROOT / "merit" / module_relative_path
+            module = REPOSITORY_ROOT / "src" / module_relative_path
             with self.subTest(module=module.name):
                 self.assert_parameter_hash(module, "Weights", 1, weights)
                 self.assert_parameter_hash(module, "Biases", 1, biases)
@@ -48,7 +48,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
             root = PARAMETER_ROOT / system
             weights = sorted(root.glob("weight*"))
             biases = sorted(root.glob("bias*"))
-            module = REPOSITORY_ROOT / "merit" / module_relative_path
+            module = REPOSITORY_ROOT / "src" / module_relative_path
             with self.subTest(module=module.name):
                 self.assertEqual(len(weights), 3)
                 self.assertEqual(len(biases), 3)
@@ -62,7 +62,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         for state in ("2Ap", "4Ap", "6Ap"):
             stem = "NO2_{}_PIPNN".format(state)
             module = REPOSITORY_ROOT / (
-                "merit/NO2/merit_no2_{}_pipnn_parameters.f90".format(
+                "src/NO2/merit_no2_{}_pipnn_parameters.f90".format(
                     state.lower()
                 )
             )
@@ -80,7 +80,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
             ("dprime", "merit_c2n_pipnn_app_parameters.f90"),
         )
         for state, module_name in cases:
-            module = REPOSITORY_ROOT / "merit/C2N" / module_name
+            module = REPOSITORY_ROOT / "src/C2N" / module_name
             text = module.read_text()
             for index, label in enumerate("abc", 1):
                 source = PARAMETER_ROOT / (
@@ -99,7 +99,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         )
         module = (
             REPOSITORY_ROOT
-            / "merit/ClH2O/merit_clh2o_pipnn_parameters.f90"
+            / "src/ClH2O/merit_clh2o_pipnn_parameters.f90"
         )
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         self.assertIn("Spline tables SHA-256: {}".format(digest), module.read_text())
@@ -129,7 +129,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
             if source.is_file():
                 relative_path = source.relative_to(PARAMETER_ROOT)
                 self.assertFalse(
-                    (REPOSITORY_ROOT / "merit" / relative_path).exists()
+                    (REPOSITORY_ROOT / "src" / relative_path).exists()
                 )
 
     def assert_parameter_hash(

@@ -53,7 +53,7 @@ class SpectroscopicWaterTests(unittest.TestCase):
         gradient_point = fixture["gradient_ev_per_angstrom"]
         xyz = np.asarray(gradient_point["coordinates_angstrom"])
         geometries.extend([xyz, xyz[[0, 2, 1]]])
-        source = REPOSITORY / "merit/H2O" / (surface + ".f90")
+        source = REPOSITORY / "src/H2O" / (surface + ".f90")
         support = [source.parent / item for item in SUPPORT_SOURCES[("H2O", surface)]]
         with tempfile.TemporaryDirectory(prefix="water-release-") as directory:
             driver = Path(directory) / "driver.f90"

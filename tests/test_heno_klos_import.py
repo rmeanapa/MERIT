@@ -54,8 +54,8 @@ program test_heno_klos_import
     enddo
 end program test_heno_klos_import
 """
-        core = repository / "merit" / "core"
-        source = repository / "merit" / "HeNO" / "HeNO_Klos_2000.f90"
+        core = repository / "src" / "core"
+        source = repository / "src" / "HeNO" / "HeNO_Klos_2000.f90"
         with tempfile.TemporaryDirectory(prefix="merit-heno-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

@@ -62,7 +62,7 @@ class CQPESRemainingImportTests(unittest.TestCase):
                 ),
             ),
         }
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         core_sources = [
             core / "merit_kinds.f90",
             core / "merit_constants.f90",
@@ -113,7 +113,7 @@ end program test_cqpes_remaining_import
                         atom_count=atom_count,
                     )
                 )
-                surface_directory = repository / "merit" / system_name
+                surface_directory = repository / "src" / system_name
                 compiled = subprocess.run(
                     [
                         compiler,

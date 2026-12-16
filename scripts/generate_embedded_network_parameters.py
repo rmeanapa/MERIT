@@ -1084,7 +1084,7 @@ def generated_documents() -> dict[Path, str]:
                 ),
             )
         additional_single_networks[
-            REPOSITORY_ROOT / "merit" / system /
+            REPOSITORY_ROOT / "src" / system /
             (module_name+".f90")
         ] = render_module(
             module_name,
@@ -1109,7 +1109,7 @@ def generated_documents() -> dict[Path, str]:
         parse_weight_file(ch2o2_local_weights, input_count=101),
     )
     additional_single_networks[
-        REPOSITORY_ROOT / "merit" / "CH2O2" /
+        REPOSITORY_ROOT / "src" / "CH2O2" /
         "merit_ch2o2_local_pipnn_parameters.f90"
     ] = render_module(
         "merit_ch2o2_local_pipnn_parameters",
@@ -1169,7 +1169,7 @@ def generated_documents() -> dict[Path, str]:
             for weight_path, bias_path in zip(weights, biases)
         )
         additional_ensembles[
-            REPOSITORY_ROOT / "merit" / system / (module_name+".f90")
+            REPOSITORY_ROOT / "src" / system / (module_name+".f90")
         ] = render_module(
             module_name,
             networks,
@@ -1186,7 +1186,7 @@ def generated_documents() -> dict[Path, str]:
         h4_2024_biases, parse_weight_file(h4_2024_weights, 39)
     )
     additional_ensembles[
-        REPOSITORY_ROOT / "merit" / "H4" /
+        REPOSITORY_ROOT / "src" / "H4" /
         "merit_h4_pipnn_2024_parameters.f90"
     ] = render_module(
         "merit_h4_pipnn_2024_parameters",
@@ -1239,7 +1239,7 @@ def generated_documents() -> dict[Path, str]:
         for row in range(18)
     )
     additional_ensembles[
-        REPOSITORY_ROOT / "merit" / "ClH2O" /
+        REPOSITORY_ROOT / "src" / "ClH2O" /
         "merit_clh2o_pipnn_parameters.f90"
     ] = render_module(
         "merit_clh2o_pipnn_parameters",
@@ -1312,7 +1312,7 @@ def generated_documents() -> dict[Path, str]:
     if len(long_range_coefficients) != 644:
         raise ValueError("H3Cl long-range table has an unexpected dimension")
     additional_ensembles[
-        REPOSITORY_ROOT / "merit" / "H3Cl" /
+        REPOSITORY_ROOT / "src" / "H3Cl" /
         "merit_h3cl_pipnn_parameters.f90"
     ] = render_module(
         "merit_h3cl_pipnn_parameters",
@@ -1342,7 +1342,7 @@ def generated_documents() -> dict[Path, str]:
         )
         module_name = "merit_no2_{}_pipnn_parameters".format(state.lower())
         additional_ensembles[
-            REPOSITORY_ROOT / "merit" / "NO2" / (module_name+".f90")
+            REPOSITORY_ROOT / "src" / "NO2" / (module_name+".f90")
         ] = render_module(
             module_name,
             networks,
@@ -1358,19 +1358,19 @@ def generated_documents() -> dict[Path, str]:
             (),
         )
     documents = {
-        REPOSITORY_ROOT / "merit" / "N4" /
+        REPOSITORY_ROOT / "src" / "N4" /
         "merit_n4_pipnn_parameters.f90": n4,
-        REPOSITORY_ROOT / "merit" / "FH2O" /
+        REPOSITORY_ROOT / "src" / "FH2O" /
         "merit_fh2o_pipnn_parameters.f90": fh2o,
-        REPOSITORY_ROOT / "merit" / "H3ClO" /
+        REPOSITORY_ROOT / "src" / "H3ClO" /
         "merit_h3clo_pipnn_parameters.f90": h3clo,
-        REPOSITORY_ROOT / "merit" / "C2N" /
+        REPOSITORY_ROOT / "src" / "C2N" /
         "merit_c2n_pipnn_ap_parameters.f90": c2n_prime,
-        REPOSITORY_ROOT / "merit" / "C2N" /
+        REPOSITORY_ROOT / "src" / "C2N" /
         "merit_c2n_pipnn_app_parameters.f90": c2n_dprime,
-        REPOSITORY_ROOT / "merit" / "CH4OF" /
+        REPOSITORY_ROOT / "src" / "CH4OF" /
         "merit_ch4of_pipnn_parameters.f90": ch4of,
-        REPOSITORY_ROOT / "merit" / "CH4" /
+        REPOSITORY_ROOT / "src" / "CH4" /
         "merit_ch4_mrci_pipnn_2015_parameters.f90": ch4_mrci,
     }
     documents.update(additional_single_networks)
@@ -1385,7 +1385,7 @@ def generated_documents() -> dict[Path, str]:
         parse_minmax_network(co2co_paths[1], "co2", 3, 15, 15),
     )
     documents[
-        REPOSITORY_ROOT / "merit" / "CO2CO" /
+        REPOSITORY_ROOT / "src" / "CO2CO" /
         "merit_co2co_finn_2025_parameters.f90"
     ] = render_minmax_network_module(
         "merit_co2co_finn_2025_parameters",
@@ -1406,7 +1406,7 @@ def generated_documents() -> dict[Path, str]:
         parse_minmax_network(oh3_cxz_paths[3], "water", 3, 30, 30),
     )
     documents[
-        REPOSITORY_ROOT / "merit" / "OH3" /
+        REPOSITORY_ROOT / "src" / "OH3" /
         "merit_oh3_cxz_2013_parameters.f90"
     ] = render_minmax_network_module(
         "merit_oh3_cxz_2013_parameters",

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/data/external_parameters/Uracil"
-OUTPUT = ROOT / "merit/C4H4N2O2/merit_uracil_vcm_parameters.f90"
+OUTPUT = ROOT / "src/C4H4N2O2/merit_uracil_vcm_parameters.f90"
 STATE_COUNT = 4
 MODE_COUNT = 36
 

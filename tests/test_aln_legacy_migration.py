@@ -34,7 +34,7 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
             directory = Path(tmp)
             for surface_name, reference in self.references["surfaces"].items():
                 with self.subTest(surface=surface_name):
-                    source = self.repository / "merit" / "Aln" / \
+                    source = self.repository / "src" / "Aln" / \
                         (surface_name + ".f90")
                     self.assertTrue(source.is_file())
                     actual = capture_source(compiler, source, directory)
@@ -66,7 +66,7 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
 
     def test_all_aln_sources_are_free_form( self ) -> None:
         fixed_sources = sorted(
-            (self.repository / "merit" / "Aln").glob("*.f")
+            (self.repository / "src" / "Aln").glob("*.f")
         )
         self.assertEqual(fixed_sources, [])
 
@@ -74,7 +74,7 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
         offenders = [
             "{}:{}".format(source.name, line_number)
             for source in sorted(
-                (self.repository / "merit" / "Aln").glob("*.f90")
+                (self.repository / "src" / "Aln").glob("*.f90")
             )
             for line_number, line in enumerate(
                 source.read_text(errors="replace").splitlines(),

@@ -40,7 +40,7 @@ class ABCReactiveSurfaceTests(unittest.TestCase):
         for i, point in enumerate(points[:9], 1):
             self.assertEqual(point["label"], f"catalog_{i}")
             np.testing.assert_array_equal(point["xyz_angstrom"], coordinates(3, i, system_name=f"ABC_{system}"))
-        source = ROOT / "merit" / system / f"{surface}.f90"
+        source = ROOT / "src" / system / f"{surface}.f90"
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             driver = path / "driver.f90"

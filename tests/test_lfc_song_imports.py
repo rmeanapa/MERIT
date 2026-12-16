@@ -49,7 +49,7 @@ class ReleasedFortranTest(unittest.TestCase):
             np.testing.assert_allclose(points[index - 1]["xyz_angstrom"], coordinates(n, index, system_name=system),
                                        rtol=0., atol=1.e-13)
         xyz = np.asarray([point["xyz_angstrom"] for point in points])
-        source = ROOT / "merit" / system / (surface + ".f90")
+        source = ROOT / "src" / system / (surface + ".f90")
         support = [source.parent / (support_name + ".f90")]
         script = DRIVER.replace("SURFACE", "merit_" + surface.lower() + "_pes").replace("ATOM_COUNT", str(n))
         samples = fixture.get("published_grid", [])

@@ -15,40 +15,40 @@ merit.egg-info
 build
 
 # Locally generated from the authors' releases by scripts/prepare_reactive_pes.py
-/merit/FH2/merit_fh2_abc_parameters.f90
-/merit/ClH2/merit_clh2_abc_parameters.f90
-/merit/FNH3/merit_fnh3_finn_parameters.f90
+/src/FH2/merit_fh2_abc_parameters.f90
+/src/ClH2/merit_clh2_abc_parameters.f90
+/src/FNH3/merit_fnh3_finn_parameters.f90
 
 # Fit tables materialized locally from pinned author downloads.
-/merit/HC2O4m/merit_hc2o4m_pip_2026_fit.f90
-/merit/CH5p/merit_ch5p_qu_pip_2024_fit.f90
-/merit/N2Op/merit_n2op_quartet_fit.f90
-/merit/FHFm/merit_fhfm_cm_fit.f90
-/merit/Na2Rb2/merit_na2rb2_liu_fit.f90
-/merit/HeH2p/merit_heh2p_adt_grid.f90
+/src/HC2O4m/merit_hc2o4m_pip_2026_fit.f90
+/src/CH5p/merit_ch5p_qu_pip_2024_fit.f90
+/src/N2Op/merit_n2op_quartet_fit.f90
+/src/FHFm/merit_fhfm_cm_fit.f90
+/src/Na2Rb2/merit_na2rb2_liu_fit.f90
+/src/HeH2p/merit_heh2p_adt_grid.f90
 
-/merit/CNH/merit_cnh_makhnev_parameters.f90
-/merit/LiFH/merit_lifh_ap_parameters.f90
-/merit/C2H6O/merit_c2h6o_ethanol_deltapip_2022_fit.f90
-/merit/C3H7NO/merit_c3h7no_nma_deltapip_2021_fit.f90
-/merit/H2O2/merit_h2o2_apty_2016_fit.f90
-/merit/H3Op/merit_h3op_exel_2020_fit.f90
-/merit/core/merit_xy3_morbid_basis.f90
-/merit/LiH2p/merit_lih2p_1_1ap_2023_fit.f90
-/merit/LiH2p/merit_lih2p_2_1ap_2023_fit.f90
-/merit/LiH2p/merit_lih2p_1_1app_2023_fit.f90
-/merit/LiH2p/merit_lih2p_1_3ap_2023_fit.f90
-/merit/LiH2p/merit_lih2p_2_3ap_2023_fit.f90
-/merit/LiH2p/merit_lih2p_1_3app_2023_fit.f90
-/merit/AsH3/merit_ash3_avqz_dk_2019_fit.f90
-/merit/AsH3/merit_ash3_vqz_pp_f12_2019_fit.f90
-/merit/AsH3/merit_ash3_cyt18_2019_fit.f90
-/merit/PH3/merit_ph3_salty_2015_fit.f90
-/merit/NH3/merit_nh3_byte_2011_fit.f90
-/merit/NH3/merit_nh3_coyute_2019_fit.f90
+/src/CNH/merit_cnh_makhnev_parameters.f90
+/src/LiFH/merit_lifh_ap_parameters.f90
+/src/C2H6O/merit_c2h6o_ethanol_deltapip_2022_fit.f90
+/src/C3H7NO/merit_c3h7no_nma_deltapip_2021_fit.f90
+/src/H2O2/merit_h2o2_apty_2016_fit.f90
+/src/H3Op/merit_h3op_exel_2020_fit.f90
+/src/core/merit_xy3_morbid_basis.f90
+/src/LiH2p/merit_lih2p_1_1ap_2023_fit.f90
+/src/LiH2p/merit_lih2p_2_1ap_2023_fit.f90
+/src/LiH2p/merit_lih2p_1_1app_2023_fit.f90
+/src/LiH2p/merit_lih2p_1_3ap_2023_fit.f90
+/src/LiH2p/merit_lih2p_2_3ap_2023_fit.f90
+/src/LiH2p/merit_lih2p_1_3app_2023_fit.f90
+/src/AsH3/merit_ash3_avqz_dk_2019_fit.f90
+/src/AsH3/merit_ash3_vqz_pp_f12_2019_fit.f90
+/src/AsH3/merit_ash3_cyt18_2019_fit.f90
+/src/PH3/merit_ph3_salty_2015_fit.f90
+/src/NH3/merit_nh3_byte_2011_fit.f90
+/src/NH3/merit_nh3_coyute_2019_fit.f90
 
-/merit/HeH2p/merit_heh2p_sahoo_parameters.f90
-/merit/H2O/merit_h2o_esa_parameters.f90
-merit/H3p/merit_mizatep_parameters.f90
-merit/Ar2Hp/merit_ar2hp_fit.f90
-merit/HOO/merit_hoo_excited_fit.f90
+/src/HeH2p/merit_heh2p_sahoo_parameters.f90
+/src/H2O/merit_h2o_esa_parameters.f90
+src/H3p/merit_mizatep_parameters.f90
+src/Ar2Hp/merit_ar2hp_fit.f90
+src/HOO/merit_hoo_excited_fit.f90

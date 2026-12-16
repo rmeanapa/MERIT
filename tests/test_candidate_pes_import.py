@@ -61,8 +61,8 @@ end program test_candidate_pes
             atom_count=atom_count,
             igrad=1 if gradient else 0,
         )
-        core = self.repository/"merit/core"
-        system_directory = self.repository/"merit"/system
+        core = self.repository/"src/core"
+        system_directory = self.repository/"src"/system
         parameter_source = {
             "CO2CO_FINN_2025": "merit_co2co_finn_2025_parameters.f90",
             "OH3_CXZ_2013": "merit_oh3_cxz_2013_parameters.f90",

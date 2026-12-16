@@ -15,7 +15,7 @@ except ModuleNotFoundError:
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_ROOT = REPOSITORY_ROOT / "merit"
+PACKAGE_ROOT = REPOSITORY_ROOT / "src"
 TEMPLATE_ROOT = REPOSITORY_ROOT / "templates"
 NAME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_+\-]*$")
 PLACEHOLDER_PATTERN = re.compile(r"{{([A-Z0-9_]+)}}")

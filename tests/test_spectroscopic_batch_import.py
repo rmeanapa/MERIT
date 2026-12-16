@@ -43,7 +43,7 @@ class SpectroscopicBatchImportTests(unittest.TestCase):
         compiler = shutil.which("gfortran")
         if compiler is None:
             self.skipTest("gfortran is not available")
-        source = self.repository/"merit"/system/(surface+".f90")
+        source = self.repository/"src"/system/(surface+".f90")
         support = tuple(
             source.parent/name
             for name in SUPPORT_SOURCES[(system, surface)]

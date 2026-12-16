@@ -11,9 +11,9 @@ from pathlib import Path
 class FortranCoreTests( unittest.TestCase ):
     def test_atomic_element_data_has_one_core_owner( self ) -> None:
         repository = Path(__file__).resolve().parents[1]
-        owner = repository / "merit" / "core" / "merit_atomic_elements.f90"
+        owner = repository / "src" / "core" / "merit_atomic_elements.f90"
         self.assertTrue(owner.is_file())
-        for source in sorted((repository / "merit").rglob("*.f90")):
+        for source in sorted((repository / "src").rglob("*.f90")):
             text = source.read_text(errors="replace").lower()
             if source != owner:
                 self.assertNotIn("periodic_1(7,32)", text, str(source))
@@ -25,7 +25,7 @@ class FortranCoreTests( unittest.TestCase ):
     def test_placeholder_legacy_variable_names_are_absent( self ) -> None:
         repository = Path(__file__).resolve().parents[1]
         pattern = re.compile(r"\blegacy_[dgxpu]\b", re.IGNORECASE)
-        for source in sorted((repository / "merit").rglob("*.f90")):
+        for source in sorted((repository / "src").rglob("*.f90")):
             match = pattern.search(source.read_text(errors="replace"))
             self.assertIsNone(match, str(source))
 
@@ -36,7 +36,7 @@ class FortranCoreTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         with tempfile.TemporaryDirectory(
             prefix="merit-quad-precision-"
         ) as tmp:
@@ -104,7 +104,7 @@ end program test_quad_precision
                     str(core / "merit_status.f90"),
                     str(core / "merit_contract.f90"),
                     str(core / "merit_finite_difference.f90"),
-                    str(repository / "merit" / "Aln" / "Aln_ER.f90"),
+                    str(repository / "src" / "Aln" / "Aln_ER.f90"),
                     str(driver),
                     "-o",
                     str(executable),
@@ -121,7 +121,7 @@ end program test_quad_precision
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         driver_source = """\
 program test_model_utilities
     use merit_dispersion, only: evaluate_d3_bj_dispersion, tang_toennies_damping
@@ -242,7 +242,7 @@ end program test_model_utilities
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         driver_source = """\
 program test_rkhs_mixed_radial_powers
     use merit_kinds, only: wp
@@ -309,7 +309,7 @@ end program test_rkhs_mixed_radial_powers
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         source_names = (
             "merit_kinds.f90",
             "merit_atomic_elements.f90",

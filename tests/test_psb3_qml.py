@@ -20,7 +20,7 @@ NAME = "PSB3_Marsili_2020_DPEM"
 class CartesianPSB3Tests(unittest.TestCase):
     def test_matrix_and_gradient(self):
         fixture = json.loads((ROOT / "tests/data/psb3_qml.json").read_text())
-        system = ROOT / "merit/PSB3"
+        system = ROOT / "src/PSB3"
         source = system / (NAME + ".f90")
         support = [system / "merit_psb3_hamiltonian.f90"]
         core = core_fortran_dependencies(source.read_text(), support)

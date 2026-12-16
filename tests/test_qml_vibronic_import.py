@@ -153,7 +153,7 @@ end program test_qml_vibronic_import
 """
         input_rows = [" ".join(str(value) for value in water.ravel(order="F"))]
         input_rows.extend(" ".join(str(value) for value in point.ravel(order="F")) for point in uracil_points)
-        core = self.repository/"merit"/"core"
+        core = self.repository/"src"/"core"
         with tempfile.TemporaryDirectory(prefix="merit-qml-vibronic-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
@@ -164,9 +164,9 @@ end program test_qml_vibronic_import
                  str(core/"merit_kinds.f90"), str(core/"merit_constants.f90"),
                  str(core/"merit_units.f90"), str(core/"merit_status.f90"),
                  str(core/"merit_geometry.f90"), str(core/"merit_finite_difference.f90"),
-                 str(self.repository/"merit/C4H4N2O2/merit_uracil_vcm_parameters.f90"),
-                 str(self.repository/"merit/H2O/H2O_PJT_1996.f90"),
-                 str(self.repository/"merit/C4H4N2O2/C4H4N2O2_Uracil_VCM_2015_DPEM.f90"),
+                 str(self.repository/"src/C4H4N2O2/merit_uracil_vcm_parameters.f90"),
+                 str(self.repository/"src/H2O/H2O_PJT_1996.f90"),
+                 str(self.repository/"src/C4H4N2O2/C4H4N2O2_Uracil_VCM_2015_DPEM.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

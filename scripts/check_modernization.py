@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = REPOSITORY_ROOT / "merit"
+SOURCE_ROOT = REPOSITORY_ROOT / "src"
 
 
 @dataclass(frozen=True)

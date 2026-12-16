@@ -36,7 +36,7 @@ class OriginalFortranTests(unittest.TestCase):
                 self.compare(name, release, Path(directory))
 
     def compare(self, name, release, work):
-        source = ROOT / "merit" / release["system"] / (name + ".f90")
+        source = ROOT / "src" / release["system"] / (name + ".f90")
         points = release["points"]
         n = len(points[0]["coordinates_angstrom"])
         matrix = "matrix_ev" in points[0]

@@ -34,7 +34,7 @@ class PrecisionContractTests( unittest.TestCase ):
     @classmethod
     def setUpClass( cls ) -> None:
         cls.repository = Path(__file__).resolve().parents[1]
-        cls.core = cls.repository / "merit" / "core"
+        cls.core = cls.repository / "src" / "core"
 
     @staticmethod
     def executable_fortran( source: str ) -> str:

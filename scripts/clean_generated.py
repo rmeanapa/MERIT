@@ -15,7 +15,7 @@ CACHE_DIRECTORY_NAME = "__pycache__"
 def main() -> int:
     """Remove generated files, module artifacts, caches, and the build tree."""
 
-    package_root = REPOSITORY_ROOT / "merit"
+    package_root = REPOSITORY_ROOT / "src"
     removed = 0
     for system_directory in package_root.iterdir():
         if not system_directory.is_dir() or system_directory.name == "core":

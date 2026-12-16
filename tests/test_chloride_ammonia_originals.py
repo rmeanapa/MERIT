@@ -28,7 +28,7 @@ def native_results(surface, natoms, calls, nstates=1):
     if not compiler:
         raise unittest.SkipTest("gfortran is required for the independent PES comparisons")
     system = surface.split("_")[0]
-    source = ROOT / "merit" / system / (surface + ".f90")
+    source = ROOT / "src" / system / (surface + ".f90")
     support = [source.with_name(name) for name in SUPPORT_SOURCES.get((system, surface), ())]
     dependencies = core_fortran_dependencies(source.read_text(), support)
     driver = f"""program compare_surface
@@ -118,7 +118,7 @@ class OriginalFortranTest(unittest.TestCase):
     def test_fluorine_ammonia_parameter_integrity(self):
         from merit.FNH3.import_release import PARAMETER_MODULE, materialize, parameter_arrays
 
-        parameters = ROOT / "merit/FNH3" / (PARAMETER_MODULE + ".f90")
+        parameters = ROOT / "src/FNH3" / (PARAMETER_MODULE + ".f90")
         self.assertEqual(hashlib.sha256(parameters.read_bytes()).hexdigest(),
                          "924647e4f240e1e0f826c05d44fe68cca2c384962cab76af68ebd7dd119a5429")
         with self.assertRaisesRegex(ValueError, "Missing fitted parameter"):

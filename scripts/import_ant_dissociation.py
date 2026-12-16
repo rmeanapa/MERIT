@@ -92,5 +92,5 @@ if __name__ == "__main__":
     parser.add_argument("pot_directory", type=Path)
     args = parser.parse_args()
     for system in RELEASE:
-        dest = Path(__file__).resolve().parents[1]/"merit"/system/f"merit_{system.lower()}_ant_parameters.f90"
+        dest = Path(__file__).resolve().parents[1]/"src"/system/f"merit_{system.lower()}_ant_parameters.f90"
         dest.write_text(generate(system, released_source(args.pot_directory, system)))

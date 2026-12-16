@@ -51,7 +51,7 @@ def main():
             lines = header + real_shaped_array("pair_coefficients", "3,5", pairs)
             lines += chunked_real_shaped_array("coefficients", "2304", many_body) + [f"end module {module}"]
             text = stable_format("\n".join(lines) + "\n")
-            output = ROOT / "merit" / "C2H2O" / (module + ".f90")
+            output = ROOT / "src" / "C2H2O" / (module + ".f90")
             if args.check:
                 if output.read_text() != text:
                     parser.exit(1, f"{output} is out of date\n")

@@ -17,7 +17,7 @@ class AlnHalPModernizationTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        source = repository / "merit" / "Aln" / "Aln_HalP.f90"
+        source = repository / "src" / "Aln" / "Aln_HalP.f90"
         driver_source = """
 program test_aln_halp
     implicit none

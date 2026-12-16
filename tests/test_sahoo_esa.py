@@ -57,7 +57,7 @@ class ReactiveReleaseTests(unittest.TestCase):
         for model, system in SYSTEMS.items():
             with self.subTest(model=model), tempfile.TemporaryDirectory() as tmp:
                 directory = Path(tmp)
-                source = ROOT / "merit" / system / (model+".f90")
+                source = ROOT / "src" / system / (model+".f90")
                 support = [source.with_name(name) for name in SUPPORT_SOURCES[system,model]]
                 deps = core_fortran_dependencies(source.read_text(),support)
                 (directory/"check.f90").write_text(DRIVER.replace("MODEL",model.lower()))

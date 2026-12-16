@@ -52,7 +52,7 @@ class ProtonTransferFINNImportTests(unittest.TestCase):
         fixture = json.loads(
             (repository / "tests" / "data" / "finn_proton_transfer_release.json").read_text()
         )
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         core_sources = [
             core / "merit_kinds.f90",
             core / "merit_constants.f90",
@@ -105,7 +105,7 @@ end program test_finn_import
                 driver.write_text(driver_template.format(
                     module_name=reference["module"], atom_count=atom_count
                 ))
-                system_directory = repository / "merit" / system
+                system_directory = repository / "src" / system
                 compiled = subprocess.run(
                     [compiler, "-std=f2018", "-O0", "-Wall", "-Wextra", "-Werror",
                      "-Wno-unused-dummy-argument", *map(str, core_sources),

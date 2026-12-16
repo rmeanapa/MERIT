@@ -13,20 +13,20 @@ PROVENANCE_ROOT = REPOSITORY_ROOT / "tests/data/external_parameters"
 class EmbeddedPESParameterTests( unittest.TestCase ):
     def test_small_parameter_loaders_are_removed( self ) -> None:
         surfaces = (
-            "merit/ArNO/ArNO_Ap_PIPNN.f90",
-            "merit/ArNO/ArNO_App_PIPNN.f90",
-            "merit/CH4F/CH4F_GEN_GC_1996.f90",
-            "merit/CH4F/CH4F_GEN_GCSO_1996.f90",
-            "merit/CH4Br/CH4Br_VBMM_2002.f90",
-            "merit/F2H2/F2H2_GEN_JBKKL_1990.f90",
-            "merit/HOBr/HOBr_3App_PIP.f90",
-            "merit/COCO/COCO_PIPNN.f90",
-            "merit/C3H7NO/C3H7NO_PIP.f90",
-            "merit/CH4/ch4_t8.f90",
-            "merit/ClH2O/ClH2O_PIPNN.f90",
-            "merit/H2CO/H2CO_PIP.f90",
-            "merit/H4O2/H4O2_PIP.f90",
-            "merit/N4/N4_BDTC_2014.f90",
+            "src/ArNO/ArNO_Ap_PIPNN.f90",
+            "src/ArNO/ArNO_App_PIPNN.f90",
+            "src/CH4F/CH4F_GEN_GC_1996.f90",
+            "src/CH4F/CH4F_GEN_GCSO_1996.f90",
+            "src/CH4Br/CH4Br_VBMM_2002.f90",
+            "src/F2H2/F2H2_GEN_JBKKL_1990.f90",
+            "src/HOBr/HOBr_3App_PIP.f90",
+            "src/COCO/COCO_PIPNN.f90",
+            "src/C3H7NO/C3H7NO_PIP.f90",
+            "src/CH4/ch4_t8.f90",
+            "src/ClH2O/ClH2O_PIPNN.f90",
+            "src/H2CO/H2CO_PIP.f90",
+            "src/H4O2/H4O2_PIP.f90",
+            "src/N4/N4_BDTC_2014.f90",
         )
         forbidden = ("trim(path)", "open(", "read(", "close(")
         for relative_path in surfaces:
@@ -101,13 +101,13 @@ class EmbeddedPESParameterTests( unittest.TestCase ):
                 actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
                 self.assertEqual(actual_hash, expected_hash)
                 self.assertFalse(
-                    (REPOSITORY_ROOT / "merit" / relative_path).exists()
+                    (REPOSITORY_ROOT / "src" / relative_path).exists()
                 )
 
     def test_catalog_has_no_runtime_file_io( self ) -> None:
         statement = re.compile(r"^\s*(open|read|close)\s*\(", re.IGNORECASE)
         violations = []
-        for source in (REPOSITORY_ROOT / "merit").rglob("*.f90"):
+        for source in (REPOSITORY_ROOT / "src").rglob("*.f90"):
             for line_number, line in enumerate(source.read_text().splitlines(), 1):
                 if line.lstrip().startswith("!"):
                     continue

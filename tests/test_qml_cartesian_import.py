@@ -71,7 +71,7 @@ end program test_qml_cartesian_import
             coordinates = np.asarray(record["coordinates_bohr"], dtype=float)
             input_rows.append(" ".join(str(value) for value in coordinates.ravel(order="F")))
             expected.extend(np.asarray(record["matrix_hartree"], dtype=float).ravel(order="F"))
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         with tempfile.TemporaryDirectory(prefix="merit-qml-cartesian-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
@@ -83,8 +83,8 @@ end program test_qml_cartesian_import
                  str(core / "merit_constants.f90"),
                  str(core / "merit_dsyev.f90"),
                  str(core / "merit_linear_algebra.f90"),
-                 str(repository / "merit" / "HNO2" / "merit_hono_polynomial.f90"),
-                 str(repository / "merit" / "NO3" / "merit_no3_jcp2017_kernel.f90"),
+                 str(repository / "src" / "HNO2" / "merit_hono_polynomial.f90"),
+                 str(repository / "src" / "NO3" / "merit_no3_jcp2017_kernel.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

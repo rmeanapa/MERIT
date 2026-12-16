@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.format_fortran import format_source_text
 
 SOURCE = ROOT / "tests" / "data" / "external_parameters" / "HClH2O"
-OUTPUT = ROOT / "merit" / "H3ClO" / "merit_hcl_h2o_pip_parameters.f90"
+OUTPUT = ROOT / "src" / "H3ClO" / "merit_hcl_h2o_pip_parameters.f90"
 
 
 def format_generated_source(source: str) -> str:

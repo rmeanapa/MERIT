@@ -88,12 +88,12 @@ program test_rocha_remaining_import
     enddo
 end program test_rocha_remaining_import
 """
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         support_sources = [
-            repository / "merit" / "C3" / "merit_c3_rocha_chipr_support.f90",
-            repository / "merit" / "SiC2" / "merit_sic2_rocha_chipr_support.f90",
-            repository / "merit" / "C4" / "merit_c4_rocha_dmbe_support.f90",
-            repository / "merit" / "C3H" / "merit_c3h_rocha_chipr_support.f90",
+            repository / "src" / "C3" / "merit_c3_rocha_chipr_support.f90",
+            repository / "src" / "SiC2" / "merit_sic2_rocha_chipr_support.f90",
+            repository / "src" / "C4" / "merit_c4_rocha_dmbe_support.f90",
+            repository / "src" / "C3H" / "merit_c3h_rocha_chipr_support.f90",
         ]
         with tempfile.TemporaryDirectory(prefix="merit-rocha-remaining-") as temporary:
             directory = Path(temporary)

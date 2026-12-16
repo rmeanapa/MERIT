@@ -367,7 +367,7 @@ contains
 end module example
 """
         converted = specialize_pes_documentation(
-            source, Path("merit/H3/H3_GEN_A2_2002.f90")
+            source, Path("src/H3/H3_GEN_A2_2002.f90")
         )
         self.assertNotIn("@modern", converted)
         self.assertIn(
@@ -386,7 +386,7 @@ module example
 end module example
 """
         converted = specialize_pes_documentation(
-            source, Path("merit/BrH2/BrH2_LEPS_LTBZ2_1995_DPEM.f90")
+            source, Path("src/BrH2/BrH2_LEPS_LTBZ2_1995_DPEM.f90")
         )
         self.assertIn(
             "!> @brief Implement BrH2_LEPS_LTBZ2_1995, "

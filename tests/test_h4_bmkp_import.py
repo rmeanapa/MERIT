@@ -64,8 +64,8 @@ program test_h4_bmkp_import
     enddo
 end program test_h4_bmkp_import
 """
-        core = repository / "merit" / "core"
-        source = repository / "merit" / "H4" / "H4_BMKP_2002.f90"
+        core = repository / "src" / "core"
+        source = repository / "src" / "H4" / "H4_BMKP_2002.f90"
         with tempfile.TemporaryDirectory(prefix="merit-h4-bmkp-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

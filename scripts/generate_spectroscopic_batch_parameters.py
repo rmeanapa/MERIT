@@ -268,15 +268,15 @@ def generated_files() -> dict[Path, str]:
     """Return every generated output and its deterministic content."""
 
     documents = {
-        ROOT / "merit/NaH2p/merit_nah2p_3d_2008_parameters.f90": nah2p_module(),
-        ROOT / "merit/AgAuHm/merit_agauhm_nn_parameters.f90": agauhm_module(),
-        ROOT / "merit/N2O/merit_n2o_ames1_parameters.f90": ames_module(
+        ROOT / "src/NaH2p/merit_nah2p_3d_2008_parameters.f90": nah2p_module(),
+        ROOT / "src/AgAuHm/merit_agauhm_nn_parameters.f90": agauhm_module(),
+        ROOT / "src/N2O/merit_n2o_ames1_parameters.f90": ames_module(
             "N2O", "n2opeslongrange.coeff.dat.Y02-A8.refit.grid3d-4", "n2opotlongrange.f90"
         ),
-        ROOT / "merit/CS2/merit_cs2_ames1_parameters.f90": ames_module(
+        ROOT / "src/CS2/merit_cs2_ames1_parameters.f90": ames_module(
             "CS2", "cs2peslongrange.coeff.dat", "cs2potlongrange.f90"
         ),
-        ROOT / "merit/OCS/merit_ocs_ames1_parameters.f90": ames_module(
+        ROOT / "src/OCS/merit_ocs_ames1_parameters.f90": ames_module(
             "OCS", "ocspeslongrange.coeff.dat", "ocspotlongrange.f90"
         ),
     }

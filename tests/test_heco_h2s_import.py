@@ -26,7 +26,7 @@ class HeCOH2SImportTests(unittest.TestCase):
             self.skipTest("gfortran is unavailable")
         fixture = REPOSITORY / "tests/data" / (name.lower() + "_release.json")
         points = json.loads(fixture.read_text())["points"]
-        source = REPOSITORY / "merit" / system / (name + ".f90")
+        source = REPOSITORY / "src" / system / (name + ".f90")
         driver_source = """
 program check_release
     use merit_kinds, only: wp

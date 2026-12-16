@@ -27,7 +27,7 @@ class NewPESCheckTests(unittest.TestCase):
     def scaffold(self, directory: Path) -> Path:
         """Return one generated PES source in a temporary package."""
 
-        package_root = directory / "merit"
+        package_root = directory / "src"
         system_directory = package_root / "H3"
         system_directory.mkdir(parents=True)
         (system_directory / "__init__.py").write_text('"""H3."""\n')

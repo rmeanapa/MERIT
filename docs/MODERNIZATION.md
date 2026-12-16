@@ -52,10 +52,10 @@ the following changes:
   independent of external MKL, LAPACK, and BLAS libraries.
 * Added a Python core contract, adapters, surface registry, runtime dispatch,
   and unit utilities. Python implementations are organized under
-  `merit/core/python`; Fortran core modules live directly under
+  `src/core/python`; Fortran core modules live directly under
   `merit/core`.
 * Kept system- or fit-family support beside its PES sources. For example,
-  `merit/H3/merit_h3_2002_basis.f90` owns the shared basis used by the
+  `src/H3/merit_h3_2002_basis.f90` owns the shared basis used by the
   A2, A3, A4, and CCI H3 2002 surfaces and is bundled automatically.
 * Standardized the Fortran source format: four-space indentation, compact array
   subscripts, consistent declarations and assignments, `elseif`/`endif` and
@@ -83,7 +83,7 @@ Mathematical constants and unit conversions
 The generated `merit_constants` module provides one working-precision
 definition of `PI` together with the NIST CODATA 2022 universal physical
 constants. The authoritative CODATA decimal values and provenance are stored
-in `merit/core/codata_2022.json`; compiled PES modules therefore do not
+in `src/core/codata_2022.json`; compiled PES modules therefore do not
 read a data file at runtime. Run the following check after changing the
 manifest or generator:
 
@@ -149,7 +149,7 @@ energy = 0.0_wp
 ```
 
 The selector is the single `wp = dp` parameter in
-`merit/core/merit_kinds.f90`. The shared numerical core, high-level
+`src/core/merit_kinds.f90`. The shared numerical core, high-level
 linear-algebra and interpolation APIs, private BLAS/DSYEV implementation,
 generated constants and parameter modules, and the maintained PES catalog now
 use this selector consistently. Package builds must

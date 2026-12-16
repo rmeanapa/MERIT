@@ -39,7 +39,7 @@ class GrbReleaseTest(unittest.TestCase):
             self.skipTest("gfortran is unavailable")
         fixture = json.loads((ROOT / "tests/data/c2h2o_grb_2013_release.json").read_text())
         surface = f"C2H2O_GRB_{spin.title()}_2013"
-        model = ROOT / "merit/C2H2O"
+        model = ROOT / "src/C2H2O"
         source = model / (surface + ".f90")
         support = [model / f"merit_c2h2o_grb_{spin}_parameters.f90", model / "merit_c2h2o_grb.f90"]
         geometries = [(0, np.asarray(point[1])) for point in fixture["points"]]

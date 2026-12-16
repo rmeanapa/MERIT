@@ -57,8 +57,8 @@ program test_neno_klos_import
     enddo
 end program test_neno_klos_import
 """
-        core = repository / "merit" / "core"
-        source = repository / "merit" / "NeNO"
+        core = repository / "src" / "core"
+        source = repository / "src" / "NeNO"
         with tempfile.TemporaryDirectory(prefix="merit-neno-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

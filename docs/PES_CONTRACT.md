@@ -241,7 +241,7 @@ The maintained bundled core currently contains:
   `merit_linear_algebra`.
 
 System- and fit-family support belongs beside the surfaces that own it rather
-than in the generic core. `merit/H3/merit_h3_2002_basis.f90` provides
+than in the generic core. `src/H3/merit_h3_2002_basis.f90` provides
 the stateless symmetric-polynomial lookup shared only by H3_GEN_A2_2002,
 H3_GEN_A3_2002, H3_GEN_A4_2002, and H3_GEN_CCI_2002. The build and standalone
 export registries include that support source automatically for those four

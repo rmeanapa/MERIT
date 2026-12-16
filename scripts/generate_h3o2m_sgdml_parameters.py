@@ -24,7 +24,7 @@ MODEL_PATH = (
 )
 OUTPUT_PATH = (
     REPOSITORY_ROOT
-    / "merit/H3O2m/merit_h3o2m_sgdml_parameters.f90"
+    / "src/H3O2m/merit_h3o2m_sgdml_parameters.f90"
 )
 CHUNK_SIZE = 300
 

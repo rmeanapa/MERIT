@@ -3,7 +3,7 @@ from pathlib import Path
 
 # see https://packaging.python.org/guides/single-sourcing-package-version/
 version_dict = {}
-with open(Path(__file__).parents[0] / "merit/_version.py") as fp:
+with open(Path(__file__).parents[0] / "src/_version.py") as fp:
     exec(fp.read(), version_dict)
 version = version_dict["__version__"]
 del version_dict
@@ -37,7 +37,8 @@ setup(
         "terms. See NOTICE and the accompanying license files."
     ),
     python_requires=">=3.8",
-    packages=find_packages(exclude=("tests", "tests.*")),
+    package_dir={"merit": "src"},
+    packages=["merit"] + ["merit." + name for name in find_packages(where="src")],
     package_data={
         "merit": ["*/*.f90", "*/*.license", "core/*.json"],
     },

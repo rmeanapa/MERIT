@@ -96,7 +96,7 @@ class CCpol23Tests(unittest.TestCase):
                 xyz.append(cartesian(case["monomers"]))
                 requests.append((order, item["atom"]+1, item["axis"]+1))
                 gradient_reference.append(item["hartree_per_bohr"])
-        source = ROOT / "merit/WaterCluster" / (SURFACE+".f90")
+        source = ROOT / "src/WaterCluster" / (SURFACE+".f90")
         support = [source.parent / "merit_ccpol23_parameters.f90"]
         core = core_fortran_dependencies(source.read_text(), support)
         with tempfile.TemporaryDirectory(prefix="ccpol23-") as scratch:

@@ -61,7 +61,7 @@ class ExportStandaloneTests(unittest.TestCase):
 
     def test_all_recorded_notices_have_fortran_sources_and_complete_texts(self) -> None:
         root = Path(__file__).resolve().parents[1]
-        records = sorted((root / "merit").rglob("*.license"))
+        records = sorted((root / "src").rglob("*.license"))
         self.assertTrue(records)
         for record in records:
             with self.subTest(record=record.relative_to(root)):
@@ -280,7 +280,7 @@ class ExportStandaloneTests(unittest.TestCase):
                     source.path.with_suffix(".license"), root / "LICENSES/CC-BY-4.0.txt",
                 ):
                     self.assert_notice_embedded(generated, path)
-                self.assertNotIn("! Notice from merit/KrNO/", generated)
+                self.assertNotIn("! Notice from src/KrNO/", generated)
             self.assertIn(outputs[0].name, outputs[1].read_text())
             self.assertNotIn("! No separate license record is on file", outputs[0].read_text())
 

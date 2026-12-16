@@ -71,8 +71,8 @@ program test_n3p_rkhs_import
     enddo
 end program test_n3p_rkhs_import
 """
-        core = repository / "merit" / "core"
-        surface_directory = repository / "merit" / "N3p"
+        core = repository / "src" / "core"
+        surface_directory = repository / "src" / "N3p"
         input_rows = [
             " ".join(
                 "{:.17e}".format(value)

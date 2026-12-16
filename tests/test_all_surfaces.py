@@ -63,7 +63,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
         common_blocks = 0
         block_data_units = 0
         entry_points = 0
-        for source in (self.repository / "merit").rglob("*.f90"):
+        for source in (self.repository / "src").rglob("*.f90"):
             text = source.read_text(errors="replace")
             definitions += len(re.findall(
                 r"(?im)^\s*subroutine\s+prepot[a-z0-9_]*\b",
@@ -138,7 +138,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:mult|matmult|matvect|mproduct)\b"
         )
         for source in sorted(
-            (self.repository / "merit").rglob("*.f90")
+            (self.repository / "src").rglob("*.f90")
         ):
             with self.subTest(source=source.name):
                 self.assertIsNone(
@@ -151,7 +151,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:anorm|crosprod|dotprod|sprod|xprod|xprod1)\b"
         )
         for source in sorted(
-            (self.repository / "merit").rglob("*.f90")
+            (self.repository / "src").rglob("*.f90")
         ):
             with self.subTest(source=source.name):
                 self.assertIsNone(
@@ -164,7 +164,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"^\s*call\s+dsyev\b"
         )
         for source in sorted(
-            (self.repository / "merit").rglob("*.f90")
+            (self.repository / "src").rglob("*.f90")
         ):
             if source.parent.name == "core":
                 continue
@@ -179,7 +179,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:spline|splint|splnin)\b"
         )
         for source in sorted(
-            (self.repository / "merit").rglob("*.f90")
+            (self.repository / "src").rglob("*.f90")
         ):
             if source.parent.name == "core":
                 continue
@@ -212,7 +212,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
 
     def test_migrated_fits_have_no_initialization_lifecycle(self) -> None:
         targets = (
-            self.repository / "merit" / "H3" / "merit_h3_2002_basis.f90",
+            self.repository / "src" / "H3" / "merit_h3_2002_basis.f90",
             self.sources["ClH2/ClH2_LEPS_ALTG2_1996"],
             self.sources["ClH2/ClH2_LEPS_STSBLTG1_1989"],
             self.sources["ClH2/ClH2_LEPS_STSBLTG2_1989"],

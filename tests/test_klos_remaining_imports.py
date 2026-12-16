@@ -57,7 +57,7 @@ end program test_klos_import
             component_declarations=component_declarations,
             call=call,
         )
-        core = self.repository / "merit" / "core"
+        core = self.repository / "src" / "core"
         with tempfile.TemporaryDirectory(prefix="merit-klos-import-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
@@ -160,7 +160,7 @@ end program test_klos_import
 
         records = self.release_records("arn2_klos_2019_release.json")
         actual = self.compile_and_evaluate(
-            self.repository / "merit" / "ArN2" / "ArN2_Klos_2019.f90",
+            self.repository / "src" / "ArN2" / "ArN2_Klos_2019.f90",
             "merit_arn2_klos_2019_pes",
             "evaluate_fit",
             records,
@@ -175,7 +175,7 @@ end program test_klos_import
 
         records = self.release_records("hech_klos_2015_release.json")
         actual = self.compile_and_evaluate(
-            self.repository / "merit" / "HeCH" / "HeCH_Klos_2015.f90",
+            self.repository / "src" / "HeCH" / "HeCH_Klos_2015.f90",
             "merit_hech_klos_2015_pes",
             "evaluate_components",
             records,
@@ -197,7 +197,7 @@ end program test_klos_import
         records = self.release_records("hecrh_klos_2016_rccsdt_release.json")
         actual = self.compile_and_evaluate(
             self.repository
-            / "merit"
+            / "src"
             / "HeCrH"
             / "HeCrH_Klos_2016_RCCSDT.f90",
             "merit_hecrh_klos_2016_rccsdt_pes",
@@ -215,7 +215,7 @@ end program test_klos_import
         records = self.release_records("hecrh_klos_2016_mrcisdq_release.json")
         actual = self.compile_and_evaluate(
             self.repository
-            / "merit"
+            / "src"
             / "HeCrH"
             / "HeCrH_Klos_2016_MRCISDQ.f90",
             "merit_hecrh_klos_2016_mrcisdq_pes",

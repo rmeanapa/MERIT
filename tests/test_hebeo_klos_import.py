@@ -57,8 +57,8 @@ program test_hebeo_klos_import
     enddo
 end program test_hebeo_klos_import
 """
-        core = repository / "merit" / "core"
-        source = repository / "merit" / "HeBeO" / "HeBeO_Klos_2013.f90"
+        core = repository / "src" / "core"
+        source = repository / "src" / "HeBeO" / "HeBeO_Klos_2013.f90"
         with tempfile.TemporaryDirectory(prefix="merit-hebeo-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

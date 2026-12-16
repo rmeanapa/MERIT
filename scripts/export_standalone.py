@@ -93,7 +93,7 @@ def standalone_sources(
             "merit_socket_wire.f90",
             "merit_socket_server.f90",
         )
-        core_directory = REPOSITORY_ROOT / "merit" / "core"
+        core_directory = REPOSITORY_ROOT / "src" / "core"
         ordered.extend(core_directory / name for name in socket_sources)
     unique = []
     seen = set()

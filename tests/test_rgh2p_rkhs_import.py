@@ -52,7 +52,7 @@ program test_rgh2p_rkhs_import
     enddo
 end program test_rgh2p_rkhs_import
 """
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         core_sources = [
             core / "merit_kinds.f90",
             core / "merit_status.f90",
@@ -76,7 +76,7 @@ end program test_rgh2p_rkhs_import
             ],
         }
         for surface_name, (system_name, module_name) in surfaces.items():
-            surface_directory = repository / "merit" / system_name
+            surface_directory = repository / "src" / system_name
             geometry_system_name = "HeH2p_RKHS" if system_name == "HeH2p" else system_name
             input_rows = [
                 " ".join(

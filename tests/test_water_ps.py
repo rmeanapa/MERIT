@@ -43,7 +43,7 @@ class WaterDissociationTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("gfortran"), "requires GNU Fortran")
     def test_fortran(self):
-        source = ROOT / "merit" / "H2O" / (MODEL + ".f90")
+        source = ROOT / "src" / "H2O" / (MODEL + ".f90")
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             (directory / "check.f90").write_text(DRIVER)

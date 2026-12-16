@@ -71,8 +71,8 @@ end program test_next_pes_batch
             evaluation=evaluation,
             output=output,
         )
-        core = self.repository/"merit/core"
-        directory = self.repository/"merit"/system
+        core = self.repository/"src/core"
+        directory = self.repository/"src"/system
         parameter_name = "merit_{}_parameters.f90".format(
             {
                 "H4_PIPNN_2024": "h4_pipnn_2024",

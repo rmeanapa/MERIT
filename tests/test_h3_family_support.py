@@ -13,7 +13,7 @@ class H3FamilySupportTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        basis = repository / "merit" / "H3" / "merit_h3_2002_basis.f90"
+        basis = repository / "src" / "H3" / "merit_h3_2002_basis.f90"
         driver_source = """\
 program test_h3_2002_basis
     use merit_h3_2002_basis, only: get_h3_basis_term, primary_term_count, &

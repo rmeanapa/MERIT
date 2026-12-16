@@ -124,7 +124,7 @@ class AlnSmallModernizationTests( unittest.TestCase ):
                 with self.subTest(surface=surface_name):
                     source = (
                         repository
-                        / "merit"
+                        / "src"
                         / "Aln"
                         / (surface_name + ".f90")
                     )

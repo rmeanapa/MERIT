@@ -21,7 +21,7 @@ class Li2HGlobalSurfaceTests(unittest.TestCase):
         if compiler is None:
             raise unittest.SkipTest("gfortran is not available")
         root = Path(__file__).resolve().parents[1]
-        source = root / "merit/Li2H/Li2H_Global_MSA_2019.f90"
+        source = root / "src/Li2H/Li2H_Global_MSA_2019.f90"
         cls.records = json.loads((root / "tests/data/li2h_global_msa_2019_release.json").read_text())["records"]
         workspace = tempfile.TemporaryDirectory(prefix="li2h-global-")
         cls.addClassCleanup(workspace.cleanup)

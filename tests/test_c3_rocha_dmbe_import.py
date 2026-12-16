@@ -54,8 +54,8 @@ program test_c3_rocha_dmbe_import
     enddo
 end program test_c3_rocha_dmbe_import
 """
-        core = repository / "merit" / "core"
-        support = repository / "merit" / "C3" / "merit_c3_rocha_dmbe_support.f90"
+        core = repository / "src" / "core"
+        support = repository / "src" / "C3" / "merit_c3_rocha_dmbe_support.f90"
         with tempfile.TemporaryDirectory(prefix="merit-c3-dmbe-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
@@ -145,8 +145,8 @@ program test_c3_rocha_gradient
     enddo
 end program test_c3_rocha_gradient
 """
-        core = repository / "merit" / "core"
-        support = repository / "merit" / "C3" / "merit_c3_rocha_dmbe_support.f90"
+        core = repository / "src" / "core"
+        support = repository / "src" / "C3" / "merit_c3_rocha_dmbe_support.f90"
         with tempfile.TemporaryDirectory(prefix="merit-c3-gradient-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

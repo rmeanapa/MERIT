@@ -65,8 +65,8 @@ program test_qml_ar2_buckingham_import
         & (forward_derivative-backward_derivative)/(2.0_wp*step_bohr)
 end program test_qml_ar2_buckingham_import
 """
-        core = self.repository/"merit/core"
-        source = self.repository/"merit/Ar2/Ar2_Buckingham_1938.f90"
+        core = self.repository/"src/core"
+        source = self.repository/"src/Ar2/Ar2_Buckingham_1938.f90"
         with tempfile.TemporaryDirectory(prefix="merit-qml-ar2-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"

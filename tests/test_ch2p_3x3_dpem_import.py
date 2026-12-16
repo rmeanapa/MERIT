@@ -62,8 +62,8 @@ program test_ch2p_3x3_dpem_import
     enddo
 end program test_ch2p_3x3_dpem_import
 """
-        core = repository / "merit" / "core"
-        system = repository / "merit" / "CH2p"
+        core = repository / "src" / "core"
+        system = repository / "src" / "CH2p"
         with tempfile.TemporaryDirectory(prefix="merit-ch2p-dpem-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"

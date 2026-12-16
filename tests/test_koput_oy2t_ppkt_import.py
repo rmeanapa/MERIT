@@ -56,7 +56,7 @@ program test_release
     if (any(abs(p)>0) .or. any(abs(g)>0) .or. any(abs(d)>0)) error stop 4
 end program test_release
 """.replace("NATOM", str(natoms)).replace("SURFACE", surface.lower())
-        src = ROOT / "merit" / system / (surface + ".f90")
+        src = ROOT / "src" / system / (surface + ".f90")
         with tempfile.TemporaryDirectory(prefix="merit-spectroscopic-release-") as tmp:
             workdir = Path(tmp)
             driver = workdir / "driver.f90"

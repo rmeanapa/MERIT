@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/data/external_parameters/H2_H2O20/H2_H2On_m.f90"
-OUTPUT = ROOT / "merit/H2_H2O20/merit_h2_h2o20_parameters.f90"
+OUTPUT = ROOT / "src/H2_H2O20/merit_h2_h2o20_parameters.f90"
 
 
 def generated_source() -> str:

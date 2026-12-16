@@ -23,7 +23,7 @@ from merit.core.registry import (  # noqa: E402
 def audit() -> Dict[str, object]:
     """Collect a deterministic, machine-readable migration baseline."""
 
-    package_root = REPOSITORY_ROOT / "merit"
+    package_root = REPOSITORY_ROOT / "src"
     sources = discover_surface_sources(package_root)
     duplicates = duplicate_surface_sources(sources)
     python_errors = []

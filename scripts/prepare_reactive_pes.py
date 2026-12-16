@@ -180,7 +180,7 @@ def prepare(package, *, abc_source=None, fnh3_source=None, download=False, downl
                 raise ValueError(f"Expected the pinned AB-CDE PES/fnh3_finn.f at {source} (SHA-256 {FNH3_SHA})")
             (work / FNH3_MODULE).parent.mkdir()
             # The importer is a local MERIT parser. Upstream Fortran is used only as input data.
-            importer = runpy.run_path(str(ROOT / "merit/FNH3/import_release.py"))
+            importer = runpy.run_path(str(ROOT / "src/FNH3/import_release.py"))
             importer["materialize"](source, work / FNH3_MODULE)
             pending.append(FNH3_MODULE)
         for name in pending:
@@ -205,10 +205,10 @@ def main(argv=None):
                         help="unmodified fnh3_finn.f, PES directory, or pinned AB-CDE checkout")
     args = parser.parse_args(argv)
     try:
-        prepare(ROOT / "merit", **vars(args))
+        prepare(ROOT / "src", **vars(args))
         if args.download:
             from scripts.prepare_published_models import prepare as prepare_published
-            prepare_published(ROOT / "merit", args.download_directory)
+            prepare_published(ROOT / "src", args.download_directory)
     except (OSError, ValueError, RuntimeError, tarfile.TarError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Reactive PES preparation failed: {exc}\n")
     print("Verified local parameter modules for FH2_SW_1996, ClH2_BW4_ABC_2000 and FNH3_FI_NN_2019.")

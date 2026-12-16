@@ -73,7 +73,7 @@ only its `evaluate` procedure. Preserve the historical Python-facing `pes` or
 
 Add the surface name, capabilities, reference, and atom-order information to
 the system's `__init__.py` descriptions. For a completely new system, also add
-it to the user-facing system list in `merit/__init__.py`; the scaffolded
+it to the user-facing system list in `src/__init__.py`; the scaffolded
 geometry helpers provide the initial validation and reverse-ordering contract.
 
 Required implementation rules:
@@ -140,7 +140,7 @@ regression geometries:
 
 ```bash
 python scripts/capture_library_references.py \
-    merit/H3/H3_EXAMPLE_2026.f90 \
+    src/H3/H3_EXAMPLE_2026.f90 \
     --output build/H3_EXAMPLE_2026-reference.json
 ```
 
@@ -166,7 +166,7 @@ replace them with the values produced during the workflow.
 Run the focused onboarding, build, extension, and standalone checks:
 
 ```bash
-python scripts/check_new_pes.py merit/H3/H3_EXAMPLE_2026.f90
+python scripts/check_new_pes.py src/H3/H3_EXAMPLE_2026.f90
 python scripts/build_pes.py --surface H3_EXAMPLE_2026
 python scripts/check_python_extensions.py \
     --output-root merit \

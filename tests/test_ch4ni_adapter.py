@@ -66,8 +66,8 @@ class CH4NiAdapterTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
-        system = repository / "merit" / "CH4Ni"
+        core = repository / "src" / "core"
+        system = repository / "src" / "CH4Ni"
         driver_source = """
 program test_ch4ni_release
     use merit_ch4ni_runtime, only: evaluate_ch4ni_energy

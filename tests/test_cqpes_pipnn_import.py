@@ -55,7 +55,7 @@ class CQPESPIPNNImportTests(unittest.TestCase):
                 "merit_nh4m_cc_pipnn_2022_basis.f90",
             ),
         }
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         core_sources = [
             core / "merit_kinds.f90",
             core / "merit_constants.f90",
@@ -106,7 +106,7 @@ end program test_cqpes_pipnn_import
                         atom_count=atom_count,
                     )
                 )
-                surface_directory = repository / "merit" / system_name
+                surface_directory = repository / "src" / system_name
                 compiled = subprocess.run(
                     [
                         compiler,

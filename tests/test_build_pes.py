@@ -264,7 +264,7 @@ end subroutine pes
     def test_neural_network_parameters_precede_their_consumer( self ) -> None:
         source_path = (
             Path(__file__).resolve().parents[1]
-            / "merit" / "N4" / "N4_1A_PIPNN.f90"
+            / "src" / "N4" / "N4_1A_PIPNN.f90"
         )
         source = SurfaceSource(
             system_name="N4",
@@ -293,7 +293,7 @@ end subroutine pes
     def test_h3_family_basis_precedes_its_consumer( self ) -> None:
         source_path = (
             Path(__file__).resolve().parents[1]
-            / "merit" / "H3" / "H3_GEN_A2_2002.f90"
+            / "src" / "H3" / "H3_GEN_A2_2002.f90"
         )
         source = SurfaceSource(
             system_name="H3",

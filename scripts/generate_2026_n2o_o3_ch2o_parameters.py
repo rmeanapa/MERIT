@@ -329,25 +329,25 @@ def generated_files() -> dict[Path, str]:
     """Return every deterministic generated output currently available."""
 
     return {
-        ROOT/"merit/N2O/merit_n2o_ames_b1b_2025_parameters.f90": format_generated_source(
+        ROOT/"src/N2O/merit_n2o_ames_b1b_2025_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_Ames_B1b_2025", "N2O_Ames_B1b", "n2opes2.coeff.dat.B1b"
             )
         ),
-        ROOT/"merit/N2O/merit_n2o_d2n_2026_parameters.f90": format_generated_source(
+        ROOT/"src/N2O/merit_n2o_d2n_2026_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_D2n_2026", "N2O_D2n", "n2opes2.coeff.dat.D2n"
             )
         ),
-        ROOT/"merit/N2O/merit_n2o_d2nb_2026_parameters.f90": format_generated_source(
+        ROOT/"src/N2O/merit_n2o_d2nb_2026_parameters.f90": format_generated_source(
             refined_n2o_module(
                 "N2O_D2nB_2026", "N2O_D2nB", "n2opes2.coeff.dat.D2nB"
             )
         ),
-        ROOT/"merit/O3/merit_o3_1ap_rkhs_parameters.f90": format_generated_source(
+        ROOT/"src/O3/merit_o3_1ap_rkhs_parameters.f90": format_generated_source(
             o3_module()
         ),
-        ROOT/"merit/CH2O/merit_ch2o_rkhs_parameters.f90": format_generated_source(
+        ROOT/"src/CH2O/merit_ch2o_rkhs_parameters.f90": format_generated_source(
             ch2o_module()
         ),
     }

@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CORE_ROOT = REPOSITORY_ROOT / "merit" / "core"
+CORE_ROOT = REPOSITORY_ROOT / "src" / "core"
 MANIFEST = CORE_ROOT / "codata_2022.json"
 FORTRAN_OUTPUT = CORE_ROOT / "merit_constants.f90"
 PYTHON_OUTPUT = CORE_ROOT / "python" / "constants.py"

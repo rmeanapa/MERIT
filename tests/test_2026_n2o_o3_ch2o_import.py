@@ -43,7 +43,7 @@ class N2OO3CH2OImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         coordinates = np.asarray(coordinates, dtype=float)
         natoms = coordinates.shape[0]
-        source = self.repository/"merit"/system/(surface+".f90")
+        source = self.repository/"src"/system/(surface+".f90")
         support = tuple(source.parent/name for name in SUPPORT_SOURCES[(system, surface)])
         executable = self.executables.get(surface)
         temporary = Path(self.temporary.name)

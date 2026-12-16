@@ -49,8 +49,8 @@ class H5O2pImportTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
-        system = repository / "merit" / "H5O2p"
+        core = repository / "src" / "core"
+        system = repository / "src" / "H5O2p"
         driver_source = """
 program test_h5o2p_import
     use merit_kinds, only: wp

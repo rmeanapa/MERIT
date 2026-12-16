@@ -46,8 +46,8 @@ program test_cno_rkhs_import
     enddo
 end program test_cno_rkhs_import
 """
-        core = repository / "merit" / "core"
-        surface_directory = repository / "merit" / "CNO"
+        core = repository / "src" / "core"
+        surface_directory = repository / "src" / "CNO"
         shared_sources = [
             core / "merit_kinds.f90",
             core / "merit_status.f90",

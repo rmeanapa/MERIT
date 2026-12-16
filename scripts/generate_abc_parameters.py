@@ -8,7 +8,7 @@ import struct
 import textwrap
 
 
-ROOT = Path(__file__).resolve().parents[1] / "merit"
+ROOT = Path(__file__).resolve().parents[1] / "src"
 HASHES = {
     "SW.2p": "0aca577d9d2d7fb712286d9a26e2635c8d4b47d6122fda4a935c50e224956812",
     "SW.3p": "817e9c45ea1e85640f78ed748173ae71056dab6210083909d500ca97f9dc48d7",

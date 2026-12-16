@@ -93,7 +93,7 @@ class LibraryLegacyMigrationTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         sources = [
-            self.repository / "merit" / (key + ".f90")
+            self.repository / "src" / (key + ".f90")
             for key in self.references
         ]
         with tempfile.TemporaryDirectory(
@@ -156,7 +156,7 @@ class LibraryLegacyMigrationTests( unittest.TestCase ):
 
     def test_repository_has_no_fixed_form_pes_sources( self ) -> None:
         fixed_sources = sorted(
-            (self.repository / "merit").glob("*/*.f")
+            (self.repository / "src").glob("*/*.f")
         )
         self.assertEqual(fixed_sources, [])
 

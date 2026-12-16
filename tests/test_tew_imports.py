@@ -103,13 +103,13 @@ class TewSurfaceImportTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         for selector, case in self.CASES.items():
             with self.subTest(surface=selector):
                 system, surface = selector.split("/")
-                source = repository / "merit" / system / (surface + ".f90")
+                source = repository / "src" / system / (surface + ".f90")
                 support = [
-                    repository / "merit" / system / name
+                    repository / "src" / system / name
                     for name in case.get("support", ())
                 ]
                 natoms = len(case["geometry"])

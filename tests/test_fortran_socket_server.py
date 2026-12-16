@@ -21,7 +21,7 @@ from merit.core.python.socket_transport import (
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CORE = REPOSITORY_ROOT / "merit" / "core"
+CORE = REPOSITORY_ROOT / "src" / "core"
 
 
 DRIVER_SOURCE = r"""

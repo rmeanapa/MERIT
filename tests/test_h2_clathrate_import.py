@@ -100,7 +100,7 @@ program test_h2_clathrate_import
     enddo
 end program test_h2_clathrate_import
 """
-        core = self.repository/"merit/core"
+        core = self.repository/"src/core"
         with tempfile.TemporaryDirectory(prefix="merit-h2-clathrate-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
@@ -111,8 +111,8 @@ end program test_h2_clathrate_import
                  str(core/"merit_kinds.f90"), str(core/"merit_constants.f90"),
                  str(core/"merit_units.f90"), str(core/"merit_status.f90"),
                  str(core/"merit_geometry.f90"), str(core/"merit_finite_difference.f90"),
-                 str(self.repository/"merit/H2_H2O20/merit_h2_h2o20_parameters.f90"),
-                 str(self.repository/"merit/H2_H2O20/H2_H2O20_SPCE_2005.f90"),
+                 str(self.repository/"src/H2_H2O20/merit_h2_h2o20_parameters.f90"),
+                 str(self.repository/"src/H2_H2O20/H2_H2O20_SPCE_2005.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

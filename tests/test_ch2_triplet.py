@@ -37,7 +37,7 @@ end program
 
 
 def native(calls):
-    source = ROOT/"merit"/"CH2"/(MODEL+".f90")
+    source = ROOT/"src"/"CH2"/(MODEL+".f90")
     support = [source.with_name(name) for name in SUPPORT_SOURCES["CH2",MODEL]]
     deps = core_fortran_dependencies(source.read_text(), support)
     compiler = shutil.which("gfortran")

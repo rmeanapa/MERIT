@@ -97,7 +97,7 @@ program test_hoo_import
     enddo
 end program test_hoo_import
 """
-        core = repository / "merit" / "core"
+        core = repository / "src" / "core"
         with tempfile.TemporaryDirectory(prefix="merit-qml-analytic-") as temporary:
             directory = Path(temporary)
             common_sources = [
@@ -122,8 +122,8 @@ end program test_hoo_import
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                  "-Wno-unused-dummy-argument", *common_sources,
-                 str(repository / "merit" / "ClH2p" / "merit_clh2p_botschwina_support.f90"),
-                 str(repository / "merit" / "CNH" / "CNH_Murrell_1982.f90"),
+                 str(repository / "src" / "ClH2p" / "merit_clh2p_botschwina_support.f90"),
+                 str(repository / "src" / "CNH" / "CNH_Murrell_1982.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )
@@ -143,7 +143,7 @@ end program test_hoo_import
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                  "-Wno-unused-dummy-argument", *common_sources,
-                 str(repository / "merit" / "HOO" / "HOO_DMBE_IV_1990.f90"),
+                 str(repository / "src" / "HOO" / "HOO_DMBE_IV_1990.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

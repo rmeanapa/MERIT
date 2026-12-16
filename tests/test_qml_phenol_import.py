@@ -69,8 +69,8 @@ program test_qml_phenol_import
     write(*,'(12(ES26.17E3,1X))') matrix, energies
 end program test_qml_phenol_import
 """
-        core = self.repository/"merit/core"
-        system = self.repository/"merit/C6H6O"
+        core = self.repository/"src/core"
+        system = self.repository/"src/C6H6O"
         with tempfile.TemporaryDirectory(prefix="merit-qml-phenol-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"

@@ -46,8 +46,8 @@ program test_no2_rkhs_import
     enddo
 end program test_no2_rkhs_import
 """
-        core = repository / "merit" / "core"
-        surface_directory = repository / "merit" / "NO2"
+        core = repository / "src" / "core"
+        surface_directory = repository / "src" / "NO2"
         shared_sources = [
             core / "merit_kinds.f90",
             core / "merit_status.f90",
