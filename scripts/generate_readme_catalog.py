@@ -337,6 +337,16 @@ def generated_system_catalog() -> str:
     return "\n".join(lines)
 
 
+def surface_name_label(name: str) -> str:
+    """Wrap long identifiers at component boundaries in GitHub's HTML renderer."""
+    lines = [""]
+    for part in re.findall(r"[^_]+_*|_+", name):
+        if lines[-1] and len(lines[-1]) + len(part) > 22:
+            lines.append("")
+        lines[-1] += part
+    return "<br>".join(escape(line) for line in lines)
+
+
 def generated_catalog() -> str:
     """Render the grouped detailed surface table."""
 
@@ -354,8 +364,8 @@ def generated_catalog() -> str:
         "",
         "<table>",
         "<thead>",
-        "<tr><th>System composition</th><th>Surface name</th>"
-        "<th>Surface description and application</th><th>Electronic states</th><th>Provider outputs</th></tr>",
+        "<tr><th>System</th><th>Surface name</th>"
+        "<th>Description and application</th><th>States</th><th>Outputs</th></tr>",
         "</thead>",
         "<tbody>",
     ]
@@ -374,13 +384,18 @@ def generated_catalog() -> str:
                 )
             record = metadata[key]
             path = source.path.relative_to(REPOSITORY_ROOT).as_posix()
-            cells.append(f'<td><a href="{path}"><code>{source.surface_name}</code></a></td>')
+            cells.append(f'<td><a href="{path}"><code>{surface_name_label(source.surface_name)}</code></a></td>')
             application, citation = scientific_details(source)
             description = surface_description(source)
             if application:
                 description += "<br>" + escape(application)
             if citation:
-                description = f"<details><summary>{description}</summary>{escape(citation)}</details>"
+                # Long DOI strings and URLs can otherwise widen the whole table on expansion.
+                reference = " ".join(
+                    "<br>".join(escape(word[i:i+24]) for i in range(0, len(word), 24))
+                    for word in citation.split()
+                )
+                description = f"<details><summary>{description}</summary>{reference}</details>"
             cells.append(f"<td>{description}</td>")
             cells.append(
                 '<td align="center">{}</td>'.format(record.state_count)
