@@ -3,6 +3,8 @@ name: All PES numerical regression
 on:
     pull_request:
     push:
+    schedule:
+        - cron: "17 7 * * *"
     workflow_dispatch:
 
 permissions:
@@ -10,7 +12,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: all-pes-numerical-${{ github.workflow }}-${{ github.ref }}
+    group: ${{ github.event_name == 'schedule' && 'nightly' || 'revision' }}-all-pes-numerical-${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
 env:
@@ -19,6 +21,7 @@ env:
 
 jobs:
     unit-tests:
+        if: github.event_name != 'schedule'
         name: Run test modules in parallel (${{ matrix.label }})
         runs-on: ${{ matrix.os }}
         timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 75 || 45 }}
@@ -82,6 +85,7 @@ jobs:
                       --shard-count "${{ matrix.shard_count }}"
 
     numerical-regression:
+        if: github.event_name != 'schedule'
         name: Compare all PES values (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
         timeout-minutes: 45
@@ -263,3 +267,55 @@ jobs:
               if: always()
               run: |
                   echo "Numerical baseline: ${{ steps.baseline.outputs.sha }}"
+
+    macos-arm64:
+        name: Run complete suite (macOS arm64)
+        env:
+            MERIT_JOBS: "3"
+        runs-on: macos-latest
+        timeout-minutes: 60
+        steps:
+            - name: Check out the tested revision
+              uses: actions/checkout@v7
+
+            - name: Verify ARM64 runner
+              run: |
+                  architecture="$(uname -m)"
+                  echo "Runner architecture: $architecture"
+                  test "$architecture" = "arm64"
+
+            - name: Set up current Python
+              uses: actions/setup-python@v7
+              with:
+                  python-version: "3.14"
+
+            - name: Set up Homebrew GNU Fortran
+              run: |
+                  if ! brew list --versions gcc@15 >/dev/null; then
+                      brew install gcc@15
+                  fi
+                  compiler="$(brew --prefix gcc@15)/bin/gfortran-15"
+                  "$compiler" --version
+                  xcrun --show-sdk-path
+                  mkdir -p "$RUNNER_TEMP/bin"
+                  ln -s "$compiler" "$RUNNER_TEMP/bin/gfortran"
+                  echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+            - name: Install the Python runtime dependency
+              run: |
+                  python -m pip install --upgrade pip numpy meson ninja
+
+            - name: Prepare author-supplied PES parameters
+              run: python scripts/prepare_reactive_pes.py --download
+
+            - name: Run unittest modules concurrently
+              run: |
+                  python scripts/run_parallel_tests.py \
+                      --jobs "$MERIT_JOBS" \
+                      --compiler-jobs "$MERIT_COMPILER_TEST_JOBS"
+
+            - name: Compile and compare every PES
+              run: |
+                  python scripts/check_numerical_regression.py \
+                      --baseline tests/data/all_surface_references.json \
+                      --jobs "$MERIT_JOBS"

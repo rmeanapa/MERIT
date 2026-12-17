@@ -25,4 +25,4 @@ If an essential file is missing, a download contains only training geometries, o
 
 Keep the independent reference data and a repeatable comparison test under `tests/`. Add the nine catalog regression geometries and refresh the new record using the commands in [CONTRIBUTING.md](CONTRIBUTING.md). Regenerate the provider and README catalogs, add the provenance and comparison results to [the import history](docs/PES_IMPORTS.md), and run the new-model checker on each added source. It compiles and exercises the standalone export.
 
-Report the model identifiers, primary sources, outputs tested, geometry counts, largest errors, and any unresolved candidates. When publication is requested, commit the reviewed files, push, and verify the Linux and macOS ARM64 Actions results for the pushed SHA. The dedicated ARM64 workflow is `apple-silicon-regression.yml`.
+Report the model identifiers, primary sources, outputs tested, geometry counts, largest errors, and any unresolved candidates. When publication is requested, commit the reviewed files, push, and verify the Linux, macOS Intel, and macOS ARM64 results for the pushed SHA in `all-pes-numerical-regression.yml`.
