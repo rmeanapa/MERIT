@@ -190,6 +190,8 @@ def native_provider_registry(
         atom_count = len(symbols)
         if atom_count > 10000:
             raise ValueError("native PES work array supports at most 10000 atoms")
+    if source.surface_name == "WaterCluster_qAQUA_2022" and atom_count > 96:
+        raise ValueError("q-AQUA supports up to 32 water monomers")
     if source.system_name == "WaterCluster" and (
         not 6 <= atom_count <= 3000 or symbols != ("O", "H", "H") * (atom_count // 3)
     ):

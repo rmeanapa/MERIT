@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**188 supported systems · 565 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**188 supported systems · 566 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 13 systems</summary>
@@ -180,7 +180,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>Ni</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>O</td><td align="center">5</td></tr>
-<tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">1</td></tr>
+<tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>S</td><td align="center">1</td></tr>
@@ -697,7 +697,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **565 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **566 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1266,7 +1266,8 @@ The catalog exposes **565 callable surfaces**. Within each system, surface names
 <tr><td rowspan="3" valign="top"><strong>SO<sub>2</sub></strong></td><td><a href="src/SO2/SO2_C_MRCIF12_2016.f90"><code>SO2_C_MRCIF12_2016</code></a></td><td><details><summary>Analytic potential</summary>J. Klos et al., J. Chem. Phys. 144, 174301 (2016)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/SO2/SO2_X_CCSDTF12_2016.f90"><code>SO2_X_CCSDTF12_2016</code></a></td><td><details><summary>Analytic potential</summary>J. Klos et al., J. Chem. Phys. 144, 174301 (2016)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/SO2/SO2_X_MRCIF12_2016.f90"><code>SO2_X_MRCIF12_2016</code></a></td><td><details><summary>Analytic potential</summary>J. Klos et al., J. Chem. Phys. 144, 174301 (2016)</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="1" valign="top"><strong>(H<sub>2</sub>O)<sub>n</sub></strong></td><td><a href="src/WaterCluster/WaterCluster_CCpol23_2014.f90"><code>WaterCluster_CCpol23_<br>2014</code></a></td><td><details><summary>Many-body rigid-water cluster interaction potential</summary>U. Góra et al., J. Chem. Phys. 140, 194101 (2014), doi:10.1063/1.4875097</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="2" valign="top"><strong>(H<sub>2</sub>O)<sub>n</sub></strong></td><td><a href="src/WaterCluster/WaterCluster_qAQUA_2022.f90"><code>WaterCluster_qAQUA_<br>2022</code></a></td><td><details><summary>Flexible-water cluster, one- through four-body potential</summary>Yu et al., doi:10.1021/acs.jpclett.<br>2c00966</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
+<tr><td><a href="src/WaterCluster/WaterCluster_CCpol23_2014.f90"><code>WaterCluster_CCpol23_<br>2014</code></a></td><td><details><summary>Many-body rigid-water cluster interaction potential</summary>U. Góra et al., J. Chem. Phys. 140, 194101 (2014), doi:10.1063/1.4875097</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="2" valign="top"><strong>YRH</strong></td><td><a href="src/YRH/YRH_LEPS_ModelSurface.f90"><code>YRH_LEPS_ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>A. W. Jasper, M. D. Hack, and D. G. Truhlar, &quot;The treatment of classically forbidden electronic transitions in semiclassical trajectory surface hopping calculations&quot;, J. Chem. Phys. 115, 1804-1816 (2001).</details></td><td align="center">2</td><td>Energy, energy gradient, NAC</td></tr>
 <tr><td><a href="src/YRH/YRH_LEPS_ModelSurface_DPEM.f90"><code>YRH_LEPS_ModelSurface_<br>DPEM</code></a></td><td><details><summary>LEPS reactive diabatic representation</summary>A. W. Jasper, M. D. Hack, and D. G. Truhlar, J. Chem.</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 </tbody>

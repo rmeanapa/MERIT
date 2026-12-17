@@ -7,6 +7,7 @@ import tarfile
 import tempfile
 import zipfile
 
+from scripts import import_qaqua
 from scripts import import_hoo_excited, import_lih2p_hernandez
 from scripts import import_xy3_inversions
 from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
@@ -14,6 +15,8 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "qaqua": ("qAQUA_v1.zip", import_qaqua.DIGEST,
+        "https://raw.githubusercontent.com/jmbowma/q-AQUA/91c90d264eee1a7ba9b5de36f6dd7228c0080a02/qAQUA_v1.zip"),
     "hoo_lr": ("hoo-para-ex.txt", "40cb61c001499f3c27fd6926d947673695e39a712f357050eaee2d25200302e5",
         "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/para-ex.txt"),
     "hoo_grid": ("hoo-ho2pes-excited.dat", "9b6e12d99b315699841875f77360b54f26e73d370be44d87f298dfc3c35b37f4",
@@ -64,6 +67,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "WaterCluster_qAQUA_2022": ("WaterCluster/merit_qaqua.f90",
+        "b178b83c32cccf4a041de49243a556fd5dbebe77636f2177a2e116bb75786e1a"),
     "HOO_Xie_Guo_1Delta": ("HOO/merit_hoo_excited_fit.f90", "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5"),
     "Ar2Hp_Koner_PIP": ("Ar2Hp/merit_ar2hp_fit.f90",
         "cdedaa737d8ebfa45a198d88f360ac28301c6c03adbddc0a12bc8b6628fb0f53"),
@@ -167,7 +172,9 @@ def prepare(package, cache):
         for name in sorted(needed):
             relative, sha = OUTPUTS[name]
             out = work/Path(relative).name
-            if name == "H2O2_APTY_2016":
+            if name == "WaterCluster_qAQUA_2022":
+                import_qaqua.prepare(release("qaqua"), out)
+            elif name == "H2O2_APTY_2016":
                 out.write_text(import_exomol_inversions.generate(name, release("apty")))
             elif name in import_lih2p_hernandez.MODELS:
                 if not lih2p_sources:

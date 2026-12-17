@@ -1580,3 +1580,44 @@ a reference for an inter-state coupling were not located. Spin–orbit effects
 in the fitted energies do not specify a coupling matrix element.
 [Model directory](https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/H2O%2BKr%2B) ·
 [Upstream tests](https://github.com/peter88szabo/Smite/blob/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/src/tests/test_h2okr_ml_pes.py)
+
+## q-AQUA flexible water clusters and the POKAZATEL source search
+
+`WaterCluster_qAQUA_2022` evaluates the flexible monomer and the two-, three-,
+and four-water contributions in q-AQUA v1. The April 2022 author ZIP at
+revision `91c90d264eee1a7ba9b5de36f6dd7228c0080a02` contains four coefficient
+tables, the Fortran evaluator, a Linux executable and three Cartesian examples.
+Preparation verifies the archive SHA-256 and embeds the coefficients. The
+import retains the authors' Cartesian conversion (0.5291772083 Å/bohr) so the
+released geometries evaluate at the same internal coordinates. MERIT accepts
+O,H,H triples and returns eV and eV/Å. The adapter supports 2–32 intact
+monomers to bound the upstream four-body work arrays. The backend retains
+process-local mutable workspace and requires serialized calls in each process.
+
+The independent Linux executable printed eight decimal places in hartree and
+hartree/bohr. The comparison covers the dimer, trimer and prism hexamer, then
+repeats the trimer after resizing the workspace. Across four energies and 126
+Cartesian derivative components, the maximum differences were 2.077e-9 hartree
+and 8.733e-9 hartree/Å. On the nine MERIT regression geometries, the largest
+energy difference from the released executable was 1.280e-7 eV, within its
+eight-decimal output precision. The analytic many-body
+derivatives are combined with the original finite differences for the monomer
+and charges. Replay the raw comparison with the commands below. The original
+Linux executable must have execute permission on an executable filesystem.
+
+```bash
+python scripts/import_qaqua.py qAQUA_v1.zip qaqua.f90
+gfortran -O0 -std=legacy qaqua.f90 tests/qaqua_driver.f90 -o qaqua_driver
+python tests/verify_qaqua.py /path/to/qAQUA_v1 ./qaqua_driver
+```
+
+[Yu et al., q-AQUA](https://doi.org/10.1021/acs.jpclett.2c00966) ·
+[Original Fortran and MIT license](https://github.com/jmbowma/q-AQUA/tree/91c90d264eee1a7ba9b5de36f6dd7228c0080a02)
+
+For POKAZATEL, the manuscript identifies the fitted Fortran evaluator as
+supplementary material. The arXiv source archive contains the manuscript and
+four PDF figures. The Zenodo release distributes spectroscopic products.
+The original complete 2018 evaluator is still needed for a pointwise comparison.
+[Manuscript source](https://arxiv.org/src/1807.04529) ·
+[Publisher](https://doi.org/10.1093/mnras/sty1877) ·
+[ExoMol deposit](https://zenodo.org/records/5722861)

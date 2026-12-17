@@ -1,0 +1,112 @@
+"""Prepare the q-AQUA v1 Fortran backend from the pinned authors' ZIP.
+
+Source: https://github.com/jmbowma/q-AQUA/tree/91c90d264eee1a7ba9b5de36f6dd7228c0080a02
+Compile the generated backend with gfortran -O0 -std=legacy -c qaqua.f90.
+"""
+
+import argparse
+import hashlib
+from pathlib import Path
+import re
+from zipfile import ZipFile
+
+
+DIGEST = "33acffe985c30046e95b94bc68b1a1ff0e35632bbb638f8e38bd65a659b093e7"
+UNITS = ("constants", "pot_monomer_mod", "pot_monomer", "ltp2011_chg",
+         "ltp2011_dms", "bemsa2b_v8", "bemsa3b_v1", "bemsa3b_v9",
+         "bemsa4b_v3", "pes_shell")
+
+
+def prepare(archive, destination):
+    """Embed published coefficients and support repeated evaluations of different clusters."""
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != DIGEST:
+        raise ValueError("Expected the authors' qAQUA_v1.zip at commit 91c90d26")
+    with ZipFile(archive) as release:
+        units = [release.read("qAQUA_v1/src/" + name + ".f90").decode("latin1")
+                 for name in UNITS]
+        shell = units[-1]
+        for filename, name in re.findall(
+                r"open\(20,file='../coef/([^']+)'[^\n]*\n\s*ncoef = size\((\w+)\).*?close\(20\)",
+                shell, re.S):
+            values = release.read("qAQUA_v1/coef/" + filename).decode().split()
+            lines = [f"    {name}({i}) = {v}" for i, v in enumerate(values, 1)]
+            start = shell.index("open(20,file='../coef/" + filename)
+            end = shell.index("close(20)", start) + len("close(20)")
+            shell = shell[:start] + "\n".join(lines) + shell[end:]
+        if "open(20" in shell:
+            raise ValueError("unexpected coefficient reader")
+        shell = shell.replace("    nw = nwat", """    if (allocated(chg_gd)) then
+      if (nw == nwat) return
+      deallocate(chg_gd,x2b,x3b,x4b,loc2b,loc3b,loc4b)
+    else
+      call monomer_init()
+    end if
+    nw = nwat""").replace("    call monomer_init()\n\n", "")
+        units[-1] = shell
+    units = [explicit_precision(unit) for unit in units]
+    units.append(ADAPTER)
+    destination.write_text("\n".join(units), encoding="utf-8")
+
+
+def explicit_precision(unit):
+    """Give upstream default-real declarations and constants their released binary64 kind."""
+    literal = re.compile(r"(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)(?![\w.])")
+    def promote(match):
+        number = match.group()
+        return re.sub("e", "d", number, flags=re.I) if "e" in number.lower() else number+"d0"
+    lines = []
+    for line in unit.splitlines():
+        code, marker, comment = line.partition("!")
+        code = re.sub(r"^(\s*)real\b(?!\s*\()", r"\1real(kind(1d0))", code, flags=re.I)
+        code = code.replace("real(a)", "dble(a)")
+        # The released sources have no numeric character literals in executable expressions.
+        code = literal.sub(promote, code)
+        lines.append(code+marker+comment)
+    return "\n".join(lines)+"\n"
+
+
+ADAPTER = """
+!> @brief Flexible-water q-AQUA energy and Cartesian gradients for O,H,H monomer triples.
+module merit_qaqua
+    use iso_fortran_env, only: wp => real64
+    use pes_shell,       only: pes_init, pot_gd, auang
+    implicit none
+    private
+    public :: evaluate
+
+contains
+
+    !> @brief Evaluate a cluster in angstrom, returning hartree and hartree/angstrom.
+    subroutine evaluate( xyz, energy, gradient, ierr )
+        real(wp), intent(in)  :: xyz(:,:)
+        real(wp), intent(out) :: energy, gradient(size(xyz,1),3)
+        integer, intent(out)  :: ierr
+        real(wp) :: coords(3,size(xyz,1)), derivatives(3,size(xyz,1))
+        integer  :: n, i, indices(size(xyz,1))
+        n = size(xyz,1)/3
+        ierr = 1
+        energy = 0.0_wp
+        gradient = 0.0_wp
+        ! Bound the quartic scratch allocation and protect the upstream integer product.
+        if( size(xyz,2) /= 3 .or. size(xyz,1) /= 3*n .or. n < 2 .or. n > 32 ) return
+        do i = 1, n
+            indices(2*i-1:2*i) = [3*i-1, 3*i]
+            indices(2*n+i)     = 3*i-2
+        enddo
+        coords = transpose(xyz(indices,:))/auang
+        call pes_init(n)
+        call pot_gd(reshape(coords,[9*n]), energy, derivatives)
+        gradient(indices,:) = transpose(derivatives)/auang
+        ierr = 0
+    end subroutine evaluate
+
+end module merit_qaqua
+"""
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    prepare(args.archive, args.destination)

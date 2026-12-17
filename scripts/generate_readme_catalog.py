@@ -88,6 +88,7 @@ MODEL_FAMILIES = (
     (re.compile(r"PPKT_Fit2"), "global H₃⁺ ground-state"),
     (re.compile(r"Koput|OY2T"), "ground-state spectroscopic"),
     (re.compile(r"HeH2O_SAPT"), "rigid-water–helium SAPT interaction"),
+    (re.compile(r"qAQUA"), "flexible-water cluster, one- through four-body"),
     (re.compile(r"CCpol23"), "many-body rigid-water cluster interaction"),
     (re.compile(r"VQZANOplus"), "HCN–HNC isomerization"),
     (re.compile(r"PES15K|HOT_WAT|AYT2"), "spectroscopic"),
@@ -404,6 +405,8 @@ def generated_catalog() -> str:
             outputs = ["Diabatic matrix" if matrix else "Energy"]
             if record.analytic_gradient:
                 outputs.append("matrix gradient" if matrix else "energy gradient")
+            if record.surface_name == "WaterCluster_qAQUA_2022":
+                outputs.append("mixed analytic/numerical gradient")
             if record.nonadiabatic_coupling:
                 outputs.append("NAC")
             cells.append("<td>{}</td>".format(", ".join(outputs)))

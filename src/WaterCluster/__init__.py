@@ -5,19 +5,21 @@ import numpy as np
 from merit.core.python.geometry import reverse_order, reverse_order_dpem
 
 
-SURFACES = ("WaterCluster_CCpol23_2014",)
+SURFACES = ("WaterCluster_CCpol23_2014", "WaterCluster_qAQUA_2022")
 DEFAULT_ATOM_SYMBOLS = ("O", "H", "H")*2
 
 
 def intro():
     """List available water-cluster surfaces."""
 
+    print("WaterCluster_qAQUA_2022: flexible-water four-body expansion")
     print("WaterCluster_CCpol23_2014: CCpol23+ rigid-water interaction energy")
 
 
 def intro_detail():
     """Describe the Cartesian labels and physical scope of the release."""
 
+    print("q-AQUA v1 for 2–32 flexible O,H,H monomers. Energy and Cartesian gradients.")
     print("CCpol23+ (Góra et al., 2014) for 2–1000 rigid water monomers; O,H,H per monomer. Energy and numerical Cartesian gradients.")
 
 
@@ -29,6 +31,8 @@ def check(system, surface, geometry):
         raise ValueError("unknown water-cluster surface: {}".format(surface))
     symbols = [str(atom[0]) for atom in geometry]
     count = symbols.count("O")
+    if surface == "WaterCluster_qAQUA_2022" and count > 32:
+        raise ValueError("q-AQUA supports up to 32 water monomers")
     if not 2 <= count <= 1000 or symbols.count("H") != 2*count or len(symbols) != 3*count:
         raise ValueError("CCpol23+ requires 2–1000 water molecules with two H atoms per O")
     xyz = np.asarray([atom[1:4] for atom in geometry], dtype=float)

@@ -5632,6 +5632,16 @@
       "variable_atom_count": true
     },
     {
+      "system_name": "WaterCluster",
+      "surface_name": "WaterCluster_qAQUA_2022",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": true
+    },
+    {
       "system_name": "YRH",
       "surface_name": "YRH_LEPS_ModelSurface",
       "entry_point": "pes",

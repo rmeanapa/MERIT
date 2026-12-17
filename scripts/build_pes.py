@@ -25,6 +25,7 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("WaterCluster", "WaterCluster_qAQUA_2022"): ("merit_qaqua.f90",),
     ("PSB3", "PSB3_Marsili_2020_DPEM"): ("merit_psb3_hamiltonian.f90",),
     ("HOO", "HOO_Xie_Guo_1Delta"): ("merit_hoo_excited_fit.f90",),
     ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("merit_ar2hp_fit.f90",),
