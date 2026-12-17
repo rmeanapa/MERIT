@@ -69,9 +69,6 @@ setup(
             "FHFm/merit_fhfm_cm_fit.f90",
             "Na2Rb2/merit_na2rb2_liu_fit.f90",
             "HeH2p/merit_heh2p_adt_grid.f90",
-            "ClH2/merit_clh2_abc_parameters.f90",
-            "FH2/merit_fh2_abc_parameters.f90",
-            "FNH3/merit_fnh3_finn_parameters.f90",
         ],
     },
     install_requires=[

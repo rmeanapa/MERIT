@@ -1,4 +1,4 @@
-"""Exercise source verification and offline reuse without redistributing third-party parameters."""
+"""Exercise pinned source verification and offline reuse of fitted parameters."""
 
 import hashlib
 import io

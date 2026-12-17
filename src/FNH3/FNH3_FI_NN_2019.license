@@ -16,10 +16,11 @@ The source asks users to cite all three papers:
   Phys. Chem. Chem. Phys. 23, 2715–2722 (2021)
 
 The original authors retain rights to their fitted weights, biases, input
-ranges and output ranges. Their source reserves copyright, and the published
-repository provides no express license for redistribution of the parameters.
-MERIT distributes its independently written evaluator, importer and tests
-under GPL-3.0-or-later. The public FNH3_FI_NN_2019.f90 contains the 20
+ranges and output ranges. Their source reserves copyright. The MERIT maintainer
+confirmed permission to redistribute these fitted parameters on 2026-12-17;
+the original authors' program is not included. MERIT distributes its
+independently written evaluator, importer and tests under GPL-3.0-or-later.
+The public FNH3_FI_NN_2019.f90 contains the 20
 H-permutation invariants and combines three 20–30–60–1 networks using the
 core library. It imports the fitted arrays from a separate local module.
 
@@ -27,9 +28,9 @@ To generate merit_fnh3_finn_parameters.f90 from a local copy of the
 pinned authors' file, run this command at the root of the source checkout:
   python merit/FNH3/import_release.py /path/to/PES/fnh3_finn.f
 
-The generated parameter module, any standalone export embedding its arrays,
-and compiled binaries containing the arrays require separate permission for
-redistribution. Preserve the authors' original notice with these materials.
+The generated parameter module is included in MERIT with the maintainer's
+confirmed redistribution permission for the fitted parameters. Preserve the
+authors' original notice with standalone exports and compiled binaries.
 The generated support module has SHA-256
 924647e4f240e1e0f826c05d44fe68cca2c384962cab76af68ebd7dd119a5429.
 

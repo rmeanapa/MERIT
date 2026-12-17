@@ -6,7 +6,9 @@ ABC publication: https://doi.org/10.1016/S0010-4655(00)00167-3
 The ABC distribution is subject to the CPC nonprofit use license.
 https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc
 The license requires author permission to redistribute the original or modified
-program. No additional permission is recorded here. The parameter module is
-generated locally from the user's ABC release by scripts/generate_abc_parameters.py.
+program. The MERIT maintainer confirmed permission to distribute these ABC
+coefficients on 2026-12-17. The scope confirmed here is the fitted coefficients;
+the original ABC program is not included. The parameter module was generated
+from the pinned ABC release by scripts/generate_abc_parameters.py.
 The MERIT adapter implements the published analytic form, exposes Cartesian
 coordinates and a numerical gradient, and preserves the released energy scale.

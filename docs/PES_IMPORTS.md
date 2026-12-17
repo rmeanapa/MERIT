@@ -308,13 +308,13 @@ python -m unittest tests.test_li2h_global_msa_import tests.test_lfc_song_imports
     tests.test_chloride_ammonia_originals tests.test_abc_reactive_import
 ```
 
-To prepare all three sets of parameters offline, supply the unpacked ABC ADMX v1.0 distribution and the pinned F + NH₃ Fortran file.
+The two ABC coefficient modules and the F + NH₃ fitted parameter module are included in MERIT. Preparation requires no download for these three surfaces. The source options remain available to regenerate and verify the bundled modules against their pinned releases.
 
 ```bash
 python scripts/prepare_reactive_pes.py --abc-source /path/to/abc --fnh3-source /path/to/PES/fnh3_finn.f
 ```
 
-Git and the Python source distribution carry the evaluators and importers. The local preparation step embeds the original fitted coefficients in Fortran modules for compilation and standalone export. ABC requires author permission for redistribution of its original or modified program files. The F + NH₃ authors reserve rights in the weights. These terms also apply to downstream exports containing the parameters. The HCO and H₃CO⁺ supplementary deposits specify CC BY-NC 4.0. Each surface's rights record accompanies its source. [ABC license](https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc)
+Git and the Python source distribution carry the evaluators, importers, ABC coefficient modules and F + NH₃ fitted parameter module. The maintainer confirmed redistribution permission for these coefficients and fitted parameters on 2026-12-17. The original authors' programs are not included; preserve their notices in standalone exports. Other separately distributed model parameters still require local preparation. The HCO and H₃CO⁺ supplementary deposits specify CC BY-NC 4.0. Each surface's rights record accompanies its source. [ABC license](https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc)
 
 ## Oxygen–acetylene, spectroscopy and intermolecular potentials
 

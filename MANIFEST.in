@@ -1,10 +1,10 @@
 include docs/PES_IMPORTS.md
 include scripts/prepare_reactive_pes.py scripts/generate_abc_parameters.py
 
-# These parameter modules are regenerated locally from the authors' releases.
-exclude src/ClH2/merit_clh2_abc_parameters.f90
-exclude src/FH2/merit_fh2_abc_parameters.f90
-exclude src/FNH3/merit_fnh3_finn_parameters.f90
+# The ABC coefficient modules are distributed with the maintainer's permission.
+include src/ClH2/merit_clh2_abc_parameters.f90
+include src/FH2/merit_fh2_abc_parameters.f90
+include src/FNH3/merit_fnh3_finn_parameters.f90
 
 include scripts/format_fortran.py scripts/import_reactive_pips.py scripts/import_reactive_fits.py scripts/import_heh2p_grid.py scripts/prepare_published_models.py
 exclude src/C3H7NO/merit_c3h7no_nma_deltapip_2021_fit.f90

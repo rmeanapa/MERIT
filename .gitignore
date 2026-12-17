@@ -14,11 +14,6 @@ dist
 merit.egg-info
 build
 
-# Locally generated from the authors' releases by scripts/prepare_reactive_pes.py
-/src/FH2/merit_fh2_abc_parameters.f90
-/src/ClH2/merit_clh2_abc_parameters.f90
-/src/FNH3/merit_fnh3_finn_parameters.f90
-
 # Fit tables materialized locally from pinned author downloads.
 /src/HC2O4m/merit_hc2o4m_pip_2026_fit.f90
 /src/CH5p/merit_ch5p_qu_pip_2024_fit.f90
