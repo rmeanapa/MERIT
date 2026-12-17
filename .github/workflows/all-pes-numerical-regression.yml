@@ -19,23 +19,14 @@ env:
     MERIT_COMPILER_TEST_JOBS: "1"
 
 jobs:
-    unit-tests:
-        name: Run test modules in parallel (${{ matrix.label }})
+    tests-ubuntu:
+        name: Run test modules in parallel (ubuntu-latest)
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
         env:
-            MERIT_JOBS: ${{ matrix.runner == 'macos-latest' && '3' || '4' }}
-        runs-on: ${{ matrix.runner }}
-        timeout-minutes: ${{ matrix.label == 'ubuntu-latest' && 45 || 75 }}
-        strategy:
-            fail-fast: false
-            matrix: &platforms
-                include:
-                    - label: ubuntu-latest
-                      runner: ubuntu-latest
-                    - label: macos-latest/intel
-                      runner: macos-26-intel
-                    - label: macos-latest/arm64
-                      runner: macos-latest
-        steps:
+            MERIT_JOBS: "4"
+            EXPECTED_ARCH: x86_64
+        steps: &tests-steps
             - name: Check out the tested revision
               uses: actions/checkout@v7
 
@@ -53,10 +44,7 @@ jobs:
             - name: Set up Homebrew GNU Fortran on macOS
               if: runner.os == 'macOS'
               run: |
-                  case "${{ matrix.runner }}" in
-                      macos-26-intel) test "$(uname -m)" = x86_64 ;;
-                      macos-latest) test "$(uname -m)" = arm64 ;;
-                  esac
+                  test "$(uname -m)" = "$EXPECTED_ARCH"
                   if ! brew list --versions gcc@15 >/dev/null; then
                       brew install gcc@15
                   fi
@@ -80,17 +68,33 @@ jobs:
                       --jobs "$MERIT_JOBS" \
                       --compiler-jobs "$MERIT_COMPILER_TEST_JOBS"
 
-    numerical-regression:
-        needs: unit-tests
-        name: Compare all PES values (${{ matrix.label }})
+    tests-intel:
+        name: Run test modules in parallel (macos-latest/intel)
+        runs-on: macos-26-intel
+        timeout-minutes: 75
         env:
-            MERIT_JOBS: ${{ matrix.runner == 'macos-latest' && '3' || '4' }}
-        runs-on: ${{ matrix.runner }}
-        timeout-minutes: ${{ matrix.label == 'ubuntu-latest' && 45 || 75 }}
-        strategy:
-            fail-fast: false
-            matrix: *platforms
-        steps:
+            MERIT_JOBS: "4"
+            EXPECTED_ARCH: x86_64
+        steps: *tests-steps
+
+    tests-arm64:
+        name: Run test modules in parallel (macos-latest/arm64)
+        runs-on: macos-latest
+        timeout-minutes: 75
+        env:
+            MERIT_JOBS: "3"
+            EXPECTED_ARCH: arm64
+        steps: *tests-steps
+
+    compare-ubuntu:
+        name: Compare all PES values (ubuntu-latest)
+        needs: tests-ubuntu
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        env:
+            MERIT_JOBS: "4"
+            EXPECTED_ARCH: x86_64
+        steps: &compare-steps
             - name: Check out the tested revision
               uses: actions/checkout@v7
               with:
@@ -110,10 +114,7 @@ jobs:
             - name: Set up Homebrew GNU Fortran on macOS
               if: runner.os == 'macOS'
               run: |
-                  case "${{ matrix.runner }}" in
-                      macos-26-intel) test "$(uname -m)" = x86_64 ;;
-                      macos-latest) test "$(uname -m)" = arm64 ;;
-                  esac
+                  test "$(uname -m)" = "$EXPECTED_ARCH"
                   if ! brew list --versions gcc@15 >/dev/null; then
                       brew install gcc@15
                   fi
@@ -266,3 +267,23 @@ jobs:
               if: always()
               run: |
                   echo "Numerical baseline: ${{ steps.baseline.outputs.sha }}"
+
+    compare-intel:
+        name: Compare all PES values (macos-latest/intel)
+        needs: tests-intel
+        runs-on: macos-26-intel
+        timeout-minutes: 75
+        env:
+            MERIT_JOBS: "4"
+            EXPECTED_ARCH: x86_64
+        steps: *compare-steps
+
+    compare-arm64:
+        name: Compare all PES values (macos-latest/arm64)
+        needs: tests-arm64
+        runs-on: macos-latest
+        timeout-minutes: 75
+        env:
+            MERIT_JOBS: "3"
+            EXPECTED_ARCH: arm64
+        steps: *compare-steps
