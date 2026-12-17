@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
     group: ${{ github.event_name == 'schedule' && 'nightly' || 'revision' }}-all-pes-numerical-${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
+    cancel-in-progress: false
 
 env:
     MERIT_COMPILER_TEST_JOBS: "1"
@@ -75,15 +75,6 @@ jobs:
         env:
             MERIT_JOBS: "4"
             EXPECTED_ARCH: x86_64
-        steps: *tests-steps
-
-    tests-arm64:
-        name: Run test modules in parallel (macos-latest/arm64)
-        runs-on: macos-latest
-        timeout-minutes: 75
-        env:
-            MERIT_JOBS: "3"
-            EXPECTED_ARCH: arm64
         steps: *tests-steps
 
     compare-ubuntu:
@@ -278,12 +269,189 @@ jobs:
             EXPECTED_ARCH: x86_64
         steps: *compare-steps
 
-    compare-arm64:
-        name: Compare all PES values (macos-latest/arm64)
-        needs: tests-arm64
+    arm64:
+        name: Test and compare all PES values (macos-latest/arm64)
         runs-on: macos-latest
-        timeout-minutes: 75
+        timeout-minutes: 150
         env:
             MERIT_JOBS: "3"
             EXPECTED_ARCH: arm64
-        steps: *compare-steps
+        steps:
+            - name: Check out the tested revision
+              uses: actions/checkout@v7
+
+            - name: Set up current Python
+              uses: actions/setup-python@v7
+              with:
+                  python-version: "3.14"
+
+            - name: Install GNU Fortran on Linux
+              if: runner.os == 'Linux'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install --yes gfortran
+
+            - name: Set up Homebrew GNU Fortran on macOS
+              if: runner.os == 'macOS'
+              run: |
+                  test "$(uname -m)" = "$EXPECTED_ARCH"
+                  if ! brew list --versions gcc@15 >/dev/null; then
+                      brew install gcc@15
+                  fi
+                  compiler="$(brew --prefix gcc@15)/bin/gfortran-15"
+                  "$compiler" --version
+                  xcrun --show-sdk-path
+                  mkdir -p "$RUNNER_TEMP/bin"
+                  ln -s "$compiler" "$RUNNER_TEMP/bin/gfortran"
+                  echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+            - name: Install the Python runtime dependency
+              run: |
+                  python -m pip install --upgrade pip numpy meson ninja
+
+            - name: Prepare author-supplied PES parameters
+              run: python scripts/prepare_reactive_pes.py --download
+
+            - name: Run unittest modules concurrently
+              run: |
+                  python scripts/run_parallel_tests.py \
+                      --jobs "$MERIT_JOBS" \
+                      --compiler-jobs "$MERIT_COMPILER_TEST_JOBS"
+            - name: Capture the base revision on this runner
+              id: baseline
+              env:
+                  API_URL: ${{ github.api_url }}
+                  EVENT_NAME: ${{ github.event_name }}
+                  HEAD_SHA: ${{ github.sha }}
+                  PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                  PUSH_BEFORE_SHA: ${{ github.event.before }}
+                  PUSH_FORCED: ${{ github.event.forced }}
+                  REF_NAME: ${{ github.ref_name }}
+                  REPOSITORY: ${{ github.repository }}
+                  TOKEN: ${{ github.token }}
+                  WORKFLOW_FILE: all-pes-numerical-regression.yml
+              run: |
+                  set -euo pipefail
+                  if [[ "$EVENT_NAME" == "pull_request" ]]; then
+                      base_sha="$PR_BASE_SHA"
+                      onboarding_sha="$PR_BASE_SHA"
+                  else
+                      successful_sha="$(python - <<'PY'
+                  import json
+                  import os
+                  import urllib.parse
+                  import urllib.request
+
+                  query = urllib.parse.urlencode({
+                      "branch": os.environ["REF_NAME"],
+                      "event": "push",
+                      "per_page": 20,
+                      "status": "success",
+                  })
+                  url = "{}/repos/{}/actions/workflows/{}/runs?{}".format(
+                      os.environ["API_URL"],
+                      os.environ["REPOSITORY"],
+                      os.environ["WORKFLOW_FILE"],
+                      query,
+                  )
+                  request = urllib.request.Request(
+                      url,
+                      headers={
+                          "Accept": "application/vnd.github+json",
+                          "Authorization": "Bearer {}".format(os.environ["TOKEN"]),
+                          "X-GitHub-Api-Version": "2022-11-28",
+                      },
+                  )
+                  try:
+                      with urllib.request.urlopen(request) as response:
+                          runs = json.load(response).get("workflow_runs", [])
+                  except Exception as error:
+                      print("Could not query the last green run: {}".format(error), file=__import__("sys").stderr)
+                      runs = []
+                  for run in runs:
+                      sha = run.get("head_sha", "")
+                      if sha != os.environ["HEAD_SHA"]:
+                          print(sha)
+                          break
+                  PY
+                      )"
+                      if [[ "$successful_sha" =~ ^[0-9a-f]{40}$ ]] && \
+                         git merge-base --is-ancestor "$successful_sha" HEAD; then
+                          base_sha="$successful_sha"
+                      elif [[ "$PUSH_FORCED" != "true" ]] && \
+                           [[ "$PUSH_BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] && \
+                           [[ ! "$PUSH_BEFORE_SHA" =~ ^0+$ ]]; then
+                          base_sha="$PUSH_BEFORE_SHA"
+                      else
+                          base_sha="$(git rev-parse HEAD^)"
+                      fi
+                      if [[ "$EVENT_NAME" == "push" ]] && \
+                         [[ "$PUSH_FORCED" != "true" ]] && \
+                         [[ "$PUSH_BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] && \
+                         [[ ! "$PUSH_BEFORE_SHA" =~ ^0+$ ]] && \
+                         git merge-base --is-ancestor "$PUSH_BEFORE_SHA" HEAD; then
+                          onboarding_sha="$PUSH_BEFORE_SHA"
+                      else
+                          onboarding_sha="$(git rev-parse HEAD^)"
+                      fi
+                  fi
+                  if ! git cat-file -e "${base_sha}^{commit}" 2>/dev/null; then
+                      base_sha="$(git rev-parse HEAD^)"
+                  fi
+                  fixture="${RUNNER_TEMP}/all_surface_references.base.json"
+                  base_checkout="${RUNNER_TEMP}/merit-base"
+                  git worktree add --detach "$base_checkout" "$base_sha"
+                  trap 'git worktree remove --force "$base_checkout" >/dev/null 2>&1 || true' EXIT
+                  (
+                      cd "$base_checkout"
+                      # Earlier base revisions already contain every parameter module they require.
+                      if [[ -f scripts/prepare_reactive_pes.py ]]; then
+                          python scripts/prepare_reactive_pes.py --download \
+                              --download-directory "$RUNNER_TEMP/merit-upstream"
+                      fi
+                      python scripts/capture_library_references.py \
+                          --all \
+                          --jobs "$MERIT_JOBS" \
+                          --output "$fixture"
+                  )
+                  echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
+                  echo "onboarding_sha=$onboarding_sha" >> "$GITHUB_OUTPUT"
+                  echo "fixture=$fixture" >> "$GITHUB_OUTPUT"
+
+            - name: Prepare tested revision with its own verified parameter generator
+              run: |
+                  python scripts/prepare_reactive_pes.py --download \
+                      --download-directory "$RUNNER_TEMP/merit-upstream"
+
+            - name: Validate new PES onboarding
+              env:
+                  BASE_SHA: ${{ steps.baseline.outputs.onboarding_sha }}
+              run: |
+                  python scripts/check_new_pes.py --base-ref "$BASE_SHA"
+                  python -m unittest \
+                      tests.test_add_pes \
+                      tests.test_new_pes_check \
+                      tests.test_numerical_regression \
+                      tests.test_refresh_library_reference_hashes \
+                      -v
+
+            - name: Compile and compare every PES
+              run: |
+                  set +e
+                  output="${RUNNER_TEMP}/numerical-regression.txt"
+                  python scripts/check_numerical_regression.py \
+                      --baseline "${{ steps.baseline.outputs.fixture }}" \
+                      --jobs "$MERIT_JOBS" 2>&1 | tee "$output"
+                  status=${PIPESTATUS[0]}
+                  {
+                      echo "## All PES numerical regression"
+                      echo '```text'
+                      tail -200 "$output"
+                      echo '```'
+                  } >> "$GITHUB_STEP_SUMMARY"
+                  exit "$status"
+
+            - name: Report the protected baseline
+              if: always()
+              run: |
+                  echo "Numerical baseline: ${{ steps.baseline.outputs.sha }}"
