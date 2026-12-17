@@ -68,7 +68,7 @@ RELEASES = {
 }
 OUTPUTS = {
     "WaterCluster_qAQUA_2022": ("WaterCluster/merit_qaqua.f90",
-        "b178b83c32cccf4a041de49243a556fd5dbebe77636f2177a2e116bb75786e1a"),
+        "afbde3cbdfc9a6832f766d54e51a97a925144df9be42db51d188d3cf13579ae3"),
     "HOO_Xie_Guo_1Delta": ("HOO/merit_hoo_excited_fit.f90", "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5"),
     "Ar2Hp_Koner_PIP": ("Ar2Hp/merit_ar2hp_fit.f90",
         "cdedaa737d8ebfa45a198d88f360ac28301c6c03adbddc0a12bc8b6628fb0f53"),

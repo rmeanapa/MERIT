@@ -10,6 +10,11 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+if __package__:
+    from . import format_fortran
+else:
+    import format_fortran
+
 
 DIGEST = "33acffe985c30046e95b94bc68b1a1ff0e35632bbb638f8e38bd65a659b093e7"
 UNITS = ("constants", "pot_monomer_mod", "pot_monomer", "ltp2011_chg",
@@ -43,9 +48,33 @@ def prepare(archive, destination):
     end if
     nw = nwat""").replace("    call monomer_init()\n\n", "")
         units[-1] = shell
-    units = [explicit_precision(unit) for unit in units]
+    units = [release_module(name, explicit_precision(unit)) for name, unit in zip(UNITS, units)]
     units.append(ADAPTER)
-    destination.write_text("\n".join(units), encoding="utf-8")
+    destination.write_text("! Generated from the released q-AQUA v1 Fortran and fitted coefficients.\n"
+                           + "\n".join(units), encoding="utf-8")
+
+
+MONOMER_FIELDS = "alphaoh, b1, c5z, ce, cmass, deoh, idx, idxm, phh1, phh2, reoh, roh, xm1, xm2"
+
+
+def release_module(name, source):
+    """Expose only the released kernels and fields referenced by the q-AQUA evaluator."""
+    exports = {"constants": "auang", "pot_monomer_mod": MONOMER_FIELDS + ", monomer_init",
+               "pes_shell": "auang, pes_init, pot_gd"}
+    for model in ("2b_v8", "3b_v1", "3b_v9", "4b_v3"):
+        exports["bemsa"+model] = ", ".join(prefix+"_"+model for prefix in ("emsav", "deriv", "evmono", "evpoly"))
+    if name in exports:
+        source = re.sub(r"(?im)^(\s*implicit none)\s*$",
+                        lambda m: m.group(1)+"\n    private\n    public :: "+exports[name]+"\n",
+                        source, count=1)
+    imports = dict(exports)
+    imports["pot_monomer_mod"] = MONOMER_FIELDS if name == "pot_monomer" else "monomer_init"
+    source = re.sub(r"(?im)^([ \t]*use (\w+))[ \t]*$", lambda m: m[1]+", only: "+imports[m[2]], source)
+    source = re.sub(r"(?im)^([ \t]*integer) (i,j,flag,xindex,xyzind,matom,m)$", r"\1 :: \2", source)
+    source = re.sub(r"(?m)^[ \t]*!\*{5,}[ \t]*$\n?", "", source)
+    source = format_fortran.normalize_procedures(source.expandtabs(4))
+    lines = format_fortran.remove_terminal_returns(source.splitlines())
+    return "\n".join(format_fortran.indent_source_lines("\n".join(lines)))+"\n"
 
 
 def explicit_precision(unit):

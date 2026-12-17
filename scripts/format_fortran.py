@@ -2542,33 +2542,8 @@ def specialize_pes_documentation(source_text: str, path: Path) -> str:
     return "\n".join(output) + "\n"
 
 
-def format_source_text(source_text: str) -> str:
-    """Return structurally indented free-form Fortran source."""
-
-    source_text = lowercase_fortran_code(source_text)
-    source_text = centralize_pi_constants(source_text)
-    source_text = canonicalize_shared_pi_case(source_text)
-    source_text = fold_standalone_dimensions(source_text)
-    source_text = align_pes_metadata(source_text)
-    source_text = remove_uninformative_comment_lines(source_text)
-    source_text = remove_dead_commented_code(source_text)
-    source_text = normalize_comma_spacing(source_text)
-    source_text = compact_array_commas(source_text)
-    source_text = convert_labeled_do_loops(source_text)
-    source_text = normalize_end_statements(source_text)
-    source_text = normalize_call_spacing(source_text)
-    source_text = normalize_if_spacing(source_text)
-    source_text = source_text.expandtabs(4)
-    source_text = normalize_procedures(source_text)
-    source_text = "\n".join(
-        remove_terminal_returns(source_text.splitlines())
-    ) + "\n"
-    source_text = "\n".join(
-        combine_short_assignment_continuations(source_text.splitlines())
-    ) + "\n"
-    source_text = "\n".join(
-        repair_split_assignment_tokens(source_text.splitlines())
-    ) + "\n"
+def indent_source_lines(source_text: str) -> List[str]:
+    """Indent Fortran blocks while preserving expressions and continuation boundaries."""
     output: List[str] = []
     stack: List[Block] = []
     continuing = False
@@ -2621,6 +2596,37 @@ def format_source_text(source_text: str) -> str:
             if opened is not None:
                 stack.append(opened)
 
+    return output
+
+
+def format_source_text(source_text: str) -> str:
+    """Return structurally indented free-form Fortran source."""
+
+    source_text = lowercase_fortran_code(source_text)
+    source_text = centralize_pi_constants(source_text)
+    source_text = canonicalize_shared_pi_case(source_text)
+    source_text = fold_standalone_dimensions(source_text)
+    source_text = align_pes_metadata(source_text)
+    source_text = remove_uninformative_comment_lines(source_text)
+    source_text = remove_dead_commented_code(source_text)
+    source_text = normalize_comma_spacing(source_text)
+    source_text = compact_array_commas(source_text)
+    source_text = convert_labeled_do_loops(source_text)
+    source_text = normalize_end_statements(source_text)
+    source_text = normalize_call_spacing(source_text)
+    source_text = normalize_if_spacing(source_text)
+    source_text = source_text.expandtabs(4)
+    source_text = normalize_procedures(source_text)
+    source_text = "\n".join(
+        remove_terminal_returns(source_text.splitlines())
+    ) + "\n"
+    source_text = "\n".join(
+        combine_short_assignment_continuations(source_text.splitlines())
+    ) + "\n"
+    source_text = "\n".join(
+        repair_split_assignment_tokens(source_text.splitlines())
+    ) + "\n"
+    output = indent_source_lines(source_text)
     output = normalize_unit_blank_lines(output)
     output = order_initial_declarations(output)
     output = align_use_only(output)
