@@ -1047,9 +1047,9 @@ export.
 | QML | HONO Richter | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; trans and cis references verified |
 | QML | NO3 2E-double-prime | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a two-state DPEM; two archived matrices verified |
 | QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as three-state PES and DPEM with an explicit reduced-coordinate Cartesian adapter |
-| QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Native-coordinate DPEM and derivatives verified below |
 | QML | PSB3 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
-| QML | Retinal JPCB 2000 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Retinal JPCB 2000 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Native-coordinate DPEM and derivatives verified below |
 | QML | Uracil | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a four-state Cartesian DPEM; released transformation and fit verified |
 | QML | DMABN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 
@@ -1511,3 +1511,50 @@ The independent fixture covers nine planar, twisted, and hydrogen-wagged geometr
 The reference driver compiled the unmodified `ho2expesfast_own_switch_2015_10_19_okk.f` with GNU Fortran, `-O0 -std=legacy -ffixed-line-length-none`. In the directory with the two original tables, call `ho2excsmooth(1,r,drv)` with O–O and the two O–H distances in Å. Project each slope along its bond onto the two Cartesian atoms with opposite signs. The fixture covers ten geometries in both oxygen orders, including bent, linear, smoothed, stretched and long-range configurations. Run `python -m unittest tests.test_hoo_excited`.
 
 The [Adhikari Path-6 F + H₂ release](https://github.com/AdhikariLAB/ADT-Program/tree/7cb550c4087a7bcfd516d8bc323871b31b8bd50c/test_runs/numerical_calculations/F%2BH2) tabulates a real three-state matrix at fixed hyperradius 10 bohr. Load the downloaded `ADT_numeric_6` directory with `from merit.FH2.adt_fixed_radius import FixedRadiusADT`, then call `FixedRadiusADT(directory).evaluate(theta, phi)` using radians. The implementation interpolates the signed matrix entries bilinearly on the closed angular rectangle. The release's two phi endpoints differ for some matrix elements; each endpoint retains its own value. This reduced-coordinate interface supplies neither a radial derivative nor a full Cartesian PES. To verify the independent reconstruction, run `python tests/verify_adt_grid.py Adiabatic_PES.dat ADT_numeric_6` in the appropriate paths.
+
+### Fulvene and retinal photoexcitation models in native coordinates
+
+Both Python and Fortran return the real symmetric two-state diabatic matrix in eV
+and its first derivatives, indexed by state, state, coordinate. Fulvene uses
+30 signed, dimensionless normal-mode displacements in the order of the published
+linear vibronic coupling Hamiltonian. The zero-displacement diagonal is
+(0, 4.16142) eV. Retinal uses the two-mode Hahn–Stock photoisomerization
+Hamiltonian with no bath modes. Its inputs are the torsion in radians and the
+dimensionless coupling coordinate. At (0, 0) the diagonal is (0, 2.48) eV.
+[Sources for fulvene](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/fulvene_m.f90)
+and [retinal](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/Retinal_JPCB2000_m.f90)
+implement the [fulvene fit](https://doi.org/10.1039/D3CP03964A) and
+[Hahn–Stock retinal model](https://doi.org/10.1016/S0301-0104(00)00201-9).
+
+```python
+from merit.Fulvene.lvc_2024 import evaluate as fulvene
+from merit.Retinal.hahn_stock_2000 import evaluate as retinal
+
+matrix, dmatrix = fulvene([0.0] * 30)
+matrix, dmatrix = retinal([1.57, -0.25])
+```
+
+For Fortran, compile `src/core/merit_kinds.f90` and either
+`src/Fulvene/merit_fulvene_vibronic.f90` or `src/Retinal/merit_retinal_vibronic.f90`.
+Import `evaluate` from the corresponding module and call `evaluate(q, h, dh)`.
+These entry points are separate from the Cartesian catalog. A Cartesian adapter
+for fulvene requires the equilibrium geometry and the signed, ordered,
+mass-normalized mode transformation. The retinal adapter requires a calibrated
+mapping to the effective coupling coordinate and torsion. Neither adapter has
+been verified.
+
+The archived original-Fortran comparisons cover nine points per model, all
+four matrix entries, and every native-coordinate derivative. They include
+the origin and mixed displacements for fulvene and signed twists through ±π
+for retinal. Run `python -m unittest tests.test_qml_vibronic` for both public
+implementations. To regenerate the fixture, build QuantumModelLib at the linked
+revision with `make lib FC=gfortran OPT=0 OMP=0 LAPACK=0` in a fresh checkout.
+Run `python tests/verify_qml_vibronic.py /path/to/QuantumModelLib` and compare its
+JSON output to `tests/data/qml_vibronic_reference.json`. The reference driver
+requests the diabatic basis and first automatic derivatives in published units.
+
+The formic-acid lead remains open. The released FormicAcid_m.f90 uses nine
+coordinates internally, but its printed coordinate map and reference values
+describe six coordinates of HONO. A verified nine-coordinate specification
+and the corresponding formic-acid reference are needed before a Cartesian
+implementation can be compared. [Released source](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/FormicAcid_m.f90)
