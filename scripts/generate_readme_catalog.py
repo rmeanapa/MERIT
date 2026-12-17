@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
+from html import escape
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -14,6 +16,7 @@ import sys
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from merit.core.catalog import surface_catalog
 from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
@@ -179,6 +182,63 @@ def surface_description(source: SurfaceSource) -> str:
     return "{} {}".format(initial_capital(family), representation)
 
 
+# Shared physical applications for families of fits to the same system.
+SYSTEM_APPLICATIONS = {
+    "H3": "Hydrogen atom exchange, H + H₂ → H₂ + H",
+    "FH2": "Hydrogen abstraction, F + H₂ → HF + H",
+    "ClH2": "Hydrogen abstraction, Cl + H₂ ⇌ HCl + H",
+    "BrH2": "Hydrogen abstraction, Br + H₂ ⇌ HBr + H",
+    "Aln": "Binding and structural energetics of aluminum clusters",
+    "CH5": "Hydrogen abstraction, H + CH₄ ⇌ H₂ + CH₃",
+    "CH2BrCl": "Photodissociation through C–Br and C–Cl bond cleavage",
+    "H5O2p": "Proton sharing in the protonated water dimer",
+    "PSB3": "Photoisomerization of a protonated Schiff base",
+    "malonaldehyde": "Intramolecular proton transfer",
+}
+PROCESS_TERMS = re.compile(
+    r"abstraction|dissociat|isomeri[sz]|fragmentation|exchange|transfer|"
+    r"scattering|collision|adsorption|inversion|tunneling|spectroscop|"
+    r"rearrangement|reaction|interconversion", re.I
+)
+
+
+@lru_cache(maxsize=None)
+def detailed_entries(system_module):
+    """Index exact surface identifiers from the system's numbered documentation."""
+    entries = {}
+    text = system_module.read_text().partition("def intro_detail(")[2]
+    for block in re.split(r"(?m)^ *\d+\. *", text)[1:]:
+        block = re.split(r'(?m)^ *={3,}|"""', block, maxsplit=1)[0]
+        name, _, body = block.partition(":")
+        if name.strip().isidentifier():
+            entries[name.strip()] = body
+    return entries
+
+
+def scientific_details(source):
+    """Read surface-specific applications and references from the shipped records."""
+    entry = detailed_entries(source.path.parent / "__init__.py").get(source.surface_name, "")
+    with source.path.open(errors="replace") as stream:
+        header = []
+        for line in stream:
+            if line.strip() and not line.lstrip().startswith("!"):
+                break
+            header.append(line.strip().lstrip("!").strip())
+    reference = re.search(r"(?im)^ *ref(?:erences?)? *: *(.*(?:\n[ \t]+[^\n]+)*)", entry)
+    if reference:
+        citation = " ".join(reference[1].split())
+    else:
+        citation = next((line.split(":", 1)[1].strip() for line in header
+                         if re.match(r"references?\s*:", line, re.I)), "")
+    process = SYSTEM_APPLICATIONS.get(source.system_name)
+    if not process:
+        for line in header:
+            if re.match(r"(?:notes?|common name|reaction|@brief)\b", line, re.I) and PROCESS_TERMS.search(line):
+                process = re.sub(r"^(?:notes?|common name|reaction)\s*:\s*|^@brief\s+", "", line, flags=re.I)
+                break
+    return process, citation
+
+
 def surface_year(surface_name: str):
     """Return the newest four-digit year encoded in a surface name."""
 
@@ -280,21 +340,22 @@ def generated_system_catalog() -> str:
 def generated_catalog() -> str:
     """Render the grouped detailed surface table."""
 
-    sources, records = catalog_sources()
+    sources, _ = catalog_sources()
+    metadata = {record.key: record for record in surface_catalog()}
     systems = defaultdict(list)
     for source in sources:
         systems[source.system_name].append(source)
     lines = [
         "The catalog exposes **{} callable surfaces**. Within each system, "
         "surface names containing a four-digit year are listed newest to "
-        "oldest; entries without a year follow in alphabetical order. The "
-        "final column gives the number of electronic surfaces represented by "
-        "each callable PES or DPEM entry.".format(len(sources)),
+        "oldest, followed by undated entries. Select a surface name to open "
+        "its Fortran evaluator. The outputs column lists the capabilities "
+        "advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.".format(len(sources)),
         "",
         "<table>",
         "<thead>",
         "<tr><th>System composition</th><th>Surface name</th>"
-        "<th>Surface description</th><th>Electronic surfaces</th></tr>",
+        "<th>Surface description and application</th><th>Electronic states</th><th>Provider outputs</th></tr>",
         "</thead>",
         "<tbody>",
     ]
@@ -311,11 +372,26 @@ def generated_catalog() -> str:
                         len(system_sources), chemical_composition(system_name)
                     )
                 )
-            cells.append("<td><code>{}</code></td>".format(source.surface_name))
-            cells.append("<td>{}</td>".format(surface_description(source)))
+            record = metadata[key]
+            path = source.path.relative_to(REPOSITORY_ROOT).as_posix()
+            cells.append(f'<td><a href="{path}"><code>{source.surface_name}</code></a></td>')
+            application, citation = scientific_details(source)
+            description = surface_description(source)
+            if application:
+                description += "<br>" + escape(application)
+            if citation:
+                description = f"<details><summary>{description}</summary>{escape(citation)}</details>"
+            cells.append(f"<td>{description}</td>")
             cells.append(
-                '<td align="center">{}</td>'.format(records[key]["nstates"])
+                '<td align="center">{}</td>'.format(record.state_count)
             )
+            matrix = record.entry_point == "dpem"
+            outputs = ["Diabatic matrix" if matrix else "Energy"]
+            if record.analytic_gradient:
+                outputs.append("matrix gradient" if matrix else "energy gradient")
+            if record.nonadiabatic_coupling:
+                outputs.append("NAC")
+            cells.append("<td>{}</td>".format(", ".join(outputs)))
             lines.append("<tr>{}</tr>".format("".join(cells)))
     lines.extend(("</tbody>", "</table>"))
     return "\n".join(lines)
