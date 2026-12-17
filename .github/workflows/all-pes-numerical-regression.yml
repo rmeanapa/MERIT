@@ -81,6 +81,7 @@ jobs:
                       --compiler-jobs "$MERIT_COMPILER_TEST_JOBS"
 
     numerical-regression:
+        needs: unit-tests
         name: Compare all PES values (${{ matrix.label }})
         env:
             MERIT_JOBS: ${{ matrix.runner == 'macos-latest' && '3' || '4' }}
