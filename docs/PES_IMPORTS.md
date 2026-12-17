@@ -1558,3 +1558,25 @@ coordinates internally, but its printed coordinate map and reference values
 describe six coordinates of HONO. A verified nine-coordinate specification
 and the corresponding formic-acid reference are needed before a Cartesian
 implementation can be compared. [Released source](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/FormicAcid_m.f90)
+
+### Deferred coupled models for acetaldehyde and H₂O + Kr⁺
+
+Fu, Han and Bowman treated CH₃CHO → CH₃ + HCO on S₀, S₁ and T₁ with
+geometry-dependent spin–orbit couplings. At QM-22 revision
+`d05fa944864334fcc305b23e70bac7d6cbb55875`, the two acetaldehyde ZIP files
+each contain one XYZ dataset. Reproducing the published dynamics requires
+the three fitted evaluators, the spin–orbit routines and their state/basis
+conventions. An original Fortran comparison remains pending.
+[Three-state paper](https://pubmed.ncbi.nlm.nih.gov/23230762/) ·
+[QM-22 release](https://github.com/jmbowma/QM-22/tree/d05fa944864334fcc305b23e70bac7d6cbb55875)
+
+The Smite H₂O + Kr⁺ release provides two state-specific TorchScript
+Gaussian-process fits. Each takes twelve Cartesian components in bohr ordered
+O, H, H, Kr and returns energy in eV. Its Python wrapper converts to hartree
+and differentiates using PyTorch. The upstream test checks forces on both states
+against finite differences at a Kr distance of 2.6 Å. The release directory
+contains the two models and the wrapper. An original Fortran evaluator and
+a reference for an inter-state coupling were not located. Spin–orbit effects
+in the fitted energies do not specify a coupling matrix element.
+[Model directory](https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/H2O%2BKr%2B) ·
+[Upstream tests](https://github.com/peter88szabo/Smite/blob/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/src/tests/test_h2okr_ml_pes.py)
