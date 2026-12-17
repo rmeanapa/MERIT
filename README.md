@@ -1,6 +1,6 @@
 # MERIT 
 
-## MERIT (Molecular Energy-Surface Repository, Interface and Toolkit) — Molecular energy surfaces, ready for simulations
+## Molecular Energy-Surface Repository, Interface and Toolkit — Molecular energy surfaces, ready for simulations
 
 [![All PES numerical regression](https://github.com/rmeanapa/merit/actions/workflows/all-pes-numerical-regression.yml/badge.svg?branch=main)](https://github.com/rmeanapa/merit/actions/workflows/all-pes-numerical-regression.yml?query=branch%3Amain)
 [![Latest release](https://img.shields.io/github/v/release/rmeanapa/merit?display_name=tag)](https://github.com/rmeanapa/merit/releases/latest)
