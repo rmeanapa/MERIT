@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**188 supported systems · 566 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**188 supported systems · 567 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 13 systems</summary>
@@ -179,7 +179,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>CO</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>Ni</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>O</td><td align="center">5</td></tr>
+<tr><td>H<sub>2</sub>O</td><td align="center">6</td></tr>
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
@@ -697,7 +697,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **566 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **567 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -978,8 +978,9 @@ The catalog exposes **566 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><a href="src/H2CO/H2CO_PIP.f90"><code>H2CO_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Wang, P. L. Houston, and J. M. Bowman, &quot;A new (multi-reference configuration interaction) potential energy surface for H2CO and preliminary studies of roaming&quot;, Phil. Trans. Roy. Soc. A375, 20160194 (2016).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>Ni</strong></td><td><a href="src/H2Ni/H2Ni_LD_LEPS_1986.f90"><code>H2Ni_LD_LEPS_1986</code></a></td><td><details><summary>H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo potential</summary>doi:10.1063/1.450889</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><a href="src/H2NSi/H2NSi_RCCSDT_F12a_2011.f90"><code>H2NSi_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="5" valign="top"><strong>H<sub>2</sub>O</strong></td><td><a href="src/H2O/H2O_HOT_WAT_2020.f90"><code>H2O_HOT_WAT_2020</code></a></td><td><details><summary>Spectroscopic potential</summary>E. K. Conway et al., Atmos. Chem. Phys. 20, 10015-10027 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="6" valign="top"><strong>H<sub>2</sub>O</strong></td><td><a href="src/H2O/H2O_HOT_WAT_2020.f90"><code>H2O_HOT_WAT_2020</code></a></td><td><details><summary>Spectroscopic potential</summary>E. K. Conway et al., Atmos. Chem. Phys. 20, 10015-10027 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H2O/H2O_PES15K_2018.f90"><code>H2O_PES15K_2018</code></a></td><td><details><summary>Spectroscopic potential</summary>I. I. Mizus et al., Phil. Trans. R. Soc. A 376, 20170149 (2018).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td><a href="src/H2O/H2O_POKAZATEL_2018.f90"><code>H2O_POKAZATEL_2018</code></a></td><td><details><summary>Spectroscopic water potential (original 2018 evaluator unavailable)</summary>O. L. Polyansky et al., doi:10.1093/mnras/sty187<br>7</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H2O/H2O_PS_1997.f90"><code>H2O_PS_1997</code></a></td><td><details><summary>H₂O ⇌ OH + H, Partridge–Schwenke empirical monomer potential</summary>H. Partridge and D. W. Schwenke, J. Chem. Phys. 106, 4618 (1997), doi:10.1063/1.473987</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H2O/H2O_PJT_1996.f90"><code>H2O_PJT_1996</code></a></td><td><details><summary>Analytic potential</summary>O. L. Polyansky, P. Jensen, and J. Tennyson,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H2O/H2O_ESA_1988.f90"><code>H2O_ESA_1988</code></a></td><td><details><summary>First-band H₂O photodissociation to H + OH, Engel–Schinke–Staemmler A-state potential<br>Engel-Schinke-Staemmler A-state water photodissociation surface</summary>V. Engel, R. Schinke and V. Staemmler, J. Chem. Phys. 88, 129 (1988), doi:10.1063/1.454645</details></td><td align="center">1</td><td>Energy</td></tr>

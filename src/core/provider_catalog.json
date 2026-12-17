@@ -2783,6 +2783,16 @@
     },
     {
       "system_name": "H2O",
+      "surface_name": "H2O_POKAZATEL_2018",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
       "surface_name": "H2O_PS_1997",
       "entry_point": "pes",
       "atom_count": 3,

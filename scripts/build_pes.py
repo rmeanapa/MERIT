@@ -638,7 +638,8 @@ SUPPORT_SOURCES = {
         "merit_ocs_ames1_parameters.f90",
     ),
     ("H2O", "H2O_PES15K_2018"): ("merit_h2o_spectroscopic.f90",),
-    ("H2O", "H2O_HOT_WAT_2020"): ("merit_h2o_spectroscopic.f90",),
+    ("H2O", "H2O_HOT_WAT_2020"): ("merit_h2o_spectroscopic.f90", "merit_h2o_pokazatel_fit.f90"),
+    ("H2O", "H2O_POKAZATEL_2018"): ("merit_h2o_spectroscopic.f90", "merit_h2o_pokazatel_fit.f90"),
     ("HeCO2", "HeCO2_MB_PIP_2026"): (
         "merit_heco2_mb_pip_2026_parameters.f90",
     ),

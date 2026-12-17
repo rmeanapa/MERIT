@@ -170,6 +170,8 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "H2O_POKAZATEL_2018":
+        return "Spectroscopic water potential (original 2018 evaluator unavailable)"
     family = "analytic"
     for pattern, description in MODEL_FAMILIES:
         if pattern.search(source.surface_name):

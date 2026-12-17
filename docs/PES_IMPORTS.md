@@ -1621,3 +1621,19 @@ The original complete 2018 evaluator is still needed for a pointwise comparison.
 [Manuscript source](https://arxiv.org/src/1807.04529) ·
 [Publisher](https://doi.org/10.1093/mnras/sty1877) ·
 [ExoMol deposit](https://zenodo.org/records/5722861)
+
+## Provisional POKAZATEL evaluator for H₂¹⁶O
+
+`H2O_POKAZATEL_2018` evaluates the two POKAZATEL polynomial branches and
+their 35,000 cm⁻¹ switching function as distributed in the HOT_WAT Fortran
+supplement. Both MERIT water models use the same coefficient arrays. The
+provisional entry returns the component's fitted energy zero in eV and
+centered finite-difference Cartesian gradients in eV/Å. It omits the separate
+HOT_WAT local fit, its outer switch and its added relativistic corrections.
+
+**The original 2018 Fortran evaluator is unavailable for independent comparison.**
+The nine regression geometries track changes to this transcription; they do
+not establish agreement with the original 2018 implementation. Absolute
+energy offsets and correction conventions remain unverified. [Original POKAZATEL
+paper](https://doi.org/10.1093/mnras/sty1877) ·
+[Fortran coefficient source](https://doi.org/10.5194/acp-20-10015-2020-supplement)
