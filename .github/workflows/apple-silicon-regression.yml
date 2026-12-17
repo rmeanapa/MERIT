@@ -50,7 +50,7 @@ jobs:
 
             - name: Install the Python runtime dependency
               run: |
-                  python -m pip install --upgrade pip numpy
+                  python -m pip install --upgrade pip numpy meson ninja
 
             - name: Prepare author-supplied PES parameters
               run: python scripts/prepare_reactive_pes.py --download
