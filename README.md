@@ -5,9 +5,9 @@
 [![Library license: GPLv3 or later](https://img.shields.io/badge/library%20license-GPLv3%2B-blue)](NOTICE)
 [![Submit a PES](https://img.shields.io/badge/Submit-a%20new%20PES-00a6a6)](https://github.com/rmeanapa/merit/issues/new?template=new-pes.yml)
 
-**MERIT (Molecular Energy-Surface Repository, Interface and Toolkit) -- Molecular energy surfaces, ready for simulations**
+**MERIT (Molecular Energy-Surface Repository, Interface and Toolkit) — Molecular energy surfaces, ready for simulations**
 
-MERIT is A self-contained Python and modern Fortran library of validated potential-energy surfaces and diabatic potential-energy matrices**
+MERIT is A self-contained Python and modern Fortran library of validated potential-energy surfaces and diabatic potential-energy matrices
 
 MERIT provides callable analytic potential energy surfaces (PESs),
 multistate surface sets, diabatic potential energy matrices, gradients, and
