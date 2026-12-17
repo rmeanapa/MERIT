@@ -1,7 +1,7 @@
 """Prepare the q-AQUA v1 Fortran backend from the pinned authors' ZIP.
 
 Source: https://github.com/jmbowma/q-AQUA/tree/91c90d264eee1a7ba9b5de36f6dd7228c0080a02
-Compile the generated backend with gfortran -O0 -std=legacy -c qaqua.f90.
+Compile the generated backend with gfortran -O0 -std=legacy -c src/core/merit_kinds.f90 qaqua.f90.
 """
 
 import argparse
@@ -77,27 +77,35 @@ def release_module(name, source):
     return "\n".join(format_fortran.indent_source_lines("\n".join(lines)))+"\n"
 
 
+REAL_LITERAL = re.compile(
+    r"(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[ed][+-]?\d+)?|\d+[ed][+-]?\d+)"
+    r"(?:_(?:wp|dp|fp))?(?![\w.])", re.I)
+
+
 def explicit_precision(unit):
-    """Give upstream default-real declarations and constants their released binary64 kind."""
-    literal = re.compile(r"(?<![\w.])((?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)(?![\w.])")
-    def promote(match):
-        number = match.group()
-        return re.sub("e", "d", number, flags=re.I) if "e" in number.lower() else number+"d0"
+    """Use MERIT working precision for declarations, conversions and release literals."""
     lines = []
     for line in unit.splitlines():
         code, marker, comment = line.partition("!")
-        code = re.sub(r"^(\s*)real\b(?!\s*\()", r"\1real(kind(1d0))", code, flags=re.I)
-        code = code.replace("real(a)", "dble(a)")
-        # The released sources have no numeric character literals in executable expressions.
-        code = literal.sub(promote, code)
+        if re.match(r"\s*integer\s*,\s*parameter\s*::\s*(?:wp|dp|fp)\s*=\s*kind\(", code, re.I):
+            continue
+        code = re.sub(r"^(\s*)real\b(?!\s*\()", r"\1real(wp)", code, flags=re.I)
+        code = re.sub(r"\breal\s*\(\s*(?:fp|dp)\s*\)", "real(wp)", code, flags=re.I)
+        code = re.sub(r"\bdble\((\w+)\)", r"real(\1,wp)", code, flags=re.I)
+        code = code.replace("real(a)", "real(a,wp)")
+        code = re.sub(r"\bdacos\(", "acos(", code, flags=re.I)
+        code = REAL_LITERAL.sub(lambda m: m[1].lower().replace("d", "e")+"_wp", code)
         lines.append(code+marker+comment)
+        # Module procedures inherit wp. Each external procedure needs its own import.
+        if re.match(r"^(?:module\s+\w+|(?:subroutine|function)\s+\w+\()", line, re.I):
+            lines.append("    use merit_kinds, only: wp")
     return "\n".join(lines)+"\n"
 
 
 ADAPTER = """
 !> @brief Flexible-water q-AQUA energy and Cartesian gradients for O,H,H monomer triples.
 module merit_qaqua
-    use iso_fortran_env, only: wp => real64
+    use merit_kinds, only: wp
     use pes_shell,       only: pes_init, pot_gd, auang
     implicit none
     private

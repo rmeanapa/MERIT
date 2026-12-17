@@ -39,7 +39,7 @@ module merit_watercluster_qaqua_2022_pes
     end subroutine evaluate
 end module merit_watercluster_qaqua_2022_pes
 
-!> @brief Expose q-AQUA for labeled water-cluster evaluations.
+!> @brief Expose q-AQUA for water clusters through the Python-facing PES entry point.
 subroutine pes( x, natoms, igrad, p, g, d )
     use merit_kinds,                       only: wp
     use merit_watercluster_qaqua_2022_pes, only: evaluate

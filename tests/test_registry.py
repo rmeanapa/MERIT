@@ -9,6 +9,7 @@ from merit.core.registry import (
     discover_surface_sources,
     duplicate_surface_sources,
 )
+from merit.core.python.registry import VIBRONIC_MODULES
 from scripts.build_pes import SUPPORT_SOURCES
 
 
@@ -55,7 +56,8 @@ class RegistryTests( unittest.TestCase ):
         declared_support_sources = {
             name for names in SUPPORT_SOURCES.values() for name in names
         }
-        self.assertEqual(support_sources, declared_support_sources)
+        native_modules = {name + ".f90" for name in VIBRONIC_MODULES.values()}
+        self.assertEqual(support_sources, declared_support_sources | native_modules)
 
     def test_reports_competing_fixed_and_free_form_sources( self ) -> None:
         duplicates = duplicate_surface_sources(discover_surface_sources())

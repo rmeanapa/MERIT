@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 import numpy as np
+from merit.core.python.registry import VIBRONIC_MODULES
 from merit.Fulvene import lvc_2024
 from merit.Retinal import hahn_stock_2000
 
@@ -26,7 +27,7 @@ class VibronicTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         fixture = json.loads((root/"tests/data/qml_vibronic_reference.json").read_text())
         for key, family, n in [("fulvene", "Fulvene", 30), ("retinal_jpcb2000", "Retinal", 2)]:
-            module = "merit_" + family.lower() + "_vibronic"
+            module = VIBRONIC_MODULES[family]
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 driver = work/"driver.f90"

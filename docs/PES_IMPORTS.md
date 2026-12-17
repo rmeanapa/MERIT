@@ -1607,7 +1607,7 @@ Linux executable must have execute permission on an executable filesystem.
 
 ```bash
 python scripts/import_qaqua.py qAQUA_v1.zip qaqua.f90
-gfortran -O0 -std=legacy qaqua.f90 tests/qaqua_driver.f90 -o qaqua_driver
+gfortran -O0 -std=legacy src/core/merit_kinds.f90 qaqua.f90 tests/qaqua_driver.f90 -o qaqua_driver
 python tests/verify_qaqua.py /path/to/qAQUA_v1 ./qaqua_driver
 ```
 
