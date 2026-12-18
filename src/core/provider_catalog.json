@@ -1302,6 +1302,46 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C2Nm",
+      "surface_name": "C2Nm_Cyclic_MORSE_COSINE",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2Nm",
+      "surface_name": "C2Nm_Cyclic_QFF",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2Nm",
+      "surface_name": "C2Nm_Linear_MORSE_SINE",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2Nm",
+      "surface_name": "C2Nm_Linear_QFF",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2OHe",
       "surface_name": "C2OHe_RANGE_2025",
       "entry_point": "pes",

@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**217 supported systems · 624 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**218 supported systems · 628 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 21 systems</summary>
@@ -81,7 +81,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 75 systems</summary>
+<summary><strong>C</strong> — 76 systems</summary>
 
 <table>
 <thead>
@@ -108,6 +108,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>2</sub>H<sub>7</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>8</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>N</td><td align="center">2</td></tr>
+<tr><td>C<sub>2</sub>N<sup>−</sup></td><td align="center">4</td></tr>
 <tr><td>C<sub>2</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>OHe</td><td align="center">1</td></tr>
 <tr><td>C<sub>3</sub></td><td align="center">5</td></tr>
@@ -726,7 +727,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **624 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **628 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -863,6 +864,10 @@ The catalog exposes **624 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>8</sub></strong></td><td><a href="src/C2H8/C2H8_DiNT_TB_Exp6.f90"><code>C2H8_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C2H6 tight binding with H2 collisions. Bath H atoms last.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6-2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>N</strong></td><td><a href="src/C2N/C2N_PIPNN_Ap.f90"><code>C2N_PIPNN_Ap</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, D. Zhang, D. G. Truhlar, H. Guo, &quot;Global Potential Energy Surfaces by Compressed-State Multistate Pair-Density Functional Theory: The Lowest Doublet States Responsible for the N(4Su) + C2(a 3Πu) → CN(X 2Σ+) + C(3Pg) Reaction&quot; J. Chem. Theory Comput. 18, 7121-7131 (2022).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2N/C2N_PIPNN_App.f90"><code>C2N_PIPNN_App</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, D. Zhang, D. G. Truhlar, H. Guo, &quot;Global Potential Energy Surfaces by Compressed-State Multistate Pair-Density Functional Theory: The Lowest Doublet States Responsible for the N(4Su) + C2(a 3Πu) → CN(X 2Σ+) + C(3Pg) Reaction&quot; J. Chem. Theory Comput. 18, 7121-7131 (2022).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="4" valign="top"><strong>C<sub>2</sub>N<sup>−</sup></strong></td><td><a href="src/C2Nm/C2Nm_Cyclic_MORSE_COSINE.f90"><code>C2Nm_Cyclic_MORSE_<br>COSINE</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, MORSE_COSINE_c_C2N_MINUS<br>_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td><a href="src/C2Nm/C2Nm_Cyclic_QFF.f90"><code>C2Nm_Cyclic_QFF</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, QFF_c_C2N_MINUS_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td><a href="src/C2Nm/C2Nm_Linear_MORSE_SINE.f90"><code>C2Nm_Linear_MORSE_SINE</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, MORSE_SINE_l_C2N_MINUS_T<br>Q.f</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td><a href="src/C2Nm/C2Nm_Linear_QFF.f90"><code>C2Nm_Linear_QFF</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, QFF_l_C2N_MINUS_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>OHe</strong></td><td><a href="src/C2OHe/C2OHe_RANGE_2025.f90"><code>C2OHe_RANGE_2025</code></a></td><td><details><summary>Analytic potential</summary>A. Veselinova and C. Bop, Zenodo 15505121 (2025)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="5" valign="top"><strong>C<sub>3</sub></strong></td><td><a href="src/C3/C3_3Ap_CHIPR_2019.f90"><code>C3_3Ap_CHIPR_2019</code></a></td><td><details><summary>Analytic potential</summary>C. M. R. Rocha and A. J. C. Varandas,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/C3/C3_3Ap_CHIPR_2BD_EXP_2019.f90"><code>C3_3Ap_CHIPR_2BD_EXP_<br>2019</code></a></td><td><details><summary>Analytic potential</summary>C. M. R. Rocha and A. J. C. Varandas,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

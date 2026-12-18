@@ -2222,20 +2222,38 @@ were audited before importing them as PES entries.
 Their primary programs are `gfit3c.f` and `gfit4c.f`. They are fitting
 programs. They read user-provided training sets from standard input,
 optimize representation-functional coefficients, and write generated
-Fortran evaluators to `fitout.f`. The bundled AAA, ABB, ABC, AAAA, AABB,
-ABBB, ABCC and ABCD archives are generic symmetry examples. They do not
-identify a chemical system, publish a named fitted surface, or provide a
-standalone coefficient table that MERIT can register.
+Fortran evaluators to `fitout.f`. Each example archive includes a generated evaluator with fitted coefficients.
+MERIT already registers the triatomic AAA and ABB examples as
+H3_GFIT3C_1998 and HeH2p_GFIT3C_ABB, and the tetraatomic AAAA example as
+H4_GFIT4C_AAAA. The entries above document their assignments and original
+Fortran comparisons. The remaining tetraatomic archives use reduced
+permutation symmetry. Their symmetry labels alone do not establish
+distinct chemical systems or electronic states.
 
-They are therefore tracked as fitting-framework sources rather than added
-to the PES catalog. Registering `gfit3c.f` or `gfit4c.f` as a surface would
-expose a fitting workflow as a molecular potential and would require
-external training data. The original programs also use COMMON blocks,
-formatted unit I/O, generated source files and legacy implicit typing.
+## OCS⁺ ground-state RKHS candidate
 
-The repositories remain candidates for a future `merit.fit` component. That
-component should first define modern training-set and coefficient-result
-types, then provide pure evaluators for the generated three- and four-body
-terms. A catalog entry should wait until a named molecular fit, coefficient
-provenance, and independent energy and gradient reference values are
-available.
+The [OCS⁺ release](https://github.com/MMunibas/OCS/tree/1d2957c7ffbae58b7dd2736a25ddb1542c9197cc)
+supplies a three-body kernel and nine-state MRCI+Q data. The existing
+OCS_Ames1_2025 entry describes neutral carbonyl sulfide. With GNU Fortran,
+`gfortran -O0 RKHS.f90 ocs.f90 pes_ocs.f90 -o original` builds the authors'
+driver. Running it exits at line 149 of ocs.f90 while opening co.coeff.
+The total energy includes a CO pair potential evaluated from 118 rows of
+that file. The driver also reads 42 rows from final_he_n2p_bohr.coeff,
+although those pair terms drop out of the final sum. Both files are absent
+from the pinned tree. The authors' tot_pes entry point returns energy only.
+Reproducing its total energy requires the matching CO coefficients.
+
+## Local quartic force fields for C₂N⁻
+
+The [original Fortran release](https://github.com/Cmurilochem/PES_REPOSITORY/tree/ddbeb37666ba12e93c683b4a92fd78ec0544a141/QFF_C2N_MINUS_ground_state)
+provides cyclic QFF and Morse–cosine models and linear QFF and Morse–sine
+models. Each energy is relative to its own isomer minimum. MERIT evaluates
+the original quartic contractions as polynomials with precomputed coefficients.
+The cyclic fit uses the C–N–C angle. In the linear fit the first supplied
+carbon is the central atom in N–C–C. These local models return energies
+in eV for Cartesian geometries in angstroms.
+
+Run `python -m unittest tests.test_c2nm_qff` after building the four C2Nm
+extensions. Each comparison reconstructs Cartesian coordinates from the
+original three pair distances and compares to the independently compiled
+QFF routine's energy in hartree, with absolute tolerance 1e-13 hartree.
