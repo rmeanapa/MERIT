@@ -1,0 +1,6 @@
+Model: HX2_ANT_ad_2023
+Original ANT 2023.B source: pot/HX2ad.f
+Release: https://doi.org/10.5281/zenodo.10011563
+The ANT archive carries Apache License 2.0; retain attribution to Ruben Meana-Paneda and the original release.
+This is an H-X-X algorithm benchmark with placeholder X atoms, not a physical chemical fit.
+MERIT reimplements the published matrix and exposes it in eV with numerical Cartesian derivatives.

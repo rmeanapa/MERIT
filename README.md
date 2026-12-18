@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**188 supported systems · 567 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**189 supported systems · 573 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 13 systems</summary>
@@ -168,7 +168,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 54 systems</summary>
+<summary><strong>H</strong> — 55 systems</summary>
 
 <table>
 <thead>
@@ -229,6 +229,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HOCO·Ar</td><td align="center">1</td></tr>
 <tr><td>HOO</td><td align="center">2</td></tr>
 <tr><td>HOPO</td><td align="center">1</td></tr>
+<tr><td>HX<sub>2</sub></td><td align="center">6</td></tr>
 </tbody>
 </table>
 
@@ -697,7 +698,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **567 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **573 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1059,6 +1060,12 @@ The catalog exposes **567 callable surfaces**. Within each system, surface names
 <tr><td rowspan="2" valign="top"><strong>HOO</strong></td><td><a href="src/HOO/HOO_DMBE_IV_1990.f90"><code>HOO_DMBE_IV_1990</code></a></td><td><details><summary>Double many-body expansion potential</summary>M. R. Pastrana, L. A. M. Quintales, J. Brandao,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HOO/HOO_Xie_Guo_1Delta.f90"><code>HOO_Xie_Guo_1Delta</code></a></td><td><details><summary>Analytic potential</summary>Debasish Koner, HOOlusPES</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOPO</strong></td><td><a href="src/HOPO/HOPO_Tew.f90"><code>HOPO_Tew</code></a></td><td><details><summary>Analytic potential</summary>D. P. Tew, released analytic HOPO potential, https://davidtew.uk/pes/</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="6" valign="top"><strong>HX<sub>2</sub></strong></td><td><a href="src/HX2/HX2_ANT_ad_2023.f90"><code>HX2_ANT_ad_2023</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Energy, NAC</td></tr>
+<tr><td><a href="src/HX2/HX2_ANT_ad_2023_DPEM.f90"><code>HX2_ANT_ad_2023_DPEM</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Diabatic matrix</td></tr>
+<tr><td><a href="src/HX2/HX2_ANT_exb_2023.f90"><code>HX2_ANT_exb_2023</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Energy, NAC</td></tr>
+<tr><td><a href="src/HX2/HX2_ANT_exb_2023_DPEM.f90"><code>HX2_ANT_exb_2023_DPEM</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Diabatic matrix</td></tr>
+<tr><td><a href="src/HX2/HX2_ANT_OH_2023.f90"><code>HX2_ANT_OH_2023</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Energy, NAC</td></tr>
+<tr><td><a href="src/HX2/HX2_ANT_OH_2023_DPEM.f90"><code>HX2_ANT_OH_2023_DPEM</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Diabatic matrix</td></tr>
 <tr><td rowspan="3" valign="top"><strong>I<sub>2</sub>H</strong></td><td><a href="src/I2H/I2H_LEPS_KK_1981.f90"><code>I2H_LEPS_KK_1981</code></a></td><td><details><summary>LEPS reactive potential</summary>J. A. Kaye, and A. Kuppermann, &quot;Collinear quantum mechanical probabilities for the I + HI → IH + I reaction using hyperspherical coordinates&quot;, Chem. Phys. Lett. 77, 573-579 (1981).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/I2H/I2H_LEPS_PT1_1971.f90"><code>I2H_LEPS_PT1_1971</code></a></td><td><details><summary>LEPS reactive potential</summary>C. A. Parr, and D. G. Truhlar, &quot;Potential Energy Surfaces for Atom Transfer Reactions Involving Hydrogens and Halogens&quot; J. Phys. Chem. 75, 1844-1860 (1971).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/I2H/I2H_LEPS_PT2_1971.f90"><code>I2H_LEPS_PT2_1971</code></a></td><td><details><summary>LEPS reactive potential</summary>C. A. Parr, and D. G. Truhlar, &quot;Potential Energy Surfaces for Atom Transfer Reactions Involving Hydrogens and Halogens&quot; J. Phys. Chem. 75, 1844-1860 (1971).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

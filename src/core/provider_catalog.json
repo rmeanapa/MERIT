@@ -3552,6 +3552,66 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_ad_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": true,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_ad_2023_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_exb_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": true,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_exb_2023_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_OH_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": true,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HX2",
+      "surface_name": "HX2_ANT_OH_2023_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "I2H",
       "surface_name": "I2H_LEPS_KK_1981",
       "entry_point": "pes",
