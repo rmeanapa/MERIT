@@ -1817,3 +1817,30 @@ The Br + NH3 release (Zenodo 23302402) duplicates BrNH3_VBMM_2026.
 The [H3 fitting example](https://github.com/berylra/pes_chipr_h/tree/06ffbd9)
 lacks a documented complete energy convention and independent reference
 geometries. Defer it until the complete evaluator can be identified.
+
+## HCN ⇌ HNC analytic gradient audit
+
+The [QuantumModelLib CNH source](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/CNH_Murrell_m.f90)
+implements the Murrell, Carter and Halonen 1982 fit already registered as
+CNH_Murrell_1982. Options 1 and 11 change coordinates, not coefficients.
+The 3D H3 LSTH and HOO DMBE IV options also correspond to existing fits.
+The ClH2+ B3LYP v2 expansion lacks demonstrated reaction-channel coverage.
+
+MERIT now differentiates the bond terms, symmetry polynomial and switching
+functions analytically. The original energy convention and fit-specific
+conversion factors are retained. No catalog reference energies changed.
+
+Reproduce the independent comparison with QuantumModelLib at the linked
+revision using `make lib FC=gfortran OPT=0 OMP=0`. Link a real(8) Fortran
+driver with libQMLFull.a and LAPACK (Accelerate on macOS). Initialize
+`n=3`, `m=1` and call `sub_Init_Qmodel(n,m,'CNH_Murrell',.false.,0)`.
+For each C,N,H geometry in tests/data/cnh_murrell_qml.json, pass the CH,
+CN and NH distances in bohr to `sub_Qmodel_VG(v,g,q)` with v(1,1) and
+g(1,1,3). Multiply each radial derivative by its pair unit vector, adding
+the result to the first atom and subtracting it from the second. Convert
+hartree and hartree/bohr to eV and eV/Å with MERIT's public constants.
+
+Nine catalog probes, two linear isomers and four bent structures gave
+maximum native errors of 1.60e-14 eV and 2.85e-14 eV/Å. Reordered H,C,N
+Python calls gave 1.25e-14 eV and 3.20e-14 eV/Å. Run
+`python -m unittest tests.test_qml_analytic_import` for the native check.

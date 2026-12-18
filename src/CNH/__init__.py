@@ -18,7 +18,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
-    print("CNH_Murrell_1982 and CNH_VQZANOplus_2001 both provide energy and a numerical gradient.")
+    print("CNH_Murrell_1982 provides energy and an analytic gradient. CNH_VQZANOplus_2001 provides a numerical gradient.")
     print("CNH_Makhnev_2018 describes HCN/HNC isomerization on the global 2018 MRCI surface with numerical gradients.")
     print("VQZANO+ describes HCN/HNC isomerization for 1H-12C-14N, including relativistic and adiabatic corrections.")
 

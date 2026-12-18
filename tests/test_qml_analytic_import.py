@@ -13,6 +13,26 @@ import numpy as np
 class QuantumModelLibAnalyticImportTests(unittest.TestCase):
     """Verify the four analytic imports against archived QML outputs."""
 
+    def test_murrell_cartesian_derivatives(self):
+        """Compare the full HCN to HNC path with QML option zero automatic derivatives."""
+        from tests.test_chloride_ammonia_originals import native_results
+
+        points = json.loads((Path(__file__).parent / "data/cnh_murrell_qml.json").read_text())
+        self.assertEqual(len(points), 15)
+        xyz = np.array([point["x"] for point in points])
+        calls = [(order, x) for order in (0, 1) for x in xyz]
+        calls.extend([(2, xyz[0]), (1, np.zeros((3, 3)))])
+        rows = native_results("CNH_Murrell_1982", 3, calls)
+        self.assertTrue(np.all(rows[-2:, 0] != 0))
+        np.testing.assert_array_equal(rows[:-2, [0, -1]], 0)
+        energy, gradient = np.split(rows[:-2], 2)
+        np.testing.assert_array_equal(energy[:, 2:], 0)
+        for table in (energy, gradient):
+            np.testing.assert_allclose(table[:, 1], [p["energy"] for p in points], atol=2e-12, rtol=0)
+        actual = gradient[:, 2:-1].reshape(-1, 3, 3)
+        np.testing.assert_allclose(actual, [p["gradient"] for p in points], atol=2e-12, rtol=0)
+        np.testing.assert_allclose(actual.sum(axis=1), 0, atol=2e-12, rtol=0)
+
     def test_python_adapters_validate_and_reorder_each_system(self) -> None:
         """Expose deterministic Cl-H-H, C-N-H, and H-O-O atom ordering."""
 

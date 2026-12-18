@@ -10329,7 +10329,7 @@
       "natoms": 3,
       "nstates": 1,
       "signature": "x,igrad,p,g,d",
-      "source_sha256": "14c348f83207c6a55aef6d0ab7708b43682048ecb2bec7dbb3f61d634e7de683",
+      "source_sha256": "65ab76379378f0a07db3ce58283fd216f3c92c9e45864ce9be7b25c97cd86000",
       "values": [
         "-1.35911581906715799E+001",
         "-1.18619122867035607E+001",

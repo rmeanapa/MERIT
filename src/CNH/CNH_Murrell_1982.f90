@@ -3,10 +3,11 @@
 ! Common name:                   Murrell CNH
 ! Reference:                     J. N. Murrell, S. Carter, and L. O. Halonen,
 !                                J. Mol. Spectrosc. 93, 307-316 (1982)
-! Number of derivatives:         1 (centered finite difference)
+! Number of derivatives:         1
 ! Number of bodies:              3
 ! Number of electronic surfaces: 1
 ! Interface:                     PES
+! Notes:                         HCN to HNC isomerization with analytic Cartesian gradients
 ! Data file:                     none; published coefficients are embedded
 
 !> @brief Evaluate the full-dimensional Murrell CNH potential energy surface.
@@ -20,89 +21,90 @@ module merit_cnh_murrell_1982_pes
 
     contains
 
-    !> @brief Return energy and an optional numerical Cartesian gradient.
+    !> @brief Evaluate the Murrell surface and transform CH, CN and NH derivatives to Cartesian coordinates.
     subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_finite_difference, only: central_finite_difference_gradient
-        use merit_status,            only: merit_status_t, status_derivative_unavailable
-        type(merit_status_t), intent(out), optional :: status
-        integer, parameter    :: natoms = 3, nstates = 1
+        use merit_geometry, only: ordered_pair_distances, ordered_pair_distance_jacobian, &
+            & transform_internal_gradient_to_cartesian
+        use merit_status, only: merit_status_t, status_derivative_unavailable, status_invalid_input
+        use merit_units,  only: angstrom_to_bohr, hartree_to_electronvolt
         integer, intent(in)   :: igrad
-        real(wp), intent(in)  :: x(natoms,3)
-        real(wp), intent(out) :: p(nstates), g(nstates,natoms,3), d(nstates,nstates,natoms,3)
-        type(merit_status_t) :: evaluation_status
-        real(wp), parameter :: step = 1.0e-5_wp
-        real(wp)            :: flat_gradient(1,9)
-        integer             :: atom, direction
-        p = 0.0_wp; g = 0.0_wp; d = 0.0_wp
-        call evaluation_status%clear()
-        if( igrad == 0 )then
-            call evaluate_energy_ev(x, p, evaluation_status)
-        elseif( igrad == 1 )then
-            call central_finite_difference_gradient(evaluate_energy_ev, x, step, p, flat_gradient, evaluation_status)
-            if( .not. evaluation_status%failed() )then
-                do atom=1, natoms
-                    do direction=1, 3
-                        g(1,atom,direction) = flat_gradient(1,3*(atom-1)+direction)
-                    enddo
-                enddo
-            endif
-        else
-            call evaluation_status%set(status_derivative_unavailable, &
-                & 'CNH_Murrell_1982 provides energy and a numerical first derivative')
+        real(wp), intent(in)  :: x(3,3)
+        real(wp), intent(out) :: p(1), g(1,3,3), d(1,1,3,3)
+        type(merit_status_t), intent(out), optional :: status
+        integer, parameter  :: first(3)   = [1, 1, 2], last(3) = [3, 2, 3]
+        real(wp), parameter :: scale      = angstrom_to_bohr*legacy_bohr_to_angstrom
+        real(wp), parameter :: conversion = hartree_to_electronvolt/legacy_ev_per_hartree
+        real(wp)            :: r(3), jacobian(3,9), radial(3), flat(9)
+        if( present(status) ) call status%clear()
+        p = 0; g = 0; d = 0
+        if( igrad < 0 .or. igrad > 1 )then
+            if( present(status) ) call status%set(status_derivative_unavailable, 'CNH supports energy and gradient')
+            return
         endif
-        if( present(status) ) status = evaluation_status
+        call ordered_pair_distances(x, first, last, r)
+        if( any(r <= 0) )then
+            if( present(status) ) call status%set(status_invalid_input, 'Coincident CNH atoms')
+            return
+        endif
+        call evaluate_internal(r*scale, p(1), radial, igrad == 1)
+        p = p*conversion
+        if( igrad == 1 )then
+            call ordered_pair_distance_jacobian(x, first, last, r, jacobian)
+            call transform_internal_gradient_to_cartesian(radial, jacobian, flat)
+            g(1,:,:) = transpose(reshape(flat, [3, 3]))*scale*conversion
+        endif
     end subroutine evaluate
 
-    !> @brief Evaluate one C-N-H Cartesian geometry in electronvolts.
-    subroutine evaluate_energy_ev( coordinates, values, status )
-        use merit_geometry, only: ordered_pair_distances
-        use merit_status,   only: merit_status_t
-        use merit_units,    only: angstrom_to_bohr, hartree_to_electronvolt
-        real(wp), intent(in)  :: coordinates(:,:)
-        real(wp), intent(out) :: values(:)
-        type(merit_status_t), intent(inout) :: status
-        integer, parameter :: first_atoms(3) = [1, 1, 2], second_atoms(3) = [3, 2, 3]
-        real(wp)           :: distances_bohr(3), energy_hartree
-        if( status%failed() ) return
-        call ordered_pair_distances(coordinates, first_atoms, second_atoms, distances_bohr)
-        distances_bohr = distances_bohr*angstrom_to_bohr
-        call evaluate_internal(distances_bohr, energy_hartree)
-        values(1) = energy_hartree*hartree_to_electronvolt
-    end subroutine evaluate_energy_ev
-
-    !> @brief Evaluate the Murrell kernel from CH, CN, and NH distances in bohr.
-    pure subroutine evaluate_internal( distances_bohr, energy_hartree )
-        real(wp), intent(in)  :: distances_bohr(3)
-        real(wp), intent(out) :: energy_hartree
-        real(wp)              :: bond_energy(3), distance(3), exponential(3), hyperbolic(3)
-        real(wp)              :: polynomial, switched_three_body, symmetry(3), z(3)
-        distance       = distances_bohr*legacy_bohr_to_angstrom
-        z(1)           = distance(1)-1.0823_wp
-        bond_energy(1) = -2.8521_wp*(1.0_wp+5.5297_wp*z(1)+8.7166_wp*z(1)**2 + 5.3082_wp*z(1)**3)*exp(-5.5297_wp*z(1))
-        z(2)           = distance(2)-1.1718_wp
-        bond_energy(2) = -7.9282_wp*(1.0_wp+5.2448_wp*z(2)+7.3416_wp*z(2)**2 + 4.9785_wp*z(2)**3)*exp(-5.2448_wp*z(2))
-        z(3)           = distance(3)-1.0370_wp
-        bond_energy(3) = -3.9938_wp*(1.0_wp+3.0704_wp*z(3))*exp(-3.0704_wp*z(3))
-        z              = distance-[1.9607_wp, 2.2794_wp, 1.8687_wp]
-        symmetry(1)    = 0.4436_wp*z(1)+0.6091_wp*z(2)+0.6575_wp*z(3)
-        symmetry(2)    = -0.8941_wp*z(1)+0.2498_wp*z(2)+0.3718_wp*z(3)
-        symmetry(3)    = 0.0622_wp*z(1)-0.7527_wp*z(2)+0.6554_wp*z(3)
-        polynomial = -3.0578_wp*(1.0_wp+1.9076_wp*symmetry(1)-0.5008_wp*symmetry(2) - 0.0149_wp*symmetry(3)+0.6695_wp* &
-            & symmetry(1)**2-1.3535_wp*symmetry(2)**2 - 1.0501_wp*symmetry(3)**2+0.2698_wp*symmetry(1)*symmetry(2) - &
-            & 1.1120_wp*symmetry(1)*symmetry(3)+1.9310_wp*symmetry(2)*symmetry(3) - 0.0877_wp*symmetry(1)**3+ &
-            & 0.0044_wp*symmetry(2)**3+0.0700_wp*symmetry(3)**3 + 0.0898_wp*symmetry(1)**2*symmetry(2)-1.0186_wp* &
-            & symmetry(1)*symmetry(2)**2 - 0.0911_wp*symmetry(1)**2*symmetry(3)+0.0017_wp*symmetry(1)*symmetry(3)**2 + &
-            & 0.4567_wp*symmetry(2)**2*symmetry(3)-0.8840_wp*symmetry(2)*symmetry(3)**2 + 0.3333_wp*product(symmetry)- &
-            & 0.0367_wp*symmetry(1)**4+0.4821_wp*symmetry(2)**4 + 0.2564_wp*symmetry(3)**4-0.0017_wp*symmetry(1)**3* &
-            & symmetry(2) - 0.2278_wp*symmetry(1)**2*symmetry(2)**2-0.1287_wp*symmetry(1)*symmetry(2)**3 + 0.1759_wp* &
-            & symmetry(1)**3*symmetry(3)-0.0399_wp*symmetry(1)**2*symmetry(3)**2 - 0.1447_wp*symmetry(1)*symmetry(3)** &
-            & 3-0.3147_wp*symmetry(2)**3*symmetry(3) + 0.1233_wp*symmetry(2)**2*symmetry(3)**2+0.3161_wp*symmetry(2)* &
-            & symmetry(3)**3 + 0.0919_wp*symmetry(1)**2*symmetry(2)*symmetry(3) - 0.0954_wp*symmetry(1)*symmetry(2)** &
-            & 2*symmetry(3) + 0.1778_wp*symmetry(1)*symmetry(2)*symmetry(3)**2-0.1892_wp*symmetry(2)**5)
-        exponential         = exp([3.9742_wp, 4.3688_wp, 1.5176_wp]*z/2.0_wp)
-        hyperbolic          = (exponential-1.0_wp/exponential)/(exponential+1.0_wp/exponential)
-        switched_three_body = product(1.0_wp-hyperbolic)*polynomial
-        energy_hartree      = (sum(bond_energy)+switched_three_body)/legacy_ev_per_hartree
+    !> @brief Differentiate the extended Rydberg bonds and the switched symmetry polynomial in fit units.
+    pure subroutine evaluate_internal( distance, energy, radial, gradient )
+        real(wp), intent(in)  :: distance(3)
+        real(wp), intent(out) :: energy, radial(3)
+        logical, intent(in)   :: gradient
+        real(wp), parameter   :: depth(3)   = [2.8521_wp, 7.9282_wp, 3.9938_wp]
+        real(wp), parameter   :: a(3)       = [5.5297_wp, 5.2448_wp, 3.0704_wp]
+        real(wp), parameter   :: b(3)       = [8.7166_wp, 7.3416_wp, 0.0_wp]
+        real(wp), parameter   :: c(3)       = [5.3082_wp, 4.9785_wp, 0.0_wp]
+        real(wp), parameter   :: rate(3)    = [3.9742_wp, 4.3688_wp, 1.5176_wp]/2
+        real(wp), parameter   :: basis(3,3) = reshape([ &
+            & 0.4436_wp, 0.6091_wp, 0.6575_wp, -0.8941_wp, 0.2498_wp, 0.3718_wp, &
+            & 0.0622_wp, -0.7527_wp, 0.6554_wp ], [3, 3])
+        integer, parameter :: powers(3,36) = reshape([ &
+            & 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0, 0, 2, 0, &
+            & 0, 0, 2, 1, 1, 0, 1, 0, 1, 0, 1, 1, 3, 0, 0, 0, 3, 0, &
+            & 0, 0, 3, 2, 1, 0, 1, 2, 0, 2, 0, 1, 1, 0, 2, 0, 2, 1, &
+            & 0, 1, 2, 1, 1, 1, 4, 0, 0, 0, 4, 0, 0, 0, 4, 3, 1, 0, &
+            & 2, 2, 0, 1, 3, 0, 3, 0, 1, 2, 0, 2, 1, 0, 3, 0, 3, 1, &
+            & 0, 2, 2, 0, 1, 3, 2, 1, 1, 1, 2, 1, 1, 1, 2, 0, 5, 0 ], [3, 36])
+        real(wp), parameter :: coeff(36) = [ &
+            & 1.0_wp, 1.9076_wp, -0.5008_wp, -0.0149_wp, 0.6695_wp, -1.3535_wp, &
+            & -1.0501_wp, 0.2698_wp, -1.1120_wp, 1.9310_wp, -0.0877_wp, 0.0044_wp, &
+            & 0.0700_wp, 0.0898_wp, -1.0186_wp, -0.0911_wp, 0.0017_wp, 0.4567_wp, &
+            & -0.8840_wp, 0.3333_wp, -0.0367_wp, 0.4821_wp, 0.2564_wp, -0.0017_wp, &
+            & -0.2278_wp, -0.1287_wp, 0.1759_wp, -0.0399_wp, -0.1447_wp, -0.3147_wp, &
+            & 0.1233_wp, 0.3161_wp, 0.0919_wp, -0.0954_wp, 0.1778_wp, -0.1892_wp ]
+        real(wp) :: z(3), bond(3), prefactor(3), q(3), switch(3), poly, deriv(3), factor
+        integer  :: i, j, k(3)
+        z         = distance-[1.0823_wp, 1.1718_wp, 1.0370_wp]
+        prefactor = -depth*exp(-a*z)
+        bond      = prefactor*(1+a*z+b*z**2+c*z**3)
+        if( gradient ) radial = prefactor*(a+2*b*z+3*c*z**2)-a*bond
+        z      = distance-[1.9607_wp, 2.2794_wp, 1.8687_wp]
+        q      = matmul(z, basis)
+        switch = tanh(rate*z)
+        factor = -3.0578_wp*product(1-switch)
+        poly   = 0; deriv = 0
+        do i=1, size(coeff)
+            poly = poly+coeff(i)*product(q**powers(:,i))
+            if( .not. gradient ) cycle
+            do j=1, 3
+                k = powers(:,i)
+                if( k(j) == 0 ) cycle
+                k(j)     = k(j)-1
+                deriv(j) = deriv(j)+coeff(i)*powers(j,i)*product(q**k)
+            enddo
+        enddo
+        energy = sum(bond)+factor*poly
+        if( gradient ) radial = radial+factor*(matmul(basis, deriv)-poly*rate*(1+switch))
     end subroutine evaluate_internal
 end module merit_cnh_murrell_1982_pes
 
