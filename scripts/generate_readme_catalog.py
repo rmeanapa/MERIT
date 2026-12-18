@@ -170,6 +170,8 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "HOO_Xie_Guo_Ground_2007":
+        return "H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface"
     if source.surface_name == "ArH2p_Konings_GPR":
         return "Hydrogen exchange and ArH⁺ formation on the Konings Gaussian process fit"
     if source.surface_name.startswith("NH3_ANT_NOC_"):

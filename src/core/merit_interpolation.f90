@@ -128,9 +128,10 @@ module merit_interpolation
     end subroutine cubic_spline_coefficients
 
     !> @brief Evaluate a cubic spline from its tabulated values and second derivatives.
-    subroutine evaluate_cubic_spline( coordinates, values, second_derivatives, argument, value )
+    subroutine evaluate_cubic_spline( coordinates, values, second_derivatives, argument, value, slope )
         real(wp), intent(in)  :: coordinates(:), values(:), second_derivatives(:), argument
         real(wp), intent(out) :: value
+        real(wp), intent(out), optional :: slope
         integer               :: index, lower_index, upper_index
         real(wp)              :: interval, lower_weight, upper_weight
         lower_index = 1
@@ -149,6 +150,10 @@ module merit_interpolation
         value        = lower_weight*values(lower_index)+upper_weight*values(upper_index) + ((lower_weight**3- &
             & lower_weight)*second_derivatives(lower_index) + (upper_weight**3-upper_weight)* &
             & second_derivatives(upper_index))*interval**2/6.0_wp
+        if( present(slope) )then
+            slope = (values(upper_index)-values(lower_index))/interval + interval/6.0_wp * &
+                ((1-3*lower_weight**2)*second_derivatives(lower_index)+(3*upper_weight**2-1)*second_derivatives(upper_index))
+        endif
     end subroutine evaluate_cubic_spline
 
     !> @brief Prepare the legacy tabulated cubic-spline coefficients used by ClH2 surfaces.

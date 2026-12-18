@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**190 supported systems · 576 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**190 supported systems · 577 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -228,7 +228,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HO<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>HOBr</td><td align="center">1</td></tr>
 <tr><td>HOCO·Ar</td><td align="center">1</td></tr>
-<tr><td>HOO</td><td align="center">2</td></tr>
+<tr><td>HOO</td><td align="center">3</td></tr>
 <tr><td>HOPO</td><td align="center">1</td></tr>
 <tr><td>HX<sub>2</sub></td><td align="center">6</td></tr>
 </tbody>
@@ -699,7 +699,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **576 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **577 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1059,7 +1059,8 @@ The catalog exposes **576 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><a href="src/HO3/HO3_PIPNN.f90"><code>HO3_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, Q. Chen, X. Hu, H. Guo, and D. Xie, &quot;Theoretical Investigations of Rate Coefficients for H + O3 and HO2 + O Reactions on a Full-Dimensional Potential Energy Surface&quot;, J. Phys. Chem. A 124, 6427-6437 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><a href="src/HOBr/HOBr_3App_PIP.f90"><code>HOBr_3App_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>A. G. S. de Oliveira-Filho, F. R. Ornellas, and K. A. Peterson &quot;Accurate ab initio potential energy surfaces for the 3A&quot; and 3A&#x27; electronic states of the O(3P)+HBr system&quot;, J. Chem. Phys. 136, 174316 (2012).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><a href="src/HOCO_Ar/HOCO_Ar_PIP.f90"><code>HOCO_Ar_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>R. Conte, P. L. Houston, J. M. Bowman, &quot;Communication: A benchmark-quality, full-dimensional ab initio potential energy surface for Ar-HOCO&quot;, J. Chem. Phys. 140, 151101 (2014).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="2" valign="top"><strong>HOO</strong></td><td><a href="src/HOO/HOO_DMBE_IV_1990.f90"><code>HOO_DMBE_IV_1990</code></a></td><td><details><summary>Double many-body expansion potential</summary>M. R. Pastrana, L. A. M. Quintales, J. Brandao,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="3" valign="top"><strong>HOO</strong></td><td><a href="src/HOO/HOO_Xie_Guo_Ground_2007.f90"><code>HOO_Xie_Guo_Ground_<br>2007</code></a></td><td><details><summary>H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface</summary>D. Xie et al., DOI 10.1063/1.1944290</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/HOO/HOO_DMBE_IV_1990.f90"><code>HOO_DMBE_IV_1990</code></a></td><td><details><summary>Double many-body expansion potential</summary>M. R. Pastrana, L. A. M. Quintales, J. Brandao,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HOO/HOO_Xie_Guo_1Delta.f90"><code>HOO_Xie_Guo_1Delta</code></a></td><td><details><summary>Analytic potential</summary>Debasish Koner, HOOlusPES</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOPO</strong></td><td><a href="src/HOPO/HOPO_Tew.f90"><code>HOPO_Tew</code></a></td><td><details><summary>Analytic potential</summary>D. P. Tew, released analytic HOPO potential, https://davidtew.uk/pes/</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="6" valign="top"><strong>HX<sub>2</sub></strong></td><td><a href="src/HX2/HX2_ANT_ad_2023.f90"><code>HX2_ANT_ad_2023</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Energy, NAC</td></tr>

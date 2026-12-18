@@ -3552,6 +3552,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "HOO",
+      "surface_name": "HOO_Xie_Guo_Ground_2007",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "HOPO",
       "surface_name": "HOPO_Tew",
       "entry_point": "pes",

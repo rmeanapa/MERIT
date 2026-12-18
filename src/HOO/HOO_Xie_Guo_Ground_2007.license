@@ -1,0 +1,4 @@
+Author attribution: D. Xie et al., DOI 10.1063/1.1944290
+Source: https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_3Sigma_negative
+Smite carries GPL-3.0. No separate notice found in hoopasc_embedded.f or ho2pes2007-10-29.txt.
+MERIT adaptation includes prepared grid ordinates and curvatures and uses the shared spline implementation.

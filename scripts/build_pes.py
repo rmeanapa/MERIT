@@ -31,6 +31,7 @@ SUPPORT_SOURCES = {
     ("NH3", "NH3_ANT_NOC_2023_DPEM"): ("merit_nh3_ffw.f90",),
     ("WaterCluster", "WaterCluster_qAQUA_2022"): ("merit_qaqua.f90",),
     ("PSB3", "PSB3_Marsili_2020_DPEM"): ("merit_psb3_hamiltonian.f90",),
+    ("HOO", "HOO_Xie_Guo_Ground_2007"): ("merit_hoo_ground_grid.f90",),
     ("HOO", "HOO_Xie_Guo_1Delta"): ("merit_hoo_excited_fit.f90",),
     ("ArH2p", "ArH2p_Konings_GPR"): ("merit_arh2p_fit.f90",),
     ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("merit_ar2hp_fit.f90",),

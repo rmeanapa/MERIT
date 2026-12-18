@@ -1701,3 +1701,44 @@ Run `python -m unittest tests.test_arh2p_konings`. The native and reordered
 Python comparisons against the extended precision evaluation gave maximum
 differences below 3.28e-10 eV and 2.83e-9 eV/Å. The catalog uses a local
 1e-8 absolute tolerance for cancellation in this model alone.
+
+## H + O₂ ⇌ O + OH on the Xie–Guo ground-state spline
+
+`HOO_Xie_Guo_Ground_2007` evaluates the ground doublet X²A″ surface.
+The [2005 spline paper](https://doi.org/10.1063/1.1944290) describes the
+fit family. The identifier dates the October 2007 grid revision.
+The [Smite release](https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_3Sigma_negative)
+uses hoopasc_embedded.f in its Makefile. The directory's triplet label
+describes the entrance-channel O₂. This grid differs from the Melius–Blint,
+DMBE-IV and excited singlet-oxygen channel models.
+
+Native atom order is H,O,O in Å. The energy zero is H + O₂. The fit uses
+the shorter OH distance, the OO distance and their enclosed angle. The
+18,629 knots span 31 OH distances and 19 angles, with a separate OO grid
+for each pair. MERIT preserves the original conversion and energy shift,
+including the default-real rounding of 0.0196725923. The evaluator clips
+OH to 0.95–15 bohr and limits OO below 1.3 bohr and above each row's
+last knot. The reported endpoint slopes follow the release even where
+they differ from derivatives of the clipped function. Where both OH
+distances fall below 0.85 bohr the release returns a constant without
+assigning derivatives. MERIT gives zero gradient there.
+
+To reproduce the comparison, compile the original with GNU Fortran
+`-O0 -std=legacy -ffixed-line-length-none`. Run beside ho2pes2007-10-29.txt.
+Call ho2gxpot(1,ra,drv) with OO, HO₁, HO₂ distances in Å. Convert hartree
+and hartree/Å to eV and eV/Å and project the radial derivatives along
+the pair unit vectors. After the first call the original /pes/ block
+contains the knots, capped energies and natural OO spline curvatures.
+Store each row through ind(i,j), varying OH index i fastest, then angle j.
+
+| Input | SHA-256 |
+|---|---|
+| hoopasc_embedded.f | d9e355105b2759c9f58ed48f6fa0d38fbfe070d3aa1e6b935d09d0f6a9cf57ee |
+| ho2pes2007-10-29.txt | 421bd3ed148a6e3d83eec6cef1e4184e0b7a699c681a5a640c9e94fe2736c5d1 |
+
+Run `python -m unittest tests.test_hoo_ground` for the nine catalog points
+and eight additional configurations covering both channels, exchanged
+oxygen sites, linearity, grid interpolation and distant fragments.
+The largest differences across native and reordered Python checks were
+5.33e-15 eV and 1.39e-13 eV/Å. Absolute tolerances of 2e-11 eV and
+2e-10 eV/Å allow for rounding in the angular transformation near linearity.
