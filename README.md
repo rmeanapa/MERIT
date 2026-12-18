@@ -44,10 +44,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**192 supported systems · 587 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**193 supported systems · 590 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 14 systems</summary>
+<summary><strong>A–B</strong> — 15 systems</summary>
 
 <table>
 <thead>
@@ -63,6 +63,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ArH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>ArN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>ArNO</td><td align="center">2</td></tr>
+<tr><td>ArNO<sub>2</sub></td><td align="center">3</td></tr>
 <tr><td>AsH<sub>3</sub></td><td align="center">3</td></tr>
 <tr><td>BeH<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>BrH<sub>2</sub></td><td align="center">7</td></tr>
@@ -701,7 +702,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **587 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **590 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -788,6 +789,9 @@ The catalog exposes **587 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>ArN<sub>2</sub></strong></td><td><a href="src/ArN2/ArN2_Klos_2019.f90"><code>ArN2_Klos_2019</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>D. J. Soper et al., J. Mol. Liq. 290, 111168 (2019); DOI 10.1016/j.molliq.2019.11<br>1168</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="2" valign="top"><strong>ArNO</strong></td><td><a href="src/ArNO/ArNO_Ap_PIPNN.f90"><code>ArNO_Ap_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>H. Li, C. A. Perera, M. Besemer, J. Zuo, C. Xie, A. van der Avoird, G. C. Groenenboom, H. Guo, J. Kłos, and A. G. Suits, &quot;State-to-state scattering of highly vibrationally excited NO at broadly tunable energies&quot;, Nat. Chem. 12, 528-534 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/ArNO/ArNO_App_PIPNN.f90"><code>ArNO_App_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>H. Li, C. A. Perera, M. Besemer, J. Zuo, C. Xie, A. van der Avoird, G. C. Groenenboom, H. Guo, J. Kłos, and A. G. Suits, &quot;State-to-state scattering of highly vibrationally excited NO at broadly tunable energies&quot;, Nat. Chem. 12, 528-534 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="3" valign="top"><strong>ArNO<sub>2</sub></strong></td><td><a href="src/ArNO2/ArNO2_DiNT.f90"><code>ArNO2_DiNT</code></a></td><td><details><summary>Analytic potential<br>NO2 dissociation with argon collisions. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/no2ar.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
+<tr><td><a href="src/ArNO2/ArNO2_DiNT_B.f90"><code>ArNO2_DiNT_B</code></a></td><td><details><summary>Analytic potential<br>NO2 dissociation with argon collisions. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/no2arB.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
+<tr><td><a href="src/ArNO2/ArNO2_DiNT_C.f90"><code>ArNO2_DiNT_C</code></a></td><td><details><summary>Analytic potential<br>NO2 dissociation with argon collisions. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/no2arC.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
 <tr><td rowspan="3" valign="top"><strong>AsH<sub>3</sub></strong></td><td><a href="src/AsH3/AsH3_AVQZ_DK_2019.f90"><code>AsH3_AVQZ_DK_2019</code></a></td><td><details><summary>Arsine umbrella inversion (AVQZ-DK ab initio fit) potential<br>Arsine umbrella inversion (AVQZ-DK)</summary>Coles et al., doi:10.1039/C8CP07110A</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/AsH3/AsH3_CYT18_2019.f90"><code>AsH3_CYT18_2019</code></a></td><td><details><summary>Arsine umbrella inversion (CYT18 spectroscopic fit) potential<br>Arsine umbrella inversion (CYT18)</summary>Coles et al., doi:10.1039/C8CP07110A</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/AsH3/AsH3_VQZ_PP_F12_2019.f90"><code>AsH3_VQZ_PP_F12_2019</code></a></td><td><details><summary>Arsine umbrella inversion (VQZ-PP-F12 ab initio fit) potential<br>Arsine umbrella inversion (VQZ-PP-F12)</summary>Coles et al., doi:10.1039/C8CP07110A</details></td><td align="center">1</td><td>Energy</td></tr>

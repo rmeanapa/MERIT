@@ -802,6 +802,36 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ArNO2",
+      "surface_name": "ArNO2_DiNT",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArNO2",
+      "surface_name": "ArNO2_DiNT_B",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArNO2",
+      "surface_name": "ArNO2_DiNT_C",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "AsH3",
       "surface_name": "AsH3_AVQZ_DK_2019",
       "entry_point": "pes",

@@ -2078,15 +2078,54 @@ eV/Å with identical energies.
 
 ### Further DiNT collision candidates
 
-All ten original evaluators below compiled and returned finite values at
+All ten original evaluators in the initial screening compiled and returned finite values at
 one geometry each. None are registered by this batch. Centered Cartesian
 differences at 0.0001 bohr agreed within 5.1e-8 hartree/bohr except for
 ho2n2LSE.f (2.51e-6). Investigate that fit before importing it.
 
-- NO₂ + Ar, no2ar.f and no2arC.f share the NO₂ target but use different
-  Ar parameters. no2arB.f replaces the target with a degree-five fit.
-  Check the cutoff and O,N,O,Ar order.
+- NO₂ + Ar, three variants subsequently imported below.
 - HO₂ + N₂, ho2n2LS.f and variants B, C, 3C, D and E use separate
   interaction tables. DiNT expects H,O,O,N2,N2.
 - HO₂ + H₂O, ho2h2oLS2.f requires separate water labels Ow,Hw,Hw
   after H,O,O. Preserve the distinct target and bath roles.
+
+## ArNO2 — DiNT argon collisions during NO₂ dissociation
+
+The [DiNT release by Jasper, Oana and Truhlar](https://github.com/PACChem/DiNT/tree/9b788fa22233522920d809039e09ac55b3777d86/pot)
+at 9b788fa22233522920d809039e09ac55b3777d86 defines three single-surface
+neutral NO₂ + Ar fits. No model-specific DOI, explicit spin assignment or
+redistribution terms for these coefficients were established. See each
+adjacent license record. All parameters are embedded.
+
+| MERIT name | Original | NO₂ polynomial | Ar interaction | Maximum ΔE (eV) | Maximum component Δg (eV/Å) |
+|---|---|---|---|---:|---:|
+| ArNO2_DiNT | no2ar.f | degree 6 | original | 9.21e-11 | 1.04e-6 |
+| ArNO2_DiNT_B | no2arB.f | degree 5 | original | 4.98e-11 | 4.60e-7 |
+| ArNO2_DiNT_C | no2arC.f | degree 6 | revised | 9.21e-11 | 1.04e-6 |
+
+Argon is a collision partner for NO₂ → NO + O. Keep O labels fixed.
+The N + O₂ channel is outside the target model. Preserve the DiNT NO₂
+energy zero including the fitted residual. The Ar terms decay to zero.
+B overwrites the first 216 polynomial coefficients and reduces all three
+degrees. C overwrites the eight pair parameters. Both parameter sets retain
+DiNT's default-real rounding. The inverse-sixth-power term has continuous
+short-range damping, with no abrupt switch.
+
+Compile each file separately with `gfortran -O0 -std=legacy -fPIC -shared`.
+The original call passes an unused trailing argument to rgexp, which
+gfortran warns about. Use unmodified pot with character*2 labels O,N,O,Ar,
+separate x,y,z arrays in bohr, and natom=maxatom=4. Convert the returned
+hartree and hartree/bohr values to eV and eV/Å and reorder to Ar,N,O,O.
+Use MERIT's external conversion constants. Internally DiNT uses 0.52917706
+Å/bohr for NO₂, 0.529177249 for Ar and 219474.63067 cm⁻¹/hartree.
+
+Run `python -m unittest tests.test_arno2_dint tests.test_no2_dint` after
+building the four extensions. The three arno2_dint*_original.json fixtures
+each contain nine catalog geometries plus eight cases spanning Ar approach,
+both damping scales, Ar at 15 Å, distorted NO₂ and exchanged NO + O limits.
+Each comparison checks energy and all 12 derivatives. The table reports
+upper bounds observed in optimized native builds. Subtraction in the
+0.0001 Å centered radial stencil amplifies rounding in the NO₂ polynomial.
+Use the isolated target's absolute tolerances of 5e-10 eV and 5e-6 eV/Å,
+with 1e-12 eV/Å for the purely analytic Ar gradient. Reordered Python
+calls differed by at most 8.89e-16 eV and 1.78e-15 eV/Å.

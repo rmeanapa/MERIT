@@ -26,6 +26,10 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 SUPPORT_SOURCES = {
     ("HOO", "HOO_DiNT"): ("merit_hoo_dint_fit.f90",),
+    ("NO2", "NO2_DiNT"): ("merit_no2_dint_fit.f90",),
+    ("ArNO2", "ArNO2_DiNT"): ("../NO2/merit_no2_dint_fit.f90", "merit_arno2_dint.f90"),
+    ("ArNO2", "ArNO2_DiNT_B"): ("../NO2/merit_no2_dint_fit.f90", "merit_arno2_dint.f90"),
+    ("ArNO2", "ArNO2_DiNT_C"): ("../NO2/merit_no2_dint_fit.f90", "merit_arno2_dint.f90"),
     ("HeHO2", "HeHO2_DiNT_LS"): ("../HOO/merit_hoo_dint_fit.f90",),
     ("HeHO2", "HeHO2_DiNT_LS2"): ("../HOO/merit_hoo_dint_fit.f90",),
     ("NH3", "NH3_GEN_FFW1_2006"): ("merit_nh3_ffw.f90",),
