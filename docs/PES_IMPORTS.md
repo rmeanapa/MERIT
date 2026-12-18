@@ -2210,3 +2210,32 @@ were below 5.71e-12 eV and 4.29e-6 eV/Å. The aluminum checks were within
   ELSE branches, mismatched argument types and no reliable O interaction.
   Both require a corrected reference before registration.
 * tester and utility are driver/support code.
+
+## qmolastro representation-functional repositories
+
+The triatomic repository
+[`Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems`](https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems)
+and the tetraatomic repository
+[`Representation-Functional-of-Potential-Energy-Surfaces-for-tetraatomic-systems`](https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-tetraatomic-systems)
+were audited before importing them as PES entries.
+
+Their primary programs are `gfit3c.f` and `gfit4c.f`. They are fitting
+programs. They read user-provided training sets from standard input,
+optimize representation-functional coefficients, and write generated
+Fortran evaluators to `fitout.f`. The bundled AAA, ABB, ABC, AAAA, AABB,
+ABBB, ABCC and ABCD archives are generic symmetry examples. They do not
+identify a chemical system, publish a named fitted surface, or provide a
+standalone coefficient table that MERIT can register.
+
+They are therefore tracked as fitting-framework sources rather than added
+to the PES catalog. Registering `gfit3c.f` or `gfit4c.f` as a surface would
+expose a fitting workflow as a molecular potential and would require
+external training data. The original programs also use COMMON blocks,
+formatted unit I/O, generated source files and legacy implicit typing.
+
+The repositories remain candidates for a future `merit.fit` component. That
+component should first define modern training-set and coefficient-result
+types, then provide pure evaluators for the generated three- and four-body
+terms. A catalog entry should wait until a named molecular fit, coefficient
+provenance, and independent energy and gradient reference values are
+available.
