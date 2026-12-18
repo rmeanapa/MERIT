@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**191 supported systems · 582 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**191 supported systems · 583 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -218,7 +218,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HeCO</td><td align="center">1</td></tr>
 <tr><td>HeCO<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>HeCrH</td><td align="center">2</td></tr>
-<tr><td>HeH<sub>2</sub><sup>+</sup></td><td align="center">7</td></tr>
+<tr><td>HeH<sub>2</sub><sup>+</sup></td><td align="center">8</td></tr>
 <tr><td>HeH<sub>2</sub>O</td><td align="center">1</td></tr>
 <tr><td>HeNO</td><td align="center">1</td></tr>
 <tr><td>HN<sub>2</sub></td><td align="center">1</td></tr>
@@ -700,7 +700,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **582 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **583 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1047,13 +1047,14 @@ The catalog exposes **582 callable surfaces**. Within each system, surface names
 <tr><td rowspan="2" valign="top"><strong>HeCrH</strong></td><td><a href="src/HeCrH/HeCrH_Klos_2016_MRCISDQ.f90"><code>HeCrH_Klos_2016_<br>MRCISDQ</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 145, 214305 (2016); DOI 10.1063/1.4971231</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/HeCrH/HeCrH_Klos_2016_RCCSDT.f90"><code>HeCrH_Klos_2016_RCCSDT</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 145, 214305 (2016); DOI 10.1063/1.4971231</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeH<sub>2</sub>O</strong></td><td><a href="src/HeH2O/HeH2O_SAPT_2002.f90"><code>HeH2O_SAPT_2002</code></a></td><td><details><summary>Rigid-water–helium SAPT interaction potential</summary>Patkowski et al., J. Mol. Struct. THEOCHEM 591, 231 (2002).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="7" valign="top"><strong>HeH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/HeH2p/HeH2p_AP_LR_2024.f90"><code>HeH2p_AP_LR_2024</code></a></td><td><details><summary>H + HeH⁺ ⇌ H₂⁺ + He, long-range corrected Aguado–Paniagua potential<br>H,H,He; zero at complete three-body dissociation.</summary>J. Sahoo et al., J. Chem. Phys. (2024), doi:10.1063/5.0233558</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="8" valign="top"><strong>HeH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/HeH2p/HeH2p_AP_LR_2024.f90"><code>HeH2p_AP_LR_2024</code></a></td><td><details><summary>H + HeH⁺ ⇌ H₂⁺ + He, long-range corrected Aguado–Paniagua potential<br>H,H,He; zero at complete three-body dissociation.</summary>J. Sahoo et al., J. Chem. Phys. (2024), doi:10.1063/5.0233558</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_ADT_2023_DPEM.f90"><code>HeH2p_ADT_2023_DPEM</code></a></td><td><details><summary>Four-state HeH₂⁺ diabatic matrix diabatic representation</summary>10.1021/acs.jpca.3c01047</details></td><td align="center">4</td><td>Diabatic matrix</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_MP2_RKHS_2023.f90"><code>HeH2p_MP2_RKHS_2023</code></a></td><td><details><summary>RKHS-fitted potential</summary>L. I. Vazquez-Salazar and M. Meuwly,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_FCI_RKHS_2019.f90"><code>HeH2p_FCI_RKHS_2019</code></a></td><td><details><summary>RKHS-fitted potential</summary>D. Koner, J. C. San Vicente Veliz, A. van der Avoird,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_MRCIQ_LR_RKHS_2019.f90"><code>HeH2p_MRCIQ_LR_RKHS_<br>2019</code></a></td><td><details><summary>RKHS-fitted potential</summary>D. Koner, J. C. San Vicente Veliz, A. van der Avoird,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_MTJS_1987.f90"><code>HeH2p_MTJS_1987</code></a></td><td><details><summary>Analytic potential</summary>T. Joseph and N. Sathyamurthy, J. Chem. Phys. 86, 704 (1987)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_DIM_1976.f90"><code>HeH2p_DIM_1976</code></a></td><td><details><summary>Diatomics-in-molecules potential</summary>W. N. Whitton and P. J. Kurtz, J. Chem. Phys. 64, 3624 (1976)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/HeH2p/HeH2p_GFIT3C_ABB.f90"><code>HeH2p_GFIT3C_ABB</code></a></td><td><details><summary>Analytic potential<br>He + H2+ to HeH+ + H proton transfer on the ground doublet surface</summary>A. Aguado, C. Tablero and M. Paniagua, GFIT3C, DOI 10.17632/tc4gzz6brk.1</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeNO</strong></td><td><a href="src/HeNO/HeNO_Klos_2000.f90"><code>HeNO_Klos_2000</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 112, 2195 (2000)</details></td><td align="center">2</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HN<sub>2</sub></strong></td><td><a href="src/HN2/HN2_KSW_1991.f90"><code>HN2_KSW_1991</code></a></td><td><details><summary>Diazenyl decay to H + N₂ on the Koizumi–Schatz–Walch potential</summary>J. Chem. Phys. 95, 4130 (1991), doi:10.1063/1.460768</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="3" valign="top"><strong>HNi</strong></td><td><a href="src/HNi/HNi_EAM7_1998.f90"><code>HNi_EAM7_1998</code></a></td><td><details><summary>Embedded-atom potential</summary>S. E. Wonchoba and D. G. Truhlar, J. Phys. Chem. B 102, 6842 (1998)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

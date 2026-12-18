@@ -1,0 +1,6 @@
+SPDX-License-Identifier: GPL-3.0-only
+GFIT3C authors: Alfredo Aguado, Cesar Tablero and Miguel Paniagua.
+Source: https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems/tree/1560ba5779b320bea63f2eac5e48822bcf7381ed
+Example-ABB.zip, Example-ABB/fitout.f. GNU GPL version 3 in the upstream LICENSE.
+MERIT adaptation (2026-12-18): embedded symmetry-reduced fit tables, analytic
+Cartesian derivatives and shared unit conversions. See MERIT LICENSE.

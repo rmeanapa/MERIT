@@ -3443,6 +3443,16 @@
     },
     {
       "system_name": "HeH2p",
+      "surface_name": "HeH2p_GFIT3C_ABB",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeH2p",
       "surface_name": "HeH2p_MP2_RKHS_2023",
       "entry_point": "pes",
       "atom_count": 3,

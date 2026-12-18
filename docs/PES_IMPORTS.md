@@ -1962,3 +1962,39 @@ were 2.38e-13 eV and 3.41e-13 eV/Å over all 24 permutations of the first
 allow 2e-12 eV and 3e-12 eV/Å for roundoff in the symmetry sums. Run
 `python -m unittest tests.test_h4_gfit4c` to verify both atom orders,
 finite differences, the separated-atom limit and invalid requests.
+
+## HeH2p_GFIT3C_ABB
+
+This resolves the earlier ABB deferral. The [GFIT3C program](https://doi.org/10.17632/tc4gzz6brk.1)
+and [Example-ABB archive](https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems/tree/1560ba5779b320bea63f2eac5e48822bcf7381ed)
+supply distinct 10-point pair fits and a 55-term, hydrogen-symmetric
+three-body expansion. The DOI identifies the software. The archive identifies
+the fit. Its gfit3c.inp footer labels columns HeH(12), HH(23), HeH(13).
+The ground doublet HeH₂⁺ assignment is inferred from the −3.3992 hartree
+He + H + H⁺ asymptote and the pair wells. The H₂⁺ minimum is near 2 bohr
+at −3.5015 hartree and the HeH⁺ minimum near 1.4 bohr at −3.4730 hartree.
+The released fit3d returns energy relative to the separated atoms. Restoring
+the input offset reproduces the published fit residuals on lines 25–579
+(RMS 0.5362 and maximum 3.8464 kcal/mol). These errors against electronic
+energies are separate from the implementation comparison.
+
+Compile Example-ABB/fitout.f (SHA-256
+245dd5d849cbde79e42e8ed28da0ad3c6705d2e4dfa31de17cdd4e78790e1004)
+with `gfortran -O0 -std=legacy -shared -fPIC fitout.f -o libfit.so`.
+Use `call fit3d(r12,r13,r23,e,der)` in **He,H,H** order with bohr inputs.
+The input grid's second and third columns must therefore be swapped.
+For tests/data/heh2p_gfit3c_original.json the MERIT order is **H,H,He** in Å.
+Use pairs (3,1), (3,2), (1,2), multiply each radial derivative by its pair
+unit vector and add opposite contributions to the endpoints. Convert hartree
+and hartree/bohr to eV and eV/Å. Nine catalog probes and six transfer
+geometries precede the 555 input triangles reconstructed by the cosine law.
+
+Native maximum differences were 3.91e-13 eV and 1.01e-12 eV/Å. Python calls
+with helium first and second gave 3.32e-13 eV and 1.13e-12 eV/Å. Absolute
+tolerances of 3e-12 and 8e-12 allow for rounding of the polynomial sums.
+Run `python -m unittest tests.test_heh2p_gfit3c` with the extension built
+to include Python ordering, hydrogen exchange, dissociation, finite differences
+and original Fortran comparisons.
+
+The ABC original/pot.f candidates are already represented by H3_GEN_LSTH_1978,
+FH2_SW_1996 and ClH2_BW4_ABC_2000.
