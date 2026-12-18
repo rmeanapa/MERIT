@@ -1742,3 +1742,41 @@ oxygen sites, linearity, grid interpolation and distant fragments.
 The largest differences across native and reordered Python checks were
 5.33e-15 eV and 1.39e-13 eV/Å. Absolute tolerances of 2e-11 eV and
 2e-10 eV/Å allow for rounding in the angular transformation near linearity.
+
+## Yuan reactive LiH₂ and H₂S networks
+
+The [authors' Fortran release](https://github.com/Jiuchuang/Potential-energy-surfaces/tree/337f09c3aa0aa02937ec21db2e5dda970cd71d6b)
+provides two neutral ground-state fits. Preserve the original energy offset
+and use positive, distinct pair distances. The pair terms approach their
+released large-distance limits, with no additional zero-point energy shift.
+
+| Entry | Native order and reaction | Maximum energy difference (eV) | Maximum Cartesian gradient difference (eV/Å) |
+|---|---|---:|---:|
+| [LiH2_Yuan_2015](https://doi.org/10.1039/C4CP05352D) | Li,H,H · H + LiH → Li + H₂, doublet A′ | 3.97e-13 | 1.01e-7 |
+| [H2S_Yuan_2015](https://doi.org/10.1038/srep14594) | S,H,H · S(¹D) + H₂ → SH + H, singlet A′ | 3.02e-13 | 4.98e-8 |
+
+Run `python scripts/prepare_reactive_pes.py --download` before building.
+The release has no explicit redistribution grant. The preparation script
+checks the source and generated module digests and retains the default-real
+rounding of the authors' DATA literals. H₂S uses inner networks 1, 2, 4, 5,
+6, 7 and 9 and all four outer networks. The two omitted inner networks are
+disabled in the original. LiH₂ uses the QZ and extrapolation networks and
+two diatomic fits. The compiled evaluators require no parameter files.
+
+Run `python -m unittest tests.test_yuan` to replay 19 geometries per fit
+from tests/data/yuan_original.json, including nine catalog points, both
+channels, exchanged hydrogen labels and switching regions. The table reports
+upper bounds across the native and reordered Python comparisons.
+
+For independent reproduction compile each original separately with GNU
+Fortran `-O0 -std=legacy -ffixed-line-length-none`. For X = Li or S, pass
+X–H₁, H₁–H₂, X–H₂ in bohr. Convert the returned hartree using MERIT units.
+For LiH2PES use iD=1 and project the released radial derivatives onto
+Cartesian pair directions with opposite signs. The original uses a five-point
+step of 1e-5 bohr. SH2_PES supplies only energy. Its reference gradients
+use five-point differences of that energy along each Cartesian axis with
+a 1e-5 Å step. MERIT exposes numerical gradients for both via a five-point
+radial stencil of 1e-4 bohr and the pair Jacobian. The test allows 2e-11 eV
+and 3e-7 eV/Å to accommodate differences in activation evaluation amplified
+by finite differences. Avoid interpreting derivatives across piecewise
+branch boundaries as smooth physical forces.

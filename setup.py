@@ -47,6 +47,8 @@ setup(
             "C3H7NO/merit_c3h7no_nma_deltapip_2021_fit.f90",
             "C2H6O/merit_c2h6o_ethanol_deltapip_2022_fit.f90",
             "H2O2/merit_h2o2_apty_2016_fit.f90",
+            "LiH2/merit_lih2_yuan_fit.f90",
+            "H2S/merit_h2s_yuan_fit.f90",
             "LiH2p/merit_lih2p_1_1ap_2023_fit.f90",
             "LiH2p/merit_lih2p_2_1ap_2023_fit.f90",
             "LiH2p/merit_lih2p_1_1app_2023_fit.f90",

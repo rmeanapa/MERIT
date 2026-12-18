@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**190 supported systems · 577 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**191 supported systems · 579 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -184,7 +184,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>S</td><td align="center">1</td></tr>
+<tr><td>H<sub>2</sub>S</td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>S<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>SiN</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></td><td align="center">1</td></tr>
@@ -237,7 +237,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>I–M</strong> — 10 systems</summary>
+<summary><strong>I–M</strong> — 11 systems</summary>
 
 <table>
 <thead>
@@ -250,6 +250,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>KrNO</td><td align="center">1</td></tr>
 <tr><td>Li<sub>2</sub>H</td><td align="center">1</td></tr>
 <tr><td>LiFH</td><td align="center">7</td></tr>
+<tr><td>LiH<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>LiH<sub>2</sub><sup>+</sup></td><td align="center">8</td></tr>
 <tr><td>LiOH</td><td align="center">1</td></tr>
 <tr><td>MCH</td><td align="center">10</td></tr>
@@ -699,7 +700,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **577 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **579 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -990,7 +991,8 @@ The catalog exposes **577 callable surfaces**. Within each system, surface names
 <tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><a href="src/H2O2/H2O2_APTY_2016.f90"><code>H2O2_APTY_2016</code></a></td><td><details><summary>Hydrogen peroxide torsional isomerization (APTY) potential<br>Hydrogen peroxide torsional isomerization</summary>Al-Refaie et al., doi:10.1093/mnras/stw129<br>5</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H2O2/H2O2_GEN_1998.f90"><code>H2O2_GEN_1998</code></a></td><td><details><summary>General analytic potential</summary>J. Koput, S. Carter, N. C. Handy, &quot;Potential Energy Surface and Vibrational- Rotational Energy Levels of Hydrogen Peroxide&quot;, J. Phys. Chem. A 102, 6325-6330 (1998).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><a href="src/H2OBr/H2OBr_PIP.f90"><code>H2OBr_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>A. G. S. de Oliveira-Filho, F. R. Ornellas, and J. M. Bowman &quot;Quasiclassical Trajectory Calculations of the Rate Constant of the OH + HBr → Br + H2O Reaction Using a Full-Dimensional AbInitio Potential Energy Surface Over the Temperature Range 5 to 500 K&quot;, J. Phys. Chem. Lett. 5, 706-712 (2014).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S</strong></td><td><a href="src/H2S/H2S_AYT2_2016.f90"><code>H2S_AYT2_2016</code></a></td><td><details><summary>Spectroscopic potential</summary>A. A. A. Azzam et al., MNRAS 460, 4063 (2016), doi:10.1093/mnras/stw113<br>3</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>S</strong></td><td><a href="src/H2S/H2S_AYT2_2016.f90"><code>H2S_AYT2_2016</code></a></td><td><details><summary>Spectroscopic potential</summary>A. A. A. Azzam et al., MNRAS 460, 4063 (2016), doi:10.1093/mnras/stw113<br>3</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td><a href="src/H2S/H2S_Yuan_2015.f90"><code>H2S_Yuan_2015</code></a></td><td><details><summary>S(¹D) + H₂ → SH + H on the singlet surface</summary>J. Yuan et al., DOI 10.1038/srep14594</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><a href="src/H2SiN/H2SiN_RCCSDT_F12a_2011.f90"><code>H2SiN_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S<sup>+</sup></strong></td><td><a href="src/H2Sp/H2Sp_2QApp_NN_2025_DPEM.f90"><code>H2Sp_2QApp_NN_2025_<br>DPEM</code></a></td><td><details><summary>Neural-network diabatic representation<br>Two-state diabatic matrix for H2S+ photodissociation dynamics</summary>J. Phys. Chem. A (2025), doi:10.1021/acs.jpca.5c0<br>0013</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td rowspan="11" valign="top"><strong>H<sub>3</sub></strong></td><td><a href="src/H3/H3_GEN_BH_2009.f90"><code>H3_GEN_BH_2009</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, D. W. Schwenke, G. C. Schatz, B. C. Garrett, and K. A. Peterson, &quot;Functional Representation for the Born−Oppenheimer Diagonal Correction and Born−Huang Adiabatic Potential Energy Surfaces for Isotopomers of H3&quot;, J. Phys. Chem. A 113, 4479-4488 (2009).</details></td><td align="center">1</td><td>Energy</td></tr>
@@ -1087,6 +1089,7 @@ The catalog exposes **577 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/LiFH/LiFH_LEPS_JHCTP_2001.f90"><code>LiFH_LEPS_JHCTP_2001</code></a></td><td><details><summary>LEPS reactive potential</summary>A. W. Jasper, M. D. Hack, A. Chakraborty, D. G. Truhlar, and P. Piecuch, &quot;Photodissociation of LiFH and NaFH van der Waals complexes: A semiclassical trajectory study&quot;, J. Chem. Phys. 115, 7945-7952 (2001).</details></td><td align="center">2</td><td>Energy, energy gradient, NAC</td></tr>
 <tr><td><a href="src/LiFH/LiFH_LEPS_JHCTP_2001_DPEM.f90"><code>LiFH_LEPS_JHCTP_2001_<br>DPEM</code></a></td><td><details><summary>LEPS reactive diabatic representation</summary>A. W. Jasper, M. D. Hack, A. Chakraborty, D. G. Tru</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td><a href="src/LiFH/LiFH_AP_IITK.f90"><code>LiFH_AP_IITK</code></a></td><td><details><summary>Li + HF ⇌ LiF + H on the Aguado–Paniagua many-body potential</summary>IIT Kanpur, N. Sathyamurthy potential energy surface collection, LiHF_AP.f</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>LiH<sub>2</sub></strong></td><td><a href="src/LiH2/LiH2_Yuan_2015.f90"><code>LiH2_Yuan_2015</code></a></td><td><details><summary>H + LiH → Li + H₂ on the neutral doublet surface</summary>J. Yuan et al., DOI 10.1039/C4CP05352D</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="8" valign="top"><strong>LiH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/LiH2p/LiH2p_1_1Ap_2023.f90"><code>LiH2p_1_1Ap_2023</code></a></td><td><details><summary>LiH₂⁺ hydrogen exchange, first singlet A prime potential</summary>Hernández et al., PCCP (2023), doi:10.1039/D3CP02959J</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/LiH2p/LiH2p_1_1App_2023.f90"><code>LiH2p_1_1App_2023</code></a></td><td><details><summary>LiH₂⁺ hydrogen exchange, first singlet A double prime potential</summary>Hernández et al., PCCP (2023), doi:10.1039/D3CP02959J</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/LiH2p/LiH2p_1_3Ap_2023.f90"><code>LiH2p_1_3Ap_2023</code></a></td><td><details><summary>LiH₂⁺ hydrogen exchange, first triplet A prime potential</summary>Hernández et al., PCCP (2023), doi:10.1039/D3CP02959J</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

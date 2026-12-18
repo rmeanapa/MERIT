@@ -172,6 +172,10 @@ def surface_description(source: SurfaceSource) -> str:
 
     if source.surface_name == "HOO_Xie_Guo_Ground_2007":
         return "H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface"
+    if source.surface_name == "LiH2_Yuan_2015":
+        return "H + LiH → Li + H₂ on the neutral doublet surface"
+    if source.surface_name == "H2S_Yuan_2015":
+        return "S(¹D) + H₂ → SH + H on the singlet surface"
     if source.surface_name == "ArH2p_Konings_GPR":
         return "Hydrogen exchange and ArH⁺ formation on the Konings Gaussian process fit"
     if source.surface_name.startswith("NH3_ANT_NOC_"):

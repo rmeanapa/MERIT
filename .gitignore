@@ -45,6 +45,8 @@ build
 /src/HeH2p/merit_heh2p_sahoo_parameters.f90
 /src/H2O/merit_h2o_esa_parameters.f90
 src/H3p/merit_mizatep_parameters.f90
+src/LiH2/merit_lih2_yuan_fit.f90
+src/H2S/merit_h2s_yuan_fit.f90
 src/Ar2Hp/merit_ar2hp_fit.f90
 src/HOO/merit_hoo_excited_fit.f90
 

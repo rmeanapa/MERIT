@@ -2852,6 +2852,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H2S",
+      "surface_name": "H2S_Yuan_2015",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H2SiN",
       "surface_name": "H2SiN_RCCSDT_F12a_2011",
       "entry_point": "pes",
@@ -3808,6 +3818,16 @@
       "atom_count": 3,
       "state_count": 2,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2",
+      "surface_name": "LiH2_Yuan_2015",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

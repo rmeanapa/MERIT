@@ -9,7 +9,14 @@ module merit_finite_difference
     public :: central_finite_difference_gradient
     public :: pes_value_evaluator
     public :: evaluate_scalar_cartesian
+    public :: triatomic_radial_gradient
     abstract interface
+        !> @brief Return the energy at three pair distances in bohr.
+        function radial_energy( r ) result(v)
+            import :: wp
+            real(wp), intent(in) :: r(3)
+            real(wp) :: v
+        end function radial_energy
         !> @brief Evaluate one Cartesian geometry and return a flat vector of PES values.
         subroutine pes_value_evaluator( coordinates, values, status )
             import :: merit_status_t, wp
@@ -20,6 +27,20 @@ module merit_finite_difference
     end interface
 
     contains
+
+    !> @brief Differentiate in bohr with a symmetric five-point stencil.
+    subroutine triatomic_radial_gradient( potential, r, gradient )
+        procedure(radial_energy) :: potential
+        real(wp), intent(in)  :: r(3)
+        real(wp), intent(out) :: gradient(3)
+        real(wp)              :: dr(3), h
+        integer               :: i
+        do i=1, 3
+            h           = min(1.e-4_wp, r(i)/4)
+            dr          = 0; dr(i) = h
+            gradient(i) = (potential(r-2*dr)-8*potential(r-dr)+8*potential(r+dr)-potential(r+2*dr))/(12*h)
+        enddo
+    end subroutine triatomic_radial_gradient
 
     !> @brief Evaluate a scalar Cartesian PES and expose invalid inputs through status and quiet NaNs.
     subroutine evaluate_scalar_cartesian( evaluator, coordinates, derivative_order, energy, gradient, status, step_angstrom )

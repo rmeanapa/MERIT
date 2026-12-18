@@ -34,6 +34,8 @@ SUPPORT_SOURCES = {
     ("HOO", "HOO_Xie_Guo_Ground_2007"): ("merit_hoo_ground_grid.f90",),
     ("HOO", "HOO_Xie_Guo_1Delta"): ("merit_hoo_excited_fit.f90",),
     ("ArH2p", "ArH2p_Konings_GPR"): ("merit_arh2p_fit.f90",),
+    ("LiH2", "LiH2_Yuan_2015"): ("merit_lih2_yuan_fit.f90",),
+    ("H2S", "H2S_Yuan_2015"): ("merit_h2s_yuan_fit.f90",),
     ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("merit_ar2hp_fit.f90",),
     ("H3p", "H3p_MiZATeP_2017"): ("merit_mizatep_parameters.f90", "merit_mizatep_corrections.f90"),
     ("CH2BrCl", "CH2BrCl_VT_2012"): ("merit_ch2brcl_vt.f90",),

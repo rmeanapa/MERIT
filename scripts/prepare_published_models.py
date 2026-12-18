@@ -7,6 +7,7 @@ import tarfile
 import tempfile
 import zipfile
 
+from scripts import import_yuan
 from scripts import import_qaqua
 from scripts import import_hoo_excited, import_lih2p_hernandez
 from scripts import import_xy3_inversions
@@ -15,6 +16,10 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "LiH2_Yuan_2015": ("LiH2_Yuan_2015.f", "cf34352c11e29f54443ad315c5832c786b71ce5afaa8b68ea03a28c47f331643",
+        "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/LiH2_PES_%202A%27%20.f"),
+    "H2S_Yuan_2015": ("H2S_Yuan_2015.f", "2b61fade0faed5dca2079583c7a262ac26f1f53eb51f3942c375cb0fe4547fe8",
+        "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/SH2_PES_1A%27.f"),
     "qaqua": ("qAQUA_v1.zip", import_qaqua.DIGEST,
         "https://raw.githubusercontent.com/jmbowma/q-AQUA/91c90d264eee1a7ba9b5de36f6dd7228c0080a02/qAQUA_v1.zip"),
     "hoo_lr": ("hoo-para-ex.txt", "40cb61c001499f3c27fd6926d947673695e39a712f357050eaee2d25200302e5",
@@ -67,6 +72,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "LiH2_Yuan_2015": ("LiH2/merit_lih2_yuan_fit.f90", "e307ebc3abb56be85360650933b7466162a7c241e262ea1b4eff2e88b728f723"),
+    "H2S_Yuan_2015": ("H2S/merit_h2s_yuan_fit.f90", "26bced5050b232300715f00a710bd2d84b164578810f7ef756882da7452a4a69"),
     "WaterCluster_qAQUA_2022": ("WaterCluster/merit_qaqua.f90",
         "06e9dd560b77f3fa078c85f16f3782af57559f4961b7ad9b48680f820a551588"),
     "HOO_Xie_Guo_1Delta": ("HOO/merit_hoo_excited_fit.f90", "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5"),
@@ -228,6 +235,8 @@ def prepare(package, cache):
                 out.write_text(import_cnh_makhnev.parameters(release("cnh")))
             elif name == "HOO_Xie_Guo_1Delta":
                 out.write_text(import_hoo_excited.generate(release("hoo_source"), release("hoo_grid"), release("hoo_lr")))
+            elif name in ("LiH2_Yuan_2015", "H2S_Yuan_2015"):
+                out.write_text(import_yuan.generate(name.split("_")[0], release(name)))
             elif name == "Ar2Hp_Koner_PIP":
                 out.write_text(import_reactive_fits.ar2hp(release("ar2h_src"), release("ar2h_coef")))
             elif name == "H3p_MiZATeP_2017":

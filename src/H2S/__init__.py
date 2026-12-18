@@ -1,21 +1,22 @@
-"""Geometry ordering for the neutral hydrogen sulfide spectroscopic potential."""
+"""Geometry ordering for the neutral hydrogen sulfide potentials."""
 
 from merit.core.python.geometry import reorder_geometry, reverse_order, reverse_order_dpem
 
 
 ATOM_SYMBOLS = ("S", "H", "H")
-SURFACES = ("H2S_AYT2_2016",)
+SURFACES = ("H2S_AYT2_2016", "H2S_Yuan_2015")
 
 
 def intro():
     """Print the available H2S potential energy surfaces."""
 
-    print("H2S potential energy surfaces: H2S_AYT2_2016")
+    print("H2S potential energy surfaces: H2S_AYT2_2016, H2S_Yuan_2015")
 
 
 def intro_detail():
     """Print the scientific scope of the H2S surface."""
 
+    print("H2S_Yuan_2015: singlet sulfur insertion and hydrogen exchange")
     print("H2S_AYT2_2016: neutral H2S spectroscopic PES-Y0125 used for the AYT2 line list")
 
 
