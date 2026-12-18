@@ -15,8 +15,9 @@ module merit_finite_difference
         function radial_energy( r ) result(v)
             import :: wp
             real(wp), intent(in) :: r(3)
-            real(wp) :: v
+            real(wp)             :: v
         end function radial_energy
+
         !> @brief Evaluate one Cartesian geometry and return a flat vector of PES values.
         subroutine pes_value_evaluator( coordinates, values, status )
             import :: merit_status_t, wp

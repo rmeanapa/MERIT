@@ -42,7 +42,7 @@ module merit_heho2_dint_ls2_pes
     end subroutine evaluate
 end module merit_heho2_dint_ls2_pes
 
-!> @brief Expose HeHO2_DiNT_LS2 through the public PES interface.
+!> @brief Expose HeHO2_DiNT_LS2 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,              only: wp
     use merit_heho2_dint_ls2_pes, only: evaluate

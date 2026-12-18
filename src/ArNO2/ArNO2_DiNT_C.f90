@@ -34,7 +34,7 @@ module merit_arno2_dint_c_pes
     end subroutine evaluate
 end module merit_arno2_dint_c_pes
 
-!> @brief Expose the ArNO2_DiNT_C evaluator to Python.
+!> @brief Expose ArNO2_DiNT_C through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,            only: wp
     use merit_arno2_dint_c_pes, only: evaluate

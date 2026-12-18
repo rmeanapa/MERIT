@@ -72,8 +72,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
-    "LiH2_Yuan_2015": ("LiH2/merit_lih2_yuan_fit.f90", "e307ebc3abb56be85360650933b7466162a7c241e262ea1b4eff2e88b728f723"),
-    "H2S_Yuan_2015": ("H2S/merit_h2s_yuan_fit.f90", "26bced5050b232300715f00a710bd2d84b164578810f7ef756882da7452a4a69"),
+    "LiH2_Yuan_2015": ("LiH2/merit_lih2_yuan_fit.f90", "b59b3650aa6a72f27c07d8486a779e258a31d8414ea5c3017e5d38cb62f6e1f1"),
+    "H2S_Yuan_2015": ("H2S/merit_h2s_yuan_fit.f90", "fe7a45985a403366d6ab27bfdbabff674efa463a643160b12f28382b9cd0014b"),
     "WaterCluster_qAQUA_2022": ("WaterCluster/merit_qaqua.f90",
         "06e9dd560b77f3fa078c85f16f3782af57559f4961b7ad9b48680f820a551588"),
     "HOO_Xie_Guo_1Delta": ("HOO/merit_hoo_excited_fit.f90", "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5"),

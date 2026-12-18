@@ -5,7 +5,7 @@ module merit_arh2p_fit
     private
     public :: weights, training, offset
     ! Sum the constant kernel contribution separately to avoid catastrophic cancellation.
-    real(wp), parameter :: offset = 353.30694876973047_wp
+    real(wp), parameter :: offset        = 353.30694876973047_wp
     real(wp), parameter :: weights0(450) = [ &
         -3.822806650005647811e+01_wp, -3.822826483323906643e+01_wp, -6.332353662858177046e+01_wp, &
         -6.332608299428663656e+01_wp, -4.368256216873584918e+01_wp, -4.368211896322761589e+01_wp, &
@@ -7872,5 +7872,5 @@ module merit_arh2p_fit
         training14, training15, training16, training17, training18, training19, training20, &
         training21, training22, training23, training24, training25, training26, training27, &
         training28, training29, training30, training31, training32, training33, training34, &
-        training35, training36, training37, training38, training39], [3,5852])
+        training35, training36, training37, training38, training39], [3, 5852])
 end module merit_arh2p_fit

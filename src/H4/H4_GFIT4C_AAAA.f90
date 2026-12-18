@@ -329,7 +329,7 @@ module merit_h4_gfit4c_aaaa_pes
     end subroutine expansion
 end module merit_h4_gfit4c_aaaa_pes
 
-!> @brief Expose the GFIT4C H4 surface through the Python interface.
+!> @brief Expose H4_GFIT4C_AAAA through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,              only: wp
     use merit_h4_gfit4c_aaaa_pes, only: evaluate

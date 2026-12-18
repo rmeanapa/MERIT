@@ -262,7 +262,7 @@ module merit_h3_madwave3_fi_nn_2024_pes
     end subroutine network
 end module merit_h3_madwave3_fi_nn_2024_pes
 
-!> @brief Expose H3 exchange energy and Cartesian gradients to Python.
+!> @brief Expose H3_MADWAVE3_FI_NN_2024 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                      only: wp
     use merit_h3_madwave3_fi_nn_2024_pes, only: evaluate

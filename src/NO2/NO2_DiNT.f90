@@ -31,7 +31,7 @@ module merit_no2_dint_pes
     end subroutine evaluate
 end module merit_no2_dint_pes
 
-!> @brief Expose the ordered DiNT NO2 evaluator to Python.
+!> @brief Expose NO2_DiNT through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,        only: wp
     use merit_no2_dint_pes, only: evaluate

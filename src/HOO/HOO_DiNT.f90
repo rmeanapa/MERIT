@@ -31,7 +31,7 @@ module merit_hoo_dint_pes
     end subroutine evaluate
 end module merit_hoo_dint_pes
 
-!> @brief Expose HOO_DiNT through the public PES interface.
+!> @brief Expose HOO_DiNT through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,        only: wp
     use merit_hoo_dint_pes, only: evaluate

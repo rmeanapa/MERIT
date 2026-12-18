@@ -139,7 +139,7 @@ module merit_h3_gfit3c_1998_pes
     end subroutine fit
 end module merit_h3_gfit3c_1998_pes
 
-!> @brief Expose the GFIT3C H3 surface through the Python interface.
+!> @brief Expose H3_GFIT3C_1998 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,              only: wp
     use merit_h3_gfit3c_1998_pes, only: evaluate

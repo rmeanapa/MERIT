@@ -50,13 +50,18 @@ class RegistryTests( unittest.TestCase ):
             sum(source.entry_point == "dpem" for source in sources),
             sum(record["entry_point"] == "dpem" for record in fixture.values()),
         )
+        root = Path(__file__).resolve().parents[1] / "src"
         support_sources = {
-            source.path.name for source in sources if not source.is_surface
+            source.path.resolve() for source in sources if not source.is_surface
         }
         declared_support_sources = {
-            name for names in SUPPORT_SOURCES.values() for name in names
+            (root / system / name).resolve()
+            for (system, _), names in SUPPORT_SOURCES.items() for name in names
         }
-        native_modules = {name + ".f90" for name in VIBRONIC_MODULES.values()}
+        native_modules = {
+            (root / system / (name + ".f90")).resolve()
+            for system, name in VIBRONIC_MODULES.items()
+        }
         self.assertEqual(support_sources, declared_support_sources | native_modules)
 
     def test_reports_competing_fixed_and_free_form_sources( self ) -> None:

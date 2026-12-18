@@ -3,6 +3,8 @@ import re
 import struct
 from math import prod
 
+from scripts.format_fortran import format_source_text
+
 
 def literal(value):
     """Preserve the authors' default-real DATA rounding before conversion to wp."""
@@ -46,4 +48,4 @@ def generate(system, source):
                              (", &" if i+3 < len(values) else "]"+suffix))
         lines.extend(["        call predict(features, xmin, xmax, wi, bi, wh, bh, wo, bo(1), &",
                       f"            {low}, {high}, value)", f"    end function {name}", ""])
-    return "\n".join(lines+[f"end module {module}", ""])
+    return format_source_text("\n".join(lines+[f"end module {module}", ""]))

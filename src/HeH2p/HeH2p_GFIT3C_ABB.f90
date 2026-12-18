@@ -133,7 +133,7 @@ module merit_heh2p_gfit3c_abb_pes
     end subroutine fit
 end module merit_heh2p_gfit3c_abb_pes
 
-!> @brief Expose the GFIT3C HeH2+ surface through the Python interface.
+!> @brief Expose HeH2p_GFIT3C_ABB through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                only: wp
     use merit_heh2p_gfit3c_abb_pes, only: evaluate
