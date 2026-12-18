@@ -1,0 +1,4 @@
+Author: M. Konings, KU Leuven
+Source: https://github.com/peter88szabo/Smite/blob/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/ArH2%2B/ArH2p_PES.f90
+Smite repository license: GPL-3.0. No separate file notice found.
+Adaptation: immutable fit tables, centered kernel and analytic Cartesian derivatives.

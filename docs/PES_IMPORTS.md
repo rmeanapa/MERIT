@@ -1637,3 +1637,67 @@ not establish agreement with the original 2018 implementation. Absolute
 energy offsets and correction conventions remain unverified. [Original POKAZATEL
 paper](https://doi.org/10.1093/mnras/sty1877) ·
 [Fortran coefficient source](https://doi.org/10.5194/acp-20-10015-2020-supplement)
+
+## Ammonia photodissociation without experimental shifts
+
+`NH3_ANT_NOC_2023` and `NH3_ANT_NOC_2023_DPEM` expose one two-state singlet
+model from [ANT 2023.B](https://doi.org/10.5281/zenodo.10011563). The year
+identifies the release. The underlying fit is due to Li, Valero and Truhlar
+(Theor. Chem. Acc. 118, 9–24, 2007). Both catalog FFW implementations
+include experimental shifts. The ANT variant omits those shifts on both
+diagonals and keeps the fitted energy origin. Use N,H,H,H in Å for the
+native interface. Use this variant to reproduce uncorrected NH₃ → NH₂ + H
+calculations. Its asymptotes differ from the corrected model.
+
+To reproduce tests/data/nh3_ant_noc.json compile pot/nh3potnocg.f with
+GNU Fortran -O0 -std=legacy -ffixed-line-length-none. Check the source
+SHA-256 against the fixture. Call prepot once, then pot with atom-major
+xyz in bohr and output arguments U11, U22, U12, V1, V2 followed by their
+five 12-component analytic gradients in the same order. The fixture retains
+hartree and hartree/bohr. Run `python -m unittest tests.test_nh3_ant_noc`.
+The nine catalog points and six N–H stretches through 6 Å gave maximum
+native differences of 1.46e-11 eV and 5.23e-12 eV/Å (rounded up).
+The 1e-9 absolute tolerance allows for compiler-dependent cancellation
+in the polynomial. The original routine supplies no derivative couplings.
+MERIT derives them from the matrix gradient away from degeneracies.
+
+Other leads reviewed in this batch include ANT oh3.f (Schatz–Elgersma,
+already represented by OH3_LEPS_SE_1986) and QuantumModelLib CH5_m.f90
+(the released reaction coordinates need a verified Cartesian mapping).
+
+## ArH₂⁺ hydrogen exchange and ArH⁺ formation
+
+`ArH2p_Konings_GPR` exposes the single [Smite Fortran evaluator](https://github.com/peter88szabo/Smite/blob/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/ArH2%2B/ArH2p_PES.f90)
+by M. Konings. The [paper](https://doi.org/10.1021/acs.jpca.3c04015)
+discusses three states. This file returns one scalar and supplies no coupling
+or gradient routine. The source SHA-256 is
+`092555db6d071249808e9e3394ad853ce37e78472c1ac926f850c5e020ba832e`.
+Native order is H,H,Ar. Both H labels retain input order because the fit
+has a small residual exchange asymmetry. The energy zero is ArH⁺ + H.
+The tests sample both arrangements, including stretched and linear structures.
+No hard validity cutoff is specified in the source.
+
+The 5,852 coefficients and training geometries use unsuffixed literals.
+GNU Fortran's default build gives −38.77 eV at distances (5,1.28,6.28) Å.
+Compile the unmodified file with `-O0 -fdefault-real-8 -fdefault-double-8`
+to preserve the printed data. Call init_pes once and pes_gpr with H–H,
+H₁–Ar and H₂–Ar distances in Å. Convert returned hartree to eV.
+This gives −0.004 eV at the same point. The fixture's original field records
+this build. Across 13 geometries the maximum discrepancy was 2.21e-6 eV
+(rounded up). Large terms cancel in the original dot product.
+
+For the fixture's energy and gradient fields, retain those literal flags,
+replace real*8, real(c_double) and double precision declarations with real(16),
+remove the pes_gpr C binding and use generic exp and sqrt. Compile with -O1.
+Differentiate each distance with a five-point centered stencil of step
+0.0001 Å and project the slopes onto Cartesian pair unit vectors.
+MERIT separates the constant 308² times the accurately summed weights plus
+1.9985, expands the remaining Matérn difference near zero and compensates
+the energy sum. Its analytic gradient differentiates the smooth kernel.
+At exact training matches the original adds a discrete noise term, where
+a derivative of the full prediction is undefined.
+
+Run `python -m unittest tests.test_arh2p_konings`. The native and reordered
+Python comparisons against the extended precision evaluation gave maximum
+differences below 3.28e-10 eV and 2.83e-9 eV/Å. The catalog uses a local
+1e-8 absolute tolerance for cancellation in this model alone.

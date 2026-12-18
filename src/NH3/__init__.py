@@ -15,6 +15,8 @@ def intro():
     For example: P/G means both potential energy and gradient are available. 
 
     Single-State Surfaces:
+    NH3_ANT_NOC_2023: two-state photodissociation without empirical shifts, P/G/D.
+    NH3_ANT_NOC_2023_DPEM: corresponding diabatic matrix and gradients, U/UG.
     NH3_BYTe_2011: BYTe ammonia inversion, energy and numerical gradient.
     NH3_CoYuTe_2019: CoYuTe ammonia inversion, energy and numerical gradient.
     NH3_MBMW_1984: ammonia umbrella inversion, energy and analytic gradient.
@@ -43,6 +45,8 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+    NH3_ANT_NOC_2023: two-state photodissociation without empirical shifts, P/G/D.
+    NH3_ANT_NOC_2023_DPEM: corresponding diabatic matrix and gradients, U/UG.
     NH3_BYTe_2011: BYTe ammonia inversion, energy and numerical gradient.
     NH3_CoYuTe_2019: CoYuTe ammonia inversion, energy and numerical gradient.
     NH3_MBMW_1984: ammonia umbrella inversion, energy and analytic gradient.
@@ -109,7 +113,8 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for NH3_GEN_FFW1_2006 and NH3_GEN_FFW2_2006: input Cartesian should in order of NHHH
-    if surface in {'NH3_BYTe_2011', 'NH3_CoYuTe_2019', 'NH3_MBMW_1984', 'NH3_GEN_FFW1_2006', 'NH3_GEN_FFW2_2007',
+    if surface in {'NH3_ANT_NOC_2023', 'NH3_ANT_NOC_2023_DPEM',
+                   'NH3_BYTe_2011', 'NH3_CoYuTe_2019', 'NH3_MBMW_1984', 'NH3_GEN_FFW1_2006', 'NH3_GEN_FFW2_2007',
                    'NH3_GEN_FFW1_2006_DPEM', 'NH3_GEN_FFW2_2007_DPEM',
                    'NH3_Surfgen_2state_2012', 'NH3_Surfgen_2state_2012_DPEM'}:
         geom_ordered=sorted(geom, key=lambda x: ("N", "H").index(x[0]))

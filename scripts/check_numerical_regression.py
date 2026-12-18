@@ -32,6 +32,8 @@ METADATA_FIELDS = ("entry_point", "natoms", "nstates", "signature")
 RELATIVE_TOLERANCE = 1.0e-11
 ABSOLUTE_TOLERANCE = 5.0e-10
 SURFACE_ABSOLUTE_TOLERANCES = {
+    # Cancellation across 5,852 terms. See the independent ArH2+ gradient comparison.
+    "ArH2p/ArH2p_Konings_GPR": 1.0e-8,
     # The rebuilt CH2O fit contracts coefficients from an ill-conditioned
     # DGELSS problem. Compensated accumulation limits the observed supported-
     # compiler spread to 1.5e-8 eV across the 3,200-term expansion.

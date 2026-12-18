@@ -1,0 +1,4 @@
+Model: NH3_ANT_NOC_2023
+ANT 2023.B, Ruben Meana-Paneda et al., pot/nh3potnocg.f (Apache-2.0)
+https://doi.org/10.5281/zenodo.10011563
+Uses MERIT’s existing Li–Valero–Truhlar ammonia polynomial without the experimental corrections.

@@ -762,6 +762,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ArH2p",
+      "surface_name": "ArH2p_Konings_GPR",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ArN2",
       "surface_name": "ArN2_Klos_2019",
       "entry_point": "pes",
@@ -4658,6 +4668,26 @@
       "atom_count": 3,
       "state_count": 2,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH3",
+      "surface_name": "NH3_ANT_NOC_2023",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 2,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": true,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH3",
+      "surface_name": "NH3_ANT_NOC_2023_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 4,
+      "state_count": 2,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

@@ -44,10 +44,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**189 supported systems · 573 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**190 supported systems · 576 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 13 systems</summary>
+<summary><strong>A–B</strong> — 14 systems</summary>
 
 <table>
 <thead>
@@ -60,6 +60,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>Al<sub>n</sub></td><td align="center">59</td></tr>
 <tr><td>Ar<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Ar<sub>2</sub>H<sup>+</sup></td><td align="center">1</td></tr>
+<tr><td>ArH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>ArN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>ArNO</td><td align="center">2</td></tr>
 <tr><td>AsH<sub>3</sub></td><td align="center">3</td></tr>
@@ -280,7 +281,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>nAlkane</td><td align="center">1</td></tr>
 <tr><td>NeH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>NeNO</td><td align="center">2</td></tr>
-<tr><td>NH<sub>3</sub></td><td align="center">9</td></tr>
+<tr><td>NH<sub>3</sub></td><td align="center">11</td></tr>
 <tr><td>NH<sub>3</sub>CN</td><td align="center">1</td></tr>
 <tr><td>NH<sub>3</sub>OH</td><td align="center">1</td></tr>
 <tr><td>NH<sub>4</sub></td><td align="center">2</td></tr>
@@ -698,7 +699,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **573 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **576 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -781,6 +782,7 @@ The catalog exposes **573 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/Aln/Aln_SutC.f90"><code>Aln_SutC</code></a></td><td><details><summary>Analytic potential<br>Binding and structural energetics of aluminum clusters</summary>A. P. Sutton, and J. Chen, &quot;Long-range Finnis–Sinclair potentials&quot;, Philos. Mag. Lett. 61, 139-146 (1990).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Ar<sub>2</sub></strong></td><td><a href="src/Ar2/Ar2_Buckingham_1938.f90"><code>Ar2_Buckingham_1938</code></a></td><td><details><summary>Analytic potential</summary>R. A. Buckingham, Proc. R. Soc. A 168, 264--283 (1938)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Ar<sub>2</sub>H<sup>+</sup></strong></td><td><a href="src/Ar2Hp/Ar2Hp_Koner_PIP.f90"><code>Ar2Hp_Koner_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>Debasish Koner, Ar2HplusPES</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>ArH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/ArH2p/ArH2p_Konings_GPR.f90"><code>ArH2p_Konings_GPR</code></a></td><td><details><summary>Hydrogen exchange and ArH⁺ formation on the Konings Gaussian process fit</summary>M. Konings et al., doi:10.1021/acs.jpca.3c0<br>4015</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ArN<sub>2</sub></strong></td><td><a href="src/ArN2/ArN2_Klos_2019.f90"><code>ArN2_Klos_2019</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>D. J. Soper et al., J. Mol. Liq. 290, 111168 (2019); DOI 10.1016/j.molliq.2019.11<br>1168</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="2" valign="top"><strong>ArNO</strong></td><td><a href="src/ArNO/ArNO_Ap_PIPNN.f90"><code>ArNO_Ap_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>H. Li, C. A. Perera, M. Besemer, J. Zuo, C. Xie, A. van der Avoird, G. C. Groenenboom, H. Guo, J. Kłos, and A. G. Suits, &quot;State-to-state scattering of highly vibrationally excited NO at broadly tunable energies&quot;, Nat. Chem. 12, 528-534 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/ArNO/ArNO_App_PIPNN.f90"><code>ArNO_App_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>H. Li, C. A. Perera, M. Besemer, J. Zuo, C. Xie, A. van der Avoird, G. C. Groenenboom, H. Guo, J. Kłos, and A. G. Suits, &quot;State-to-state scattering of highly vibrationally excited NO at broadly tunable energies&quot;, Nat. Chem. 12, 528-534 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
@@ -1171,7 +1173,9 @@ The catalog exposes **573 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/NeH2p/NeH2p_CCSDT_RKHS_2023.f90"><code>NeH2p_CCSDT_RKHS_2023</code></a></td><td><details><summary>RKHS-fitted potential</summary>MMunibas rgh2 release, revision 8cebd02281cca56648ff9f3e<br>2743eb748cb9c6ef</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><a href="src/NeNO/NeNO_Klos_2016_v0.f90"><code>NeNO_Klos_2016_v0</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 144, 114307 (2016); DOI 10.1063/1.4943797</details></td><td align="center">2</td><td>Energy</td></tr>
 <tr><td><a href="src/NeNO/NeNO_Klos_2016_v2.f90"><code>NeNO_Klos_2016_v2</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 144, 114307 (2016); DOI 10.1063/1.4943797</details></td><td align="center">2</td><td>Energy</td></tr>
-<tr><td rowspan="9" valign="top"><strong>NH<sub>3</sub></strong></td><td><a href="src/NH3/NH3_CoYuTe_2019.f90"><code>NH3_CoYuTe_2019</code></a></td><td><details><summary>Ammonia umbrella inversion (CoYuTe spectroscopic fit) potential<br>Ammonia umbrella inversion (CoYuTe)</summary>Coles et al., doi:10.1016/j.jqsrt.2018<br>.07.022</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="11" valign="top"><strong>NH<sub>3</sub></strong></td><td><a href="src/NH3/NH3_ANT_NOC_2023.f90"><code>NH3_ANT_NOC_2023</code></a></td><td><details><summary>Ammonia photodissociation without empirical dissociation shifts</summary>Li, Valero and Truhlar, Theor. Chem. Acc. 118, 9–24 (2007)</details></td><td align="center">2</td><td>Energy, energy gradient, NAC</td></tr>
+<tr><td><a href="src/NH3/NH3_ANT_NOC_2023_DPEM.f90"><code>NH3_ANT_NOC_2023_DPEM</code></a></td><td><details><summary>Ammonia photodissociation without empirical dissociation shifts</summary>Li, Valero and Truhlar, Theor. Chem. Acc. 118, 9–24 (2007)</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
+<tr><td><a href="src/NH3/NH3_CoYuTe_2019.f90"><code>NH3_CoYuTe_2019</code></a></td><td><details><summary>Ammonia umbrella inversion (CoYuTe spectroscopic fit) potential<br>Ammonia umbrella inversion (CoYuTe)</summary>Coles et al., doi:10.1016/j.jqsrt.2018<br>.07.022</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/NH3/NH3_Surfgen_2state_2012.f90"><code>NH3_Surfgen_2state_<br>2012</code></a></td><td><details><summary>Surfgen multistate potential</summary>X. Zhu and D. R. Yarkony, J. Chem. Phys. 137, 22A511 (2012).</details></td><td align="center">2</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NH3/NH3_Surfgen_2state_2012_DPEM.f90"><code>NH3_Surfgen_2state_<br>2012_DPEM</code></a></td><td><details><summary>Surfgen multistate diabatic representation</summary>X. Zhu and D. R. Yarkony, J. Chem. Phys. 137, 22A511 (2012).</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td><a href="src/NH3/NH3_BYTe_2011.f90"><code>NH3_BYTe_2011</code></a></td><td><details><summary>Ammonia umbrella inversion (BYTe spectroscopic fit) potential<br>Ammonia umbrella inversion (BYTe)</summary>Yurchenko et al., doi:10.1016/j.jms.2011.0<br>4.005</details></td><td align="center">1</td><td>Energy</td></tr>

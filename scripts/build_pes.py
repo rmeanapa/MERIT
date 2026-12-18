@@ -25,9 +25,14 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("NH3", "NH3_GEN_FFW1_2006"): ("merit_nh3_ffw.f90",),
+    ("NH3", "NH3_ANT_NOC_2023"): ("merit_nh3_ffw.f90",),
+    ("NH3", "NH3_GEN_FFW1_2006_DPEM"): ("merit_nh3_ffw.f90",),
+    ("NH3", "NH3_ANT_NOC_2023_DPEM"): ("merit_nh3_ffw.f90",),
     ("WaterCluster", "WaterCluster_qAQUA_2022"): ("merit_qaqua.f90",),
     ("PSB3", "PSB3_Marsili_2020_DPEM"): ("merit_psb3_hamiltonian.f90",),
     ("HOO", "HOO_Xie_Guo_1Delta"): ("merit_hoo_excited_fit.f90",),
+    ("ArH2p", "ArH2p_Konings_GPR"): ("merit_arh2p_fit.f90",),
     ("Ar2Hp", "Ar2Hp_Koner_PIP"): ("merit_ar2hp_fit.f90",),
     ("H3p", "H3p_MiZATeP_2017"): ("merit_mizatep_parameters.f90", "merit_mizatep_corrections.f90"),
     ("CH2BrCl", "CH2BrCl_VT_2012"): ("merit_ch2brcl_vt.f90",),
