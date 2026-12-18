@@ -29,7 +29,7 @@ def native_results(surface, natoms, calls, nstates=1):
         raise unittest.SkipTest("gfortran is required for the independent PES comparisons")
     system = surface.split("_")[0]
     source = ROOT / "src" / system / (surface + ".f90")
-    support = [source.with_name(name) for name in SUPPORT_SOURCES.get((system, surface), ())]
+    support = [source.parent / name for name in SUPPORT_SOURCES.get((system, surface), ())]
     dependencies = core_fortran_dependencies(source.read_text(), support)
     driver = f"""program compare_surface
     use merit_{surface.lower()}_pes, only: evaluate

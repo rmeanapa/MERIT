@@ -6,7 +6,7 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "O", "O")
-SURFACES = ("HOO_DMBE_IV_1990", "HOO_Xie_Guo_1Delta", "HOO_Xie_Guo_Ground_2007")
+SURFACES = ("HOO_DiNT", "HOO_DMBE_IV_1990", "HOO_Xie_Guo_1Delta", "HOO_Xie_Guo_Ground_2007")
 
 
 def intro():
@@ -18,6 +18,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
+    print("HOO_DiNT: ordered HO2 dissociation fit with numerical gradients. Preserve oxygen order.")
     print("HOO_Xie_Guo_Ground_2007 supplies the ground-state spline energy and gradient.")
     print("Pastrana-Quintales-Brandao-Varandas DMBE-IV surface for H + O2; P/G available. HOO_Xie_Guo_1Delta supplies the excited-state energy and gradient.")
 

@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**191 supported systems · 584 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**192 supported systems · 587 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -169,7 +169,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 55 systems</summary>
+<summary><strong>H</strong> — 56 systems</summary>
 
 <table>
 <thead>
@@ -220,6 +220,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HeCrH</td><td align="center">2</td></tr>
 <tr><td>HeH<sub>2</sub><sup>+</sup></td><td align="center">8</td></tr>
 <tr><td>HeH<sub>2</sub>O</td><td align="center">1</td></tr>
+<tr><td>HeHO<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>HeNO</td><td align="center">1</td></tr>
 <tr><td>HN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>HNi</td><td align="center">3</td></tr>
@@ -228,7 +229,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HO<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>HOBr</td><td align="center">1</td></tr>
 <tr><td>HOCO·Ar</td><td align="center">1</td></tr>
-<tr><td>HOO</td><td align="center">3</td></tr>
+<tr><td>HOO</td><td align="center">4</td></tr>
 <tr><td>HOPO</td><td align="center">1</td></tr>
 <tr><td>HX<sub>2</sub></td><td align="center">6</td></tr>
 </tbody>
@@ -700,7 +701,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **584 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **587 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1055,6 +1056,8 @@ The catalog exposes **584 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/HeH2p/HeH2p_MTJS_1987.f90"><code>HeH2p_MTJS_1987</code></a></td><td><details><summary>Analytic potential</summary>T. Joseph and N. Sathyamurthy, J. Chem. Phys. 86, 704 (1987)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_DIM_1976.f90"><code>HeH2p_DIM_1976</code></a></td><td><details><summary>Diatomics-in-molecules potential</summary>W. N. Whitton and P. J. Kurtz, J. Chem. Phys. 64, 3624 (1976)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HeH2p/HeH2p_GFIT3C_ABB.f90"><code>HeH2p_GFIT3C_ABB</code></a></td><td><details><summary>Analytic potential<br>He + H2+ to HeH+ + H proton transfer on the ground doublet surface</summary>A. Aguado, C. Tablero and M. Paniagua, GFIT3C, DOI 10.17632/tc4gzz6brk.1</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>HeHO<sub>2</sub></strong></td><td><a href="src/HeHO2/HeHO2_DiNT_LS.f90"><code>HeHO2_DiNT_LS</code></a></td><td><details><summary>Analytic potential<br>HO2 dissociation with helium collisions. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/ho2heLS.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
+<tr><td><a href="src/HeHO2/HeHO2_DiNT_LS2.f90"><code>HeHO2_DiNT_LS2</code></a></td><td><details><summary>Analytic potential<br>HO2 dissociation with helium collisions. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/ho2heLS2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeNO</strong></td><td><a href="src/HeNO/HeNO_Klos_2000.f90"><code>HeNO_Klos_2000</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>J. Klos et al., J. Chem. Phys. 112, 2195 (2000)</details></td><td align="center">2</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HN<sub>2</sub></strong></td><td><a href="src/HN2/HN2_KSW_1991.f90"><code>HN2_KSW_1991</code></a></td><td><details><summary>Diazenyl decay to H + N₂ on the Koizumi–Schatz–Walch potential</summary>J. Chem. Phys. 95, 4130 (1991), doi:10.1063/1.460768</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="3" valign="top"><strong>HNi</strong></td><td><a href="src/HNi/HNi_EAM7_1998.f90"><code>HNi_EAM7_1998</code></a></td><td><details><summary>Embedded-atom potential</summary>S. E. Wonchoba and D. G. Truhlar, J. Phys. Chem. B 102, 6842 (1998)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1065,8 +1068,9 @@ The catalog exposes **584 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><a href="src/HO3/HO3_PIPNN.f90"><code>HO3_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, Q. Chen, X. Hu, H. Guo, and D. Xie, &quot;Theoretical Investigations of Rate Coefficients for H + O3 and HO2 + O Reactions on a Full-Dimensional Potential Energy Surface&quot;, J. Phys. Chem. A 124, 6427-6437 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><a href="src/HOBr/HOBr_3App_PIP.f90"><code>HOBr_3App_PIP</code></a></td><td><details><summary>O(³P) + HBr → OH + Br on the triplet A″ RKHS surface</summary>A. G. S. de Oliveira-Filho, F. R. Ornellas, and K. A. Peterson &quot;Accurate ab initio potential energy surfaces for the 3A&quot; and 3A&#x27; electronic states of the O(3P)+HBr system&quot;, J. Chem. Phys. 136, 174316 (2012).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><a href="src/HOCO_Ar/HOCO_Ar_PIP.f90"><code>HOCO_Ar_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>R. Conte, P. L. Houston, J. M. Bowman, &quot;Communication: A benchmark-quality, full-dimensional ab initio potential energy surface for Ar-HOCO&quot;, J. Chem. Phys. 140, 151101 (2014).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="3" valign="top"><strong>HOO</strong></td><td><a href="src/HOO/HOO_Xie_Guo_Ground_2007.f90"><code>HOO_Xie_Guo_Ground_<br>2007</code></a></td><td><details><summary>H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface</summary>D. Xie et al., DOI 10.1063/1.1944290</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="4" valign="top"><strong>HOO</strong></td><td><a href="src/HOO/HOO_Xie_Guo_Ground_2007.f90"><code>HOO_Xie_Guo_Ground_<br>2007</code></a></td><td><details><summary>H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface</summary>D. Xie et al., DOI 10.1063/1.1944290</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/HOO/HOO_DMBE_IV_1990.f90"><code>HOO_DMBE_IV_1990</code></a></td><td><details><summary>Double many-body expansion potential</summary>M. R. Pastrana, L. A. M. Quintales, J. Brandao,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/HOO/HOO_DiNT.f90"><code>HOO_DiNT</code></a></td><td><details><summary>Analytic potential<br>HO2 dissociation into H + O2 and OH + O. Preserve oxygen order.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/ho2m.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td><a href="src/HOO/HOO_Xie_Guo_1Delta.f90"><code>HOO_Xie_Guo_1Delta</code></a></td><td><details><summary>Analytic potential</summary>Debasish Koner, HOOlusPES</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOPO</strong></td><td><a href="src/HOPO/HOPO_Tew.f90"><code>HOPO_Tew</code></a></td><td><details><summary>Analytic potential</summary>D. P. Tew, released analytic HOPO potential, https://davidtew.uk/pes/</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="6" valign="top"><strong>HX<sub>2</sub></strong></td><td><a href="src/HX2/HX2_ANT_ad_2023.f90"><code>HX2_ANT_ad_2023</code></a></td><td><details><summary>Two-state ANT dynamics benchmark (placeholder X atoms)</summary>ANT 2023.B, doi:10.5281/zenodo.10011<br>563</details></td><td align="center">2</td><td>Energy, NAC</td></tr>

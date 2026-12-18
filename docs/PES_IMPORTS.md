@@ -2039,3 +2039,54 @@ Other DiNT leads remain unregistered. pot/h3o.f requests coefX.dat, absent
 from the release. pot/nh2b.f describes N₂H interactions, not NH₂. The
 fluoromethane direct dynamics routines require external electronic structure
 calls. The NaFH fit B and CH4O-2014 models already have MERIT entries.
+
+## DiNT hydroperoxyl and helium collisions
+
+[PACChem DiNT pot directory](https://github.com/PACChem/DiNT/tree/9b788fa22233522920d809039e09ac55b3777d86/pot)
+at 9b788fa22233522920d809039e09ac55b3777d86 supplies the reference implementations.
+The source notices accompany the models. Redistribution terms for the fit
+coefficients remain unconfirmed.
+
+| MERIT model | DiNT source | SHA-256 |
+|---|---|---|
+| HOO_DiNT | ho2m.f, no bath | eada75aaf7d8170db26e9cee7dfa686a3a65288a444d1470f74956c4c209d1ff |
+| HeHO2_DiNT_LS | ho2heLS.f | 14dd29082ad067d7b7b459f3cd3b5a59fc93c647b99b258bc59e0ed6037832c5 |
+| HeHO2_DiNT_LS2 | ho2heLS2.f | 6baa742b838f86ab8a7e90de02e22c994e03e15482bed8843b40a338b7a8a132 |
+
+The three models share the 343-coefficient HO₂ polynomial, including the
+original default-real rounding. LS and LS2 add distinct He interactions.
+LS2 uses the final 40 coefficients assigned by the release. These models
+keep He as a collision partner. Preserve the two O labels in H,O,O or
+He,H,O,O order. Swapping them changes the original HO₂ energy by about
+0.0078 eV in the exchanged test pair. Avoid extrapolating the fit to
+complete atomization or assuming zero interaction at infinite separation.
+
+Compile each unmodified file separately with gfortran -O0 -std=legacy
+-fPIC -shared. Call pot with two-character labels O,O,H and optional He,
+separate Cartesian axes in bohr and both atom counts equal to the actual
+size. Restore MERIT atom order and convert hartree and hartree/bohr to eV
+and eV/Å. DiNT uses centered radial differences with steps of 0.0001 Å
+for HO₂ and 0.0001 bohr for the He term. Keep the fit-specific length
+scales 0.52917706 and 0.529177249 Å/bohr respectively.
+
+Run `python -m unittest tests.test_hoo_dint` for the independent fixtures.
+Each fit covers nine catalog points and eight other configurations spanning
+the well, H + O₂ and OH + O channels and exchanged O labels. Maximum
+native discrepancies across 51 comparisons were 6.28e-11 eV and
+2.99e-7 eV/Å. The labelled Python comparisons agreed within 5.5e-15
+eV/Å with identical energies.
+
+### Further DiNT collision candidates
+
+All ten original evaluators below compiled and returned finite values at
+one geometry each. None are registered by this batch. Centered Cartesian
+differences at 0.0001 bohr agreed within 5.1e-8 hartree/bohr except for
+ho2n2LSE.f (2.51e-6). Investigate that fit before importing it.
+
+- NO₂ + Ar, no2ar.f and no2arC.f share the NO₂ target but use different
+  Ar parameters. no2arB.f replaces the target with a degree-five fit.
+  Check the cutoff and O,N,O,Ar order.
+- HO₂ + N₂, ho2n2LS.f and variants B, C, 3C, D and E use separate
+  interaction tables. DiNT expects H,O,O,N2,N2.
+- HO₂ + H₂O, ho2h2oLS2.f requires separate water labels Ow,Hw,Hw
+  after H,O,O. Preserve the distinct target and bath roles.
