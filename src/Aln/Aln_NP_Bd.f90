@@ -4,7 +4,8 @@
 !   Number of derivatives:         1
 !   Number of bodies:              variable
 !   Number of electronic surfaces: 1
-!   Interface:                     HO-MM-1
+!   Interface:                     PES
+!   Data file:                     None
 !   Notes:  Many-body aluminum potential energy function.  The functional
 !           form is from Ref. 1.  The parameters were re-optimized in Ref. 2
 !           against a data set of energies for aluminum clusters and
@@ -46,7 +47,7 @@ module merit_aln_np_bd_pes
             energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
         use merit_units,  only: coordinates_to_bohr, &
-            energy_to_electronvolt
+            energy_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use merit_kinds, only: wp
         implicit none
         type(merit_status_t), intent(out), optional :: status
@@ -59,15 +60,17 @@ module merit_aln_np_bd_pes
         real(wp), intent(out) :: coupling_per_angstrom( &
             state_count,state_count,atom_count,3 )
         real(wp) :: coordinates_bohr(atom_count,3), energy_hartree
+        real(wp) :: grad(atom_count,3)
         energy_ev                = 0.0e0_wp
         gradient_ev_per_angstrom = 0.0e0_wp
         coupling_per_angstrom    = 0.0e0_wp
         call coordinates_to_bohr( &
             coordinates_angstrom(1:atom_count,:), coordinates_bohr)
         call pot(coordinates_bohr(:,1), coordinates_bohr(:,2), &
-            coordinates_bohr(:,3), energy_hartree, atom_count, atom_count)
-        if( derivative_order == 0 )then
+            coordinates_bohr(:,3), energy_hartree, atom_count, atom_count, grad)
+        if( derivative_order == 0 .or. derivative_order == 1 )then
             energy_ev(1) = energy_to_electronvolt(energy_hartree)
+            if( derivative_order == 1 ) gradient_ev_per_angstrom(1,:,:) = grad*hartree_per_bohr_to_ev_per_angstrom
         else
             if( present(status) ) call status%set(status_derivative_unavailable, &
                 'requested derivatives are unavailable')
@@ -75,15 +78,17 @@ module merit_aln_np_bd_pes
     end subroutine evaluate
 
     !> @brief Evaluate pot for the Aln_NP_Bd potential.
-    subroutine pot( x, y, z, v, natom, maxatom )
+    subroutine pot( x, y, z, v, natom, maxatom, grad )
         use merit_kinds, only: wp
         implicit none
-        real(wp) :: ab, alpha, beta, bigef, cc(6), d_rho(3,maxatom), d_v2(3,maxatom), dbigefdrho, delta, dphidr, &
+        real(wp), parameter   :: autoev  = 27.2113961e0_wp
+        real(wp), parameter   :: autoang = 0.529177249e0_wp
+        integer, intent(in)   :: maxatom, natom
+        real(wp), intent(out) :: grad(maxatom,3)
+        real(wp)              :: ab, alpha, beta, bigef, cc(6), d_rho(3,maxatom), d_v2(3,maxatom), dbigefdrho, delta, dphidr, &
             & dphiqdr, dqdr, dr, drdr, drhodr, dstermdrho, dvdx(maxatom), dvdy(maxatom), dvdz(maxatom), dx, dxxdr, dy, dz, ec, &
             & ef, gamma, phi, phi0, q, r0, rc, rho, rn, rr, s(3), sterm, v, v2, x(maxatom), xm, xx, y(maxatom), z(maxatom)
-        integer             :: i, j, k, l, m, maxatom, natom
-        real(wp), parameter :: autoev  = 27.2113961e0_wp
-        real(wp), parameter :: autoang = 0.529177249e0_wp
+        integer :: i, j, k, l, m
         ! Original Literature Parameters (Ref. 1)
         !        ec    =   3.39d0/autoev
         !        phi0  =   0.1318d0/autoev
@@ -241,6 +246,7 @@ module merit_aln_np_bd_pes
             enddo
             v = v + v2 + bigef
         enddo
+        grad(:,1) = dvdx; grad(:,2) = dvdy; grad(:,3) = dvdz
     end subroutine pot
 end module merit_aln_np_bd_pes
 

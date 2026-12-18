@@ -29,7 +29,7 @@ def intro():
     14.  Aln_ER2ESCNa:       single states surface of Aln, ground state,     P
     15.  Aln_ER2ESCNm:       single states surface of Aln, ground state,     P
     16.  Aln_ER2ES:          single states surface of Aln, ground state,     P
-    17.  Aln_ER2:            single states surface of Aln, ground state,     P
+    17.  Aln_ER2:            single states surface of Aln, ground state,     P/G
     18.  Aln_ER2GEA:         single states surface of Aln, ground state,     P
     19.  Aln_ER2MeiD:        single states surface of Aln, ground state,     P
     20.  Aln_ER2MisFMP:      single states surface of Aln, ground state,     P
@@ -41,13 +41,13 @@ def intro():
     26.  Aln_ErkV:           single states surface of Aln, ground state,     P
     27.  Aln_ErkVIII:        single states surface of Aln, ground state,     P
     28.  Aln_Gol:            single states surface of Aln, ground state,     P
-    29.  Aln_HalP:           single states surface of Aln, ground state,     P
+    29.  Aln_HalP:           single states surface of Aln, ground state,     P/G
     30.  Aln_Jac:            single states surface of Aln, ground state,     P
     31.  Aln_MeiD:           single states surface of Aln, ground state,     P
     32.  Aln_MisFMP:         single states surface of Aln, ground state,     P
     33.  Aln_NP_Ad:          single states surface of Aln, ground state,     P/G
     34.  Aln_NP_A:           single states surface of Aln, ground state,     P
-    35.  Aln_Np_Bd:          single states surface of Aln, ground state,     P/G
+    35.  Aln_NP_Bd:          single states surface of Aln, ground state,     P/G
     36.  Aln_NP_B:           single states surface of Aln, ground state,     P
     37.  Aln_NP_C:           single states surface of Aln, ground state,     P
     38.  Aln_NP_D:           single states surface of Aln, ground state,     P
@@ -61,7 +61,7 @@ def intro():
     46.  Aln_reErkIV:        single states surface of Aln, ground state,     P
     47.  Aln_reErkVIII:      single states surface of Aln, ground state,     P
     48.  Aln_reGEA:          single states surface of Aln, ground state,     P
-    49.  Aln_reGol:          single states surface of Aln, ground state,     P
+    49.  Aln_reGol:          single states surface of Aln, ground state,     P/G
     50.  Aln_reHalP:         single states surface of Aln, ground state,     P
     51.  Aln_reJac:          single states surface of Aln, ground state,     P
     52.  Aln_reLJAT:         single states surface of Aln, ground state,     P
@@ -395,7 +395,7 @@ def intro_detail():
                                   "Analytic Potential Energy Functions for Aluminum Clusters", 
                                   J. Phys. Chem. B 108, 8996-9010 (2004).
     ============================================================================================
-    35.  Aln_Np_Bd:          single states surface of Aln, ground state,
+    35.  Aln_NP_Bd:          single states surface of Aln, ground state,
                              availability: potential energy
                              functional form: GEN
                              corresponding surface in POTLIB: NP-Bd.f

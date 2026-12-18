@@ -4,7 +4,8 @@
 !   Number of derivatives:         1
 !   Number of bodies:              variable
 !   Number of electronic surfaces: 1
-!   Interface:                     HO-MM-1
+!   Interface:                     PES
+!   Data file:                     None
 !  Notes:  Many-body aluminum potential energy function.  The functional
 !           form is from Ref. 2.  The parameters were re-optimized in Ref. 1
 !           against a data set of energies for aluminum clusters and
@@ -40,7 +41,7 @@ module merit_aln_np_ad_pes
             energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
         use merit_units,  only: coordinates_to_bohr, &
-            energy_to_electronvolt
+            energy_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use merit_kinds, only: wp
         implicit none
         type(merit_status_t), intent(out), optional :: status
@@ -53,15 +54,17 @@ module merit_aln_np_ad_pes
         real(wp), intent(out) :: coupling_per_angstrom( &
             state_count,state_count,atom_count,3 )
         real(wp) :: coordinates_bohr(atom_count,3), energy_hartree
+        real(wp) :: grad(atom_count,3)
         energy_ev                = 0.0e0_wp
         gradient_ev_per_angstrom = 0.0e0_wp
         coupling_per_angstrom    = 0.0e0_wp
         call coordinates_to_bohr( &
             coordinates_angstrom(1:atom_count,:), coordinates_bohr)
         call pot(coordinates_bohr(:,1), coordinates_bohr(:,2), &
-            coordinates_bohr(:,3), energy_hartree, atom_count, atom_count)
-        if( derivative_order == 0 )then
+            coordinates_bohr(:,3), energy_hartree, atom_count, atom_count, grad)
+        if( derivative_order == 0 .or. derivative_order == 1 )then
             energy_ev(1) = energy_to_electronvolt(energy_hartree)
+            if( derivative_order == 1 ) gradient_ev_per_angstrom(1,:,:) = grad*hartree_per_bohr_to_ev_per_angstrom
         else
             if( present(status) ) call status%set(status_derivative_unavailable, &
                 'requested derivatives are unavailable')
@@ -69,18 +72,20 @@ module merit_aln_np_ad_pes
     end subroutine evaluate
 
     !> @brief Evaluate pot for the Aln_NP_Ad potential.
-    subroutine pot( x, y, z, v, natom, maxatom )
+    subroutine pot( x, y, z, v, natom, maxatom, grad )
         use merit_kinds, only: wp
         implicit none
-        real(wp) :: a1, a1b, a2, a2b, a3, a3b, ac, au2, au23, au2b, bu2, bu2b, co, cob, cz1, cz2, d1_p, d1_w, d2_p, &
+        real(wp), parameter   :: autoev  = 27.2113961e0_wp
+        real(wp), parameter   :: autoang = 0.529177249e0_wp
+        integer, intent(in)   :: maxatom, natom
+        real(wp), intent(out) :: grad(maxatom,3)
+        real(wp)              :: a1, a1b, a2, a2b, a3, a3b, ac, au2, au23, au2b, bu2, bu2b, co, cob, cz1, cz2, d1_p, d1_w, d2_p, &
             & d2_v, d3_v, d4_b, d4_ba, d4_bb, d4_v, d5_b, d5_v, d6_b, d6_b1, d7_b, d7_v, d8_b1, d8_b2, dcobdrr, de, deb, &
             & deebdrr, dpolybdrr, dtmpbdrr, du2, dum, dx, dy, dz, ec1, ee, eeb, es1, fcn, fs, g1, g1e, g2, g_co, g_ee, g_poly, &
             & g_rho, g_rr, g_tmp, gdum, gu2, gzero, poly, polyb, re, reb, rho, rhob, rij, ril, rjl, rr, rrr, s, term, tmp, tmpb, &
             & tt1, tt2, v, x(maxatom), xk1, xk2, xk3, y(maxatom), z(maxatom)
-        integer             :: i, j, k, l, maxatom, natom
-        real(wp), parameter :: autoev  = 27.2113961e0_wp
-        real(wp), parameter :: autoang = 0.529177249e0_wp
-        real(wp)            :: gxs(maxatom), gys(maxatom), gzs(maxatom), &
+        integer  :: i, j, k, l
+        real(wp) :: gxs(maxatom), gys(maxatom), gzs(maxatom), &
             & gxgcorr(maxatom, maxatom), gygcorr(maxatom, maxatom), &
             & gzgcorr(maxatom, maxatom), gcorr(maxatom)
         real(wp) :: dvdy(maxatom), dvdz(maxatom), dvdx(maxatom)
@@ -398,6 +403,7 @@ module merit_aln_np_ad_pes
                 v       = v - tmp
             enddo
         enddo
+        grad(:,1) = dvdx; grad(:,2) = dvdy; grad(:,3) = dvdz
     end subroutine pot
 end module merit_aln_np_ad_pes
 

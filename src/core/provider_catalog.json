@@ -217,7 +217,7 @@
       "entry_point": "pes",
       "atom_count": 5,
       "state_count": 1,
-      "analytic_gradient": false,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": true
     },
@@ -437,7 +437,7 @@
       "entry_point": "pes",
       "atom_count": 5,
       "state_count": 1,
-      "analytic_gradient": false,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": true
     },
@@ -637,7 +637,7 @@
       "entry_point": "pes",
       "atom_count": 5,
       "state_count": 1,
-      "analytic_gradient": false,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": true
     },
@@ -762,12 +762,72 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ArC10H7",
+      "surface_name": "ArC10H7_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 18,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArC2H4",
+      "surface_name": "ArC2H4_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArC2H6",
+      "surface_name": "ArC2H6_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArC3H3",
+      "surface_name": "ArC3H3_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArCH4",
+      "surface_name": "ArCH4_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ArH2p",
       "surface_name": "ArH2p_Konings_GPR",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ArHO2",
+      "surface_name": "ArHO2_DiNT_Exp6",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -992,6 +1052,26 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C10H7He",
+      "surface_name": "C10H7He_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 18,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C10H7N2",
+      "surface_name": "C10H7N2_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 19,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2H2N2O",
       "surface_name": "C2H2N2O_PIPNN",
       "entry_point": "pes",
@@ -1032,12 +1112,42 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C2H3He",
+      "surface_name": "C2H3He_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2H4O4",
       "surface_name": "C2H4O4_FAD_PIP",
       "entry_point": "pes",
       "atom_count": 10,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6",
+      "surface_name": "C2H6_DiNT_TB101AJ",
+      "entry_point": "pes",
+      "atom_count": 8,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6",
+      "surface_name": "C2H6_DiNT_TB101WM",
+      "entry_point": "pes",
+      "atom_count": 8,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -1072,6 +1182,46 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C2H6He",
+      "surface_name": "C2H6He_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6Kr",
+      "surface_name": "C2H6Kr_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6N2",
+      "surface_name": "C2H6N2_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 10,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6Ne",
+      "surface_name": "C2H6Ne_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2H6O",
       "surface_name": "C2H6O_Ethanol_DeltaPIP_2022",
       "entry_point": "pes",
@@ -1086,6 +1236,16 @@
       "surface_name": "C2H6O_VBMM",
       "entry_point": "pes",
       "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6O2",
+      "surface_name": "C2H6O2_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 10,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
@@ -1108,6 +1268,16 @@
       "atom_count": 9,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H8",
+      "surface_name": "C2H8_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 10,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -1196,6 +1366,26 @@
       "surface_name": "C3H_2Ap_CHIPR_2019",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3H3He",
+      "surface_name": "C3H3He_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3H6O",
+      "surface_name": "C3H6O_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 10,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
@@ -1744,6 +1934,36 @@
     {
       "system_name": "CH4F",
       "surface_name": "CH4F_LEPS_RNCG_2006",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH4He",
+      "surface_name": "CH4He_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH4Kr",
+      "surface_name": "CH4Kr_DiNT_TB_Exp6",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH4Ne",
+      "surface_name": "CH4Ne_DiNT_TB_Exp6",
       "entry_point": "pes",
       "atom_count": 6,
       "state_count": 1,
@@ -3112,6 +3332,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H3O3",
+      "surface_name": "H3O3_DiNT_LS2",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H3Op",
       "surface_name": "H3Op_eXeL_2020",
       "entry_point": "pes",
@@ -3513,6 +3743,16 @@
     },
     {
       "system_name": "HeHO2",
+      "surface_name": "HeHO2_DiNT_Exp6",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeHO2",
       "surface_name": "HeHO2_DiNT_LS",
       "entry_point": "pes",
       "atom_count": 4,
@@ -3598,6 +3838,66 @@
       "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LS",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LS3C",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LSB",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LSC",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LSD",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HO2N2",
+      "surface_name": "HO2N2_DiNT_LSE",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -5880,6 +6180,46 @@
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": true
+    },
+    {
+      "system_name": "X2",
+      "surface_name": "X2_DiNT_1DSO2_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 2,
+      "state_count": 2,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "X2",
+      "surface_name": "X2_DiNT_1DSO_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 2,
+      "state_count": 2,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "X2",
+      "surface_name": "X2_DiNT_BUCK",
+      "entry_point": "pes",
+      "atom_count": 2,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "X2",
+      "surface_name": "X2_DiNT_LJ",
+      "entry_point": "pes",
+      "atom_count": 2,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
     },
     {
       "system_name": "YRH",

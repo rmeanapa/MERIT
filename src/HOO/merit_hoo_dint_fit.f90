@@ -96,8 +96,8 @@ module merit_hoo_dint_fit
 
     contains
 
-    !> @brief Assemble the HO2 energy and optional helium contribution using the original length scales.
-    subroutine evaluate_dint( x, igrad, p, g, d, status, helium )
+    !> @brief Assemble the HO2 energy and optional noble gas contribution using the original length scales.
+    subroutine evaluate_dint( x, igrad, p, g, d, status, helium, exp6 )
         use merit_status,   only: merit_status_t, status_invalid_input, status_derivative_unavailable
         use merit_units,    only: bohr_to_angstrom, hartree_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use merit_geometry, only: ordered_pair_distances, ordered_pair_distance_jacobian, &
@@ -106,7 +106,10 @@ module merit_hoo_dint_fit
         integer, intent(in)   :: igrad
         real(wp), intent(out) :: p(1), g(:,:,:), d(:,:,:,:)
         type(merit_status_t), optional, intent(out) :: status
-        real(wp), optional, intent(in) :: helium(:)
+        real(wp), optional, intent(in) :: helium(:), exp6(8)
+        real(wp), parameter            :: fit_length = 0.529177249_wp, fit_wavenumbers = 219474.63067_wp
+        real(wp)                       :: distance, repulsion, attraction, denominator
+        integer                        :: i, k
         integer, parameter             :: first(6) = [2, 3, 1, 2, 4, 3], last(6) = [3, 1, 2, 1, 1, 1]
         integer                        :: n, shift, a(6), b(6)
         real(wp)                       :: xyz(size(x, 1),3), r(6), jac(6,3*size(x, 1)), flat(3*size(x, 1)), radial(6), value
@@ -116,7 +119,7 @@ module merit_hoo_dint_fit
             if( present(status) ) call status%set(status_derivative_unavailable, 'DiNT supports energy and gradient')
             return
         endif
-        shift = merge(1, 0, present(helium))
+        shift = merge(1, 0, present(helium) .or. present(exp6))
         n     = 3+3*shift
         a     = first; b = last
         a(:3) = a(:3)+shift; b(:3) = b(:3)+shift
@@ -130,6 +133,16 @@ module merit_hoo_dint_fit
         if( present(helium) )then
             call contribution(r(4:6), helium, igrad, value, radial(4:6))
             p(1) = p(1)+value
+        elseif( present(exp6) )then
+            do i = 4, 6
+                k           = merge(1, 5, i == 4)
+                distance    = r(i)*fit_length
+                repulsion   = 10._wp**exp6(k)*exp(-distance/exp6(k+1))
+                denominator = distance**6+exp6(k+3)**6
+                attraction  = exp6(k+2)**6/denominator
+                p(1)        = p(1)+(repulsion-attraction)/fit_wavenumbers
+                radial(i)   = (-repulsion/exp6(k+1)+6*attraction*distance**5/denominator)*fit_length/fit_wavenumbers
+            enddo
         endif
         p = p*hartree_to_electronvolt
         if( igrad == 0 ) return

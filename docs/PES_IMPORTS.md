@@ -2081,7 +2081,8 @@ eV/Å with identical energies.
 All ten original evaluators in the initial screening compiled and returned finite values at
 one geometry each. None are registered by this batch. Centered Cartesian
 differences at 0.0001 bohr agreed within 5.1e-8 hartree/bohr except for
-ho2n2LSE.f (2.51e-6). Investigate that fit before importing it.
+ho2n2LSE.f (2.51e-6). The subsequent import below preserves its larger
+radial difference step and checks the returned derivatives directly.
 
 - NO₂ + Ar, three variants subsequently imported below.
 - HO₂ + N₂, ho2n2LS.f and variants B, C, 3C, D and E use separate
@@ -2129,3 +2130,83 @@ upper bounds observed in optimized native builds. Subtraction in the
 Use the isolated target's absolute tolerances of 5e-10 eV and 5e-6 eV/Å,
 with 1e-12 eV/Å for the purely analytic Ar gradient. Reordered Python
 calls differed by at most 8.89e-16 eV and 1.78e-15 eV/Å.
+
+## DiNT collision, cluster and model potentials
+
+This audit covers the 64 Fortran files in the [pinned DiNT pot directory](https://github.com/PACChem/DiNT/tree/9b788fa22233522920d809039e09ac55b3777d86/pot).
+MERIT registers 34 additional fixed systems or model variants and exposes
+Cartesian gradients on five existing aluminum surfaces. A driver that
+accepts variable target sizes can describe more compositions than the
+specific ones tested here. See the adjacent license notes before distribution.
+The upstream tree does not specify redistribution terms for the coefficients.
+
+| Original file(s) | MERIT entries and scope |
+|---|---|
+| ho2m.f | HeHO2 and ArHO2 DiNT Exp6. Pass O,O,H,He or O,O,H,Ar upstream. MERIT places the bath first, then H,O,O. |
+| ho2n2LS.f and suffixes B, C, 3C, D, E | Six HO2N2 DiNT fits. Preserve H,O,O,N,N order and use N2 for both bath labels upstream. |
+| ho2h2oLS2.f | H3O3_DiNT_LS2 in H,O,O,Ow,Hw,Hw order. Keep the water together. |
+| BUCK.f, LJ.f | X2 two-site pair models. LJ uses methane and nitrogen sites. BUCK overwrites the energy for successive pairs, so only a single pair is exposed. |
+| 1dso.f, 1dso2.f | X2 two-state diabatic matrices, including off-diagonal elements and their derivatives. |
+| tb101AJ.f, tb101WM.f | Isolated ethane tight-binding variants. |
+| tbplusexp6.f, tbplusexp6dt.f | Methane with He, Ne and Ar, Kr respectively. Preserve the methane minimum shift of 0.666297194 hartree. |
+| tbplusexp6-2.f | Ethane with He, Ne, Ar, Kr, H₂, N₂, CO or O₂. Also vinyl with He (Hx), ethylene with Ar (Ae), C₃H₃ with He or Ar (Hp/Ap), and naphthyl with He or Ar (Ha/Aa). |
+| tbplusexp6all.f | Naphthyl with N₂ (Na labels). |
+| ER2d.f, HalPd.f, reGold.f, NP-Ad.f, NP-Bd.f | Analytic derivatives for Aln_ER2, Aln_HalP, Aln_reGol, Aln_NP_Ad and Aln_NP_Bd. |
+
+The HO₂ target keeps the original radial stencil of 0.0001 fitted Å.
+The nitrogen collision polynomials use the original coefficient count,
+even when the basis enumerates additional terms. Interaction differences
+use 0.0001 bohr or 0.001 for D and E. The nitrogen bond and noble-gas
+interactions have analytic derivatives. Water uses the H₂O mass-corrected
+Partridge–Schwenke coefficients captured after first-call conversion in
+vibpot, the original 0.000052/27.211 shift and a 0.000001 bohr stencil.
+
+Hydrocarbon targets use the occupied eigenspace of the tight-binding
+Hamiltonian. Preserve carbon and hydrogen occurrence order, then append
+bath atoms. The naphthyl He fit uses Ca for the first carbon. The diatomic
+bath labels are H2/H2, N2/N2, C2/O2 and O3/O3. For the O₂ case the upstream
+C–O₂ branch assigns rcc instead of rrc. Evaluate an H first, then the
+carbons and remaining H atoms to initialize rrc via H–O₂. MERIT uses
+that explicit value and ordering convention. C–H and H–C constants in the
+original use different literal precisions. MERIT differentiates the matrix
+triangle used for the energy. The short-bond vinyl test independently
+checks every component against a five-point energy difference.
+
+### Independent checks
+
+Compile each original separately using gfortran -std=legacy -O0 -fPIC
+-shared and link LAPACK for DSPEV (Accelerate on macOS). In 1dso2.f
+declare a1 and a2 double precision under implicit none to compile. Keep
+its extra length conversion. Use separate Cartesian columns in bohr,
+convert hartree and hartree/bohr to eV and eV/Å, and undo atom permutations
+on derivatives. The reference JSON files in tests/data are independent
+of the generated catalog regression snapshots.
+
+After building the extensions, run
+`python -m unittest -v tests.test_dint_collisions tests.test_dint_clusters`.
+There are 17 geometries per HO₂ or X2 entry, 13 per hydrocarbon case and
+15 per aluminum fit, including nine catalog points per model. The largest
+observed HO₂ differences were 2.25e-9 eV and 4.90e-6 eV/Å (LSE, cancellation
+in the fitted polynomial). For the Python hydrocarbon checks the maxima
+were below 5.71e-12 eV and 4.29e-6 eV/Å. The aluminum checks were within
+3e-14 eV and 2.3e-13 eV/Å. X2 checks include both matrix triangles.
+
+### Remaining files
+
+* no2.f, no2ar.f and variants B/C, ho2heLS.f, ho2heLS2.f and isolated
+  ho2m.f are covered above.
+* Existing model families include c2h7 and c2h7aj (C2H7 VBMM), ch4hALL
+  (CH5 CBG), ch4o and ch4oALL (CH4O LEP), ch4oh and ch4ohALL (CH4OH
+  VBMM), LiFHJ and LiFHJx, MCH_SB, MCH_SBx and MCH_TL, nafh2d,
+  nafh2d-2d and nafh2v, nh3, nh3aj, nh3b, nh3baj and nh3wrap, and
+  yrh_0.2. Family matches alone do not establish numerical equivalence
+  for every driver or coordinate restriction. In particular, nafh2d-2d
+  enforces collinear Na–F–H by summing the two bond lengths before
+  evaluating the same matrix elements as nafh2d.
+* The seven ch3f-rv variants and ch3f-tmp invoke external electronic
+  structure jobs. h2oM reads basis.dat and coef.dat. h3o needs basisX.dat
+  and coefX.dat. The required complete fits are absent from this release.
+* nh2b identifies N₂H but rejects the nitrogen target. ohm has conflicting
+  ELSE branches, mismatched argument types and no reliable O interaction.
+  Both require a corrected reference before registration.
+* tester and utility are driver/support code.

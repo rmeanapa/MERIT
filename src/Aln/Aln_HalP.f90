@@ -1,3 +1,15 @@
+! System:                        Aln
+! Functional form:               Lennard-Jones
+! Common name:                   Aln_HalP
+! Reference:                     A. W. Jasper et al., DiNT pot/HalPd.f (9b788fa2)
+! Number of bodies:              variable
+! Number of electronic surfaces: 1
+! Interface:                     PES
+! Data file:                     None
+! Notes:                         Aluminum cluster energy and Cartesian derivatives.
+! Number of derivatives:         1
+! Gradient method:               analytic
+
 !> @brief Own the complete implementation of this aluminum PES.
 module merit_aln_halp_pes
     use merit_kinds, only: wp
@@ -12,7 +24,7 @@ module merit_aln_halp_pes
             energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
         use merit_units,  only: coordinates_to_bohr, &
-            energy_to_electronvolt
+            energy_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use merit_kinds, only: wp
         implicit none
         type(merit_status_t), intent(out), optional :: status
@@ -27,15 +39,17 @@ module merit_aln_halp_pes
             state_count,state_count,atom_count,3 )
         real(wp) :: coordinates_bohr(atom_count,3)
         real(wp) :: energy_hartree
+        real(wp) :: grad(atom_count,3)
         energy_ev                = 0.0e0_wp
         gradient_ev_per_angstrom = 0.0e0_wp
         coupling_per_angstrom    = 0.0e0_wp
         call coordinates_to_bohr( &
             coordinates_angstrom(1:atom_count,:), coordinates_bohr)
         call evaluate_halicioglu_pound( &
-            coordinates_bohr, atom_count, energy_hartree)
-        if( derivative_order == 0 )then
+            coordinates_bohr, atom_count, energy_hartree, grad, derivative_order == 1)
+        if( derivative_order == 0 .or. derivative_order == 1 )then
             energy_ev(1) = energy_to_electronvolt(energy_hartree)
+            if( derivative_order == 1 ) gradient_ev_per_angstrom(1,:,:) = grad*hartree_per_bohr_to_ev_per_angstrom
         else
             if( present(status) ) call status%set(status_derivative_unavailable, &
                 'requested derivatives are unavailable')
@@ -44,7 +58,7 @@ module merit_aln_halp_pes
 
     !> @brief Evaluate the pairwise Halicioglu-Pound aluminum cluster energy.
     subroutine evaluate_halicioglu_pound( &
-            coordinates_bohr, atom_count, energy_hartree )
+            coordinates_bohr, atom_count, energy_hartree, grad, derivatives )
         use merit_geometry, only: cartesian_distance
         use merit_kinds,    only: wp
         implicit none
@@ -54,13 +68,17 @@ module merit_aln_halp_pes
         real(wp), parameter   :: well_depth_ev       = 0.3922e0_wp
         real(wp), parameter   :: repulsive_exponent  = 12.0e0_wp
         real(wp), parameter   :: attractive_exponent = 6.0e0_wp
-        real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
         integer, intent(in)   :: atom_count
+        real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
         real(wp), intent(out) :: energy_hartree
+        real(wp), intent(out) :: grad(atom_count,3)
+        logical, intent(in)   :: derivatives
+        real(wp)              :: slope, pair_gradient(3)
         real(wp)              :: distance_bohr
         real(wp)              :: sigma_bohr, four_well_depth_hartree
         real(wp)              :: pair_sum
         integer               :: first_atom, second_atom
+        grad                    = 0
         sigma_bohr              = sigma_angstrom/bohr_to_angstrom
         four_well_depth_hartree = 4.0e0_wp*well_depth_ev/hartree_to_ev
         pair_sum                = 0.0e0_wp
@@ -69,6 +87,13 @@ module merit_aln_halp_pes
                 distance_bohr = cartesian_distance( coordinates_bohr(first_atom,:), coordinates_bohr(second_atom,:) )
                 pair_sum = pair_sum +(sigma_bohr/distance_bohr)**repulsive_exponent -(sigma_bohr/distance_bohr)** &
                     & attractive_exponent
+                if( .not. derivatives .or. distance_bohr <= 0 ) cycle
+                slope = four_well_depth_hartree*(6*(sigma_bohr/distance_bohr)**6-12*(sigma_bohr/distance_bohr)**12)/ &
+                    & distance_bohr
+                pair_gradient       = slope*(coordinates_bohr(first_atom,:)-coordinates_bohr(second_atom,:))/ &
+                    & distance_bohr
+                grad(first_atom,:)  = grad(first_atom,:)+pair_gradient
+                grad(second_atom,:) = grad(second_atom,:)-pair_gradient
             enddo
         enddo
         energy_hartree = four_well_depth_hartree*pair_sum

@@ -6,7 +6,7 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("He", "H", "O", "O")
-SURFACES = ("HeHO2_DiNT_LS", "HeHO2_DiNT_LS2")
+SURFACES = ("HeHO2_DiNT_LS", "HeHO2_DiNT_LS2", "HeHO2_DiNT_Exp6")
 
 
 def intro():
@@ -19,6 +19,7 @@ def intro_detail():
     """Print the detailed surface list for this system."""
 
     print("HeHO2_DiNT_LS and HeHO2_DiNT_LS2: helium collisions with HO2, energy and numerical gradient.")
+    print("HeHO2_DiNT_Exp6: damped exp-6 helium interaction with analytic bath gradient.")
     print("Preserve oxygen order. LS2 symmetrizes only the helium interaction.")
 
 

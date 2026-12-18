@@ -1,3 +1,15 @@
+! System:                        Aln
+! Functional form:               Extended Rydberg
+! Common name:                   Aln_ER2
+! Reference:                     A. W. Jasper et al., DiNT pot/ER2d.f (9b788fa2)
+! Number of bodies:              variable
+! Number of electronic surfaces: 1
+! Interface:                     PES
+! Data file:                     None
+! Notes:                         Aluminum cluster energy and Cartesian derivatives.
+! Number of derivatives:         1
+! Gradient method:               analytic
+
 !> @brief Own the complete implementation of this aluminum PES.
 module merit_aln_er2_pes
     use merit_kinds, only: wp
@@ -12,7 +24,7 @@ module merit_aln_er2_pes
             energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom, status )
         use merit_status, only: merit_status_t, status_derivative_unavailable
         use merit_units,  only: coordinates_to_bohr, &
-            energy_to_electronvolt
+            energy_to_electronvolt, hartree_per_bohr_to_ev_per_angstrom
         use merit_kinds, only: wp
         implicit none
         type(merit_status_t), intent(out), optional :: status
@@ -27,14 +39,16 @@ module merit_aln_er2_pes
             state_count,state_count,atom_count,3 )
         real(wp) :: coordinates_bohr(atom_count,3)
         real(wp) :: energy_hartree
+        real(wp) :: grad(atom_count,3)
         energy_ev                = 0.0e0_wp
         gradient_ev_per_angstrom = 0.0e0_wp
         coupling_per_angstrom    = 0.0e0_wp
         call coordinates_to_bohr( &
             coordinates_angstrom(1:atom_count,:), coordinates_bohr)
-        call evaluate_er2(coordinates_bohr, atom_count, energy_hartree)
-        if( derivative_order == 0 )then
+        call evaluate_er2(coordinates_bohr, atom_count, energy_hartree, grad, derivative_order == 1)
+        if( derivative_order == 0 .or. derivative_order == 1 )then
             energy_ev(1) = energy_to_electronvolt(energy_hartree)
+            if( derivative_order == 1 ) gradient_ev_per_angstrom(1,:,:) = grad*hartree_per_bohr_to_ev_per_angstrom
         else
             if( present(status) ) call status%set(status_derivative_unavailable, &
                 'requested derivatives are unavailable')
@@ -42,7 +56,7 @@ module merit_aln_er2_pes
     end subroutine evaluate
 
     !> @brief Evaluate the cutoff extended-Rydberg Al-Al pair potential.
-    subroutine evaluate_er2( coordinates_bohr, atom_count, energy_hartree )
+    subroutine evaluate_er2( coordinates_bohr, atom_count, energy_hartree, grad, derivatives )
         use merit_geometry, only: cartesian_distance
         use merit_kinds,    only: wp
         implicit none
@@ -63,9 +77,13 @@ module merit_aln_er2_pes
         integer, intent(in)   :: atom_count
         real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
         real(wp), intent(out) :: energy_hartree
+        real(wp), intent(out) :: grad(atom_count,3)
+        logical, intent(in)   :: derivatives
+        real(wp)              :: slope, pair_gradient(3)
         real(wp)              :: distance_bohr
         real(wp)              :: radial_offset, polynomial, exponential, cutoff
         integer               :: first_atom, second_atom
+        grad           = 0
         energy_hartree = 0.0e0_wp
         do first_atom = 1, atom_count-1
             do second_atom = first_atom+1, atom_count
@@ -75,10 +93,19 @@ module merit_aln_er2_pes
                     & cubic_coefficient*radial_offset**3
                 exponential = exp(-linear_coefficient*radial_offset)
                 cutoff      = 0.0e0_wp
-                if( distance_bohr <= cutoff_distance_bohr )then
+                if( distance_bohr < cutoff_distance_bohr )then
                     cutoff = exp(cutoff_shape*(1.0e0_wp -1.0e0_wp/(1.0e0_wp-distance_bohr/cutoff_distance_bohr)))
                 endif
                 energy_hartree = energy_hartree -well_depth_hartree*exponential*polynomial*cutoff
+                if( .not. derivatives .or. distance_bohr <= 0 ) cycle
+                if( distance_bohr >= cutoff_distance_bohr ) cycle
+                slope = linear_coefficient+2*quadratic_coefficient*radial_offset+3*cubic_coefficient*radial_offset**2
+                slope = -well_depth_hartree*exponential*cutoff*(slope-polynomial*(linear_coefficient+ cutoff_shape/ &
+                    & cutoff_distance_bohr/(1-distance_bohr/cutoff_distance_bohr)**2))
+                pair_gradient       = slope*(coordinates_bohr(first_atom,:)-coordinates_bohr(second_atom,:))/ &
+                    & distance_bohr
+                grad(first_atom,:)  = grad(first_atom,:)+pair_gradient
+                grad(second_atom,:) = grad(second_atom,:)-pair_gradient
             enddo
         enddo
     end subroutine evaluate_er2

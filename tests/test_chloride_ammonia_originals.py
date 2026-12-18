@@ -31,20 +31,32 @@ def native_results(surface, natoms, calls, nstates=1):
     source = ROOT / "src" / system / (surface + ".f90")
     support = [source.parent / name for name in SUPPORT_SOURCES.get((system, surface), ())]
     dependencies = core_fortran_dependencies(source.read_text(), support)
+    if surface.endswith("_DPEM"):
+        tensors = "u(ns,ns), ug(ns,ns,n,3)"
+        arguments = "u, ug"
+        output_fields = "u, ug"
+        indices = ""
+    else:
+        tensors = "p(ns), g(ns,n,3), d(ns,ns,n,3)"
+        arguments = "p, g, d"
+        output_fields = "p, ((g(state,i,:), i=1,n), state=1,ns), maxval(abs(d))"
+        indices = ", state"
+    capacity = "10000" if system == "Aln" else "n"
+    input_args = "x, n, igrad" if system == "Aln" else "x, igrad"
     driver = f"""program compare_surface
     use merit_{surface.lower()}_pes, only: evaluate
     use merit_status, only: merit_status_t
     use merit_kinds, only: wp
     implicit none
     integer, parameter :: n = {natoms}, ns = {nstates}
-    real(wp) :: x(n,3), p(ns), g(ns,n,3), d(ns,ns,n,3)
-    integer :: i, state, igrad, ios
+    real(wp) :: x({capacity},3), {tensors}
+    integer :: i, igrad, ios{indices}
     type(merit_status_t) :: status
     do
         read(*,*,iostat=ios) igrad, (x(i,:), i=1,n)
         if (ios /= 0) exit
-        call evaluate(x, igrad, p, g, d, status)
-        write(*,'(i3,*(1x,es26.17e3))') status%code, p, ((g(state,i,:), i=1,n), state=1,ns), maxval(abs(d))
+        call evaluate({input_args}, {arguments}, status)
+        write(*,'(i3,*(1x,es26.17e3))') status%code, {output_fields}
     enddo
 end program compare_surface
 """
