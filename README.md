@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**191 supported systems · 581 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**191 supported systems · 582 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -198,7 +198,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>S</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub><sup>−</sup></td><td align="center">1</td></tr>
-<tr><td>H<sub>4</sub></td><td align="center">2</td></tr>
+<tr><td>H<sub>4</sub></td><td align="center">3</td></tr>
 <tr><td>H<sub>4</sub>O</td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>S<sub>2</sub></td><td align="center">1</td></tr>
@@ -700,7 +700,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **581 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **582 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1021,8 +1021,9 @@ The catalog exposes **581 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H3p/H3p_UNO_2001.f90"><code>H3p_UNO_2001</code></a></td><td><details><summary>Analytic potential</summary>V. G. Ushakov, K. Nobusada, and V. I. Osherov,</details></td><td align="center">3</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H3p/H3p_PPKT_Fit2_2000.f90"><code>H3p_PPKT_Fit2_2000</code></a></td><td><details><summary>Global H₃⁺ ground-state potential<br>Switched spectroscopic, many-body and ion-diatom long-range energies.</summary>O. L. Polyansky et al., Mol. Phys. 98, 261 (2000), doi:10.1080/002689700094<br>83290.</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>S</strong></td><td><a href="src/H3S/H3S_PIPNN.f90"><code>H3S_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>D. Lu, and J. Li, &quot;Full-dimensional global potential energy surfaces describing abstraction and exchange for the H+H2S reaction&quot; J. Chem. Phys. 145, 014303 (2016).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="2" valign="top"><strong>H<sub>4</sub></strong></td><td><a href="src/H4/H4_PIPNN_2024.f90"><code>H4_PIPNN_2024</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Chem. Theory Comput. (2024), doi:10.1021/acs.jctc.3c0<br>1379</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="3" valign="top"><strong>H<sub>4</sub></strong></td><td><a href="src/H4/H4_PIPNN_2024.f90"><code>H4_PIPNN_2024</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Chem. Theory Comput. (2024), doi:10.1021/acs.jctc.3c0<br>1379</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4/H4_BMKP_2002.f90"><code>H4_BMKP_2002</code></a></td><td><details><summary>BMKP global analytic potential</summary>A. I. Boothroyd, P. G. Martin, W. J. Keogh,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4/H4_GFIT4C_AAAA.f90"><code>H4_GFIT4C_AAAA</code></a></td><td><details><summary>Analytic potential<br>H2 + H2 exchange and dissociation on the ground singlet surface</summary>C. Tablero, A. Aguado and M. Paniagua, Comput. Phys. Commun. 140, 412 (2001)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><a href="src/H4O/H4O_CC_MRCI_PIPNN_2022.f90"><code>H4O_CC_MRCI_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2 + H2O hydrogen-exchange surface; atom order H H H H O.</summary>J. Li, Y. Liu, H. Guo, and J. Li, Phys. Chem. Chem. Phys. 24, 27548-27557 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_PIP.f90"><code>H4O2_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Huang, B. J. Braams, J. M. Bowman, &quot;Ab Initio Potential Energy and Dipole Moment Surfaces of (H2O)2&quot;, J. Phys. Chem. A 110, 445-451 (2006).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><a href="src/H4S2/H4S2_CC_PIPNN_2024.f90"><code>H4S2_CC_PIPNN_2024</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2S dimer hydrogen-exchange surface; atom order H H H H S S.</summary>F. Deng, Y. Liu, J. Li, and J. Li, Mol. Phys. (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

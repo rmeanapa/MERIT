@@ -3153,6 +3153,16 @@
     },
     {
       "system_name": "H4",
+      "surface_name": "H4_GFIT4C_AAAA",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4",
       "surface_name": "H4_PIPNN_2024",
       "entry_point": "pes",
       "atom_count": 4,

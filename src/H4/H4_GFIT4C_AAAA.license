@@ -1,0 +1,6 @@
+SPDX-License-Identifier: GPL-3.0-only
+GFIT4C, C. Tablero, A. Aguado and M. Paniagua.
+Source: https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-tetraatomic-systems/tree/2fddaee112d2d813c37aae817ccc9b788d8ebcea
+Example-AAAA.zip, Example-AAAA/fitout.f. GNU GPL version 3 in the upstream LICENSE.
+MERIT adaptation (2026-12-18): immutable symmetrized expansion tables, analytic
+Cartesian derivatives and unit conversions. See MERIT LICENSE.

@@ -1924,3 +1924,41 @@ until their chemical assignments and electronic states can be confirmed.
 The LYLCB formic acid dimer distribution contains a compiled libpes.a and
 training parameters but no source for the evaluator. The MADWAVE3 H3+
 colpot.sh script references a separate local crisSinglets directory.
+
+## H4_GFIT4C_AAAA
+
+The [GFIT4C software paper](https://doi.org/10.1016/S0010-4655(01)00289-2)
+identifies ground-state H4 as the program test system. MERIT uses the
+[authors' Example-AAAA.zip](https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-tetraatomic-systems/tree/2fddaee112d2d813c37aae817ccc9b788d8ebcea)
+with full four-H permutation symmetry. The DOI describes the fitting software.
+The archive determines the coefficients and point counts (87 H₂, 762 H₃,
+850 H₄). This neutral singlet H₂ + H₂ exchange and dissociation surface
+uses zero at four separated atoms. The six pair curves, four trimer
+corrections and 40 four-body coefficients differ from BMKP and PIPNN.
+The other GFIT4C examples allow distinguishable nuclei and are not registered
+as additional H₄ surfaces. The GFIT3C ABB electronic assignment remains open.
+
+Unpack Example-AAAA.zip and compile its fitout.f (SHA-256
+9e07bce093f494c1b753e5642e073324716ce82705e3d23cace6ec201035f4f0)
+with `gfortran -std=legacy -O0 -fPIC -shared fitout.f -o libfit.so`.
+For each x in tests/data/h4_gfit4c_original.json call
+`fit6d(r12,r13,r14,r23,r24,r34,ener,der,1)` with real(8) distances in
+bohr and six output derivatives. Convert hartree to eV and hartree/bohr
+to eV/Å. For each pair add its derivative times the i-minus-j unit vector
+to atom i and subtract it from atom j, independently of MERIT's Jacobian.
+
+The first 15 Cartesian cases comprise nine catalog probes, five rectangular
+exchange configurations and a twisted geometry. The last 850 reconstruct
+the rounded gfit4c.inp distances after line 853. Double-center the squared
+distance matrix, multiply by -0.5 and retain the three largest eigenvectors
+scaled by the square roots of their nonnegative eigenvalues (clip negatives
+to zero). Maximum distance change was 1.44e-5 bohr. Both evaluators used
+the same reconstructed geometry. These comparisons test implementation
+agreement, not accuracy against electronic structure calculations.
+
+Native maximum errors were 1.77e-13 eV and 2.34e-13 eV/Å. Python maxima
+were 2.38e-13 eV and 3.41e-13 eV/Å over all 24 permutations of the first
+15 geometries and a reordered call for each remaining geometry. The tests
+allow 2e-12 eV and 3e-12 eV/Å for roundoff in the symmetry sums. Run
+`python -m unittest tests.test_h4_gfit4c` to verify both atom orders,
+finite differences, the separated-atom limit and invalid requests.

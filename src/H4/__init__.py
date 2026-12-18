@@ -1,4 +1,4 @@
-"""Geometry helpers for the global BMKP H4 potential energy surface."""
+"""Geometry helpers for the H4 potential energy surfaces."""
 
 from collections import Counter
 
@@ -6,22 +6,24 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "H", "H", "H")
-SURFACES = ("H4_BMKP_2002", "H4_PIPNN_2024")
+SURFACES = ("H4_BMKP_2002", "H4_GFIT4C_AAAA", "H4_PIPNN_2024")
 
 
 def intro():
     """Print the available H4 potential energy surfaces."""
 
-    print("H4 potential energy surfaces: H4_BMKP_2002 and H4_PIPNN_2024 (P/G)")
+    print("H4 potential energy surfaces: H4_BMKP_2002, H4_GFIT4C_AAAA and H4_PIPNN_2024 (P/G)")
 
 
 def intro_detail():
-    """Print the scientific scope of the BMKP H4 surface."""
+    """Print the scientific scope of the H4 surfaces."""
 
     print(
         "H4_BMKP_2002: global ground-state H4 surface for H2 + H2 dynamics, "
         "with analytic Cartesian gradients. A. I. Boothroyd, P. G. Martin, "
         "W. J. Keogh, and M. R. Peterson, J. Chem. Phys. 116, 666 (2002). "
+        "H4_GFIT4C_AAAA: symmetric ground-state H2 + H2 exchange and dissociation with analytic gradients. "
+        "C. Tablero, A. Aguado and M. Paniagua, GFIT4C, Example-AAAA. "
         "H4_PIPNN_2024: global PIP-NN surface with a numerical gradient, "
         "doi:10.1021/acs.jctc.3c01379."
     )
