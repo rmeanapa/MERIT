@@ -423,7 +423,7 @@ def generated_catalog() -> str:
             outputs = ["Diabatic matrix" if matrix else "Energy"]
             if record.analytic_gradient:
                 outputs.append("matrix gradient" if matrix else "energy gradient")
-            if record.surface_name == "H2OBr_PIP":
+            if record.surface_name in ("H2OBr_PIP", "NO2_DiNT"):
                 outputs.append("numerical gradient")
             if record.surface_name == "WaterCluster_qAQUA_2022":
                 outputs.append("mixed analytic/numerical gradient")

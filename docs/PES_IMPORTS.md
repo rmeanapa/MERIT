@@ -1998,3 +1998,44 @@ and original Fortran comparisons.
 
 The ABC original/pot.f candidates are already represented by H3_GEN_LSTH_1978,
 FH2_SW_1996 and ClH2_BW4_ABC_2000.
+
+## NO2_DiNT — ordered NO₂ dissociation
+
+The [DiNT release](https://github.com/PACChem/DiNT/blob/9b788fa22233522920d809039e09ac55b3777d86/pot/no2.f)
+by Jasper, Oana and Truhlar supplies a single neutral NO₂ dissociation
+model with two modified Morse curves and 343 exponential polynomial terms.
+[Steill, Jasper and Chandler](https://doi.org/10.1016/j.cplett.2015.06.035)
+describe related NO₂ dissociation dynamics. The reference here is the
+pinned code. The paper has not been established as the source of these
+exact coefficients. No explicit coefficient redistribution terms were found.
+
+Use this entry for comparison with DiNT on the bound NO₂ → NO + O channel.
+Keep the two oxygen labels fixed throughout a trajectory. The released fit
+is asymmetric, including a 0.000613 eV difference between the two long-range
+orientations in the fixture. It is unsuitable for N + O₂ or trajectories
+requiring oxygen permutation symmetry. The source labels the zero as NO₂.
+Its calculated minimum geometry (1.19369055 Å, 133.2153283 degrees) returns
+about 0.01554 eV with default-real constants. MERIT preserves that residual
+and the original model's internal conversion factors.
+
+Compile pot/no2.f (SHA-256
+dff0cf9f6aeafbcee83f4ba1a1bf073087779cb0b7edfbd5b0190c69e3737f2e)
+with `gfortran -O0 -std=legacy -shared -fPIC no2.f -o libno2.so`.
+For each O,O,N geometry in tests/data/no2_dint_original.json pass atoms
+1,3,2 to `pot(symb,x,y,z,v,dvdx,dvdy,dvdz,3,3)` in bohr, using two-character
+symbols and separate coordinate vectors. Undo the permutation and convert
+hartree and hartree/bohr to eV and eV/Å. The first nine cases are catalog
+probes. Seven more cover the reference minimum and both assignments for
+three stretches out to 10 Å.
+
+The largest native differences were 5.27e-11 eV and 1.23e-6 eV/Å. Python
+with N first or second gave 4.52e-16 eV and 1.45e-15 eV/Å. The original
+alone changes by 3.17e-11 eV and 1.04e-6 eV/Å between -O0 and -O2.
+Large cancelling polynomial terms and radial differences with a 1e-4 Å
+step amplify roundoff. The regression limits are 5e-10 eV and 5e-6 eV/Å.
+Run `python -m unittest tests.test_no2_dint` with the extension built.
+
+Other DiNT leads remain unregistered. pot/h3o.f requests coefX.dat, absent
+from the release. pot/nh2b.f describes N₂H interactions, not NH₂. The
+fluoromethane direct dynamics routines require external electronic structure
+calls. The NaFH fit B and CH4O-2014 models already have MERIT entries.

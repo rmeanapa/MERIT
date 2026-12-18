@@ -24,6 +24,10 @@ def intro():
     2.  NO2_4Ap_PIPNN:      single-state surface of NO2, quartet, A' symmetry ground state,      P/G
     3.  NO2_6Ap_PIPNN:      single-state surface of NO2, sextet, A' symmetry ground state,       P/G
 
+    NO2_DiNT: NO2 dissociation to NO + O, energy and numerical gradient.
+              Keep oxygen order fixed. The fit is asymmetric and unsuitable for N + O2.
+              DiNT pot/no2.f, A. W. Jasper, C. M. Oana and D. G. Truhlar.
+
     RKHS Surfaces:
     1.  NO2_2Ap_RKHS_2020:  global doublet A' surface,                                           P/G
     2.  NO2_2App_RKHS_2020: global doublet A'' surface,                                          P/G
@@ -96,6 +100,10 @@ def intro_detail():
                              "Potential energy surfaces for high-energy N + O2 collisions",
                              J. Chem. Phys. 154, 084304 (2021). 
 
+    NO2_DiNT: NO2 dissociation to NO + O, energy and numerical gradient.
+              Keep oxygen order fixed. The fit is asymmetric and unsuitable for N + O2.
+              DiNT pot/no2.f, A. W. Jasper, C. M. Oana and D. G. Truhlar.
+
     RKHS Surfaces:
     NO2_2Ap_RKHS_2020, NO2_2App_RKHS_2020, and NO2_4Ap_RKHS_2020:
                              global reactive RKHS surfaces for N + O2 and O + NO,
@@ -143,6 +151,10 @@ def check(system, surface, geom):
         'NO2_2Ap_PIPNN', 'NO2_4Ap_PIPNN', 'NO2_6Ap_PIPNN',
         'NO2_2Ap_RKHS_2020', 'NO2_2App_RKHS_2020', 'NO2_4Ap_RKHS_2020',
     )
+    if surface == "NO2_DiNT":
+        # The DiNT polynomial distinguishes the two oxygens. Never sort them by position.
+        order = sorted(range(natoms), key=lambda i: geom[i][0] == "N")
+        return np.asarray([geom[i][1:4] for i in order], dtype=float), rank[order]
     if surface in ordered_surfaces:
         geom_ordered=sorted(geom, key=lambda x: (x[0], x[1]),reverse=True)
         rank_ordered=sorted(rank, key=lambda x: (x[0], x[1]),reverse=True)

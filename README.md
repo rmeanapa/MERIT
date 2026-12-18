@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**191 supported systems · 583 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**191 supported systems · 584 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -287,7 +287,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>NH<sub>3</sub>OH</td><td align="center">1</td></tr>
 <tr><td>NH<sub>4</sub></td><td align="center">2</td></tr>
 <tr><td>NH<sub>4</sub><sup>−</sup></td><td align="center">1</td></tr>
-<tr><td>NO<sub>2</sub></td><td align="center">9</td></tr>
+<tr><td>NO<sub>2</sub></td><td align="center">10</td></tr>
 <tr><td>NO<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>NOH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 </tbody>
@@ -700,7 +700,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **583 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **584 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1197,7 +1197,7 @@ The catalog exposes **583 callable surfaces**. Within each system, surface names
 <tr><td rowspan="2" valign="top"><strong>NH<sub>4</sub></strong></td><td><a href="src/NH4/NH4_VBMM_2010.f90"><code>NH4_VBMM_2010</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>J. Espinosa-Garcia, and J. C. Corchado, &quot;Analytical Potential Energy Surface and Kinetics of the NH3 + H f NH2 + H2 Hydrogen Abstraction and the Ammonia Inversion Reactions&quot;, J. Phys. Chem. A 114, 4455-4463 (2010).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NH4/NH4_VBMM_1997.f90"><code>NH4_VBMM_1997</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>J. C. Corchado, and J. Espinosa-Garcia, &quot;Analytical potential energy surface for the NH3 + H ↔ NH2 + H2 reaction: Application of variational transition-state theory and analysis of the equilibrium constants and kinetic isotope effects using curvilinear and rectilinear coordinates&quot;, J. Chem. Phys. 106, 4013-4021 (1997).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NH<sub>4</sub><sup>−</sup></strong></td><td><a href="src/NH4m/NH4m_CC_PIPNN_2022.f90"><code>NH4m_CC_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential</summary>K. Song, H. Song, and J. Li, Phys. Chem. Chem. Phys. 24, 10160-10167 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="9" valign="top"><strong>NO<sub>2</sub></strong></td><td><a href="src/NO2/NO2_2Ap_RKHS_2020.f90"><code>NO2_2Ap_RKHS_2020</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz, D. Koner, M. Schwilk,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="10" valign="top"><strong>NO<sub>2</sub></strong></td><td><a href="src/NO2/NO2_2Ap_RKHS_2020.f90"><code>NO2_2Ap_RKHS_2020</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz, D. Koner, M. Schwilk,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NO2/NO2_2App_RKHS_2020.f90"><code>NO2_2App_RKHS_2020</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz, D. Koner, M. Schwilk,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NO2/NO2_4Ap_RKHS_2020.f90"><code>NO2_4Ap_RKHS_2020</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz, D. Koner, M. Schwilk,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NO2/NO2_2Ap_PIPNN.f90"><code>NO2_2Ap_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>Z. Varga, Y. Liu, J. Li, Y. Paukku, H. Guo, and D. G. Truhlar &quot;Potential energy surfaces for high-energy N + O2 collisions&quot;, J. Chem. Phys. 154, 084304 (2021).</details></td><td align="center">1</td><td>Energy</td></tr>
@@ -1206,6 +1206,7 @@ The catalog exposes **583 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/NO2/NO2_4Ap_ZV.f90"><code>NO2_4Ap_ZV</code></a></td><td><details><summary>ZV analytic potential</summary>Z. Varga, Y. Liu, J. Li, Y. Paukku, H. Guo, and D. G. Truhlar &quot;Potential energy surfaces for high-energy N + O2 collisions&quot;, J. Chem. Phys. 154, 084304 (2021).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/NO2/NO2_6Ap_PIPNN.f90"><code>NO2_6Ap_PIPNN</code></a></td><td>PIP neural-network potential</td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/NO2/NO2_6Ap_ZV.f90"><code>NO2_6Ap_ZV</code></a></td><td><details><summary>ZV analytic potential</summary>: Z. Varga, Y. Liu, J. Li, Y. Paukku, H. Guo, and</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/NO2/NO2_DiNT.f90"><code>NO2_DiNT</code></a></td><td><details><summary>Analytic potential<br>NO2 dissociation to NO + O only. Preserve oxygen order. Not valid for N + O2.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/no2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NO<sub>3</sub></strong></td><td><a href="src/NO3/NO3_2Epp_Viel_2017_DPEM.f90"><code>NO3_2Epp_Viel_2017_<br>DPEM</code></a></td><td><details><summary>Analytic diabatic representation</summary>W. Eisfeld and A. Viel, J. Chem. Phys. 146, 034303 (2017),</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NOH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/NOH2p/NOH2p_4D_RKHS_2020.f90"><code>NOH2p_4D_RKHS_2020</code></a></td><td><details><summary>RKHS-fitted potential</summary>C. Orek et al., Zenodo 3928184 (2020)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H</strong></td><td><a href="src/O2H/O2H_GEN.f90"><code>O2H_GEN</code></a></td><td><details><summary>General analytic potential</summary>C. F. Melius, and R. J. Blint, &quot;The potential energy surface of the HO2 molecular system&quot;, Chem. Phys. Lett. 64, 183-189 (1979).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

@@ -4992,6 +4992,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "NO2",
+      "surface_name": "NO2_DiNT",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "NO3",
       "surface_name": "NO3_2Epp_Viel_2017_DPEM",
       "entry_point": "dpem",
