@@ -1,0 +1,6 @@
+SPDX-License-Identifier: GPL-3.0-only
+Author attribution: Pablo del Mazo-Sevillano (2024), H3 potential for MADWAVE3.
+Source: https://github.com/qmolastro/madwave3/tree/6089693be5588f1e37080f9f715aa1304c761ece/EXAMPLES/HD+H_collision/pes
+Source license: https://github.com/qmolastro/madwave3/blob/6089693be5588f1e37080f9f715aa1304c761ece/LICENSE
+MERIT adaptation (2026-12-18): embedded promoted coefficients, vectorized network,
+Cartesian derivatives and shared unit conversions. See repository LICENSE for GPLv3.

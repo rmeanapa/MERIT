@@ -1844,3 +1844,47 @@ Nine catalog probes, two linear isomers and four bent structures gave
 maximum native errors of 1.60e-14 eV and 2.85e-14 eV/Å. Reordered H,C,N
 Python calls gave 1.25e-14 eV and 3.20e-14 eV/Å. Run
 `python -m unittest tests.test_qml_analytic_import` for the native check.
+
+## H3_MADWAVE3_FI_NN_2024
+
+Pablo del Mazo-Sevillano's [H + HD collision example](https://github.com/qmolastro/madwave3/tree/6089693be5588f1e37080f9f715aa1304c761ece/EXAMPLES/HD+H_collision/pes)
+ships with [MADWAVE3](https://doi.org/10.1016/j.cpc.2024.109471). The DOI
+identifies the dynamics software. The model identifier refers to the 2024
+example. This single ground-state doublet surface describes neutral H + H₂
+exchange. Use three H atoms in any order. Isotope masses enter the dynamics,
+not the electronic fit. The distribution does not specify fit uncertainty.
+
+The 3–20–20–1 logistic network takes three power sums of exponential distances.
+MERIT embeds the values of xstandard, ylinear, w, b, w1, b1, w2 and b2 in
+Fortran array order after the original default-real literal rounding, including
+the same rounding for alpha. The MADWAVE3 collision zero is the network at
+(100,100,1.4) bohr. The 0.25 bohr distance floor makes the corresponding
+radial derivative zero below the floor. At the kink MERIT uses the derivative
+from above. This short-range safeguard is not a physical extrapolation.
+
+Reproduce the comparison in the pinned pes directory with a real(8) driver
+and the unmodified author files:
+
+```sh
+gfortran -O0 -std=legacy -ffixed-line-length-none FFmodules.f90 FFpots.f90 FFroutines.f pothead.f driver.f90 -o reference
+```
+
+For each Cartesian x in tests/data/h3_madwave3_original.json (Å), calculate
+r1, r2, r3 for pairs 12, 23, 13 in bohr. Call
+`potelebond(r1,r2,(r1**2+r2**2-r3**2)/(2*r1*r2),p,1,1)` with a 1×1 matrix
+and copies of the distances since the wrapper clamps them in place. For
+derivatives use H3_pot and call `NN_VH3(r3,r2,r1,v,d)` at clamped distances.
+Reverse d, apply the floor rule and add each radial derivative times the
+pair unit vector to its first atom and subtract it from its second. Convert
+p and the projected derivatives from hartree and hartree/bohr to eV and eV/Å.
+The generic startup message about unavailable derivatives is stale.
+
+The nine catalog geometries, five linear exchange geometries, equilateral
+triangle and short-range probe gave maximum native differences of 3.56e-14 eV
+and 8.18e-14 eV/Å. Permuted Python calls agreed within 2.85e-14 eV and
+8.00e-15 eV/Å. Run `python -m unittest tests.test_h3_madwave3` to check
+the archived values, cyclic permutations, energy zero and all 144 Cartesian
+components against centered differences at a step of 2e-6 Å.
+
+The separate MADWAVE3 H3+ 3×3 example contains a wrapper and shell script
+but lacks the underlying coupled evaluator in that directory. It is deferred.

@@ -764,6 +764,7 @@ def manual():
     196. S7.  H3_GEN_BKMP_1991:     single-state, P/G
     197. S8.  H3_GEN_PK2_1964:      single-state, P/G
     198. S9.  H3_GEN_TK_1984:       single-state, P/G
+         S11. H3_MADWAVE3_FI_NN_2024: single-state, P/G
     199. M1.  H3_GEN_DMBE_1987:     2-state, P/G/D
 
     H3Cl: --disabled

@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**191 supported systems · 579 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**191 supported systems · 580 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 14 systems</summary>
@@ -188,7 +188,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>S<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>SiN</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></td><td align="center">1</td></tr>
-<tr><td>H<sub>3</sub></td><td align="center">11</td></tr>
+<tr><td>H<sub>3</sub></td><td align="center">12</td></tr>
 <tr><td>H<sub>3</sub><sup>+</sup></td><td align="center">4</td></tr>
 <tr><td>H<sub>3</sub>Cl</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>ClO</td><td align="center">2</td></tr>
@@ -700,7 +700,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **579 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **580 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -995,7 +995,8 @@ The catalog exposes **579 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H2S/H2S_Yuan_2015.f90"><code>H2S_Yuan_2015</code></a></td><td><details><summary>S(¹D) + H₂ → SH + H on the singlet surface</summary>J. Yuan et al., DOI 10.1038/srep14594</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><a href="src/H2SiN/H2SiN_RCCSDT_F12a_2011.f90"><code>H2SiN_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S<sup>+</sup></strong></td><td><a href="src/H2Sp/H2Sp_2QApp_NN_2025_DPEM.f90"><code>H2Sp_2QApp_NN_2025_<br>DPEM</code></a></td><td><details><summary>Neural-network diabatic representation<br>Two-state diabatic matrix for H2S+ photodissociation dynamics</summary>J. Phys. Chem. A (2025), doi:10.1021/acs.jpca.5c0<br>0013</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
-<tr><td rowspan="11" valign="top"><strong>H<sub>3</sub></strong></td><td><a href="src/H3/H3_GEN_BH_2009.f90"><code>H3_GEN_BH_2009</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, D. W. Schwenke, G. C. Schatz, B. C. Garrett, and K. A. Peterson, &quot;Functional Representation for the Born−Oppenheimer Diagonal Correction and Born−Huang Adiabatic Potential Energy Surfaces for Isotopomers of H3&quot;, J. Phys. Chem. A 113, 4479-4488 (2009).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="12" valign="top"><strong>H<sub>3</sub></strong></td><td><a href="src/H3/H3_MADWAVE3_FI_NN_2024.f90"><code>H3_MADWAVE3_FI_NN_2024</code></a></td><td><details><summary>Fundamental-invariant neural-network potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>P. del Mazo-Sevillano, MADWAVE3 H + HD example (2024), DOI 10.1016/j.cpc.2024.10947<br>1</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H3/H3_GEN_BH_2009.f90"><code>H3_GEN_BH_2009</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, D. W. Schwenke, G. C. Schatz, B. C. Garrett, and K. A. Peterson, &quot;Functional Representation for the Born−Oppenheimer Diagonal Correction and Born−Huang Adiabatic Potential Energy Surfaces for Isotopomers of H3&quot;, J. Phys. Chem. A 113, 4479-4488 (2009).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H3/H3_GEN_A2_2002.f90"><code>H3_GEN_A2_2002</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, B. C. Garrett, and K. A. Peterson, &quot;A hierarchical family of global analytic Born– Oppenheimer potential energy surfaces for the H + H2 reaction ranging in quality from double-zeta to the complete basis set limit&quot;, J. Chem. Phys. 116, 4142-4161 (2002).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H3/H3_GEN_A3_2002.f90"><code>H3_GEN_A3_2002</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, B. C. Garrett, and K. A. Peterson, &quot;A hierarchical family of global analytic Born– Oppenheimer potential energy surfaces for the H + H2 reaction ranging in quality from double-zeta to the complete basis set limit&quot;, J. Chem. Phys. 116, 4142-4161 (2002).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H3/H3_GEN_A4_2002.f90"><code>H3_GEN_A4_2002</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, B. C. Garrett, and K. A. Peterson, &quot;A hierarchical family of global analytic Born– Oppenheimer potential energy surfaces for the H + H2 reaction ranging in quality from double-zeta to the complete basis set limit&quot;, J. Chem. Phys. 116, 4142-4161 (2002).</details></td><td align="center">1</td><td>Energy</td></tr>
