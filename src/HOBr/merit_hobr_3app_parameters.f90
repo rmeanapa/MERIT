@@ -21,7 +21,7 @@ module merit_hobr_3app_parameters
         -155.2259704326473_wp, -983.5618355500748_wp, 7949.431079920515_wp, &
         -13614.0066694763_wp, 4515.364024267248_wp &
         ]
-    real(wp), parameter :: rkhs_x_1(1110) = [ &
+    real(wp), parameter, private :: rkhs_x_1_chunk_01(600) = [ &
         1.35_wp, 1.35_wp, 1.35_wp, &
         1.35_wp, 1.35_wp, 1.35_wp, &
         1.35_wp, 1.35_wp, 1.35_wp, &
@@ -221,7 +221,9 @@ module merit_hobr_3app_parameters
         1.35_wp, 1.35_wp, 1.35_wp, &
         1.35_wp, 1.35_wp, 1.35_wp, &
         1.35_wp, 1.35_wp, 1.35_wp, &
-        1.35_wp, 1.35_wp, 1.35_wp, &
+        1.35_wp, 1.35_wp, 1.35_wp &
+        ]
+    real(wp), parameter, private :: rkhs_x_1_chunk_02(510) = [ &
         1.35_wp, 1.35_wp, 1.5_wp, &
         1.5_wp, 1.5_wp, 1.5_wp, &
         1.5_wp, 1.5_wp, 1.5_wp, &
@@ -393,7 +395,10 @@ module merit_hobr_3app_parameters
         1.939_wp, 1.939_wp, 1.939_wp, &
         1.939_wp, 1.939_wp, 1.939_wp &
         ]
-    real(wp), parameter :: rkhs_x_2(1110) = [ &
+    real(wp), parameter :: rkhs_x_1(1110) = reshape([ &
+        rkhs_x_1_chunk_01, rkhs_x_1_chunk_02 ], &
+        & [1110])
+    real(wp), parameter, private :: rkhs_x_2_chunk_01(600) = [ &
         2.2_wp, 2.35_wp, 2.5_wp, &
         2.65_wp, 2.85_wp, 3.1_wp, &
         3.35_wp, 3.6_wp, 3.85_wp, &
@@ -593,7 +598,9 @@ module merit_hobr_3app_parameters
         2.2_wp, 2.35_wp, 2.5_wp, &
         2.65_wp, 2.85_wp, 3.1_wp, &
         3.35_wp, 3.6_wp, 3.85_wp, &
-        4.1_wp, 4.35_wp, 4.85_wp, &
+        4.1_wp, 4.35_wp, 4.85_wp &
+        ]
+    real(wp), parameter, private :: rkhs_x_2_chunk_02(510) = [ &
         5.85_wp, 6.85_wp, 2.2_wp, &
         2.35_wp, 2.5_wp, 2.65_wp, &
         2.85_wp, 3.1_wp, 3.35_wp, &
@@ -765,7 +772,10 @@ module merit_hobr_3app_parameters
         4.851_wp, 4.851_wp, 4.851_wp, &
         4.951_wp, 4.951_wp, 4.951_wp &
         ]
-    real(wp), parameter :: rkhs_y_1(1110) = [ &
+    real(wp), parameter :: rkhs_x_2(1110) = reshape([ &
+        rkhs_x_2_chunk_01, rkhs_x_2_chunk_02 ], &
+        & [1110])
+    real(wp), parameter, private :: rkhs_y_1_chunk_01(600) = [ &
         0.9999999899999999_wp, 0.9999999899999999_wp, 0.9999999899999999_wp, &
         0.9999999899999999_wp, 0.9999999899999999_wp, 0.9999999899999999_wp, &
         0.9999999899999999_wp, 0.9999999899999999_wp, 0.9999999899999999_wp, &
@@ -965,7 +975,9 @@ module merit_hobr_3app_parameters
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
-        0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
+        0.58682409_wp, 0.58682409_wp, 0.58682409_wp &
+        ]
+    real(wp), parameter, private :: rkhs_y_1_chunk_02(510) = [ &
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
         0.58682409_wp, 0.58682409_wp, 0.58682409_wp, &
@@ -1137,7 +1149,10 @@ module merit_hobr_3app_parameters
         0.21895831_wp, 0.29503848_wp, 0.37734631_wp, &
         0.21895831_wp, 0.29503848_wp, 0.37734631_wp &
         ]
-    real(wp), parameter :: rkhs_coefficients(1110) = [ &
+    real(wp), parameter :: rkhs_y_1(1110) = reshape([ &
+        rkhs_y_1_chunk_01, rkhs_y_1_chunk_02 ], &
+        & [1110])
+    real(wp), parameter, private :: rkhs_coefficients_chunk_01(600) = [ &
         -19458707678.36746_wp, 202683261721.6015_wp, -554003880508.4917_wp, &
         578726187023.6848_wp, -259683752412.1888_wp, 109969130245.8585_wp, &
         -94905417712.93542_wp, 290017633467.4608_wp, -1470540908618.166_wp, &
@@ -1337,7 +1352,9 @@ module merit_hobr_3app_parameters
         -52609803496.65534_wp, 200916101615.5557_wp, -327477267759.7859_wp, &
         274692596849.5021_wp, -148178923753.5764_wp, 83452708108.71599_wp, &
         31645656784.26268_wp, -287810805460.3381_wp, 547094592527.1306_wp, &
-        -545229456945.5374_wp, 266711547165.34_wp, -53690135875.41321_wp, &
+        -545229456945.5374_wp, 266711547165.34_wp, -53690135875.41321_wp &
+        ]
+    real(wp), parameter, private :: rkhs_coefficients_chunk_02(510) = [ &
         14809919736.99799_wp, -4128060461.162109_wp, 286190382259.998_wp, &
         -1045935846171.252_wp, 1586149246759.851_wp, -1227937058680.117_wp, &
         631505033763.3636_wp, -390057856928.2278_wp, -121395923926.1331_wp, &
@@ -1509,4 +1526,7 @@ module merit_hobr_3app_parameters
         -48207673797510.0_wp, 94525324481944.0_wp, -46238872178816.0_wp, &
         20584227074990.0_wp, -41057670841148.0_wp, 20414797991306.0_wp &
         ]
+    real(wp), parameter :: rkhs_coefficients(1110) = reshape([ &
+        rkhs_coefficients_chunk_01, rkhs_coefficients_chunk_02 ], &
+        & [1110])
 end module merit_hobr_3app_parameters

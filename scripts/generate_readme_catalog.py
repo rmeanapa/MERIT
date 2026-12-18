@@ -172,6 +172,10 @@ def surface_description(source: SurfaceSource) -> str:
 
     if source.surface_name == "HOO_Xie_Guo_Ground_2007":
         return "H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface"
+    if source.surface_name == "HOBr_3App_PIP":
+        return "O(³P) + HBr → OH + Br on the triplet A″ RKHS surface"
+    if source.surface_name == "H2OBr_PIP":
+        return "OH + HBr → H₂O + Br hydrogen abstraction"
     if source.surface_name == "LiH2_Yuan_2015":
         return "H + LiH → Li + H₂ on the neutral doublet surface"
     if source.surface_name == "H2S_Yuan_2015":
@@ -402,7 +406,7 @@ def generated_catalog() -> str:
             cells.append(f'<td><a href="{path}"><code>{surface_name_label(source.surface_name)}</code></a></td>')
             application, citation = scientific_details(source)
             description = surface_description(source)
-            if application:
+            if application and source.surface_name != "H2OBr_PIP":
                 description += "<br>" + escape(application)
             if citation:
                 # Long DOI strings and URLs can otherwise widen the whole table on expansion.
@@ -419,6 +423,8 @@ def generated_catalog() -> str:
             outputs = ["Diabatic matrix" if matrix else "Energy"]
             if record.analytic_gradient:
                 outputs.append("matrix gradient" if matrix else "energy gradient")
+            if record.surface_name == "H2OBr_PIP":
+                outputs.append("numerical gradient")
             if record.surface_name == "WaterCluster_qAQUA_2022":
                 outputs.append("mixed analytic/numerical gradient")
             if record.nonadiabatic_coupling:

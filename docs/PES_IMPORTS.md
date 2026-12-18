@@ -1780,3 +1780,40 @@ radial stencil of 1e-4 bohr and the pair Jacobian. The test allows 2e-11 eV
 and 3e-7 eV/Å to accommodate differences in activation evaluation amplified
 by finite differences. Avoid interpreting derivatives across piecewise
 branch boundaries as smooth physical forces.
+
+## Reactive bromine abstraction audit
+
+Two author releases match existing catalog entries. No additional fit is counted.
+The independent fixtures in tests/data/{hobr,h2obr}_original.json contain
+Cartesian positions in Å, energies in eV and gradients in eV/Å. Each starts
+with the nine catalog geometries (numerical probes, not a claim of fit accuracy).
+Run `python -m unittest tests.test_bromine_abstraction` with both Python
+extensions built for the additional atom-order checks.
+
+* [O + HBr](https://github.com/antoniogsof/O_HBr_PES/tree/49ff849a0ea9133d17f412120f1be4d9e9892df4)
+  is the triplet A″ RKHS model of de Oliveira-Filho, Ornellas and Peterson
+  (JCP 136, 174316). Retain the historical HOBr_3App_PIP identifier.
+  The embedded o_hbr_a_pp.par matches the release byte for byte at source.
+  Compile o_hbr_pes.f90 with gfortran -O0 -std=legacy, call myprepot in
+  the release directory and pass OH, HBr and OBr distances in bohr to mypot.
+  Convert the three hartree/bohr derivatives separately by multiplying each
+  by its bond unit vector and adding opposite contributions to the endpoints
+  (H,O,Br order). The six additional cases include the reported saddle,
+  both wells and channel geometries. The fit excludes H + BrO and angles
+  below 60 degrees. The old adapter passed Å directly and omitted the
+  inverse length conversion for gradients. Baseline 6 replaces only these
+  nine energies. The largest native discrepancies across 15 cases were
+  1.21e-8 eV and 1.17e-8 eV/Å for the cancellation-sensitive RKHS sum.
+* [OH + HBr](https://github.com/antoniogsof/OH_HBr_PES/tree/d18b19aada468c0f42e7b6fd61cf6a32f6a04c0a)
+  is H2OBr_PIP (DOI 10.1021/jz5000325). Compile h2obr_fit.f90 with
+  the same flags, call prepot, then pot and potder with H,H,O,Br in Å.
+  Multiply both results by the hartree-to-eV factor. The gradient is the
+  authors' centered difference, not analytic. Additional cases cover the
+  authors' example, abstraction geometries and hydrogen exchange. Maximum
+  native differences were 5.46e-12 eV and 2.05e-9 eV/Å. Catalog energies
+  are unchanged.
+
+The Br + NH3 release (Zenodo 23302402) duplicates BrNH3_VBMM_2026.
+The [H3 fitting example](https://github.com/berylra/pes_chipr_h/tree/06ffbd9)
+lacks a documented complete energy convention and independent reference
+geometries. Defer it until the complete evaluator can be identified.

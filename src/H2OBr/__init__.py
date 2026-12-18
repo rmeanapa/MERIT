@@ -13,7 +13,7 @@ def intro():
     For example: P/G means both potential energy and gradient are available.
 
     Single-State Surfaces:
-    1.   H2OBr_PIP:         single-state surface of H2OBr, ground state,      P
+    1.   H2OBr_PIP:         single-state surface of H2OBr, ground state,      P/G
 
 
         """)
@@ -33,7 +33,7 @@ def intro_detail():
 
     Single-State Surfaces:
     1.   H2OBr_PIP:         single-state surface of H2OBr, ground state,
-                            availability: potential energy
+                            availability: potential energy and numerical Cartesian gradient
                             functional form: PIP
                             corresponding surface in POTLIB: H2OBr.tar.gz
                             special emphsize on: OH + HBr → Br + H2O reaction 

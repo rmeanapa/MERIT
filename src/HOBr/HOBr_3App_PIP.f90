@@ -1,10 +1,11 @@
-!   System:                        OHBr_3App
-!   Functional form:               permutationally invariant polynomials
+!   System:                        HOBr
+!   Functional form:               reproducing kernel Hilbert space interpolation
 !   Common name:                   OHBr (3A")
 !   Number of derivatives:         1
 !   Number of bodies:              3
 !   Number of electronic surfaces: 1
-!   Interface:                     Section-2
+!   Interface:                     PES
+!   Data file:                     Embedded o_hbr_a_pp.par
 !   References: A. G. S. de Oliveira-Filho, F. R. Ornellas and K. A.
 !   Peterson  "Accurate ab initio potential energy surfaces for the
 !   3A" and 3A' electronic states of the O(3P)+HBr system"
@@ -30,7 +31,7 @@ module merit_hobr_3app_pip_pes
     subroutine evaluate( x, igrad, p, g, d, status )
         use merit_status,   only: merit_status_t, status_derivative_unavailable
         use merit_geometry, only: cartesian_distance, flatten_cartesian_coordinates, transform_internal_gradient_to_cartesian
-        use merit_units,    only: hartree_to_electronvolt
+        use merit_units,    only: hartree_to_electronvolt, angstrom_to_bohr, hartree_per_bohr_to_ev_per_angstrom
         use merit_kinds,    only: wp
         implicit none
         interface
@@ -67,11 +68,15 @@ module merit_hobr_3app_pip_pes
         r_hbr = cartesian_distance(x(1,:), x(3,:))
         call flatten_cartesian_coordinates(x, tx)
         r = [r_oh, r_hbr, r_obr]
+        ! Keep the Jacobian in angstrom and convert only the radial evaluator inputs.
+        r_oh  = r_oh*angstrom_to_bohr
+        r_hbr = r_hbr*angstrom_to_bohr
+        r_obr = r_obr*angstrom_to_bohr
         call mypot(r_oh, r_hbr, r_obr, v, dr_oh, dr_hbr, dr_obr)
         v     = v*hartree_to_electronvolt
-        dr(1) = dr_oh*hartree_to_electronvolt
-        dr(2) = dr_hbr*hartree_to_electronvolt
-        dr(3) = dr_obr*hartree_to_electronvolt
+        dr(1) = dr_oh*hartree_per_bohr_to_ev_per_angstrom
+        dr(2) = dr_hbr*hartree_per_bohr_to_ev_per_angstrom
+        dr(3) = dr_obr*hartree_per_bohr_to_ev_per_angstrom
         call evdrdx(tx, r, drdx)
         call transform_internal_gradient_to_cartesian(dr, drdx, dx)
         if( igrad == 0 )then
@@ -120,7 +125,10 @@ subroutine pes( x, igrad, path, p, g, d )
     real(wp), intent(out)           :: p(nstates)
     real(wp), intent(out)           :: g(nstates,natoms,3)
     real(wp), intent(out)           :: d(nstates,nstates,natoms,3)
-    call evaluate(x, igrad, p, g, d)
+    ! Retain the path argument for existing callers. All parameters are embedded.
+    associate (legacy_path => path)
+        call evaluate(x, igrad, p, g, d)
+    end associate
 end subroutine pes
 
 !> @brief Evaluate myprepot.
@@ -134,7 +142,8 @@ module merit_hobr_3app_pip_mypot_fe33e804
 
     !> @brief Evaluate dispatch.
     subroutine dispatch( r1, r2, r3, value, dr1, dr2, dr3, initialize_only )
-        use merit_hobr_3app_parameters, only: amn => rkhs_coefficients, phi_hbr, phi_oh, x_1 => rkhs_x_1, x_2 => rkhs_x_2, y_1 => rkhs_y_1
+        use merit_hobr_3app_parameters, only: amn => rkhs_coefficients, phi_hbr, phi_oh, &
+            & x_1 => rkhs_x_1, x_2 => rkhs_x_2, y_1 => rkhs_y_1
         !..
         !.. The O(3P) + HBr --> OH + Br MRCI+Q/CBS(aug-cc-pVnZ(-PP); n = Q,5)+SO 3A"
         !.. potential surface of A. G. S. de Oliveira-Filho, F. R. Ornellas
@@ -216,8 +225,8 @@ module merit_hobr_3app_pip_mypot_fe33e804
             sum2    = 0.0_wp
             do i=6, 14, 1
                 phi_z = phi_z+phi_oh(i)*z_i
-                sum2  = sum2+(i-6)*phi_oh(i)*z_i/z
-                z_i   = z_i*z
+                if( i > 6 ) sum2 = sum2+(i-6)*phi_oh(i)*z**(i-7)
+                z_i = z_i*z
             enddo
             sum1    = phi_z
             f_s     = 1.0_wp/(exp(alpha_s*(r_oh-r_s))+1.0_wp)
@@ -239,8 +248,8 @@ module merit_hobr_3app_pip_mypot_fe33e804
             sum2    = 0.0_wp
             do i=6, 14, 1
                 phi_z = phi_z+phi_hbr(i)*z_i
-                sum2  = sum2+(i-6)*phi_hbr(i)*z_i/z
-                z_i   = z_i*z
+                if( i > 6 ) sum2 = sum2+(i-6)*phi_hbr(i)*z**(i-7)
+                z_i = z_i*z
             enddo
             sum1    = phi_z
             f_s     = 1.0_wp/(exp(alpha_s*(r_hbr-r_s))+1.0_wp)

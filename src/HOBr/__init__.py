@@ -33,8 +33,8 @@ def intro_detail():
 
     Single-State Surfaces:
     1.   HOBr_3App_PIP:     single-state surface of HOBr, ground state,
-                            availability: potential energy
-                            functional form: PIP
+                            availability: potential energy and analytic gradient
+                            functional form: RKHS interpolation
                             corresponding surface in POTLIB: OHBr_3App/OHBr_3App.tar.gz
                             special emphsize on: O(3P) + HBr --> OH + Br reaction
                             ref: A. G. S. de Oliveira-Filho, F. R. Ornellas, and K. A. Peterson

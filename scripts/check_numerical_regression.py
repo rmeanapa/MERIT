@@ -32,6 +32,9 @@ METADATA_FIELDS = ("entry_point", "natoms", "nstates", "signature")
 RELATIVE_TOLERANCE = 1.0e-11
 ABSOLUTE_TOLERANCE = 5.0e-10
 SURFACE_ABSOLUTE_TOLERANCES = {
+    # The 1,110-term O + HBr RKHS sum differs by up to 1.21e-8 eV
+    # from the independent Fortran run. See test_bromine_abstraction.
+    "HOBr/HOBr_3App_PIP": 3.0e-8,
     # Cancellation across 5,852 terms. See the independent ArH2+ gradient comparison.
     "ArH2p/ArH2p_Konings_GPR": 1.0e-8,
     # The rebuilt CH2O fit contracts coefficients from an ill-conditioned

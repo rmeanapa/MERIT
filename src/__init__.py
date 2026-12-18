@@ -752,7 +752,7 @@ def manual():
     188. S1.  H2O2_GEN_1998:     single-state, P/G
 
     H2OBr:
-    189. S1.  H2OBr_PIP:         single-state, P
+    189. S1.  H2OBr_PIP:         single-state, P/G
 
     H3:
     190. S1.  H3_GEN_A2_2002:       single-state, P

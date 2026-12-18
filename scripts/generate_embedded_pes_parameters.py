@@ -289,7 +289,10 @@ def hobr_module() -> str:
         "        & rkhs_coefficients",
     ]
     for name, array in arrays.items():
-        lines.extend(real_array(name, array))
+        if len(array) > 600:
+            lines.extend(chunked_real_shaped_array(name, str(len(array)), array))
+        else:
+            lines.extend(real_array(name, array))
     lines.append("end module merit_hobr_3app_parameters")
     return stable_format("\n".join(lines)+"\n")
 

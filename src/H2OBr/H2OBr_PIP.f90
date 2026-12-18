@@ -1,4 +1,16 @@
-!> @brief Implement H2OBr_PIP, a potential energy surface for H2OBr.
+! System:                        H2OBr
+! Functional form:               Permutationally invariant polynomial
+! Common name:                   OH + HBr hydrogen abstraction
+! Reference:                     de Oliveira-Filho, Ornellas and Bowman, DOI 10.1021/jz5000325
+! Number of derivatives:         1
+! Gradient method:               numerical
+! Number of bodies:              4
+! Number of electronic surfaces: 1
+! Interface:                     PES
+! Data file:                     Embedded coefficients
+! Notes:                         Centered numerical derivatives follow the original potder routine.
+
+!> @brief Evaluate OH + HBr to H2O + Br in H,H,O,Br order.
 module merit_h2obr_pip_pes
     use merit_kinds, only: wp
     implicit none
@@ -12,6 +24,14 @@ module merit_h2obr_pip_pes
             real(wp) :: xyz(4,3)
             real(wp) :: v
         end subroutine pot
+
+        !> @brief Return the original centered Cartesian derivatives in hartree per angstrom.
+        subroutine potder( xyz, dxyz )
+            use merit_kinds, only: wp
+            implicit none
+            real(wp), intent(in)  :: xyz(4,3)
+            real(wp), intent(out) :: dxyz(4,3)
+        end subroutine potder
     end interface
 
     contains
@@ -31,19 +51,18 @@ module merit_h2obr_pip_pes
         real(wp), intent(out) :: p(nstates), g(nstates,natoms,3)
         real(wp), intent(out) :: d(nstates,nstates,natoms,3)
         real(wp)              :: v
-        integer               :: istate
-        !initialize
-        v = 0.e0_wp; g = 0.e0_wp; d = 0.e0_wp
-        if( igrad == 0 )then
-            call pot(x, v)
-        else
-            if( present(status) ) call status%set(status_derivative_unavailable, &
-                'requested derivatives are unavailable')
+        if( present(status) ) call status%clear()
+        p = 0; g = 0; d = 0
+        if( igrad < 0 .or. igrad > 1 )then
+            if( present(status) ) call status%set(status_derivative_unavailable, 'H2OBr supports energy and gradient')
+            return
         endif
-        v = v*hartree_to_electronvolt
-        do istate=1, nstates
-            p(istate) = v
-        enddo
+        call pot(x, v)
+        p = v*hartree_to_electronvolt
+        if( igrad == 1 )then
+            call potder(x, g(1,:,:))
+            g = g*hartree_to_electronvolt
+        endif
     end subroutine evaluate
 end module merit_h2obr_pip_pes
 
