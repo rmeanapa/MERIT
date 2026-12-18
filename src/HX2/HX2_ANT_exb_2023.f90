@@ -33,7 +33,7 @@ module merit_hx2_ant_exb_2023_pes
     end subroutine evaluate
 end module merit_hx2_ant_exb_2023_pes
 
-!> @brief Expose HX2_ANT_exb_2023 through MERIT's PES entry point.
+!> @brief Expose HX2_ANT_exb_2023 through MERIT's Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_hx2_ant_exb_2023_pes, only: evaluate
     use merit_kinds,                only: wp

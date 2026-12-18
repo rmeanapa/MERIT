@@ -6,6 +6,7 @@ module merit_units
         planck_constant_joule_second, rydberg_constant_per_meter, speed_of_light_meter_per_second
     implicit none
     private
+    public :: ant_2023_kcal_to_ev
     public :: angstrom_to_bohr
     public :: bohr_to_angstrom
     public :: coordinates_to_bohr
@@ -31,6 +32,8 @@ module merit_units
         hartree_to_electronvolt/bohr_to_angstrom
     real(wp), parameter :: ev_per_angstrom_to_hartree_per_bohr = &
         1.0_wp/hartree_per_bohr_to_ev_per_angstrom
+    ! Preserve the ANT 2023.B benchmark scale only for reproducing its released Hamiltonians.
+    real(wp), parameter :: ant_2023_kcal_to_ev = hartree_to_electronvolt/627.5095_wp
     real(wp), parameter :: hartree_to_joule              = hartree_energy_joule
     real(wp), parameter :: joule_to_hartree              = 1.0_wp/hartree_to_joule
     real(wp), parameter :: hartree_to_kilojoule_per_mole = &

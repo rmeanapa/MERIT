@@ -5,8 +5,6 @@ module merit_hx2_models
     private
     public :: evaluate_hx2_adiabatic, evaluate_hx2_diabatic, hx2_matrix, hx2_energies
     integer, parameter, public :: hx2_ad = 1, hx2_exb = 2, hx2_oh = 3
-    ! ANT reports its fitted matrix in kcal/mol and converts with this historical factor.
-    real(wp), parameter :: legacy_kcal_per_hartree = 627.5095_wp
 
     contains
 
@@ -14,7 +12,7 @@ module merit_hx2_models
     subroutine hx2_matrix( coordinates, variant, matrix, status )
         use merit_geometry,                only: bond_angle, cartesian_distance
         use merit_status,                  only: merit_status_t, status_invalid_input
-        use merit_units,                   only: hartree_to_electronvolt
+        use merit_units,                   only: ant_2023_kcal_to_ev
         use merit_constants,               only: PI
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
         real(wp), intent(in)  :: coordinates(3,3)
@@ -63,7 +61,7 @@ module merit_hx2_models
         matrix(2,2) = excited_hx+stretch_xx+bending+offset
         matrix(1,2) = coupling
         matrix(2,1) = coupling
-        matrix      = matrix*(hartree_to_electronvolt/legacy_kcal_per_hartree)
+        matrix      = matrix*ant_2023_kcal_to_ev
     end subroutine hx2_matrix
 
     !> @brief Diagonalize one H-X-X benchmark Hamiltonian and return ordered adiabatic energies in eV.

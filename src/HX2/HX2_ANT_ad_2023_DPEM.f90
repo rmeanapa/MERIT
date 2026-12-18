@@ -32,7 +32,7 @@ module merit_hx2_ant_ad_2023_dpem_pes
     end subroutine evaluate
 end module merit_hx2_ant_ad_2023_dpem_pes
 
-!> @brief Expose HX2_ANT_ad_2023_DPEM through MERIT's DPEM entry point.
+!> @brief Expose HX2_ANT_ad_2023_DPEM through MERIT's Python-facing DPEM entry point.
 subroutine dpem( x, igrad, u, ug )
     use merit_hx2_ant_ad_2023_dpem_pes, only: evaluate
     use merit_kinds,                    only: wp
