@@ -2,6 +2,9 @@
 
 import json
 import math
+import subprocess
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 import unittest
 
@@ -10,6 +13,15 @@ from merit.core.python.units import HARTREE_TO_EV
 
 
 class C2NmQuarticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from merit.C2Nm import SURFACES
+
+        if any(find_spec(f"merit.C2Nm.{name}") is None for name in SURFACES):
+            root = Path(__file__).resolve().parents[1]
+            subprocess.run([sys.executable, "scripts/build_pes.py", "--system", "C2Nm",
+                            "--python", sys.executable, "--jobs", "1"], cwd=root, check=True)
+
     def test_original_energies(self):
         path = Path(__file__).parent / "data" / "c2nm_qff_original.json"
         originals = json.loads(path.read_text())
