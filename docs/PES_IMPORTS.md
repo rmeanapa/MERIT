@@ -1888,3 +1888,39 @@ components against centered differences at a step of 2e-6 Å.
 
 The separate MADWAVE3 H3+ 3×3 example contains a wrapper and shell script
 but lacks the underlying coupled evaluator in that directory. It is deferred.
+
+## H3_GFIT3C_1998
+
+The [GFIT3C release](https://doi.org/10.17632/tc4gzz6brk.1) by Aguado,
+Tablero and Paniagua supplies a distinct neutral doublet H + H₂ exchange
+fit. The [source archive](https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems/tree/1560ba5779b320bea63f2eac5e48822bcf7381ed)
+identifies the ground-state Siegbahn–Liu data in gfit3c.doc. The 22-point
+H₂ pair fit and 56-term symmetrized three-body polynomial differ from LSTH.
+The energy zero is three separated H atoms. The authors caution that the
+underlying electronic energies have about 1 kcal/mol accuracy. The numerical
+checks below measure reproduction of the fit only.
+
+The top-level fitout.f and Example-AAA/fitout.f are byte identical (SHA-256
+1c8b48fc536243d747f3b24aea41b9ed3f05e4824e6e469b1164e47104becf8c).
+Compile with `gfortran -O0 -std=legacy -shared -fPIC fitout.f -o libfit.so`.
+For each x in tests/data/h3_gfit3c_original.json use the pair lengths in bohr
+in `call fit3d(r12,r13,r23,e,der)`. Convert e from hartree to eV. Multiply
+each component of der in hartree/bohr by the corresponding unit vector
+(x_i−x_j)/r_ij in consistent length units, adding to i and subtracting from j,
+then convert to eV/Å. The fixture contains nine catalog points, five linear
+exchange points, one equilateral triangle and all 269 gfit3c.inp triples
+in file order after line 25. For these triples place H1 at the origin,
+H2 along positive x and H3 in the upper xy half-plane by the cosine law.
+
+Maximum errors over 284 geometries were 2.59e-11 eV and 1.11e-10 eV/Å
+(native), 1.44e-11 eV and 8.78e-11 eV/Å (cyclically reordered Python).
+The polynomial contracts coefficients as large as 2.8 million. The test
+allows 2e-10 eV and 6e-10 eV/Å for cancellation and permutation rounding.
+Run `python -m unittest tests.test_h3_gfit3c` for the original comparisons,
+permutations, dissociation limit and Cartesian finite differences.
+
+GFIT3C's ABB archive and the GFIT4C symmetry examples remain unregistered
+until their chemical assignments and electronic states can be confirmed.
+The LYLCB formic acid dimer distribution contains a compiled libpes.a and
+training parameters but no source for the evaluator. The MADWAVE3 H3+
+colpot.sh script references a separate local crisSinglets directory.

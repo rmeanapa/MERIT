@@ -1,0 +1,7 @@
+SPDX-License-Identifier: GPL-3.0-only
+Authors: Alfredo Aguado, Cesar Tablero and Miguel Paniagua
+Source: https://github.com/qmolastro/Representation-Functional-of-Potential-Energy-Surfaces-for-triatomic-systems/tree/1560ba5779b320bea63f2eac5e48822bcf7381ed
+GFIT3C Example-AAA.zip, fitout.f (identical to the top-level fitout.f).
+License: GNU GPL version 3 in the source repository LICENSE. See MERIT LICENSE.
+MERIT adaptation (2026-12-18): immutable fit parameters, modern polynomial evaluation,
+analytic Cartesian derivatives and public unit conversions.

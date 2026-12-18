@@ -26,6 +26,7 @@ def intro():
     9.   H3_GEN_TK_1984:       single-state surface of H3, ground state,    P/G
     10.  H3_GEN_LSTH_1978:     single-state LSTH surface of H3, ground state, P/G
     11.  H3_MADWAVE3_FI_NN_2024: H + H2 exchange, ground state, P/G
+    12.  H3_GFIT3C_1998: Siegbahn-Liu ground-state H + H2 exchange, P/G
 
     Multi-State Surfaces:
     1.   H3_GEN_DMBE_1987:     multi-state surface of H3, 1-2 state,        P/G/D
@@ -140,6 +141,12 @@ def intro_detail():
                                functional form: fundamental invariant neural network
                                ref: P. del Mazo-Sevillano, MADWAVE3 H + HD example (2024),
                                     DOI 10.1016/j.cpc.2024.109471
+
+    12.  H3_GFIT3C_1998: Siegbahn-Liu ground-state H + H2 exchange, P/G
+                               availability: potential energy and analytic Cartesian gradient
+                               functional form: Aguado-Paniagua many-body polynomial
+                               ref: A. Aguado, C. Tablero and M. Paniagua, GFIT3C (1998),
+                                    DOI 10.17632/tc4gzz6brk.1
 
     Multi-State Surfaces:
     1.   H3_GEN_DMBE_1987:     multi-state surface of H3, 1-2 state,        P/G/D

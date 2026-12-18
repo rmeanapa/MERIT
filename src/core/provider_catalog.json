@@ -2993,6 +2993,16 @@
     },
     {
       "system_name": "H3",
+      "surface_name": "H3_GFIT3C_1998",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H3",
       "surface_name": "H3_MADWAVE3_FI_NN_2024",
       "entry_point": "pes",
       "atom_count": 3,
