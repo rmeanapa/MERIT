@@ -124,7 +124,14 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             )
             with self.subTest(surface=key):
                 self.assertNotRegex(evaluator, rounded_boundary_factor)
-            if "use merit_legacy_units" in evaluator.lower():
+            # The published kcal/mol scale is part of the DiNT fit.
+            # It does not replace the CODATA conversion at the public boundary.
+            boundary_evaluator = re.sub(
+                r"(?im)^\s*use merit_legacy_units,\s*only:\s*published_hartree_to_kcal_mol\s*$",
+                "",
+                evaluator,
+            )
+            if "use merit_legacy_units" in boundary_evaluator.lower():
                 actual_exceptions.add(key)
                 self.assertIn(
                     "published_bohr_to_angstrom => legacy_bohr_to_angstrom",
