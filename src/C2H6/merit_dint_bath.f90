@@ -1,6 +1,6 @@
 !> @brief Hydrocarbon collision partners and DiNT intermolecular pair terms.
 module merit_dint_bath
-    use merit_kinds, only: wp
+    use merit_kinds,        only: wp
     use merit_legacy_units, only: published_hartree_to_kcal_mol
     implicit none
     private

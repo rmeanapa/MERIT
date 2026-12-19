@@ -21,10 +21,10 @@ module merit_x2_dint_1dso2_dpem_pes
 
     !> @brief Return the Rounded linear spin-orbit crossing DPEM and analytic derivatives in eV and eV per angstrom.
     subroutine evaluate( x, igrad, u, ug, status )
-        use merit_geometry, only: cartesian_distance
-        use merit_units,    only: bohr_to_angstrom, hartree_to_electronvolt
+        use merit_geometry,     only: cartesian_distance
+        use merit_units,        only: bohr_to_angstrom, hartree_to_electronvolt
         use merit_legacy_units, only: published_hartree_to_kcal_mol
-        use merit_status,   only: merit_status_t, status_invalid_input, status_derivative_unavailable
+        use merit_status,       only: merit_status_t, status_invalid_input, status_derivative_unavailable
         real(wp), intent(in)  :: x(2,3)
         integer, intent(in)   :: igrad
         real(wp), intent(out) :: u(2,2), ug(2,2,2,3)
