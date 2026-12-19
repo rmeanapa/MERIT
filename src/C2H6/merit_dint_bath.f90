@@ -1,7 +1,7 @@
 !> @brief Hydrocarbon collision partners and DiNT intermolecular pair terms.
 module merit_dint_bath
     use merit_kinds, only: wp
-    use merit_units, only: hartree_to_kilocalorie_per_mole
+    use merit_legacy_units, only: published_hartree_to_kcal_mol
     implicit none
     private
     public :: collision
@@ -78,8 +78,8 @@ module merit_dint_bath
                     a = params(1,k); b = params(2,k); c = params(3,k); damping = params(4,k)
                     if( partner == 23 .or. partner == 24 )then
                         rep   = a*exp(-r*b)
-                        v     = (rep+c/r**6)/hartree_to_kilocalorie_per_mole
-                        slope = (-b*rep-6*c/r**7)/hartree_to_kilocalorie_per_mole
+                        v     = (rep+c/r**6)/published_hartree_to_kcal_mol
+                        slope = (-b*rep-6*c/r**7)/published_hartree_to_kcal_mol
                     else
                         rep   = a*exp(-r/b)
                         den   = r**6+damping**6

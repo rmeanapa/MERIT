@@ -22,14 +22,15 @@ module merit_x2_dint_1dso_dpem_pes
     !> @brief Return the Exponential spin-orbit crossing DPEM and analytic derivatives in eV and eV per angstrom.
     subroutine evaluate( x, igrad, u, ug, status )
         use merit_geometry, only: cartesian_distance
-        use merit_units,    only: bohr_to_angstrom, hartree_to_electronvolt, hartree_to_kilocalorie_per_mole
+        use merit_units,    only: bohr_to_angstrom, hartree_to_electronvolt
+        use merit_legacy_units, only: published_hartree_to_kcal_mol
         use merit_status,   only: merit_status_t, status_invalid_input, status_derivative_unavailable
         real(wp), intent(in)  :: x(2,3)
         integer, intent(in)   :: igrad
         real(wp), intent(out) :: u(2,2), ug(2,2,2,3)
         type(merit_status_t), optional, intent(out) :: status
         real(wp), parameter :: scale      = 0.52917706_wp/bohr_to_angstrom
-        real(wp), parameter :: conversion = hartree_to_electronvolt/hartree_to_kilocalorie_per_mole
+        real(wp), parameter :: conversion = hartree_to_electronvolt/published_hartree_to_kcal_mol
         real(wp)            :: r, direction(3)
         real(wp)            :: slope(2)
         integer             :: i
