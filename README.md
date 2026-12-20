@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**218 supported systems · 630 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**219 supported systems · 631 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 21 systems</summary>
@@ -81,7 +81,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 76 systems</summary>
+<summary><strong>C</strong> — 77 systems</summary>
 
 <table>
 <thead>
@@ -90,6 +90,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tbody>
 <tr><td>C<sub>10</sub>H<sub>7</sub>He</td><td align="center">1</td></tr>
 <tr><td>C<sub>10</sub>H<sub>7</sub>N<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>2</sub>Cl</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>2</sub>N<sub>2</sub>O</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>2</sub>O</td><td align="center">3</td></tr>
 <tr><td>C<sub>2</sub>H<sub>3</sub>He</td><td align="center">1</td></tr>
@@ -727,7 +728,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **630 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **631 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -841,6 +842,7 @@ The catalog exposes **630 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>BrNH<sub>3</sub></strong></td><td><a href="src/BrNH3/BrNH3_VBMM_2026.f90"><code>BrNH3_VBMM_2026</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential<br>NH3 + Br -&gt; NH2 + HBr hydrogen abstraction</summary>C. Rangel, &quot;An Analytical Potential Energy Surface and Variational Transition-State Theory Kinetics of the NH3 + Br → NH2 + HBr Hydrogen-Abstraction Reaction&quot; (2026) data DOI: 10.5281/zenodo.23302402</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>10</sub>H<sub>7</sub>He</strong></td><td><a href="src/C10H7He/C10H7He_DiNT_TB_Exp6.f90"><code>C10H7He_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C10H7 tight binding with He collisions. Radical carbon first.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6-2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>10</sub>H<sub>7</sub>N<sub>2</sub></strong></td><td><a href="src/C10H7N2/C10H7N2_DiNT_TB_Exp6.f90"><code>C10H7N2_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C10H7 tight binding with N2 collisions.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6all.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>2</sub>Cl</strong></td><td><a href="src/C2H2Cl/C2H2Cl_FI_NN_2025.f90"><code>C2H2Cl_FI_NN_2025</code></a></td><td><details><summary>Fundamental-invariant neural-network potential<br>Cl + acetylene addition and roaming H abstraction to HCl + C2H.</summary>Y. Bai et al., Nature Communications 16, 2732 (2025), doi:10.1038/s41467-025-5<br>8121-w</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>2</sub>N<sub>2</sub>O</strong></td><td><a href="src/C2H2N2O/C2H2N2O_PIPNN.f90"><code>C2H2N2O_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>Y. Liu, J. Li, &quot;Quantitative Dynamics of the N2O + C2H2 → Oxadiazole Reaction: A Model for 1,3-Dipolar Cycloadditions&quot;, ACS Omega 5, 23343-23350 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="3" valign="top"><strong>C<sub>2</sub>H<sub>2</sub>O</strong></td><td><a href="src/C2H2O/C2H2O_GRB_Singlet_2013.f90"><code>C2H2O_GRB_Singlet_2013</code></a></td><td><details><summary>Singlet oxygen–acetylene reactive potential</summary>S. Garashchuk, V. A. Rassolov and B. J. Braams, doi:10.1016/j.cplett.201<br>3.09.060</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2H2O/C2H2O_GRB_Triplet_2013.f90"><code>C2H2O_GRB_Triplet_2013</code></a></td><td><details><summary>Triplet oxygen–acetylene reactive potential</summary>S. Garashchuk, V. A. Rassolov and B. J. Braams, doi:10.1016/j.cplett.201<br>3.09.060</details></td><td align="center">1</td><td>Energy</td></tr>

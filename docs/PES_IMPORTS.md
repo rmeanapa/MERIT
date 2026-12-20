@@ -2288,3 +2288,32 @@ still needs its radial expansion table, `v_lm.txt`. The
 [Br + HBr LEPS candidate](https://bromine.cchem.berkeley.edu/grppub/pes4.pdf)
 remains unregistered because the preliminary reconstruction did not reproduce
 the reported effective collinear barrier.
+
+## Cl + acetylene addition and H abstraction
+
+`C2H2Cl_FI_NN_2025` implements Bai et al.'s five-network ground-state fit for
+Cl + C₂H₂ → HCl + C₂H, including the addition intermediate. The Fortran
+atom order is Cl,H,H,C,C. Cartesian inputs are in angstrom. MERIT returns
+the original absolute electronic energy converted from hartree to eV. The
+released routine supplies energy only. Its Morse coordinates, cube-root
+exponent and fitted energy offset retain the original single-precision
+rounding. [Publication](https://doi.org/10.1038/s41467-025-58121-w)
+
+Run `python scripts/prepare_reactive_pes.py --download` before building a
+fresh checkout. The importer verifies the publisher's archive, checks the
+connectivity of all five networks and embeds their weights locally. Subsequent
+evaluations and the prepared standalone export require no parameter files.
+[Original Fortran and parameters](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-58121-w/MediaObjects/41467_2025_58121_MOESM6_ESM.zip)
+
+For the independent comparison, compile the released `pes_c2h2cl.f90` and
+`fi_ab2c2.f90` with GNU Fortran 16.2, `-O0 -fcheck=all` and BLAS. In function
+`f`, remove the duplicate declaration of `ev` and declare the array bound
+`nr=10` as an integer parameter. Run the reference driver from the directory
+containing `c2h2cl-pes/`. Pass each 5×3 Cartesian array in
+`tests/data/c2h2cl_fi_nn_2025_original.json` to `f`. The fixture records its
+hartree outputs at the published reactant and product arrangements, I1, TS1,
+TS2 and nine distorted or interpolated entrance-channel geometries. The
+maximum absolute difference across the 14 energies on Apple Silicon was
+zero at double precision after conversion to eV. Repeat the comparison with
+`python -m unittest tests.test_c2h2cl_fi_nn -v`.
+[Published stationary-point coordinates](https://doi.org/10.6084/m9.figshare.28510427)

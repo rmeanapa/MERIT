@@ -51,3 +51,5 @@ src/Ar2Hp/merit_ar2hp_fit.f90
 src/HOO/merit_hoo_excited_fit.f90
 
 /src/WaterCluster/merit_qaqua.f90
+
+src/C2H2Cl/merit_c2h2cl_parameters.f90

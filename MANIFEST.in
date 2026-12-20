@@ -45,3 +45,5 @@ exclude src/LiH2/merit_lih2_yuan_fit.f90
 exclude src/H2S/merit_h2s_yuan_fit.f90
 exclude src/Ar2Hp/merit_ar2hp_fit.f90
 exclude src/HOO/merit_hoo_excited_fit.f90
+include scripts/import_c2h2cl.py
+exclude src/C2H2Cl/merit_c2h2cl_parameters.f90

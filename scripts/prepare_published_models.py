@@ -7,7 +7,7 @@ import tarfile
 import tempfile
 import zipfile
 
-from scripts import import_yuan
+from scripts import import_c2h2cl, import_yuan
 from scripts import import_qaqua
 from scripts import import_hoo_excited, import_lih2p_hernandez
 from scripts import import_xy3_inversions
@@ -16,6 +16,8 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "c2h2cl": ("41467_2025_58121_MOESM6_ESM.zip", "505059f83aabe96e429b6acb61a2228eab3f7e8012a13a51d87afa38d179accf",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-58121-w/MediaObjects/41467_2025_58121_MOESM6_ESM.zip"),
     "LiH2_Yuan_2015": ("LiH2_Yuan_2015.f", "cf34352c11e29f54443ad315c5832c786b71ce5afaa8b68ea03a28c47f331643",
         "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/LiH2_PES_%202A%27%20.f"),
     "H2S_Yuan_2015": ("H2S_Yuan_2015.f", "2b61fade0faed5dca2079583c7a262ac26f1f53eb51f3942c375cb0fe4547fe8",
@@ -72,6 +74,8 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "C2H2Cl_FI_NN_2025": ("C2H2Cl/merit_c2h2cl_parameters.f90",
+        "8538cf2ab3269c67dd6617d96d0fa6a853cb96d4318c020c39894ac8b4375ccc"),
     "LiH2_Yuan_2015": ("LiH2/merit_lih2_yuan_fit.f90", "b59b3650aa6a72f27c07d8486a779e258a31d8414ea5c3017e5d38cb62f6e1f1"),
     "H2S_Yuan_2015": ("H2S/merit_h2s_yuan_fit.f90", "fe7a45985a403366d6ab27bfdbabff674efa463a643160b12f28382b9cd0014b"),
     "WaterCluster_qAQUA_2022": ("WaterCluster/merit_qaqua.f90",
@@ -179,7 +183,9 @@ def prepare(package, cache):
         for name in sorted(needed):
             relative, sha = OUTPUTS[name]
             out = work/Path(relative).name
-            if name == "WaterCluster_qAQUA_2022":
+            if name == "C2H2Cl_FI_NN_2025":
+                out.write_text(import_c2h2cl.parameters(release("c2h2cl")))
+            elif name == "WaterCluster_qAQUA_2022":
                 import_qaqua.prepare(release("qaqua"), out)
             elif name == "H2O2_APTY_2016":
                 out.write_text(import_exomol_inversions.generate(name, release("apty")))

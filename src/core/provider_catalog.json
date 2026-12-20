@@ -1072,6 +1072,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C2H2Cl",
+      "surface_name": "C2H2Cl_FI_NN_2025",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2H2N2O",
       "surface_name": "C2H2N2O_PIPNN",
       "entry_point": "pes",
