@@ -34,7 +34,7 @@ module merit_h4o2_tip3p_1983_pes
     end subroutine evaluate
 end module merit_h4o2_tip3p_1983_pes
 
-!> @brief Expose the TIP3P_1983 energy and gradient to Python.
+!> @brief Expose the TIP3P_1983 energy and gradient through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,               only: wp
     use merit_h4o2_tip3p_1983_pes, only: evaluate

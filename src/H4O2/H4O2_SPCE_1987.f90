@@ -34,7 +34,7 @@ module merit_h4o2_spce_1987_pes
     end subroutine evaluate
 end module merit_h4o2_spce_1987_pes
 
-!> @brief Expose the SPCE_1987 energy and gradient to Python.
+!> @brief Expose the SPCE_1987 energy and gradient through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,              only: wp
     use merit_h4o2_spce_1987_pes, only: evaluate
