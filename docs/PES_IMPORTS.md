@@ -2257,3 +2257,34 @@ Run `python -m unittest tests.test_c2nm_qff` after building the four C2Nm
 extensions. Each comparison reconstructs Cartesian coordinates from the
 original three pair distances and compares to the independently compiled
 QFF routine's energy in hartree, with absolute tolerance 1e-13 hartree.
+
+## Three-site water dimer interactions
+
+The water dimer now has TIP3P and SPC/E interaction models in addition to
+the existing ab initio PIP. Use consecutive O,H,H monomers in the public
+Cartesian interface. Both models sum the nine intermolecular Coulomb pairs
+and the oxygen–oxygen Lennard-Jones term. Their zero is two separated water
+monomers. The caller supplies water geometries and applies any rigid
+constraints. The gradients are Cartesian partial derivatives of the
+interaction, before applying constraints. The SPC/E bulk self-polarization
+correction is omitted from the dimer interaction energy.
+
+Parameters come from the published models and the LAMMPS parameter tables.
+[TIP3P paper](https://doi.org/10.1063/1.445869) ·
+[TIP3P parameters](https://docs.lammps.org/latest/Howto_tip3p.html) ·
+[SPC/E paper](https://doi.org/10.1021/j100308a038) ·
+[SPC/E parameters](https://docs.lammps.org/stable/Howto_spc.html)
+
+Run `python -m unittest tests.test_water_dimer_pair_models` for ten rigid
+geometries per model, spanning two orientations and five separations.
+The independent reference evaluates the published pair equations in Python
+and differences them with a 0.00001 Å Cartesian step. No original Fortran
+evaluator was used for these models. The energy tolerance is 2e-9 eV and the
+gradient tolerance is 2e-8 eV/Å. If the Python extensions are built, the test
+also exchanges the monomers and their hydrogen sites in the public interface.
+
+The separate [Ar + H₂O candidate](https://github.com/noradarboux/ArgonWaterPES/blob/0a02e314aa9f42e4899d84cacba1d1ad539d5cee/pot_h2oar.f)
+still needs its radial expansion table, `v_lm.txt`. The
+[Br + HBr LEPS candidate](https://bromine.cchem.berkeley.edu/grppub/pes4.pdf)
+remains unregistered because the preliminary reconstruction did not reproduce
+the reported effective collinear barrier.

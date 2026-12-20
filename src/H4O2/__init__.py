@@ -3,6 +3,9 @@ H4O2
 '''
 import numpy as np
 import sys
+from merit.core.python.geometry import reorder_geometry
+
+PAIR_SURFACES = ("H4O2_TIP3P_1983", "H4O2_SPCE_1987")
 
 def intro():
 
@@ -14,6 +17,8 @@ def intro():
 
     Single-State Surfaces:
     1.   H4O2_PIP:         single-state surface of H4O2, ground state,      P
+    2.   H4O2_TIP3P_1983:  TIP3P water dimer interaction,                 P/G
+    3.   H4O2_SPCE_1987:   SPC/E water dimer interaction,                 P/G
 
 
         """)
@@ -40,6 +45,9 @@ def intro_detail():
                                 "Ab Initio Potential Energy and Dipole Moment Surfaces 
                                 of (H2O)2",
                                 J. Phys. Chem. A 110, 445-451 (2006).
+    2.   H4O2_TIP3P_1983:  Jorgensen et al., doi:10.1063/1.445869
+    3.   H4O2_SPCE_1987:   Berendsen et al., doi:10.1021/j100308a038
+                           Use consecutive O,H,H monomers for both pair models.
 
 
         """)
@@ -47,6 +55,11 @@ def intro_detail():
     return
 
 def check(system, surface, geom):
+
+    if surface in PAIR_SURFACES:
+        if tuple(atom[0] for atom in geom) != ("O", "H", "H", "O", "H", "H"):
+            raise ValueError("Water dimer interaction models require two consecutive O,H,H monomers")
+        return reorder_geometry(geom, ("O", "H", "H", "O", "H", "H"), system)
 
     n_oxygen=0
     n_hydrogen=0

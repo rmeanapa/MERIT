@@ -3492,6 +3492,26 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H4O2",
+      "surface_name": "H4O2_SPCE_1987",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4O2",
+      "surface_name": "H4O2_TIP3P_1983",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H4S2",
       "surface_name": "H4S2_CC_PIPNN_2024",
       "entry_point": "pes",
