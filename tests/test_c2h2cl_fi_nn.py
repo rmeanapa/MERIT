@@ -21,7 +21,10 @@ class AcetyleneChlorineTests(unittest.TestCase):
         calls.extend([(0, xyz[[0, 2, 1, 4, 3]]), (1, xyz)])
         rows = native_results(MODEL, 5, calls)
         expected = [p["hartree"] for p in POINTS] + [POINTS[2]["hartree"]]*2
-        np.testing.assert_allclose(rows[:, 1], np.asarray(expected)*HARTREE_EV, rtol=0, atol=2e-8)
+        # The released evaluator intentionally rounds Morse coordinates and
+        # cube-root exponents in single precision.  GNU Fortran's platform
+        # dependent last bits reach 1.3e-6 eV after the absolute energy shift.
+        np.testing.assert_allclose(rows[:, 1], np.asarray(expected)*HARTREE_EV, rtol=0, atol=2e-6)
         np.testing.assert_array_equal(rows[:-1, 0], 0)
         self.assertEqual(rows[-1, 0], 1)
         np.testing.assert_array_equal(rows[:, 2:], 0)

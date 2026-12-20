@@ -2313,7 +2313,8 @@ containing `c2h2cl-pes/`. Pass each 5×3 Cartesian array in
 `tests/data/c2h2cl_fi_nn_2025_original.json` to `f`. The fixture records its
 hartree outputs at the published reactant and product arrangements, I1, TS1,
 TS2 and nine distorted or interpolated entrance-channel geometries. The
-maximum absolute difference across the 14 energies on Apple Silicon was
-zero at double precision after conversion to eV. Repeat the comparison with
+maximum absolute difference across the 14 energies was below 2e-6 eV on
+Apple Silicon and Linux after conversion to eV. The tolerance reflects the
+released single-precision intermediate operations. Repeat the comparison with
 `python -m unittest tests.test_c2h2cl_fi_nn -v`.
 [Published stationary-point coordinates](https://doi.org/10.6084/m9.figshare.28510427)
