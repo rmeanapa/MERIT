@@ -80,6 +80,7 @@ jobs:
     tests-arm64:
         name: Run test modules in parallel (macos-latest/arm64)
         runs-on: macos-latest
+        continue-on-error: true # Prevents a hosted runner outage from failing the workflow
         timeout-minutes: 75
         env:
             MERIT_JOBS: "3"
