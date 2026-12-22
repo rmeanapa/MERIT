@@ -2318,3 +2318,48 @@ Apple Silicon and Linux after conversion to eV. The tolerance reflects the
 released single-precision intermediate operations. Repeat the comparison with
 `python -m unittest tests.test_c2h2cl_fi_nn -v`.
 [Published stationary-point coordinates](https://doi.org/10.6084/m9.figshare.28510427)
+
+## i-PI exchange benchmark and flexible water monomer
+
+Both single-surface evaluators use analytic Cartesian gradients. The independent
+reference build used GNU Fortran 16.2 with `-O0 -fcheck=all` on the original i-PI
+sources at revision `a7c092008cf06581ec0ea6305b90519dd9913721`. Each block of
+`tests/data/ipi_triatomics.txt` starts with nine catalog geometries and adds five
+channel or deformation tests. Run `python -m unittest tests.test_ipi_triatomics -v`
+to check the recorded energies and all nine derivatives per geometry.
+
+### ABC_LEPS_IPI_M1
+
+A, B and C label distinct sites in the exchange benchmark. The collinear
+path places B between A and C. MERIT also evaluates the distance expression
+for bent geometries. The model uses angstrom and eV with zero at complete
+separation. The i-PI loop assigns the 0.30 parameter to AC, while the printed
+appendix assigns it to BC. The catalog identifies the i-PI variant.
+[Model I](https://doi.org/10.1142/9789812839664_0016) ·
+[LEPS.f90](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/LEPS.f90)
+
+Call `LEPS_M1(3, x, v, f)` with one site per row. Central differences of
+`v` at ±10⁻⁵ Å give all nine reference derivatives. The last two columns
+store the original Bx and Cx outputs, which divide the energy difference by
+4h with h = 10⁻⁴ Å. Twice these outputs agree with the analytic derivatives
+within 3.70 × 10⁻⁷ eV/Å. The two step sizes motivate the respective 10⁻⁸ and
+10⁻⁶ eV/Å bounds. Across 14 points including both channels and symmetric
+exchange, maximum energy and central-difference gradient errors were
+2.67 × 10⁻¹⁵ eV and 3.66 × 10⁻⁹ eV/Å.
+
+### H2O_qTIP4PF_2009
+
+This entry covers the intramolecular term of one intact O,H,H monomer.
+Its zero is at two 1.78 bohr bonds and 107.4°. The quartic stretch expansion
+is intended for vibrations around equilibrium. Intermolecular electrostatics
+and dispersion belong to the condensed-phase model.
+[Paper](https://doi.org/10.1063/1.3167790) ·
+[qtip4pf.f90](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/qtip4pf.f90)
+
+Pass Cartesian columns in bohr and a zeroed derivative array to
+`intra_morse_harm` with three atoms, the equilibrium angle in radians,
+and parameters 1.78, 0.185, 0.07 and 1.21 in atomic units. Convert hartree
+and hartree/bohr using 27.211386245981 eV per hartree and 0.529177210544 Å
+per bohr. For 14 stretches and bends the maximum differences were
+3.89 × 10⁻¹⁶ eV and 9.38 × 10⁻¹⁵ eV/Å. The 2 × 10⁻¹² absolute bounds allow
+for double-precision rounding across compilers.

@@ -170,6 +170,10 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "ABC_LEPS_IPI_M1":
+        return "A + BC ⇌ AB + C on the LEPS model I surface"
+    if source.surface_name == "H2O_qTIP4PF_2009":
+        return "q-TIP4P/F water monomer with anharmonic OH stretches and a harmonic bend"
     if source.surface_name == "HOO_Xie_Guo_Ground_2007":
         return "H + O₂ ⇌ O + OH on the ground-state HO₂ spline surface"
     if source.surface_name == "HOBr_3App_PIP":

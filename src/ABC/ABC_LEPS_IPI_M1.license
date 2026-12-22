@@ -1,0 +1,4 @@
+Independent MERIT implementation under GPL-3.0-or-later.
+Model: H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/9789812839664_0016
+Reference routine and scalar parameters: https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/LEPS.f90
+The upstream source is used separately for verification and is not bundled.
