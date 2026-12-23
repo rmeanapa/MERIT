@@ -19,6 +19,9 @@ def reference(system):
 class TriatomicTests(unittest.TestCase):
     def compare(self, system, model, symbols, tolerance):
         records = reference(system)
+        if model == "ABC_LEPS_JMJ_1998":
+            published = np.loadtxt(Path(__file__).parent / "data/abc_jmj_1998.txt")
+            records = np.column_stack((records[:, :9], published))
         self.assertEqual(len(records), 14)
         xyz = records[:, :9].reshape(-1, 3, 3)
         np.testing.assert_array_equal(xyz[:9], [coordinates(3, i, system_name=system) for i in range(1, 10)])
@@ -31,7 +34,7 @@ class TriatomicTests(unittest.TestCase):
         np.testing.assert_array_equal(rows[-3:, 2:], 0)
         np.testing.assert_allclose(rows[:-3, 1], records[:, 9], atol=2e-12, rtol=0)
         np.testing.assert_allclose(rows[:-3, 2:11], records[:, 10:19], atol=tolerance, rtol=0)
-        if system == "ABC":
+        if model == "ABC_LEPS_IPI_M1":
             # LEPS_M1 uses (V+ - V-)/(4h) for Bx and Cx, with h = 1e-4.
             np.testing.assert_allclose(rows[:-3, [5, 8]], 2*records[:, 19:], atol=1e-6, rtol=0)
         if find_spec(f"merit.{system}.{model}") is not None:
@@ -46,6 +49,9 @@ class TriatomicTests(unittest.TestCase):
 
     def test_exchange(self):
         self.compare("ABC", "ABC_LEPS_IPI_M1", ("A", "B", "C"), 1e-8)
+
+    def test_published_exchange(self):
+        self.compare("ABC", "ABC_LEPS_JMJ_1998", ("A", "B", "C"), 1e-8)
 
     def test_water(self):
         self.compare("H2O", "H2O_qTIP4PF_2009", ("O", "H", "H"), 2e-12)

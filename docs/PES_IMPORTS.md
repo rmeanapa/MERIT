@@ -2363,3 +2363,36 @@ and hartree/bohr using 27.211386245981 eV per hartree and 0.529177210544 Å
 per bohr. For 14 stretches and bends the maximum differences were
 3.89 × 10⁻¹⁶ eV and 9.38 × 10⁻¹⁵ eV/Å. The 2 × 10⁻¹² absolute bounds allow
 for double-precision rounding across compilers.
+
+## Published LEPS Model I and original SPC water
+
+`ABC_LEPS_JMJ_1998` uses the asymmetric A + BC ⇌ AB + C benchmark in
+[Appendix A.1](https://hj.hi.is/papers/paperNEBleri.pdf). Use labels A,B,C
+with B between the endpoints along the collinear reaction path. The Cartesian
+extension evaluates the same pair functions off axis. Zero energy corresponds
+to three separated sites. The published 0.30 parameter acts on BC, giving
+different reactant and product limits. The i-PI wrapper applies it to AC.
+
+For the independent calculation, compile the unmodified
+[i-PI LEPS.f90](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/LEPS.f90)
+with GNU Fortran and `-O0 -fcheck=all`. Call its general `V_LEPS` routine on
+the 14 ABC geometries in `tests/data/ipi_triatomics.txt`, passing
+`[0.05, 0.30, 0.05]` and `[4.746, 4.746, 3.445]` in AB,BC,AC order,
+0.742 Å and 1.942 Å⁻¹, all in double precision. The reference file
+`tests/data/abc_jmj_1998.txt` contains energies and central differences
+at ±10⁻⁵ Å. Maximum differences were 8.89 × 10⁻¹⁶ eV and
+3.45 × 10⁻⁹ eV/Å, within the existing exchange test tolerances.
+
+`H4O2_SPC_1981` evaluates the isolated, untruncated pair interaction of two
+rigid O,H,H monomers with zero at infinite separation. Original SPC assigns
++0.410 e to hydrogen and −0.820 e to oxygen. Use 1 Å bonds and a 109.47°
+angle. The gradient acts on the six sites before rigid constraints are applied.
+[Berendsen et al.](https://doi.org/10.1007/978-94-015-7658-1_21) ·
+[SPC parameters](https://docs.lammps.org/Howto_spc.html)
+
+The SPC reference uses independent NumPy equations and central differences
+at ±10⁻⁵ Å. No original SPC Fortran evaluator was used. Across ten oriented
+dimers and nine catalog points the maximum errors were 5.25 × 10⁻¹³ eV and
+3.23 × 10⁻¹⁰ eV/Å. The shared dimer tolerances allow for conversion rounding
+and finite-difference cancellation. Run both comparisons with
+`python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models -v`.

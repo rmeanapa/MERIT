@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**220 supported systems · 633 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**220 supported systems · 635 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 22 systems</summary>
@@ -54,7 +54,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><th>System composition</th><th>Surfaces</th></tr>
 </thead>
 <tbody>
-<tr><td>ABC</td><td align="center">1</td></tr>
+<tr><td>ABC</td><td align="center">2</td></tr>
 <tr><td>AgAuH<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>ALC</td><td align="center">12</td></tr>
 <tr><td>Al<sub>m</sub>H<sub>n</sub></td><td align="center">2</td></tr>
@@ -226,7 +226,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub></td><td align="center">3</td></tr>
 <tr><td>H<sub>4</sub>O</td><td align="center">1</td></tr>
-<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">3</td></tr>
+<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">4</td></tr>
 <tr><td>H<sub>4</sub>S<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>SiCl</td><td align="center">1</td></tr>
 <tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
@@ -729,14 +729,15 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **633 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **635 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
 <tr><th>System</th><th>Surface name</th><th>Description and application</th><th>States</th><th>Outputs</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="1" valign="top"><strong>ABC</strong></td><td><a href="src/ABC/ABC_LEPS_IPI_M1.f90"><code>ABC_LEPS_IPI_M1</code></a></td><td><details><summary>A + BC ⇌ AB + C on the LEPS model I surface<br>i-PI A + BC exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>ABC</strong></td><td><a href="src/ABC/ABC_LEPS_JMJ_1998.f90"><code>ABC_LEPS_JMJ_1998</code></a></td><td><details><summary>A + BC ⇌ AB + C, published LEPS Model I with asymmetric channels</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/ABC/ABC_LEPS_IPI_M1.f90"><code>ABC_LEPS_IPI_M1</code></a></td><td><details><summary>A + BC ⇌ AB + C on the LEPS model I surface<br>i-PI A + BC exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>AgAuH<sup>−</sup></strong></td><td><a href="src/AgAuHm/AgAuHm_NN_2024.f90"><code>AgAuHm_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>J. Chen, AgAuH anion model release (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="12" valign="top"><strong>ALC</strong></td><td><a href="src/ALC/ALC5m0_LEPS_ModelSurface.f90"><code>ALC5m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ALC/ALC6m0_LEPS_ModelSurface.f90"><code>ALC6m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1087,8 +1088,9 @@ The catalog exposes **633 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H4/H4_BMKP_2002.f90"><code>H4_BMKP_2002</code></a></td><td><details><summary>BMKP global analytic potential</summary>A. I. Boothroyd, P. G. Martin, W. J. Keogh,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4/H4_GFIT4C_AAAA.f90"><code>H4_GFIT4C_AAAA</code></a></td><td><details><summary>Analytic potential<br>H2 + H2 exchange and dissociation on the ground singlet surface</summary>C. Tablero, A. Aguado and M. Paniagua, Comput. Phys. Commun. 140, 412 (2001)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><a href="src/H4O/H4O_CC_MRCI_PIPNN_2022.f90"><code>H4O_CC_MRCI_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2 + H2O hydrogen-exchange surface; atom order H H H H O.</summary>J. Li, Y. Liu, H. Guo, and J. Li, Phys. Chem. Chem. Phys. 24, 27548-27557 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="3" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_SPCE_1987.f90"><code>H4O2_SPCE_1987</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1021/<br>j100308a038</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="4" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_SPCE_1987.f90"><code>H4O2_SPCE_1987</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1021/<br>j100308a038</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP3P_1983.f90"><code>H4O2_TIP3P_1983</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1063/<br>1.445869</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4O2/H4O2_SPC_1981.f90"><code>H4O2_SPC_1981</code></a></td><td><details><summary>SPC rigid water dimer interaction with three charge sites per monomer</summary>https://doi.org/10.1007/<br>978-94-015-7658-1_21</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_PIP.f90"><code>H4O2_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Huang, B. J. Braams, J. M. Bowman, &quot;Ab Initio Potential Energy and Dipole Moment Surfaces of (H2O)2&quot;, J. Phys. Chem. A 110, 445-451 (2006).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><a href="src/H4S2/H4S2_CC_PIPNN_2024.f90"><code>H4S2_CC_PIPNN_2024</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2S dimer hydrogen-exchange surface; atom order H H H H S S.</summary>F. Deng, Y. Liu, J. Li, and J. Li, Mol. Phys. (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>SiCl</strong></td><td><a href="src/H4SiCl/H4SiCl_CC_PIPNN_2022.f90"><code>H4SiCl_CC_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential<br>Global Cl + SiH4 abstraction surface; atom order H H H H Si Cl.</summary>X. Xu and J. Li, J. Phys. Chem. A 126, 6456-6466 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

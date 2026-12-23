@@ -5,7 +5,7 @@ import numpy as np
 import sys
 from merit.core.python.geometry import reorder_geometry
 
-PAIR_SURFACES = ("H4O2_TIP3P_1983", "H4O2_SPCE_1987")
+PAIR_SURFACES = ("H4O2_TIP3P_1983", "H4O2_SPCE_1987", "H4O2_SPC_1981")
 
 def intro():
 
@@ -19,6 +19,7 @@ def intro():
     1.   H4O2_PIP:         single-state surface of H4O2, ground state,      P
     2.   H4O2_TIP3P_1983:  TIP3P water dimer interaction,                 P/G
     3.   H4O2_SPCE_1987:   SPC/E water dimer interaction,                 P/G
+    4.   H4O2_SPC_1981:    SPC water dimer interaction,                   P/G
 
 
         """)
@@ -47,7 +48,8 @@ def intro_detail():
                                 J. Phys. Chem. A 110, 445-451 (2006).
     2.   H4O2_TIP3P_1983:  Jorgensen et al., doi:10.1063/1.445869
     3.   H4O2_SPCE_1987:   Berendsen et al., doi:10.1021/j100308a038
-                           Use consecutive O,H,H monomers for both pair models.
+    4.   H4O2_SPC_1981:    Berendsen et al., doi:10.1007/978-94-015-7658-1_21
+                           Use consecutive O,H,H monomers for all three pair models.
 
 
         """)

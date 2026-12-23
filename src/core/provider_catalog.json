@@ -12,6 +12,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ABC",
+      "surface_name": "ABC_LEPS_JMJ_1998",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "AgAuHm",
       "surface_name": "AgAuHm_NN_2024",
       "entry_point": "pes",
@@ -3518,6 +3528,16 @@
       "atom_count": 6,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4O2",
+      "surface_name": "H4O2_SPC_1981",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

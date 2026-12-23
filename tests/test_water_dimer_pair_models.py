@@ -7,6 +7,7 @@ from importlib.util import find_spec
 import numpy as np
 
 from tests.test_chloride_ammonia_originals import native_results
+from scripts.capture_library_references import coordinates
 
 
 def reference(x, hydrogen_charge, sigma, epsilon):
@@ -22,6 +23,7 @@ def reference(x, hydrogen_charge, sigma, epsilon):
 class WaterDimerPairTests(unittest.TestCase):
     def test_native(self):
         models = (
+            ("H4O2_SPC_1981", 0.410, 3.166, 0.1553, 1.0, 109.47),
             ("H4O2_TIP3P_1983", 0.417, 3.1507, 0.1521, 0.9572, 104.52),
             ("H4O2_SPCE_1987", 0.4238, 3.166, 0.1553, 1.0, 109.47),
         )
@@ -35,6 +37,8 @@ class WaterDimerPairTests(unittest.TestCase):
                     for separation in (2.7, 3.0, 3.5, 4.5, 7.0)
                     for orientation in (1, -1)
                 ]
+                if name == "H4O2_SPC_1981":
+                    geometries.extend(np.asarray(coordinates(6, i, system_name="SPC_dimer")) for i in range(1, 10))
                 result = native_results(name, 6, [(1, x) for x in geometries])
                 np.testing.assert_array_equal(result[:, 0], 0)
                 np.testing.assert_array_equal(result[:, -1], 0)

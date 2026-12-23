@@ -25,6 +25,9 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("ABC", "ABC_LEPS_IPI_M1"): ("merit_abc_exchange.f90",),
+    ("ABC", "ABC_LEPS_JMJ_1998"): ("merit_abc_exchange.f90",),
+    ("H4O2", "H4O2_SPC_1981"): ("merit_water_dimer_pair.f90",),
     ("C2H2Cl", "C2H2Cl_FI_NN_2025"): ("merit_c2h2cl_parameters.f90",),
     ("H4O2", "H4O2_TIP3P_1983"): ("merit_water_dimer_pair.f90",),
     ("H4O2", "H4O2_SPCE_1987"): ("merit_water_dimer_pair.f90",),

@@ -109,6 +109,12 @@ def _dint_collision(target, bath_count, bond):
 
 
 SYSTEM_GEOMETRIES = {
+    "SPC_dimer": (
+        ((0., 0., 0.), (1., 0., 0.), (-1/3, 8**0.5/3, 0.),
+         (2.8, 0., 0.), (3.8, 0., 0.), (2.8-1/3, 0., 8**0.5/3)),
+        ((0., 0., 0.), (1., 0., 0.), (-1/3, 8**0.5/3, 0.),
+         (6.5, 0.2, 0.), (7.5, 0.2, 0.), (6.5-1/3, 0.2, 8**0.5/3)),
+    ),
     "ABC": (
         ((0., 0., 0.), (1.45, 0., 0.), (2.20, 0., 0.)),
         ((0., 0., 0.), (0.75, 0., 0.), (2.20, 0., 0.)),
@@ -1321,6 +1327,7 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("H4O2", "H4O2_SPC_1981"): "SPC_dimer",
     ("LiH2p", "LiH2p_1_1Ap_2023"): "LiH2p_exchange",
     ("LiH2p", "LiH2p_2_1Ap_2023"): "LiH2p_exchange",
     ("LiH2p", "LiH2p_1_1App_2023"): "LiH2p_exchange",

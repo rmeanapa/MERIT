@@ -170,6 +170,10 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "ABC_LEPS_JMJ_1998":
+        return "A + BC ⇌ AB + C, published LEPS Model I with asymmetric channels"
+    if source.surface_name == "H4O2_SPC_1981":
+        return "SPC rigid water dimer interaction with three charge sites per monomer"
     if source.surface_name == "ABC_LEPS_IPI_M1":
         return "A + BC ⇌ AB + C on the LEPS model I surface"
     if source.surface_name == "H2O_qTIP4PF_2009":
@@ -410,7 +414,7 @@ def generated_catalog() -> str:
             cells.append(f'<td><a href="{path}"><code>{surface_name_label(source.surface_name)}</code></a></td>')
             application, citation = scientific_details(source)
             description = surface_description(source)
-            if application and source.surface_name != "H2OBr_PIP":
+            if application and source.surface_name not in ("H2OBr_PIP", "ABC_LEPS_JMJ_1998"):
                 description += "<br>" + escape(application)
             if citation:
                 # Long DOI strings and URLs can otherwise widen the whole table on expansion.
