@@ -22,6 +22,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ABCD",
+      "surface_name": "ABCD_LEPS_IPI_M2",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "AgAuHm",
       "surface_name": "AgAuHm_NN_2024",
       "entry_point": "pes",
@@ -3124,6 +3134,16 @@
     {
       "system_name": "H2O",
       "surface_name": "H2O_PS_1997",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
+      "surface_name": "H2O_QML_TIPS_2022",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,

@@ -2396,3 +2396,58 @@ dimers and nine catalog points the maximum errors were 5.25 × 10⁻¹³ eV and
 3.23 × 10⁻¹⁰ eV/Å. The shared dimer tolerances allow for conversion rounding
 and finite-difference cancellation. Run both comparisons with
 `python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models -v`.
+
+## Spring-coupled exchange and harmonic water
+
+### ABCD_LEPS_IPI_M2
+
+This is a reaction-path benchmark for A + BC ⇌ AB + C, with an auxiliary
+site D, not a fit to a particular molecule. Use A,B,C,D in Å. In the
+[i-PI Model II release](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/LEPS.f90)
+A and C are fixed on the x axis, B lies between them and D moves in the xy
+plane. The spring uses the laboratory-frame difference Bx − Dx. Rotating
+the system changes the model. The zero corresponds to separated ABC sites
+with an unstrained spring. The AC exchange divisor is 1.80 and the spring
+uses the original default-real rounding of 1.154. See the
+[NEB chapter](https://doi.org/10.1142/9789812839664_0016) for background.
+
+The released force loop passes a four-row array to a three-row routine,
+omits the spring and divides by 4h. Only its energy is a reliable reference.
+We checked the analytic gradient against five-point differences of the
+complete LEPS_M2 energy, including derivatives for the fixed endpoints.
+The 14 points cover both channels, the midpoint, displaced D and small
+off-axis perturbations. Maximum absolute differences were below
+2.67 × 10⁻¹⁵ eV and 1.34 × 10⁻¹¹ eV/Å.
+
+### H2O_QML_TIPS_2022
+
+[QuantumModelLib H2O option 1](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/H2O_m.f90)
+uses [Dang and Pettitt TIPS force constants](https://doi.org/10.1021/j100296a048).
+The year identifies the QML implementation. This local harmonic model
+describes vibrations of one intact O,H,H monomer. The energy vanishes
+at two 1.8107934895553828 bohr bonds and a 1.8230843491285216 radian
+angle. Avoid linear geometries where the bend gradient is undefined.
+
+At 14 geometries we projected QML's analytic internal derivatives through
+a five-point Cartesian Jacobian and independently differenced the energy.
+Conversions use 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
+Maximum differences from the projected reference were below 3.89 × 10⁻¹⁶ eV
+and 1.04 × 10⁻¹¹ eV/Å.
+
+### Reproducing the comparisons
+
+Build the pinned QuantumModelLib with GNU Fortran (tested with 16.2.0)
+and `make OMP=0 LAPACK=0`. Download the linked LEPS.f90 unchanged.
+The driver checks both source hashes, compiles with `-O0` and uses a
+10⁻⁴ Å step. Absolute tolerances of 2 × 10⁻¹² eV and 2 × 10⁻¹⁰ eV/Å
+allow for floating-point rounding and cancellation in the differences.
+The first nine rows of each file are the catalog geometries.
+
+```sh
+mkdir -p build/originals
+python -m tests.verify_leps_qml /path/to/QuantumModelLib /path/to/LEPS.f90 build/originals
+python -m unittest tests.test_ipi_triatomics -v
+```
+
+Compare the regenerated leps_m2.txt and qml_tips.txt with their copies
+under tests/data. The unit tests use the frozen copies without downloads.

@@ -5,7 +5,7 @@ from merit.core.python.geometry import reorder_geometry, reverse_order, reverse_
 
 ATOM_SYMBOLS = ("O", "H", "H")
 SURFACES = (
-    "H2O_ESA_1988", "H2O_PJT_1996", "H2O_PS_1997", "H2O_PES15K_2018",
+    "H2O_QML_TIPS_2022", "H2O_ESA_1988", "H2O_PJT_1996", "H2O_PS_1997", "H2O_PES15K_2018",
     "H2O_HOT_WAT_2020", "H2O_POKAZATEL_2018", "H2O_qTIP4PF_2009",
 )
 
@@ -25,6 +25,7 @@ def intro_detail():
     )
     print("H2O_ESA_1988: first absorption band, excited A-state water photodissociation, energy only.")
     print("H2O_PS_1997: Partridge-Schwenke ground-state water dissociation fit with analytic gradients.")
+    print("H2O_QML_TIPS_2022: QuantumModelLib harmonic TIPS water monomer with analytic gradients.")
     print("H2O_qTIP4PF_2009: flexible q-TIP4P/F monomer stretches and bend with analytic gradients.")
     print("H2O_PES15K_2018: Mizus et al. H2-16O infrared spectroscopic fit, doi:10.1098/rsta.2017.0149.")
     print("H2O_POKAZATEL_2018: spectroscopic fit from HOT_WAT; original 2018 evaluator unavailable.")

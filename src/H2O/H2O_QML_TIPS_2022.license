@@ -1,0 +1,5 @@
+Independent MERIT implementation and generated numerical comparisons under GPL-3.0-or-later.
+Source of scalar model parameters and independent reference evaluator: David Lauvergnat (2022),
+https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/H2O_m.f90
+The MIT-licensed upstream evaluator is compiled separately and is not bundled.
+TIPS force constants: L. X. Dang and B. M. Pettitt, doi:10.1021/j100296a048.

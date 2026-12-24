@@ -170,6 +170,10 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "ABCD_LEPS_IPI_M2":
+        return "A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)"
+    if source.surface_name == "H2O_QML_TIPS_2022":
+        return "Harmonic OH stretches and HOH bend of an isolated water monomer (QuantumModelLib)"
     if source.surface_name == "ABC_LEPS_JMJ_1998":
         return "A + BC ⇌ AB + C, published LEPS Model I with asymmetric channels"
     if source.surface_name == "H4O2_SPC_1981":
