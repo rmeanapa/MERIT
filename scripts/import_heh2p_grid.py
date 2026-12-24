@@ -82,9 +82,13 @@ def split_grid(source, target):
         module = f"merit_heh2p_adt_block_{index+1}"
         proc = f"block_row_{index+1}"
         uses.append(f"        use {module}, only: {proc}")
-        cases.append(f"            case( {first}:{last} )\n                call {proc}(ir, it, row)")
+        cases.append(f"        case( {first}:{last} )\n            call {proc}(ir, it, row)")
         planes = [", ".join(f"plane_{k}" for k in range(i, i+5)) for i in (first, first+5)]
-        target.with_name(module+".f90").write_text(f"""!> @brief Encoded HeH2+ energies and transformation angles for rho indices {first} through {last}.
+        # Keep the release provenance on each generated compilation unit.
+        declarations = body[start:stop].replace("parameter ::", "parameter   ::", 1)
+        declarations = declarations.replace("\n                '", "\n            '")
+        target.with_name(module+".f90").write_text(f"""{header.splitlines()[0]}
+!> @brief Encoded HeH2+ energies and transformation angles for rho indices {first} through {last}.
 module {module}
     implicit none
     private
@@ -96,7 +100,7 @@ module {module}
     subroutine {proc}( ir, it, row )
         integer, intent(in)           :: ir, it
         character(25270), intent(out) :: row
-{body[start:stop]}        character(25270), parameter :: table(910) = [ &
+{declarations}        character(25270), parameter :: table(910) = [ &
             {planes[0]}, &
             {planes[1]} ]
         row = table((ir-{first})*91+it)

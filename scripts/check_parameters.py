@@ -46,9 +46,10 @@ def historical_grid(package, target):
 """)
         for index in range(1, 6):
             text = (package / f"HeH2p/merit_heh2p_adt_block_{index}.f90").read_text()
-            start = text.index("        character(25270), parameter :: slice_")
+            start = text.index("        character(25270), parameter   :: slice_")
             end = text.index("        character(25270), parameter :: table(")
-            out.write(text[start:end])
+            declarations = text[start:end].replace("parameter   ::", "parameter ::", 1)
+            out.write(declarations.replace("\n            '", "\n                '"))
         out.write("        character(25270), parameter :: table(4550) = [ &\n")
         for i in range(0, 50, 5):
             names = [f"plane_{k+1}" for k in range(i, i+5)]

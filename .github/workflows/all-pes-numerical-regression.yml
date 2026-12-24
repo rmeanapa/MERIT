@@ -71,9 +71,10 @@ jobs:
     tests-intel:
         name: Run test modules in parallel (macos-latest/intel)
         runs-on: macos-26-intel
-        timeout-minutes: 75
+        timeout-minutes: 105
         env:
             MERIT_JOBS: "4"
+            MERIT_COMPILER_TEST_JOBS: "2"
             EXPECTED_ARCH: x86_64
         steps: *tests-steps
 

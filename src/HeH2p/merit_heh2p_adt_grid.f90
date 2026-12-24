@@ -28,16 +28,16 @@ module merit_heh2p_adt_grid
         integer, intent(in)           :: ir, it
         character(25270), intent(out) :: row
         select case( ir )
-            case( 1:10 )
-                call block_row_1(ir, it, row)
-            case( 11:20 )
-                call block_row_2(ir, it, row)
-            case( 21:30 )
-                call block_row_3(ir, it, row)
-            case( 31:40 )
-                call block_row_4(ir, it, row)
-            case( 41:50 )
-                call block_row_5(ir, it, row)
+        case( 1:10 )
+            call block_row_1(ir, it, row)
+        case( 11:20 )
+            call block_row_2(ir, it, row)
+        case( 21:30 )
+            call block_row_3(ir, it, row)
+        case( 31:40 )
+            call block_row_4(ir, it, row)
+        case( 41:50 )
+            call block_row_5(ir, it, row)
         end select
     end subroutine grid_row
 end module merit_heh2p_adt_grid
