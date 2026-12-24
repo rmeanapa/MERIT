@@ -99,7 +99,11 @@ SUPPORT_SOURCES = {
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("merit_na2rb2_liu_fit.f90",),
     ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("merit_n2op_quartet_fit.f90",),
     ("FHFm", "FHFm_CM_2016"): ("merit_fhfm_cm_fit.f90",),
-    ("HeH2p", "HeH2p_ADT_2023_DPEM"): ("merit_heh2p_adt_grid.f90",),
+    ("HeH2p", "HeH2p_ADT_2023_DPEM"): (
+        "merit_heh2p_adt_block_1.f90", "merit_heh2p_adt_block_2.f90",
+        "merit_heh2p_adt_block_3.f90", "merit_heh2p_adt_block_4.f90",
+        "merit_heh2p_adt_block_5.f90", "merit_heh2p_adt_grid.f90",
+    ),
     ("C2H6O", "C2H6O_Ethanol_DeltaPIP_2022"): ("merit_c2h6o_ethanol_deltapip_2022_fit.f90",),
     ("C3H7NO", "C3H7NO_NMA_DeltaPIP_2021"): ("merit_c3h7no_nma_deltapip_2021_fit.f90",),
     ("H2O2", "H2O2_APTY_2016"): ("merit_h2o2_apty_2016_fit.f90",),
@@ -1204,7 +1208,7 @@ def main() -> int:
             if not (source.path.parent / name).is_file():
                 parser.error(
                     f"missing Fortran support file {source.system_name}/{name}. "
-                    "See the one-time author parameter preparation in README.md."
+                    "Check that the MERIT source tree is complete."
                 )
     output_root = (args.output_root or (REPOSITORY_ROOT / "src")).resolve()
     log_root = (args.log_root or (REPOSITORY_ROOT / "build" / "pes-logs")).resolve()

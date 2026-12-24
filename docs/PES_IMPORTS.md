@@ -1,5 +1,8 @@
 # PES import record
 
+All fitted parameters are bundled in Fortran source. The maintainer confirmed permission to redistribute the generated modules. Component-specific terms and attribution remain in the adjacent license records. [Original archive digests and locations](parameter_sources.json) document provenance. Replaying a publication comparison with an external author's program is optional and separate from the offline regression suite.
+
+
 This living note records the contract, implementation status, independent
 evidence, and validation criteria for surfaces imported after the initial
 MERIT modernization.
@@ -59,10 +62,9 @@ The table rounds the largest differences upward across both the native Fortran a
 
 The test compiles each published listing separately. The printed derivative routines access index −1 when a radial power is zero. For bounds-checked replay the driver extends the three power arrays by one zero sentinel. This gave identical energies and derivatives to the unmodified listings at all 114 model–geometry combinations with GNU Fortran at `-O0`. Production computes the derivative of a constant power directly. The regression allows 2e-10 eV and 3e-10 eV/Å for roundoff in the fitted polynomial sums and also checks all nine analytic components by finite differences at a bent geometry.
 
-Prepare the immutable coefficients from the authenticated supplement, build the models, and run the comparisons from the repository root. The final command optionally replays the independent reference using a Python environment with NumPy and `pypdf` with layout extraction support.
+Build the models, and run the comparisons from the repository root. The final command optionally replays the independent reference using a Python environment with NumPy and `pypdf` with layout extraction support.
 
 ```sh
-python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
 python scripts/build_pes.py --system LiH2p
 python -m unittest tests.test_lih2p_hernandez -v
 python tests/verify_lih2p_hernandez.py build/author-sources/lih2p-hernandez.pdf
@@ -86,10 +88,9 @@ The original function uses an unsuffixed π literal and implicitly single-precis
 
 For CYT18, the paper’s code applies the coefficient labeled `f1a0` to the eighth power of the umbrella coordinate. At the published planar distance of 1.4688 Å it gives 14,494.67 cm⁻¹ above the reference pyramid, consistent with the paper’s rounded 14,495 cm⁻¹. The later ExoMol input routes that coefficient through a linear stretch in TROVE, giving 14,497.76 cm⁻¹ at the same geometry. The catalog entry follows the publisher’s Fortran and counts CYT18 once. [Paper, Table 3](https://doi.org/10.1039/C8CP07110A) · [ExoMol model](https://www.exomol.com/models/AsH3/75As-1H3/CYT18/)
 
-To replay the original Fortran and check all 96,142 published grid energies, run these commands from the repository root. If the fit modules are already prepared, place the archived supplement in the indicated cache as `arsine-supplement.zip`.
+To replay the original Fortran and check all 96,142 published grid energies, run these commands from the repository root. For this optional replay, place the archived supplement in the indicated cache as `arsine-supplement.zip`.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
 python scripts/build_pes.py --system AsH3 --jobs 3
 python tests/verify_arsine_inversions.py build/author-sources --published-grids
 python -m unittest -v tests.test_exomol_inversions
@@ -109,10 +110,9 @@ Each comparison covers the nine catalog geometries, both pyramids, the planar co
 
 The independent driver builds the original TROVE function bodies with GNU Fortran 16.2 at `-O0` and reads the active input fields from the releases. BYTe and SAlTY use `MLpoten_xy3_morbid_10`. CoYuTe uses `MLpoten_xy3_morbid_Roman_10`, including its second polynomial in untransformed distances and the negative umbrella sine. The original routines return energies in cm⁻¹. All 552 Cartesian gradient components were independently calculated with five-point differences of original energies at a step of 0.0002 Å. The library uses its shared two-point rule at 0.00001 Å. The table gives upper bounds rounded up across native calls and shuffled-atom Python calls on macOS ARM64. Tests allow 10⁻¹¹ eV and 3 × 10⁻⁸ eV/Å for roundoff and finite-difference truncation. [Original BYTe and SAlTY Fortran](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90) · [Original CoYuTe Fortran](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_NH3_Roman.f90)
 
-Run the following from the repository root. The preparation step downloads the pinned inputs for missing fit modules. The optional replay takes a directory containing `byte-release.inp`, `coyute.inp`, `salty.inp`, `pot_xy3.f90` and `roman.f90` with the hashes in the verifier. These are the filenames used in the download cache.
+Run the following from the repository root. The optional replay takes a directory containing `byte-release.inp`, `coyute.inp`, `salty.inp`, `pot_xy3.f90` and `roman.f90` with the hashes in the verifier. These are the filenames used in the download cache.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
 python scripts/build_pes.py --surface NH3_BYTe_2011
 python scripts/build_pes.py --surface NH3_CoYuTe_2019
 python scripts/build_pes.py --surface PH3_SAlTY_2015
@@ -131,14 +131,13 @@ Both models are gas-phase, ground-state spectroscopic fits to intact molecules. 
 | `H2O2_APTY_2016` | H,O,O,H, with each terminal H bonded to its adjacent O | 162 symmetrized stretch/bend and torsion terms. Preserves the original energy origin and TROVE’s internal scale of 219474.63067 cm⁻¹ per polynomial unit. | 18 |
 | `H3Op_eXeL_2020` | O,H,H,H | 307 model entries specify the equilibrium geometry, Morse range, and symmetry-adapted polynomial. Preserves the published equilibrium energy origin. | 16 |
 
-The build reads the active `POTEN` blocks of the ExoMol model downloads and checks their SHA-256 hashes. The potential blocks in the APTY step 1 and step 3 files agree. For eXeL the active potential uses the first value after each fitting flag in the list. The compiled evaluators accept Å and return eV, with all parameters embedded. Both original Fortran evaluators return energies in cm⁻¹. MERIT adds a numerical Cartesian gradient in eV/Å using its shared centered-difference routine. [APTY model](https://www.exomol.com/models/H2O2/1H2-16O2/APTY/) · [eXeL model](https://www.exomol.com/models/H3O_p/1H3-16O_p/eXeL/)
+The bundled coefficients come from the active `POTEN` blocks of the pinned ExoMol models. The potential blocks in the APTY step 1 and step 3 files agree. For eXeL the active potential uses the first value after each fitting flag in the list. The compiled evaluators accept Å and return eV, with all parameters embedded. Both original Fortran evaluators return energies in cm⁻¹. MERIT adds a numerical Cartesian gradient in eV/Å using its shared centered-difference routine. [APTY model](https://www.exomol.com/models/H2O2/1H2-16O2/APTY/) · [eXeL model](https://www.exomol.com/models/H3O_p/1H3-16O_p/eXeL/)
 
 The reference driver compiles the original TROVE function bodies with GNU Fortran at `-O0`, uses binary64 arithmetic, and reads the parameters directly from the author files. The peroxide tests include both minima, cis and trans planar geometries, intermediate torsions, and an asymmetric distortion. Hydronium tests include both pyramids, the planar midpoint, displacements on either side, and unequal O–H lengths and angles. Nine geometries per model are included in the catalog regression. Each Cartesian derivative was checked against a five-point stencil of original energies (0.0002 Å step), independently of the library’s two-point calculation (0.00001 Å step). These are fixed-geometry comparisons. [Original peroxide routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_abcd.f90) · [Original hydronium routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90)
 
 Across the native and shuffled-atom Python comparisons on macOS ARM64, maximum absolute energy differences were 4.45 × 10⁻¹⁶ eV for APTY and 1.20 × 10⁻¹⁵ eV for eXeL. Maximum component differences were 6.06 × 10⁻⁹ and 7.09 × 10⁻⁹ eV/Å, respectively. The tests allow 10⁻¹¹ eV and 3 × 10⁻⁸ eV/Å to accommodate roundoff and finite-difference truncation.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download
 python scripts/build_pes.py --system H2O2 --surface H2O2_APTY_2016
 python scripts/build_pes.py --system H3Op --surface H3Op_eXeL_2020
 python -m unittest -v tests.test_exomol_inversions
@@ -156,18 +155,17 @@ To replay the original Fortran, put the linked APTY step 1 and eXeL model files 
 
 Both ground-state singlet models combine a B3LYP PIP with the authors’ CCSD(T) correction. The existing `C3H7NO_PIP` represents the earlier DFT fit. The existing `C2H6O_VBMM` describes O + ethane abstraction. For these two new models, the labeled Python interface identifies the bonded groups from distances in the intact molecule. Native Fortran callers supply the site order above. [Ethanol paper](https://doi.org/10.1021/acs.jctc.2c00760) · [N-methylacetamide paper](https://doi.org/10.1063/5.0038301)
 
-The build prepares the fitted bases and coefficients locally from the pinned author archive. Both terms use exp(−r/2) for distances in bohr. The port preserves the sign of the released correction and the energy offsets of +154.842488763961 and +248.170442116938 hartree, respectively. These offsets place the trans reference at zero. The evaluator returns eV and analytic Cartesian gradients in eV/Å. [Original Fortran, coefficients and example geometries](https://github.com/szquchen/pippes/tree/faddf3a8648282ff8266a4c12c980a5d06b68060)
+MERIT includes the fitted bases and coefficients from the pinned author archive. Both terms use exp(−r/2) for distances in bohr. The port preserves the sign of the released correction and the energy offsets of +154.842488763961 and +248.170442116938 hartree, respectively. These offsets place the trans reference at zero. The evaluator returns eV and analytic Cartesian gradients in eV/Å. [Original Fortran, coefficients and example geometries](https://github.com/szquchen/pippes/tree/faddf3a8648282ff8266a4c12c980a5d06b68060)
 
 For each model the fixture contains nine catalog geometries starting at the authors’ optimized trans configuration, the second optimized conformer, and six rigid torsion probes from −120° to 180°. The second catalog endpoint rotates the hydroxyl H or the amide N-side group by 35°. The original `calc_ef` routines take bohr and return hartree and **forces**. The reference driver reverses the force sign before unit conversion. Across the native Fortran and Python comparisons, including reordered atoms, the observed differences were below 4.4 × 10⁻¹¹ eV and 4.0 × 10⁻¹² eV/Å for ethanol, and below 2.3 × 10⁻¹¹ eV and 1.4 × 10⁻¹² eV/Å for N-methylacetamide. The tests allow 2 × 10⁻¹⁰ eV and 5 × 10⁻¹¹ eV/Å for compiler and summation-order differences. The two checks cover 32 energies and 1,008 gradient components.
 
 From the repository root, run the regression and optionally replay the two unchanged Fortran evaluators with GNU Fortran:
 
 ```bash
-python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
 python scripts/build_pes.py --system C2H6O --surface C2H6O_Ethanol_DeltaPIP_2022
 python scripts/build_pes.py --system C3H7NO --surface C3H7NO_NMA_DeltaPIP_2021
 python -m unittest -v tests.test_delta_pip_isomers
-# Supply the pinned archive directly if the fit modules were already prepared.
+# Supply the pinned archive directly for the optional reference replay.
 python tests/verify_delta_pip_isomers.py build/author-sources/pippes.tar.gz
 ```
 
@@ -252,10 +250,9 @@ The LiFH evaluator combines three diatomic curves with a seventh-degree, 98-term
 
 Each fixture includes all nine catalog geometries and eight additional physical configurations. HCN covers both near-linear wells, bent isomerization geometries and the short-CN wall. LiFH covers separated channels, a bent abstraction geometry, stretched HF, compression and linear exchange. The references were compiled with GNU Fortran 16.2 at `-O0`. HCN uses independent five-point differences at 0.00004 Å against MERIT’s centered 0.00001 Å stencil. Cancellation near the HNC well limits gradient agreement. LiFH compares directly with analytic derivatives. Both replays use 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
 
-The model-specific license records accompany the evaluators. The normal preparation command authenticates the two releases, then embeds the parameters locally for offline evaluation and standalone export. Run the permanent tests, or replay the original Fortran with downloaded originals:
+The model-specific license records accompany the evaluators. The parameter modules are included in the repository. Run the permanent tests, or replay the original Fortran with downloaded originals:
 
 ```bash
-python scripts/prepare_reactive_pes.py --download
 python -m unittest -v tests.test_cnh_lifh_imports
 python tests/verify_cnh_makhnev.py /path/to/jp7b10483_si_004.zip
 python tests/verify_lifh_ap.py /path/to/LiHF_AP.f
@@ -314,7 +311,7 @@ The two ABC coefficient modules and the F + NH₃ fitted parameter module are in
 python scripts/prepare_reactive_pes.py --abc-source /path/to/abc --fnh3-source /path/to/PES/fnh3_finn.f
 ```
 
-Git and the Python source distribution carry the evaluators, importers, ABC coefficient modules and F + NH₃ fitted parameter module. The maintainer confirmed redistribution permission for these coefficients and fitted parameters on 2026-12-17. The original authors' programs are not included; preserve their notices in standalone exports. Other separately distributed model parameters still require local preparation. The HCO and H₃CO⁺ supplementary deposits specify CC BY-NC 4.0. Each surface's rights record accompanies its source. [ABC license](https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc)
+Git and the Python source distribution carry the evaluators, importers, ABC coefficient modules and F + NH₃ fitted parameter module. The maintainer confirmed redistribution permission for these coefficients and fitted parameters on 2026-12-17. The original authors' programs are not included; preserve their notices in standalone exports. The HCO and H₃CO⁺ supplementary deposits specify CC BY-NC 4.0. Each surface's rights record accompanies its source. [ABC license](https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc)
 
 ## Oxygen–acetylene, spectroscopy and intermolecular potentials
 
@@ -1367,7 +1364,6 @@ The Python coordinates are in angstrom. Scalar energies and diabatic matrix elem
 Prepare the pinned releases and rerun the original-Fortran comparison from the repository root with a Fortran compiler and NumPy installed.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download
 python -m unittest -v tests.test_reactive_seven_original_fortran
 ```
 
@@ -1464,12 +1460,11 @@ The comparisons below ran with GNU Fortran 16.2 on macOS ARM64 and Linux x86-64.
 
 The 2024 HeH₂⁺ fit uses Cartesian atoms H, H, He. The reference driver passes the two He–H lengths followed by H–H in bohr, then converts the released hartree energy and three radial derivatives to eV and Cartesian eV/Å. The geometries include the authors’ collinear example, the two fragment channels and exchanged H atoms. The unmodified original at `-O0` agrees with a bounds-checked copy that defines the unused power at index −1 in the zero-exponent derivative terms. A five-point difference of the original energies checks the analytic gradients independently. [Sahoo et al. paper](https://doi.org/10.1063/5.0233558) · [Original Fortran archive](https://doi.org/10.60893/figshare.jcp.27092059.v1)
 
-The water reference takes H–H, O–H and O–H in bohr. Its public initialization stub is empty. The driver calls the released `POTI` entry once to initialize the five-angle interpolation before evaluating energies. MERIT prepares that interpolation at build time and preserves the fit’s published internal scale factors. The geometries include the Franck–Condon region, both sides of the switching interval and either H atom separating. [Engel, Schinke and Staemmler paper](https://doi.org/10.1063/1.454645) · [Original Fortran file](https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f)
+The water reference takes H–H, O–H and O–H in bohr. Its public initialization stub is empty. The driver calls the released `POTI` entry once to initialize the five-angle interpolation before evaluating energies. MERIT embeds that interpolation and preserves the fit’s published internal scale factors. The geometries include the Franck–Condon region, both sides of the switching interval and either H atom separating. [Engel, Schinke and Staemmler paper](https://doi.org/10.1063/1.454645) · [Original Fortran file](https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f)
 
-To reproduce both comparisons, run the following from the repository root with GNU Fortran and NumPy installed. In a fresh checkout, preparation caches the pinned author releases and checks their SHA-256 hashes. If the parameter modules are already prepared, pass the original downloads linked above directly to the verification script. The offline tests use an absolute tolerance of 2 × 10⁻¹¹ in the stated units to allow for compiler rounding in polynomial evaluation. Each model also has nine catalog regression geometries.
+To reproduce both comparisons, run the following from the repository root with GNU Fortran and NumPy installed. For optional reference replay, pass the original downloads linked above directly to the verification script. The offline tests use an absolute tolerance of 2 × 10⁻¹¹ in the stated units to allow for compiler rounding in polynomial evaluation. Each model also has nine catalog regression geometries.
 
 ```bash
-python scripts/prepare_reactive_pes.py --download --download-directory /tmp/merit-authors
 python tests/verify_sahoo_esa.py /tmp/merit-authors/HeH2p-2024.tar /tmp/merit-authors/HHO_ESA.f
 python -m unittest tests.test_sahoo_esa -v
 ```
@@ -1755,10 +1750,7 @@ released large-distance limits, with no additional zero-point energy shift.
 | [LiH2_Yuan_2015](https://doi.org/10.1039/C4CP05352D) | Li,H,H · H + LiH → Li + H₂, doublet A′ | 3.97e-13 | 1.01e-7 |
 | [H2S_Yuan_2015](https://doi.org/10.1038/srep14594) | S,H,H · S(¹D) + H₂ → SH + H, singlet A′ | 3.02e-13 | 4.98e-8 |
 
-Run `python scripts/prepare_reactive_pes.py --download` before building.
-The release has no explicit redistribution grant. The preparation script
-checks the source and generated module digests and retains the default-real
-rounding of the authors' DATA literals. H₂S uses inner networks 1, 2, 4, 5,
+The bundled parameters retain the default-real rounding of the authors' DATA literals. H₂S uses inner networks 1, 2, 4, 5,
 6, 7 and 9 and all four outer networks. The two omitted inner networks are
 disabled in the original. LiH₂ uses the QZ and extrapolation networks and
 two diatomic fits. The compiled evaluators require no parameter files.
@@ -2299,10 +2291,6 @@ released routine supplies energy only. Its Morse coordinates, cube-root
 exponent and fitted energy offset retain the original single-precision
 rounding. [Publication](https://doi.org/10.1038/s41467-025-58121-w)
 
-Run `python scripts/prepare_reactive_pes.py --download` before building a
-fresh checkout. The importer verifies the publisher's archive, checks the
-connectivity of all five networks and embeds their weights locally. Subsequent
-evaluations and the prepared standalone export require no parameter files.
 [Original Fortran and parameters](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-58121-w/MediaObjects/41467_2025_58121_MOESM6_ESM.zip)
 
 For the independent comparison, compile the released `pes_c2h2cl.f90` and

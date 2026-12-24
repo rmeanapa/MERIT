@@ -3,31 +3,21 @@
 
 import argparse
 import hashlib
-import http.client
 import io
 import os
 from pathlib import Path
 import runpy
-import shutil
-import ssl
-import subprocess
 import sys
 import tarfile
 import tempfile
-import time
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.generate_abc_parameters import HASHES as ABC_FILES, generate as generate_abc
 
-ABC_URL = "https://data.mendeley.com/public-api/zip/r4ccz5y9xs/download/1"
 ABC_TAR_SHA = "fb818fd043b422203b6acd31bc862558a351935233b09da255fcd7d52748277b"
 ABC_TAR_NAME = "admx_v1_0.tar.gz"
-FNH3_URL = ("https://raw.githubusercontent.com/apmtcc/AB-CDE/"
-            "cf80441fe5d67993c1fd824d6f1c800f67bdb4b6/PES/fnh3_finn.f")
 FNH3_SHA = "52791b5e5f1ff1f79858fb9d1b570ae3f0b9b66b31c98a8370d485ab1f47a3f5"
 MODULES = {
     "FH2/merit_fh2_abc_parameters.f90": "1fbbdd0fe90c7bb3da8fdde1b2ecfe3dfd52bbe91c21550eeb96a57c93b2faf1",
@@ -61,70 +51,6 @@ def abc_tarball(data):
     return check_bytes(data, ABC_TAR_SHA, ABC_TAR_NAME)
 
 
-def fetch_with_system_tls(url):
-    """Use the OS curl trust store when the Python distribution cannot validate the certificate chain."""
-    curl = shutil.which("curl")
-    if curl is None:
-        raise RuntimeError("Python could not verify the upstream TLS certificate; configure the CA bundle or use local sources")
-    with tempfile.TemporaryDirectory(prefix="merit-download-") as directory:
-        path = Path(directory) / "response"
-        command = [curl, "--disable", "--silent", "--show-error", "--fail", "--location",
-                   "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "10", "--max-time", "30",
-                   "--retry", "2", "--retry-connrefused", "--max-filesize", str(MAX_BYTES), "--output", str(path), url]
-        result = subprocess.run(command, capture_output=True, text=True)
-        if result.returncode:
-            raise RuntimeError(f"HTTPS download failed for {url}: {result.stderr.strip()}")
-        if path.stat().st_size > MAX_BYTES:
-            raise ValueError(f"Download exceeds {MAX_BYTES} bytes: {url}")
-        return path.read_bytes()
-
-
-def fetch(url):
-    """Fetch a small pinned resource, retrying timeouts and transient HTTP failures."""
-    request = Request(url, headers={"User-Agent": "MERIT/1.0 (reactive PES source preparation)"})
-    for attempt in range(3):
-        try:
-            with urlopen(request, timeout=30) as response:
-                data = response.read(MAX_BYTES + 1)
-                if len(data) > MAX_BYTES:
-                    raise ValueError(f"Download exceeds {MAX_BYTES} bytes: {url}")
-                size = response.headers.get("Content-Length")
-                if size is not None and len(data) != int(size):
-                    raise OSError("incomplete response")
-                return data
-        except (OSError, URLError, http.client.IncompleteRead) as exc:
-            if isinstance(exc, URLError) and isinstance(exc.reason, ssl.SSLCertVerificationError):
-                return fetch_with_system_tls(url)
-            if isinstance(exc, HTTPError):
-                exc.close()
-                if exc.code not in (408, 425, 429, 500, 502, 503, 504):
-                    raise RuntimeError(f"Download failed for {url}: {exc}") from exc
-            if attempt == 2:
-                raise RuntimeError(f"Download failed after three attempts for {url}: {exc}") from exc
-            time.sleep(2 ** attempt)
-
-
-def cached_input(cache, name, digest, url, download, label):
-    """Cache only authenticated upstream bytes; concurrent invocations may share the directory."""
-    path = cache / name
-    if matches(path, digest):
-        return path
-    if not download:
-        raise ValueError(f"Missing or unverified {name}. Supply {label} or use --download.")
-    raw = fetch(url)
-    data = abc_tarball(raw) if name == ABC_TAR_NAME else check_bytes(raw, digest, name)
-    cache.mkdir(parents=True, exist_ok=True)
-    temp = tempfile.NamedTemporaryFile(dir=cache, delete=False)
-    staging = Path(temp.name)
-    try:
-        with temp:
-            temp.write(data)
-        os.replace(staging, path)
-    finally:
-        staging.unlink(missing_ok=True)
-    return path
-
-
 def abc_directory(source, work):
     """Locate extracted ABC data or copy just four data members from the verified tarball."""
     if source.is_dir():
@@ -155,7 +81,7 @@ def abc_directory(source, work):
     return target
 
 
-def prepare(package, *, abc_source=None, fnh3_source=None, download=False, download_directory=None):
+def prepare(package, *, abc_source=None, fnh3_source=None):
     """Stage and verify every needed module before replacing any existing output."""
     need_abc = abc_source is not None or not all(matches(package / f, MODULES[f]) for f in ABC_MODULES)
     need_fnh3 = fnh3_source is not None or not matches(package / FNH3_MODULE, MODULES[FNH3_MODULE])
@@ -164,16 +90,19 @@ def prepare(package, *, abc_source=None, fnh3_source=None, download=False, downl
     # Keep outputs on the destination filesystem so their final replacements are atomic.
     with tempfile.TemporaryDirectory(prefix=".prepare-reactive-", dir=package) as directory:
         work = Path(directory)
-        cache = download_directory if download_directory is not None else work / "inputs"
         pending = []
         if need_abc:
-            source = abc_source or cached_input(cache, ABC_TAR_NAME, ABC_TAR_SHA, ABC_URL, download, "--abc-source PATH")
+            source = abc_source
+            if source is None:
+                raise ValueError("Missing or corrupt bundled ABC parameters")
             for name in ABC_MODULES:
                 (work / name).parent.mkdir()
             generate_abc(abc_directory(source, work), work)
             pending.extend(ABC_MODULES)
         if need_fnh3:
-            source = fnh3_source or cached_input(cache, "fnh3_finn.f", FNH3_SHA, FNH3_URL, download, "--fnh3-source PATH")
+            source = fnh3_source
+            if source is None:
+                raise ValueError("Missing or corrupt bundled FNH3 parameters")
             if source.is_dir():
                 source = source / "fnh3_finn.f" if (source / "fnh3_finn.f").is_file() else source / "PES/fnh3_finn.f"
             if not matches(source, FNH3_SHA):
@@ -196,9 +125,6 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="See the surface-specific .license files for the ABC nonprofit terms and the FNH3 authors' rights.")
-    parser.add_argument("--download", action="store_true", help="fetch missing originals from the pinned releases")
-    parser.add_argument("--download-directory", type=Path, metavar="DIR",
-                        help="reuse verified original inputs across checkouts (including offline runs)")
     parser.add_argument("--abc-source", type=Path, metavar="PATH",
                         help="extracted ABC directory, checkout, original tarball, or Mendeley ZIP")
     parser.add_argument("--fnh3-source", type=Path, metavar="PATH",
@@ -206,9 +132,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         prepare(ROOT / "src", **vars(args))
-        if args.download:
-            from scripts.prepare_published_models import prepare as prepare_published
-            prepare_published(ROOT / "src", args.download_directory)
     except (OSError, ValueError, RuntimeError, tarfile.TarError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Reactive PES preparation failed: {exc}\n")
     print("Verified local parameter modules for FH2_SW_1996, ClH2_BW4_ABC_2000 and FNH3_FI_NN_2019.")

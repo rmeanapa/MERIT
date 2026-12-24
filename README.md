@@ -371,11 +371,12 @@ cd merit
 conda env create --file environment.yml
 conda activate merit
 python -m pip install -e .
-python scripts/prepare_reactive_pes.py --download
 make build
 ```
 
-The preparation step downloads the authors’ releases for models with separately distributed parameters, checks their SHA-256 digests, and generates Fortran parameters that the build embeds in the evaluators. All models run offline after compilation. A shared download cache can be reused with `--download-directory DIR`. See the [import record](docs/PES_IMPORTS.md) for sources, derivative conventions, and regression tests.
+All fitted parameters ship as Fortran source in the repository and Python distributions. Once the compiler and Python dependencies are installed, builds, tests and standalone exports need no network connection. Run `python scripts/check_parameters.py` to verify the bundled modules. See the [import record](docs/PES_IMPORTS.md) for sources, derivative conventions, and regression tests.
+
+Individual surfaces retain their original terms, including any noncommercial restrictions. See [NOTICE](NOTICE) and the `.license` files beside the evaluators before using or redistributing them.
 
 The package includes its numerical support code and does not require external
 MKL, LAPACK, or BLAS libraries. A Fortran compiler is required when building

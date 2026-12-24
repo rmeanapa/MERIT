@@ -1,4 +1,6 @@
 Source: https://www.exomol.com/db/H3_p/1H3_p/MiZATeP/1H3_p__MiZATeP_model.tar.gz
 Reference: Mizus et al., MNRAS 468, 1717 (2017).
-The build obtains the fitted coefficients from the authors' ExoMol archive.
-The archive and generated coefficient module are excluded from the distribution.
+MERIT embeds the coefficients from the authors' ExoMol archive.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

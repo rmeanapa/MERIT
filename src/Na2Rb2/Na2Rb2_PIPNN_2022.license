@@ -4,6 +4,9 @@ Source: https://doi.org/10.1021/acs.jpca.2c06438.s001
 License: Creative Commons Attribution-NonCommercial 4.0 International.
 See LICENSES/CC-BY-NC-4.0.txt.
 
-MERIT prepares the fitted data from the pinned author download at build time.
+MERIT bundles fitted data from the pinned author release.
 The local adaptation changes the interface and embeds the release parameters.
 The authors’ terms apply to the fit and to exports containing it.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

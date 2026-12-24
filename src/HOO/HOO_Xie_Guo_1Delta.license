@@ -1,2 +1,5 @@
 Source: https://github.com/peter88szabo/Smite/tree/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag
-The build retrieves the pinned original evaluator and tables and embeds them locally.
+MERIT embeds the tables from the pinned source.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

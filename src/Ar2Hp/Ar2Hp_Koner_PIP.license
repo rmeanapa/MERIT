@@ -1,4 +1,6 @@
 Author: Debasish Koner
 Source: https://github.com/dkoner/Ar2HplusPES/tree/c325a6b977d9543a85b7acefdc5dc79f10e719ae
-The build fetches the original evaluator and fitted coefficients at the pinned revision.
-The generated fit module is excluded from the source distribution.
+MERIT embeds the fitted coefficients from the pinned revision.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

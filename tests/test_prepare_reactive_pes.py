@@ -3,15 +3,13 @@
 import hashlib
 import io
 from pathlib import Path
-import ssl
 import tarfile
 import tempfile
 import unittest
 from unittest import mock
-from urllib.error import HTTPError, URLError
 import zipfile
 
-from scripts import prepare_reactive_pes as prepare
+from scripts import check_parameters, prepare_reactive_pes as prepare
 
 
 def digest(data):
@@ -23,6 +21,25 @@ class ParameterPreparationTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.base = Path(temporary.name)
+
+    def test_repository_modules_are_complete(self):
+        package = check_parameters.ROOT / "src"
+        records = check_parameters.check(package)
+        self.assertTrue(set(prepare.MODULES).issubset(records))
+        self.assertIn(check_parameters.GRID, records)
+        for index in range(1, 6):
+            self.assertIn(f"HeH2p/merit_heh2p_adt_block_{index}.f90", records)
+
+    def test_missing_and_corrupt_parameters_fail_without_repair(self):
+        path = self.base / "test.f90"
+        expected = digest(b"original")
+        with self.assertRaisesRegex(ValueError, "Missing parameter module"):
+            check_parameters.verify(path, expected)
+        self.assertFalse(path.exists())
+        path.write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            check_parameters.verify(path, expected)
+        self.assertEqual(path.read_bytes(), b"modified")
 
     def test_nested_archive_copies_only_verified_named_data(self):
         payload = b"artificial source data"
@@ -45,21 +62,6 @@ class ParameterPreparationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             prepare.abc_tarball(archive_path.read_bytes())
 
-    def test_cache_rechecks_digest_and_recovers_after_corruption(self):
-        cache = self.base / "cache"
-        data = b"test source"
-        key = digest(data)
-        args = (cache, "example.f", key, "https://example.invalid/pinned")
-        with mock.patch.object(prepare, "fetch", return_value=data) as fetch:
-            path = prepare.cached_input(*args, True, "--fnh3-source PATH")
-            self.assertEqual(prepare.cached_input(*args, False, "--fnh3-source PATH"), path)
-            path.write_bytes(b"truncated")
-            with self.assertRaisesRegex(ValueError, "use --download"):
-                prepare.cached_input(*args, False, "--fnh3-source PATH")
-            prepare.cached_input(*args, True, "--fnh3-source PATH")
-            self.assertEqual(path.read_bytes(), data)
-            self.assertEqual(fetch.call_count, 2)
-
     def test_offline_uses_valid_outputs_and_checks_explicit_inputs(self):
         package = self.base / "package"
         hashes = {}
@@ -69,13 +71,12 @@ class ParameterPreparationTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_bytes(data)
             hashes[name] = digest(data)
-        with mock.patch.object(prepare, "MODULES", hashes), mock.patch.object(prepare, "fetch") as fetch:
-            prepare.prepare(package, download=True)
+        with mock.patch.object(prepare, "MODULES", hashes):
+            prepare.prepare(package)
             wrong_input = self.base / "different.f"
             wrong_input.write_text("different version")
             with self.assertRaisesRegex(ValueError, "pinned AB-CDE"):
                 prepare.prepare(package, fnh3_source=wrong_input)
-            fetch.assert_not_called()
         for name, expected in hashes.items():
             self.assertTrue(prepare.matches(package / name, expected))
 
@@ -98,30 +99,6 @@ class ParameterPreparationTests(unittest.TestCase):
                 prepare.prepare(package, abc_source=self.base)
         for name in hashes:
             self.assertEqual((package / name).read_bytes(), b"previous generation")
-
-    def test_python_certificate_failure_uses_system_tls(self):
-        url = "https://example.invalid/pinned"
-        error = URLError(ssl.SSLCertVerificationError("unknown local CA"))
-        with mock.patch.object(prepare, "urlopen", side_effect=error), \
-             mock.patch.object(prepare, "fetch_with_system_tls", return_value=b"verified downstream") as alternate:
-            self.assertEqual(prepare.fetch(url), b"verified downstream")
-            alternate.assert_called_once_with(url)
-
-    def test_download_retries_transient_responses_only(self):
-        url = "https://example.invalid/pinned"
-        response = io.BytesIO(b"abc")
-        response.headers = {"Content-Length": "3"}
-        transient = HTTPError(url, 503, "Service Unavailable", {}, None)
-        permanent = HTTPError(url, 404, "Missing", {}, None)
-        with mock.patch.object(prepare.time, "sleep"), \
-             mock.patch.object(prepare, "urlopen", side_effect=[transient, response]) as opening:
-            self.assertEqual(prepare.fetch(url), b"abc")
-            self.assertEqual(opening.call_count, 2)
-        with mock.patch.object(prepare, "urlopen", side_effect=permanent) as opening:
-            with self.assertRaisesRegex(RuntimeError, "404"):
-                prepare.fetch(url)
-            self.assertEqual(opening.call_count, 1)
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,7 +7,9 @@ Figshare lists CC BY-NC 4.0 for the supplement:
 https://creativecommons.org/licenses/by-nc/4.0/
 
 MERIT supplies a new free-form evaluator and numerical gradient under
-GPL-3.0-or-later. The separate parameter preparation step reproduces the
-released global fit table and correction polynomial in a local Fortran
-module for compilation. The authors' terms apply to those fitted data,
+GPL-3.0-or-later. The bundled Fortran module contains the released
+global fit table and correction polynomial. The authors' terms apply to those fitted data,
 including standalone exports containing them.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

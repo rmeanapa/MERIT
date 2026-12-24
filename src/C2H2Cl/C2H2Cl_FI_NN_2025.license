@@ -1,5 +1,7 @@
 Authors: Y. Bai, Y. L. Fu, J. Qi, L. Liu, X. Lu, Y. C. Han, D. H. Zhang and B. Fu.
 Publication and supplementary software: https://doi.org/10.1038/s41467-025-58121-w
 MERIT's Fortran evaluator and importer are independently implemented under the repository license.
-The five parameter sets are retrieved from the authors' supplementary archive and embedded locally.
-The generated parameter module is excluded from Git.
+The five parameter sets are embedded from the authors' supplementary archive.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

@@ -1,0 +1,142 @@
+{
+  "H2S_Yuan_2015": [
+    "H2S_Yuan_2015.f",
+    "2b61fade0faed5dca2079583c7a262ac26f1f53eb51f3942c375cb0fe4547fe8",
+    "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/SH2_PES_1A%27.f"
+  ],
+  "LiH2_Yuan_2015": [
+    "LiH2_Yuan_2015.f",
+    "cf34352c11e29f54443ad315c5832c786b71ce5afaa8b68ea03a28c47f331643",
+    "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/LiH2_PES_%202A%27%20.f"
+  ],
+  "apty": [
+    "apty.inp",
+    "9f97fa95d09abebb7cd363a7f93d78b62ba053ccff3413c1075b8d5f9ba291bb",
+    "https://www.exomol.com/db/H2O2/1H2-16O2/APTY/1H2-16O2__APTY__TROVE_step1.model"
+  ],
+  "ar2h_coef": [
+    "ar2hp-coeff.dat",
+    "29db9f70180bf933a0a37d46de6c4811d58c82464889dedafd1f971304895dcc",
+    "https://raw.githubusercontent.com/dkoner/Ar2HplusPES/c325a6b977d9543a85b7acefdc5dc79f10e719ae/coeff.dat"
+  ],
+  "ar2h_src": [
+    "ar2hp-Ar2H+.f90",
+    "74b03132856fd1cfbbd06eac91f5121ebbd4e1335cda55b0207a58a91f312d3f",
+    "https://raw.githubusercontent.com/dkoner/Ar2HplusPES/c325a6b977d9543a85b7acefdc5dc79f10e719ae/Ar2H+.f90"
+  ],
+  "arsine_supplement": [
+    "arsine-supplement.zip",
+    "23a1800867c99d1bd21931cc6906cb5593185495a998e38c6825d27c87c796d0",
+    "https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip"
+  ],
+  "c2h2cl": [
+    "41467_2025_58121_MOESM6_ESM.zip",
+    "505059f83aabe96e429b6acb61a2228eab3f7e8012a13a51d87afa38d179accf",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11923139.1/41467_2025_58121_MOESM6_ESM.zip"
+  ],
+  "cnh": [
+    "jp7b10483_si_004.zip",
+    "0810e12d7c82349ffd6324c1ed0ae6b8742803f4484b7c87860149ca03598160",
+    "https://ndownloader.figshare.com/files/10325601"
+  ],
+  "exel": [
+    "exel.inp",
+    "33b0722d9a995ea8c0756d3921c3cf472f6a5ad088bea385812d1958544cd7b1",
+    "https://www.exomol.com/db/H3O_p/1H3-16O_p/eXeL/1H3-16O_p__eXeL__model-TROVE.inp"
+  ],
+  "fhf": [
+    "fhf-source.pdf",
+    "9a3bad272e8c551db163eb2c7715f06a7a98e8159cbb62fec0220e4e26654752",
+    "https://ndownloader.figshare.com/files/5522396"
+  ],
+  "h2o_esa": [
+    "HHO_ESA.f",
+    "7a4a23c9be3286054e1840696482c61784c707265b3331730c247b342b315279",
+    "https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f"
+  ],
+  "he": [
+    "diab.zip",
+    "248ce1252acf8c89445f4205d8dabbc1247efd2b2d8b108ae0418a3488828f5f",
+    "https://ndownloader.figshare.com/files/40292750"
+  ],
+  "heh2p_sahoo": [
+    "HeH2p-2024.tar",
+    "79dc59d5ccb848e85b563abb312be1dab15ddecabfda900b7314b189708ec12b",
+    "https://ndownloader.figshare.com/files/49373554"
+  ],
+  "hoo_grid": [
+    "hoo-ho2pes-excited.dat",
+    "9b6e12d99b315699841875f77360b54f26e73d370be44d87f298dfc3c35b37f4",
+    "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/ho2pes-excited.dat"
+  ],
+  "hoo_lr": [
+    "hoo-para-ex.txt",
+    "40cb61c001499f3c27fd6926d947673695e39a712f357050eaee2d25200302e5",
+    "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/para-ex.txt"
+  ],
+  "hoo_source": [
+    "hoo-ho2expesfast_own_switch_2015_10_19_okk.f",
+    "7217e8fdcb267248a660c22668163f5d85dcbda8aad08360733ee319a5aacce0",
+    "https://raw.githubusercontent.com/peter88szabo/Smite/cce2d547e7ebe2a4d5f547a16ce1517d1c0fcf3a/peslib/HO2_1Deltag/ho2expesfast_own_switch_2015_10_19_okk.f"
+  ],
+  "lifh_ap": [
+    "LiHF_AP.f",
+    "09b79002ca5f7c69bcf80d0e1335748d88436eea6d978ffbb030943024a10f54",
+    "https://home.iitk.ac.in/~nsath/potentials/LiHF_AP.f"
+  ],
+  "lih2p_hernandez": [
+    "lih2p-hernandez.pdf",
+    "a0d6c89490c53e1080f3c4dd76f93a1408100063ef273c5d7cb474d7b4ff772b",
+    "https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf"
+  ],
+  "mizatep": [
+    "mizatep.tar.gz",
+    "e3b77b0bc8355c251bf2983553faebb765249026d588211c3c73cbea31a774f0",
+    "https://www.exomol.com/db/H3_p/1H3_p/MiZATeP/1H3_p__MiZATeP_model.tar.gz"
+  ],
+  "n2o": [
+    "n2op.zip",
+    "ef59d05e07bbc5ead39c3b578ce718cb66f78692ecfeb807d0cd680ca70949d6",
+    "https://ndownloader.figshare.com/files/61849169"
+  ],
+  "narb": [
+    "narb-next.zip",
+    "f8f7217858e54b780312eeea435d23e84aa1d3c2e4ac402be5282f9939bd6352",
+    "https://ndownloader.figshare.com/files/38303878"
+  ],
+  "nh3_byte": [
+    "byte-release.inp",
+    "302aaba10cb0805b1fb199f6d9f124e463d7dd90c4928a6094a25bb68caf66dd",
+    "https://www.exomol.com/db/NH3/14N-1H3/BYTe/14N-1H3__BYTe__TROVE__step1.inp"
+  ],
+  "nh3_coyute": [
+    "coyute.inp",
+    "1e53795754077029b4ae628fbcbe073ec7a7e84edd2272a965b879d545421e07",
+    "https://www.exomol.com/db/NH3/14N-1H3/CoYuTe/14N-1H3__CoYuTe__model-TROVE.inp"
+  ],
+  "nh3_roman": [
+    "roman.f90",
+    "2e59ccef3a56fc1b3d62bda685d1aaef2423332a4cfc3ceca588a5b85cbd629b",
+    "https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_NH3_Roman.f90"
+  ],
+  "ph3_salty": [
+    "salty.inp",
+    "51a564ad19a9a9c0011e545f7855a75c6367a9f3d688cab79beb74d1caf6bc67",
+    "https://www.exomol.com/db/PH3/31P-1H3/SAlTY/31P-1H3__SAlTY__TROVE.model"
+  ],
+  "pippes": [
+    "pippes.tar.gz",
+    "f8efc1c146cf4a98ede4ea8cb4d94f5bf8470acc60049a2934543201a6242b9f",
+    "https://codeload.github.com/szquchen/pippes/tar.gz/faddf3a8648282ff8266a4c12c980a5d06b68060"
+  ],
+  "qaqua": [
+    "qAQUA_v1.zip",
+    "33acffe985c30046e95b94bc68b1a1ff0e35632bbb638f8e38bd65a659b093e7",
+    "https://raw.githubusercontent.com/jmbowma/q-AQUA/91c90d264eee1a7ba9b5de36f6dd7228c0080a02/qAQUA_v1.zip"
+  ],
+  "trove_xy3": [
+    "pot_xy3.f90",
+    "142ddeea872086d2c4e58315732677e8a9fcf67779f4434b568b82cc8b65c5c5",
+    "https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90"
+  ]
+}

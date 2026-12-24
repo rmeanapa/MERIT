@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import io
 import lzma
-import os
 from pathlib import Path
 import tempfile
 import zipfile
@@ -67,7 +66,56 @@ def generate(archive, target):
             line("        row = table((ir-1)*91+it)")
             line("    end subroutine grid_row")
             line("end module merit_heh2p_adt_grid")
-        os.replace(generated, target)
+        split_grid(generated, target)
+
+
+def split_grid(source, target):
+    """Store ten rho planes per compilation unit, preserving every encoded row."""
+    header, body = source.read_text().split("    contains", 1)
+    uses, cases = [], []
+    for index in range(5):
+        first = 10*index+1
+        last = first+9
+        start = body.index(f"        character(25270), parameter :: slice_{first}_1 =")
+        stop = body.index(f"        character(25270), parameter :: slice_{last+1}_1 =" if last < 50
+                          else "        character(25270), parameter :: table(")
+        module = f"merit_heh2p_adt_block_{index+1}"
+        proc = f"block_row_{index+1}"
+        uses.append(f"        use {module}, only: {proc}")
+        cases.append(f"            case( {first}:{last} )\n                call {proc}(ir, it, row)")
+        planes = [", ".join(f"plane_{k}" for k in range(i, i+5)) for i in (first, first+5)]
+        target.with_name(module+".f90").write_text(f"""!> @brief Encoded HeH2+ energies and transformation angles for rho indices {first} through {last}.
+module {module}
+    implicit none
+    private
+    public :: {proc}
+
+    contains
+
+    !> @brief Return one azimuthal slice using the global radial index.
+    subroutine {proc}( ir, it, row )
+        integer, intent(in)           :: ir, it
+        character(25270), intent(out) :: row
+{body[start:stop]}        character(25270), parameter :: table(910) = [ &
+            {planes[0]}, &
+            {planes[1]} ]
+        row = table((ir-{first})*91+it)
+    end subroutine {proc}
+end module {module}
+""")
+    target.write_text(header + """    contains
+
+    !> @brief Select the radial block and return one encoded azimuthal slice.
+    subroutine grid_row( ir, it, row )
+""" + "\n".join(uses) + """
+        integer, intent(in)           :: ir, it
+        character(25270), intent(out) :: row
+        select case( ir )
+""" + "\n".join(cases) + """
+        end select
+    end subroutine grid_row
+end module merit_heh2p_adt_grid
+""")
 
 
 if __name__ == "__main__":

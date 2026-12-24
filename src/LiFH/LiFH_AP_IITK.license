@@ -8,6 +8,9 @@ https://doi.org/10.1063/1.473185 and https://doi.org/10.1063/1.474145
 
 The distributed Fortran file credits Paniagua and contains no explicit
 redistribution license. MERIT provides its own GPL-3.0-or-later
-evaluator and derivative implementation. The parameters are prepared
-locally from the checksum-pinned author file. The GPL grant covers the
+evaluator and derivative implementation. The bundled parameters come
+from the checksum-pinned author file. The GPL grant covers the
 original MERIT contributions. Rights in the fit remain with its owners.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.

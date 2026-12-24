@@ -4,6 +4,8 @@ Publication: https://doi.org/10.1063/1.454645
 Reference Fortran: https://home.iitk.ac.in/~nsath/potentials/HHO_ESA.f
 SHA-256: 7a4a23c9be3286054e1840696482c61784c707265b3331730c247b342b315279
 The IIT Kanpur distribution provides no explicit redistribution license for this file.
-MERIT supplies a new evaluator. Its build-time importer downloads the released coefficients and
-prepares the angular expansion locally. The original authors retain rights in the fitted data,
+MERIT supplies a new evaluator. It includes the angular expansion derived from the released coefficients. The original authors retain rights in the fitted data,
 including when exported with the standalone source.
+
+The MERIT maintainer confirmed redistribution permission for the generated
+parameter modules. The original terms and attribution remain in effect.
