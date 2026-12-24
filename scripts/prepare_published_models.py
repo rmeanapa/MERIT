@@ -17,7 +17,7 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 RELEASES = {
     "c2h2cl": ("41467_2025_58121_MOESM6_ESM.zip", "505059f83aabe96e429b6acb61a2228eab3f7e8012a13a51d87afa38d179accf",
-        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-58121-w/MediaObjects/41467_2025_58121_MOESM6_ESM.zip"),
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11923139.1/41467_2025_58121_MOESM6_ESM.zip"),
     "LiH2_Yuan_2015": ("LiH2_Yuan_2015.f", "cf34352c11e29f54443ad315c5832c786b71ce5afaa8b68ea03a28c47f331643",
         "https://raw.githubusercontent.com/Jiuchuang/Potential-energy-surfaces/337f09c3aa0aa02937ec21db2e5dda970cd71d6b/LiH2_PES_%202A%27%20.f"),
     "H2S_Yuan_2015": ("H2S_Yuan_2015.f", "2b61fade0faed5dca2079583c7a262ac26f1f53eb51f3942c375cb0fe4547fe8",

@@ -130,6 +130,13 @@ jobs:
               run: |
                   python -m pip install --upgrade pip numpy
 
+            # Seed the archive cache using current URLs. The base revision verifies
+            # each checksum and generates its own modules in a separate worktree.
+            - name: Prepare tested revision with its own verified parameter generator
+              run: |
+                  python scripts/prepare_reactive_pes.py --download \
+                      --download-directory "$RUNNER_TEMP/merit-upstream"
+
             - name: Capture the base revision on this runner
               id: baseline
               env:
@@ -230,11 +237,6 @@ jobs:
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
                   echo "onboarding_sha=$onboarding_sha" >> "$GITHUB_OUTPUT"
                   echo "fixture=$fixture" >> "$GITHUB_OUTPUT"
-
-            - name: Prepare tested revision with its own verified parameter generator
-              run: |
-                  python scripts/prepare_reactive_pes.py --download \
-                      --download-directory "$RUNNER_TEMP/merit-upstream"
 
             - name: Validate new PES onboarding
               env:
