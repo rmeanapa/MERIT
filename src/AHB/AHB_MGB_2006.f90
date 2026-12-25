@@ -31,7 +31,7 @@ module merit_ahb_mgb_2006_pes
     end subroutine evaluate
 end module merit_ahb_mgb_2006_pes
 
-!> @brief Expose the linear proton-transfer model to Python.
+!> @brief Expose the linear proton-transfer model through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,            only: wp
     use merit_ahb_mgb_2006_pes, only: evaluate

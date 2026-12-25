@@ -92,7 +92,7 @@ module merit_h2sin_rccsdt_f12b_2011_pes
     end subroutine evaluate
 end module merit_h2sin_rccsdt_f12b_2011_pes
 
-!> @brief Expose H2SiN RCCSD(T)-F12b/cc-pVTZ-F12 vibrations to Python.
+!> @brief Expose H2SiN RCCSD(T)-F12b/cc-pVTZ-F12 vibrations through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                      only: wp
     use merit_h2sin_rccsdt_f12b_2011_pes, only: evaluate

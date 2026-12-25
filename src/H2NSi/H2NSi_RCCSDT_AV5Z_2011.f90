@@ -92,7 +92,7 @@ module merit_h2nsi_rccsdt_av5z_2011_pes
     end subroutine evaluate
 end module merit_h2nsi_rccsdt_av5z_2011_pes
 
-!> @brief Expose H2NSi RCCSD(T)/aug-cc-pV5Z vibrations to Python.
+!> @brief Expose H2NSi RCCSD(T)/aug-cc-pV5Z vibrations through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                      only: wp
     use merit_h2nsi_rccsdt_av5z_2011_pes, only: evaluate

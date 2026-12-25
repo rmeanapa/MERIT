@@ -31,7 +31,7 @@ module merit_ahb_qml_confined_pes
     end subroutine evaluate
 end module merit_ahb_qml_confined_pes
 
-!> @brief Expose the confined linear proton-transfer model to Python.
+!> @brief Expose the confined linear proton-transfer model through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                only: wp
     use merit_ahb_qml_confined_pes, only: evaluate
