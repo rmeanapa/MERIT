@@ -170,6 +170,12 @@ def chemical_composition(system_name: str) -> str:
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name == "AHB_QML_Confined":
+        return "Linear proton transfer with exponential confinement of the donor–acceptor distance (QML option 2)"
+    if source.surface_name in ("H2SiN_RCCSDT_AV5Z_2011", "H2NSi_RCCSDT_AV5Z_2011"):
+        return "Local vibrations around the planar minimum, RCCSD(T)/aug-cc-pV5Z"
+    if source.surface_name == "H2SiN_RCCSDT_F12b_2011":
+        return "Local vibrations around the planar minimum, RCCSD(T)-F12b/cc-pVTZ-F12"
     if source.surface_name == "AHB_MGB_2006":
         return "Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance"
     if source.surface_name == "ClH2p_B3LYP_V2_2023":
@@ -422,7 +428,7 @@ def generated_catalog() -> str:
             cells.append(f'<td><a href="{path}"><code>{surface_name_label(source.surface_name)}</code></a></td>')
             application, citation = scientific_details(source)
             description = surface_description(source)
-            if application and source.surface_name not in ("H2OBr_PIP", "ABC_LEPS_JMJ_1998", "AHB_MGB_2006"):
+            if application and source.surface_name not in ("H2OBr_PIP", "ABC_LEPS_JMJ_1998", "AHB_MGB_2006", "AHB_QML_Confined"):
                 description += "<br>" + escape(application)
             if citation:
                 # Long DOI strings and URLs can otherwise widen the whole table on expansion.

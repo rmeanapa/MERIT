@@ -237,6 +237,8 @@ SUPPORT_SOURCES = {
     ("ClH2p", "ClH2p_CCSDT_F12_2023"): (
         "merit_clh2p_ccsdt_f12_parameters.f90",
     ),
+    ("AHB", "AHB_MGB_2006"): ("merit_ahb_transfer.f90",),
+    ("AHB", "AHB_QML_Confined"): ("merit_ahb_transfer.f90",),
     ("H2SiN", "H2SiN_RCCSDT_F12a_2011"): (
         "merit_h2sin_f12a_parameters.f90",
     ),
@@ -722,6 +724,7 @@ CORE_MODULE_SOURCES = {
     "merit_atomic_elements": (
         CORE_FORTRAN_ROOT / "merit_atomic_elements.f90"
     ),
+    "merit_branched_polynomial": CORE_FORTRAN_ROOT / "merit_branched_polynomial.f90",
     "merit_contract": CORE_FORTRAN_ROOT / "merit_contract.f90",
     "merit_dispersion": CORE_FORTRAN_ROOT / "merit_dispersion.f90",
     "merit_blas": CORE_FORTRAN_ROOT / "merit_blas.f90",

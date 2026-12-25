@@ -43,7 +43,7 @@ class TriatomicTests(unittest.TestCase):
         if find_spec(f"merit.{system}.{model}") is not None:
             import merit
 
-            order = [n-1, *range(n-1)]
+            order = [2, 0, 3, 1] if system in ("H2NSi", "H2SiN") else [n-1, *range(n-1)]
             for point, record in zip(xyz, records):
                 atoms = [[symbols[i], *point[i]] for i in order]
                 energy, gradient = merit.pg(system, model, atoms)
@@ -72,3 +72,19 @@ class TriatomicTests(unittest.TestCase):
     def test_chloronium_b3lyp(self):
         self.compare("ClH2p", "ClH2p_B3LYP_V2_2023", ("Cl", "H", "H"), 2e-10,
                      "qml_clh2p.txt", count=16, energy_tol=4e-11)
+
+    def test_hbond_confined(self):
+        self.compare("AHB", "AHB_QML_Confined", ("A", "H", "B"), 2e-10,
+                     "qml_hbond_confined.txt", count=16, energy_tol=4e-11)
+
+    def test_h2sinf12b(self):
+        self.compare("H2SiN", "H2SiN_RCCSDT_F12b_2011", ("Si", "N", "H", "H"), 2e-10,
+                     "qml_h2sinf12b.txt", count=16, energy_tol=4e-11)
+
+    def test_h2sincc(self):
+        self.compare("H2SiN", "H2SiN_RCCSDT_AV5Z_2011", ("Si", "N", "H", "H"), 2e-10,
+                     "qml_h2sincc.txt", count=16, energy_tol=4e-11)
+
+    def test_h2nsicc(self):
+        self.compare("H2NSi", "H2NSi_RCCSDT_AV5Z_2011", ("N", "Si", "H", "H"), 2e-10,
+                     "qml_h2nsicc.txt", count=16, energy_tol=4e-11)

@@ -6,7 +6,7 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("N", "Si", "H", "H")
-SURFACES = ("H2NSi_RCCSDT_F12a_2011",)
+SURFACES = ("H2NSi_RCCSDT_F12a_2011", "H2NSi_RCCSDT_AV5Z_2011")
 
 
 def intro():
@@ -18,7 +18,8 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
-    print("Full-dimensional RCCSD(T)-F12a H2NSi surface; energy and numerical gradient are available.")
+    intro()
+    print("Local vibrational fits with analytic gradients for AV5Z and F12b, numerical gradients for F12a.")
 
 
 def check(system, surface, geometry):

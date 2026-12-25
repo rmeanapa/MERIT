@@ -3,12 +3,12 @@
 from merit.core.python.geometry import reorder_geometry, reverse_order, reverse_order_dpem
 
 ATOM_SYMBOLS = ("A", "H", "B")
-SURFACES = ("AHB_MGB_2006",)
+SURFACES = ("AHB_MGB_2006", "AHB_QML_Confined")
 
 
 def intro():
-    """List the available proton-transfer model."""
-    print("AHB_MGB_2006: linear hydrogen bond, energy and analytic gradient.")
+    """List the available proton-transfer models."""
+    print("Linear proton transfer with analytic gradients:", ", ".join(SURFACES))
 
 
 def intro_detail():

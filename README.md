@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**222 supported systems · 639 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**222 supported systems · 643 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 24 systems</summary>
@@ -57,7 +57,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ABC</td><td align="center">2</td></tr>
 <tr><td>ABCD</td><td align="center">1</td></tr>
 <tr><td>AgAuH<sup>−</sup></td><td align="center">1</td></tr>
-<tr><td>AHB</td><td align="center">1</td></tr>
+<tr><td>AHB</td><td align="center">2</td></tr>
 <tr><td>ALC</td><td align="center">12</td></tr>
 <tr><td>Al<sub>m</sub>H<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>Al<sub>n</sub></td><td align="center">59</td></tr>
@@ -206,14 +206,14 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>BN</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>CO</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>Ni</td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
+<tr><td>H<sub>2</sub>NSi</td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>O</td><td align="center">8</td></tr>
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>S</td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>S<sup>+</sup></td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>SiN</td><td align="center">1</td></tr>
+<tr><td>H<sub>2</sub>SiN</td><td align="center">3</td></tr>
 <tr><td>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub></td><td align="center">13</td></tr>
 <tr><td>H<sub>3</sub><sup>+</sup></td><td align="center">4</td></tr>
@@ -732,7 +732,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **639 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **643 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -743,7 +743,8 @@ The catalog exposes **639 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/ABC/ABC_LEPS_IPI_M1.f90"><code>ABC_LEPS_IPI_M1</code></a></td><td><details><summary>A + BC ⇌ AB + C on the LEPS model I surface<br>i-PI A + BC exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ABCD</strong></td><td><a href="src/ABCD/ABCD_LEPS_IPI_M2.f90"><code>ABCD_LEPS_IPI_M2</code></a></td><td><details><summary>A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)<br>i-PI spring-coupled exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>AgAuH<sup>−</sup></strong></td><td><a href="src/AgAuHm/AgAuHm_NN_2024.f90"><code>AgAuHm_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>J. Chen, AgAuH anion model release (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="1" valign="top"><strong>AHB</strong></td><td><a href="src/AHB/AHB_MGB_2006.f90"><code>AHB_MGB_2006</code></a></td><td><details><summary>Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>AHB</strong></td><td><a href="src/AHB/AHB_MGB_2006.f90"><code>AHB_MGB_2006</code></a></td><td><details><summary>Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/AHB/AHB_QML_Confined.f90"><code>AHB_QML_Confined</code></a></td><td><details><summary>Linear proton transfer with exponential confinement of the donor–acceptor distance (QML option 2)</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="12" valign="top"><strong>ALC</strong></td><td><a href="src/ALC/ALC5m0_LEPS_ModelSurface.f90"><code>ALC5m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ALC/ALC6m0_LEPS_ModelSurface.f90"><code>ALC6m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ALC/ALC7m0_LEPS_ModelSurface.f90"><code>ALC7m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1048,7 +1049,8 @@ The catalog exposes **639 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>BN</strong></td><td><a href="src/H2BN/H2BN_Ortho_PIPNN_2025.f90"><code>H2BN_Ortho_PIPNN_2025</code></a></td><td><details><summary>PIP neural-network potential</summary>Kuravax/pes_bnplush2_sit<br>especific release (2025)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><a href="src/H2CO/H2CO_PIP.f90"><code>H2CO_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Wang, P. L. Houston, and J. M. Bowman, &quot;A new (multi-reference configuration interaction) potential energy surface for H2CO and preliminary studies of roaming&quot;, Phil. Trans. Roy. Soc. A375, 20160194 (2016).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>Ni</strong></td><td><a href="src/H2Ni/H2Ni_LD_LEPS_1986.f90"><code>H2Ni_LD_LEPS_1986</code></a></td><td><details><summary>H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo potential</summary>doi:10.1063/1.450889</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><a href="src/H2NSi/H2NSi_RCCSDT_F12a_2011.f90"><code>H2NSi_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><a href="src/H2NSi/H2NSi_RCCSDT_AV5Z_2011.f90"><code>H2NSi_RCCSDT_AV5Z_2011</code></a></td><td><details><summary>Local vibrations around the planar minimum, RCCSD(T)/aug-cc-pV5Z</summary>D. Lauvergnat et al., J. Chem. Phys. 135, 074301 (2011), doi:10.1063/1.3624563</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H2NSi/H2NSi_RCCSDT_F12a_2011.f90"><code>H2NSi_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="8" valign="top"><strong>H<sub>2</sub>O</strong></td><td><a href="src/H2O/H2O_QML_TIPS_2022.f90"><code>H2O_QML_TIPS_2022</code></a></td><td><details><summary>Harmonic OH stretches and HOH bend of an isolated water monomer (QuantumModelLib)</summary>D. Lauvergnat (2022), TIPS constants from Dang and Pettitt, doi:10.1021/j100296a048</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H2O/H2O_HOT_WAT_2020.f90"><code>H2O_HOT_WAT_2020</code></a></td><td><details><summary>Spectroscopic potential</summary>E. K. Conway et al., Atmos. Chem. Phys. 20, 10015-10027 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H2O/H2O_PES15K_2018.f90"><code>H2O_PES15K_2018</code></a></td><td><details><summary>Spectroscopic potential</summary>I. I. Mizus et al., Phil. Trans. R. Soc. A 376, 20170149 (2018).</details></td><td align="center">1</td><td>Energy</td></tr>
@@ -1062,7 +1064,9 @@ The catalog exposes **639 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><a href="src/H2OBr/H2OBr_PIP.f90"><code>H2OBr_PIP</code></a></td><td><details><summary>OH + HBr → H₂O + Br hydrogen abstraction</summary>A. G. S. de Oliveira-Filho, F. R. Ornellas, and J. M. Bowman &quot;Quasiclassical Trajectory Calculations of the Rate Constant of the OH + HBr → Br + H2O Reaction Using a Full-Dimensional AbInitio Potential Energy Surface Over the Temperature Range 5 to 500 K&quot;, J. Phys. Chem. Lett. 5, 706-712 (2014).</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>S</strong></td><td><a href="src/H2S/H2S_AYT2_2016.f90"><code>H2S_AYT2_2016</code></a></td><td><details><summary>Spectroscopic potential</summary>A. A. A. Azzam et al., MNRAS 460, 4063 (2016), doi:10.1093/mnras/stw113<br>3</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/H2S/H2S_Yuan_2015.f90"><code>H2S_Yuan_2015</code></a></td><td><details><summary>S(¹D) + H₂ → SH + H on the singlet surface</summary>J. Yuan et al., DOI 10.1038/srep14594</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><a href="src/H2SiN/H2SiN_RCCSDT_F12a_2011.f90"><code>H2SiN_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="3" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><a href="src/H2SiN/H2SiN_RCCSDT_AV5Z_2011.f90"><code>H2SiN_RCCSDT_AV5Z_2011</code></a></td><td><details><summary>Local vibrations around the planar minimum, RCCSD(T)/aug-cc-pV5Z</summary>D. Lauvergnat et al., J. Chem. Phys. 135, 074301 (2011), doi:10.1063/1.3624563</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H2SiN/H2SiN_RCCSDT_F12a_2011.f90"><code>H2SiN_RCCSDT_F12a_2011</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>D. Lauvergnat, M. L. Senent, L. Jutier, and M. Hochlaf,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H2SiN/H2SiN_RCCSDT_F12b_2011.f90"><code>H2SiN_RCCSDT_F12b_2011</code></a></td><td><details><summary>Local vibrations around the planar minimum, RCCSD(T)-F12b/cc-pVTZ-F12</summary>D. Lauvergnat et al., J. Chem. Phys. 135, 074301 (2011), doi:10.1063/1.3624563</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S<sup>+</sup></strong></td><td><a href="src/H2Sp/H2Sp_2QApp_NN_2025_DPEM.f90"><code>H2Sp_2QApp_NN_2025_<br>DPEM</code></a></td><td><details><summary>Neural-network diabatic representation<br>Two-state diabatic matrix for H2S+ photodissociation dynamics</summary>J. Phys. Chem. A (2025), doi:10.1021/acs.jpca.5c0<br>0013</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td rowspan="13" valign="top"><strong>H<sub>3</sub></strong></td><td><a href="src/H3/H3_MADWAVE3_FI_NN_2024.f90"><code>H3_MADWAVE3_FI_NN_2024</code></a></td><td><details><summary>Fundamental-invariant neural-network potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>P. del Mazo-Sevillano, MADWAVE3 H + HD example (2024), DOI 10.1016/j.cpc.2024.10947<br>1</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H3/H3_GEN_BH_2009.f90"><code>H3_GEN_BH_2009</code></a></td><td><details><summary>General analytic potential<br>Hydrogen atom exchange, H + H₂ → H₂ + H</summary>S. L. Mielke, D. W. Schwenke, G. C. Schatz, B. C. Garrett, and K. A. Peterson, &quot;Functional Representation for the Born−Oppenheimer Diagonal Correction and Born−Huang Adiabatic Potential Energy Surfaces for Isotopomers of H3&quot;, J. Phys. Chem. A 113, 4479-4488 (2009).</details></td><td align="center">1</td><td>Energy</td></tr>

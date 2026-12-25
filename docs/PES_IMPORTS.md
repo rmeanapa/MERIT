@@ -2490,3 +2490,70 @@ python -m unittest tests.test_ipi_triatomics -v
 The replay checks the upstream source and table hashes before writing
 `qml_hbond.txt` and `qml_clh2p.txt` to the destination. The unit tests
 read the frozen copies under `tests/data`.
+
+## Confined proton transfer and three H₂SiN / H₂NSi radical fits
+
+The following four entries use [QuantumModelLib revision 64d14d72](https://github.com/lauvergn/QuantumModelLib/tree/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee).
+All fitted numbers ship in Fortran source with MIT notices alongside each
+surface. The reference code and fit tables are only needed to regenerate
+the frozen test data.
+
+### AHB_QML_Confined
+
+[LinearHBond option 2](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/LinearHBond_m.f90)
+adds two exponential walls to the [Marinica–Gaigeot–Borgis model](https://doi.org/10.1016/j.cplett.2006.04.007).
+The two AHB entries share the same Morse and Buckingham implementation.
+Use labels A,H,B with H between the equivalent sites. This reduced reactive
+model describes axial proton transfer only. The walls depend on the A–B
+distance in Å. Their locations are 3.1 and 6.5 times the release length
+scale of 0.52917720835354106 Å. Both have amplitude 62.751 kcal/mol and
+inverse range 8 divided by that length. These numbers define the fit.
+The energy includes the original −60 kcal/mol shift. Confinement eliminates
+the free dissociation limit. Tests include both proton arrangements,
+the midpoint, rotated axes and both walls from 1.65 to 3.44 Å.
+
+### Local six-coordinate radical potentials
+
+[Lauvergnat et al. (2011)](https://doi.org/10.1063/1.3624563) describe
+the radical spectroscopy. The precise polynomial definitions come from
+the released [H2SiN](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/H2SiN_m.f90)
+and [H2NSi](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/H2NSi_m.f90)
+evaluators. Each fit represents local ground-state vibrations of one
+neutral radical near its planar minimum. They do not connect the two isomers.
+
+| MERIT entry | QML option and table | Atom order | Constant term (hartree) |
+| --- | --- | --- | ---: |
+| H2SiN_RCCSDT_F12b_2011 | 2, [h2sinf12b.pot](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/InternalData/H2SiN/h2sinf12b.pot) | Si,N,H,H | −344.84209978 |
+| H2SiN_RCCSDT_AV5Z_2011 | 3, [h2sincc.pot](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/InternalData/H2SiN/h2sincc.pot) | Si,N,H,H | −344.84115204 |
+| H2NSi_RCCSDT_AV5Z_2011 | 2, [h2nsicc.pot](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/InternalData/H2NSi/h2nsicc.pot) | N,Si,H,H | −344.92196350 |
+
+F12b uses RCCSD(T)-F12b/cc-pVTZ-F12. AV5Z uses RCCSD(T)/aug-cc-pV5Z.
+The existing F12a entries use different coefficients. Each new expansion
+retains all 148 terms, including the absolute electronic energy. The first
+atom is the center. The fit uses its two hydrogen distances, the Si–N
+distance, both angles to the Si–N axis and a torsion referenced to π.
+Lengths are in bohr and angles in radians. Additional points exercise
+bond and angle changes, both signs of out-of-plane displacement, hydrogen
+exchange and rigid motion.
+
+### Independent replay
+
+Use the build and replay commands in the preceding section. The script
+checks source and table hashes and runs the original Fortran with analytic
+internal derivatives. Each file contains nine catalog and seven extra
+geometries. MERIT computes the Cartesian derivatives analytically. The
+independent projection uses a five-point Jacobian at 0.0001 Å. A second
+check differentiates the original energies directly. Its largest difference
+from the projection was 1.50 × 10⁻⁷ eV/Å, consistent with cancellation
+when differencing electronic energies near −9400 eV.
+
+| Frozen reference | Max absolute energy difference (eV) | Max Cartesian component difference (eV/Å) |
+| --- | ---: | ---: |
+| qml_hbond_confined.txt | 1.16 × 10⁻¹⁴ | 1.26 × 10⁻¹⁰ |
+| qml_h2sinf12b.txt | 0 | 4.19 × 10⁻¹² |
+| qml_h2sincc.txt | 0 | 4.03 × 10⁻¹² |
+| qml_h2nsicc.txt | 0 | 6.91 × 10⁻¹² |
+
+These bounds round upward over the native and Python checks. The tests
+allow 4 × 10⁻¹¹ eV for compiler rounding in the absolute energies and
+2 × 10⁻¹⁰ eV/Å for error in the independent projection near the steep walls.

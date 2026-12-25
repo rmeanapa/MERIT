@@ -52,6 +52,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "AHB",
+      "surface_name": "AHB_QML_Confined",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ALC",
       "surface_name": "ALC5m0_LEPS_ModelSurface",
       "entry_point": "pes",
@@ -3093,6 +3103,16 @@
     },
     {
       "system_name": "H2NSi",
+      "surface_name": "H2NSi_RCCSDT_AV5Z_2011",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2NSi",
       "surface_name": "H2NSi_RCCSDT_F12a_2011",
       "entry_point": "pes",
       "atom_count": 4,
@@ -3233,7 +3253,27 @@
     },
     {
       "system_name": "H2SiN",
+      "surface_name": "H2SiN_RCCSDT_AV5Z_2011",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2SiN",
       "surface_name": "H2SiN_RCCSDT_F12a_2011",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2SiN",
+      "surface_name": "H2SiN_RCCSDT_F12b_2011",
       "entry_point": "pes",
       "atom_count": 4,
       "state_count": 1,
