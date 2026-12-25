@@ -1,4 +1,5 @@
 {
+  "AHB/AHB_MGB_2006.f90": "c0240250356bdc2acade2fc948bea6aa63df7137b5f4efa300881db877b9dc6e",
   "Ar2Hp/merit_ar2hp_fit.f90": "cdedaa737d8ebfa45a198d88f360ac28301c6c03adbddc0a12bc8b6628fb0f53",
   "AsH3/merit_ash3_avqz_dk_2019_fit.f90": "d4c3d117d2c786bb99a537ae30d750b091f87e9ec3edce5cf5b5e91e8d1f5f2c",
   "AsH3/merit_ash3_cyt18_2019_fit.f90": "b94cc1f0ac530933d3d68d73a43ae3c371b0a28bc07854da1ee444e54a661db7",
@@ -9,6 +10,7 @@
   "CH5p/merit_ch5p_qu_pip_2024_fit.f90": "a6b95f50c0d6dffb4f2cbbbad58c0533dc1851efa06435f0f4a9d732bf0343d9",
   "CNH/merit_cnh_makhnev_parameters.f90": "84b264318fc75175448734a7edd19ad8bf60738b183481e23f9d5da0b89e5e68",
   "ClH2/merit_clh2_abc_parameters.f90": "66b551c528db54b6190455dddd63adaa2d410405dd2e6c4c83abe547a890ec3b",
+  "ClH2p/ClH2p_B3LYP_V2_2023.f90": "46b2844a3a95fca941095273e97f57242232c48cf6c4b970435333cf89eb853c",
   "FH2/merit_fh2_abc_parameters.f90": "1fbbdd0fe90c7bb3da8fdde1b2ecfe3dfd52bbe91c21550eeb96a57c93b2faf1",
   "FHFm/merit_fhfm_cm_fit.f90": "e592295bdfce7d4cc090d18ac448bddd7ce31d3d26fa3f408cb384d7974f7cfd",
   "FNH3/merit_fnh3_finn_parameters.f90": "924647e4f240e1e0f826c05d44fe68cca2c384962cab76af68ebd7dd119a5429",

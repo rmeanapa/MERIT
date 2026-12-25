@@ -2439,3 +2439,54 @@ python -m unittest tests.test_ipi_triatomics -v
 
 Compare the regenerated leps_m2.txt and qml_tips.txt with their copies
 under tests/data. The unit tests use the frozen copies without downloads.
+
+## Linear proton transfer and bent chloronium
+
+Both models use [QuantumModelLib revision 64d14d72](https://github.com/lauvergn/QuantumModelLib/tree/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee).
+The Fortran sources embed every parameter. Each surface has an adjacent
+MIT license notice. Evaluation, export and regression tests need no downloads.
+
+- `AHB_MGB_2006` implements [hbond option 1](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/LinearHBond_m.f90)
+  from [Marinica, Gaigeot and Borgis (2006)](https://doi.org/10.1016/j.cplett.2006.04.007).
+  A and B label equivalent model sites. The two coordinates are the A–B
+  distance and the signed projection of H from the midpoint toward B, in Å.
+  Transverse H motion has no restoring force. Use this model for linear
+  proton transfer only. The original kcal/mol energy includes the −60 kcal/mol
+  shift that sets the separated, relaxed channel to zero.
+- `ClH2p_B3LYP_V2_2023` implements [clh2p option 4](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/ClH2p_m.f90)
+  using all 80 terms from the [B3LYP/cc-pVTZ v2 table](https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/InternalData/ClH2p/ClH2p_B3LYP_cc-pVTZ_v2.txt).
+  This local vibrational fit uses two Cl–H distances in bohr and the H–Cl–H
+  angle in radians. It retains the −461.06327752734671 hartree electronic
+  offset. Use it near the bent minimum. The existing CCSD(T)-F12 fit
+  has different coefficients.
+
+For each model the first nine reference rows cover the catalog geometries.
+Seven additional geometries sample rotated proton transfers and separated
+channels for AHB, or exchanged H atoms, stretches and bends for chloronium.
+The reference driver requests first derivatives from the original Fortran
+and projects them using an independent five-point Cartesian Jacobian
+with a 0.0001 Å step. It also checks the projection against five-point
+differences of the original energies. MERIT uses analytic Cartesian gradients.
+
+| Surface | Maximum absolute energy error (eV) | Maximum absolute component error (eV/Å) |
+| --- | ---: | ---: |
+| AHB_MGB_2006 | 4.45 × 10⁻¹⁶ | 1.16 × 10⁻¹¹ |
+| ClH2p_B3LYP_V2_2023 | 9.10 × 10⁻¹² | 1.24 × 10⁻¹¹ |
+
+The bounds round upward. Absolute energy tolerances of 2 × 10⁻¹² and
+4 × 10⁻¹¹ eV account for rounding at the two energy scales. The gradient
+tolerance of 2 × 10⁻¹⁰ eV/Å allows for numerical differentiation of the
+coordinate transformation.
+
+To reproduce the references, build the pinned QuantumModelLib with
+`make OMP=0 LAPACK=0` (tested with GNU Fortran 16.2.0). From MERIT run
+
+```sh
+mkdir -p build/originals
+python -m tests.verify_qml_transfer /path/to/QuantumModelLib build/originals
+python -m unittest tests.test_ipi_triatomics -v
+```
+
+The replay checks the upstream source and table hashes before writing
+`qml_hbond.txt` and `qml_clh2p.txt` to the destination. The unit tests
+read the frozen copies under `tests/data`.

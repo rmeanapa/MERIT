@@ -44,10 +44,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**221 supported systems · 637 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**222 supported systems · 639 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 23 systems</summary>
+<summary><strong>A–B</strong> — 24 systems</summary>
 
 <table>
 <thead>
@@ -57,6 +57,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ABC</td><td align="center">2</td></tr>
 <tr><td>ABCD</td><td align="center">1</td></tr>
 <tr><td>AgAuH<sup>−</sup></td><td align="center">1</td></tr>
+<tr><td>AHB</td><td align="center">1</td></tr>
 <tr><td>ALC</td><td align="center">12</td></tr>
 <tr><td>Al<sub>m</sub>H<sub>n</sub></td><td align="center">2</td></tr>
 <tr><td>Al<sub>n</sub></td><td align="center">59</td></tr>
@@ -157,7 +158,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>5</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Cl<sub>2</sub>H</td><td align="center">4</td></tr>
 <tr><td>ClH<sub>2</sub></td><td align="center">16</td></tr>
-<tr><td>ClH<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
+<tr><td>ClH<sub>2</sub><sup>+</sup></td><td align="center">4</td></tr>
 <tr><td>ClH<sub>2</sub>O</td><td align="center">1</td></tr>
 <tr><td>ClH<sub>4</sub>N</td><td align="center">1</td></tr>
 <tr><td>ClH<sub>6</sub>NO</td><td align="center">1</td></tr>
@@ -731,7 +732,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **637 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **639 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -742,6 +743,7 @@ The catalog exposes **637 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/ABC/ABC_LEPS_IPI_M1.f90"><code>ABC_LEPS_IPI_M1</code></a></td><td><details><summary>A + BC ⇌ AB + C on the LEPS model I surface<br>i-PI A + BC exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ABCD</strong></td><td><a href="src/ABCD/ABCD_LEPS_IPI_M2.f90"><code>ABCD_LEPS_IPI_M2</code></a></td><td><details><summary>A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)<br>i-PI spring-coupled exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>AgAuH<sup>−</sup></strong></td><td><a href="src/AgAuHm/AgAuHm_NN_2024.f90"><code>AgAuHm_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>J. Chen, AgAuH anion model release (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>AHB</strong></td><td><a href="src/AHB/AHB_MGB_2006.f90"><code>AHB_MGB_2006</code></a></td><td><details><summary>Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="12" valign="top"><strong>ALC</strong></td><td><a href="src/ALC/ALC5m0_LEPS_ModelSurface.f90"><code>ALC5m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ALC/ALC6m0_LEPS_ModelSurface.f90"><code>ALC6m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ALC/ALC7m0_LEPS_ModelSurface.f90"><code>ALC7m0_LEPS_<br>ModelSurface</code></a></td><td><details><summary>LEPS reactive potential</summary>M. M. Kreevoy, D. Ostovic, D. G. Truhlar, and B. C. Garrett, &quot;Phenomenological Manifestations of Large-Curvature Tunneling In Hydride-Transfer Reactions&quot;, J. Phys. Chem. 90, 3766-3774 (1986).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -983,7 +985,8 @@ The catalog exposes **637 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/ClH2/ClH2_LEPS_PK1_1966.f90"><code>ClH2_LEPS_PK1_1966</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Cl + H₂ ⇌ HCl + H</summary>A. Persky, and F. S. Klein, &quot;Kinetic Isotope Effects in the Reaction between Atomic Chlorine and Molecular Hydrogen. Tunnel Coefficients of the Hydrogen Atom through an Asymmetric Potential Barrier&quot;, J. Chem. Phys. 44, 3617-3626 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2/ClH2_LEPS_PK2_1966.f90"><code>ClH2_LEPS_PK2_1966</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Cl + H₂ ⇌ HCl + H</summary>A. Persky, and F. S. Klein, &quot;Kinetic Isotope Effects in the Reaction between Atomic Chlorine and Molecular Hydrogen. Tunnel Coefficients of the Hydrogen Atom through an Asymmetric Potential Barrier&quot;, J. Chem. Phys. 44, 3617-3626 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O</strong></td><td><a href="src/ClH2O/ClH2O_PIPNN.f90"><code>ClH2O_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Li, R. Dawes, and H. Guo, &quot;Kinetic and dynamic studies of the Cl(2Pu) + H2O(X1A1) → HCl (X1S+) + OH(X2P) reaction on an ab initio based full-dimensional global potential energy surface of the groundelectronic state of ClH2O&quot;, J. Chem. Phys., 139, 074302 (2013). J. Li, H. Song, H. Guo, &quot;Insights into the bond-selective reaction of Cl + HOD (nOH) → HCl + OD”, Phys. Chem. Chem. Phys., 17, 4259-4267 (2015).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="3" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/ClH2p/ClH2p_CCSDT_F12_2023.f90"><code>ClH2p_CCSDT_F12_2023</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>K. M. R. Afansounoudji, R. Issa, K. Sodoga, and D. Lauvergnat,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="4" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/ClH2p/ClH2p_B3LYP_V2_2023.f90"><code>ClH2p_B3LYP_V2_2023</code></a></td><td><details><summary>Bending and stretching vibrations of chloronium near equilibrium, B3LYP/cc-pVTZ version 2</summary>D. Lauvergnat et al., QuantumModelLib ClH2p option 4 (B3LYP v2, revision 64d14d72)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/ClH2p/ClH2p_CCSDT_F12_2023.f90"><code>ClH2p_CCSDT_F12_2023</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>K. M. R. Afansounoudji, R. Issa, K. Sodoga, and D. Lauvergnat,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2p/ClH2p_Botschwina_CEPA1_1988.f90"><code>ClH2p_Botschwina_<br>CEPA1_1988</code></a></td><td><details><summary>Spectroscopic polynomial potential</summary>P. Botschwina, J. Chem. Soc., Faraday Trans. 2 84, 1263-1276 (1988)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2p/ClH2p_Botschwina_CEPA1_Corrected_1988.f90"><code>ClH2p_Botschwina_<br>CEPA1_Corrected_1988</code></a></td><td><details><summary>Spectroscopic polynomial potential</summary>P. Botschwina, J. Chem. Soc., Faraday Trans. 2 84, 1263-1276 (1988)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>4</sub>N</strong></td><td><a href="src/ClH4N/NH3_HCl_FI_NN_2026.f90"><code>NH3_HCl_FI_NN_2026</code></a></td><td><details><summary>Fundamental-invariant neural-network potential</summary>wsmrt33/NH3-HCl_hydrate_<br>PES release,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>

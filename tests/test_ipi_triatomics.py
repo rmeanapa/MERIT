@@ -17,14 +17,14 @@ def reference(system):
 
 
 class TriatomicTests(unittest.TestCase):
-    def compare(self, system, model, symbols, tolerance, fixture=None):
+    def compare(self, system, model, symbols, tolerance, fixture=None, count=14, energy_tol=2e-12):
         n = len(symbols)
         width = 3*n
         records = np.loadtxt(Path(__file__).parent / "data" / fixture) if fixture else reference(system)
         if model == "ABC_LEPS_JMJ_1998":
             published = np.loadtxt(Path(__file__).parent / "data/abc_jmj_1998.txt")
             records = np.column_stack((records[:, :9], published))
-        self.assertEqual(len(records), 14)
+        self.assertEqual(len(records), count)
         xyz = records[:, :width].reshape(-1, n, 3)
         np.testing.assert_array_equal(xyz[:9], [coordinates(n, i, system_name=system) for i in range(1, 10)])
         calls = [(1, point) for point in xyz]
@@ -34,7 +34,8 @@ class TriatomicTests(unittest.TestCase):
         np.testing.assert_array_equal(rows[-2:, 0], [1, 2])
         np.testing.assert_array_equal(rows[:, -1], 0)
         np.testing.assert_array_equal(rows[-3:, 2:], 0)
-        np.testing.assert_allclose(rows[:-3, 1], records[:, width], atol=2e-12, rtol=0)
+        self.assertAlmostEqual(rows[-3, 1], records[0, width], delta=energy_tol)
+        np.testing.assert_allclose(rows[:-3, 1], records[:, width], atol=energy_tol, rtol=0)
         np.testing.assert_allclose(rows[:-3, 2:-1], records[:, width+1:2*width+1], atol=tolerance, rtol=0)
         if model == "ABC_LEPS_IPI_M1":
             # LEPS_M1 uses (V+ - V-)/(4h) for Bx and Cx, with h = 1e-4.
@@ -46,7 +47,7 @@ class TriatomicTests(unittest.TestCase):
             for point, record in zip(xyz, records):
                 atoms = [[symbols[i], *point[i]] for i in order]
                 energy, gradient = merit.pg(system, model, atoms)
-                self.assertAlmostEqual(energy[0], record[width], delta=2e-12)
+                self.assertAlmostEqual(energy[0], record[width], delta=energy_tol)
                 expected = record[width+1:2*width+1].reshape(n, 3)
                 np.testing.assert_allclose(gradient[0], expected[order], atol=tolerance, rtol=0)
 
@@ -64,3 +65,10 @@ class TriatomicTests(unittest.TestCase):
 
     def test_harmonic_water(self):
         self.compare("H2O", "H2O_QML_TIPS_2022", ("O", "H", "H"), 2e-10, "qml_tips.txt")
+
+    def test_linear_proton_transfer(self):
+        self.compare("AHB", "AHB_MGB_2006", ("A", "H", "B"), 2e-10, "qml_hbond.txt", count=16)
+
+    def test_chloronium_b3lyp(self):
+        self.compare("ClH2p", "ClH2p_B3LYP_V2_2023", ("Cl", "H", "H"), 2e-10,
+                     "qml_clh2p.txt", count=16, energy_tol=4e-11)

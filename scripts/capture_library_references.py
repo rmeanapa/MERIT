@@ -115,6 +115,10 @@ SYSTEM_GEOMETRIES = {
         ((0., 0., 0.), (1., 0., 0.), (-1/3, 8**0.5/3, 0.),
          (6.5, 0.2, 0.), (7.5, 0.2, 0.), (6.5-1/3, 0.2, 8**0.5/3)),
     ),
+    "AHB": (
+        ((0., 0., 0.), (0.97, 0., 0.), (2.8, 0., 0.)),
+        ((0., 0., 0.), (1.83, 0., 0.), (2.8, 0., 0.)),
+    ),
     "ABCD": (
         ((0., 0., 0.), (1.45, 0., 0.), (2.20, 0., 0.), (1.85, -1., 0.)),
         ((0., 0., 0.), (0.75, 0., 0.), (2.20, 0., 0.), (0.35, -1., 0.)),
@@ -1523,7 +1527,8 @@ def coordinates(
         sum(offset[axis] for offset in raw_offsets)/natoms
         for axis in range(3)
     )
-    amplitudes = (0.020, 0.015, 0.012)
+    # Keep the two-coordinate hydrogen transfer benchmark on its molecular axis.
+    amplitudes = (0.020, 0., 0.) if system_name == "AHB" else (0.020, 0.015, 0.012)
     offsets = tuple(
         tuple(
             amplitudes[axis]*(offset[axis]-offset_means[axis])

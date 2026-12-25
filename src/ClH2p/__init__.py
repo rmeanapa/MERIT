@@ -7,6 +7,7 @@ import numpy as np
 
 ATOM_SYMBOLS = ("Cl", "H", "H")
 SURFACES = (
+    "ClH2p_B3LYP_V2_2023",
     "ClH2p_Botschwina_CEPA1_1988",
     "ClH2p_Botschwina_CEPA1_Corrected_1988",
     "ClH2p_CCSDT_F12_2023",
@@ -22,6 +23,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
+    print("ClH2p_B3LYP_V2_2023: B3LYP/cc-pVTZ vibrational fit with analytic gradients.")
     print(
         "Botschwina CEPA-1 spectroscopic and CCSD(T)-F12 chloronium "
         "potentials; energies and numerical gradients are available."
