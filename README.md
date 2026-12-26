@@ -44,7 +44,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**222 supported systems · 643 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**222 supported systems · 646 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 24 systems</summary>
@@ -55,7 +55,7 @@ This compact index shows the chemical systems available in the library. The comp
 </thead>
 <tbody>
 <tr><td>ABC</td><td align="center">2</td></tr>
-<tr><td>ABCD</td><td align="center">1</td></tr>
+<tr><td>ABCD</td><td align="center">2</td></tr>
 <tr><td>AgAuH<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>AHB</td><td align="center">2</td></tr>
 <tr><td>ALC</td><td align="center">12</td></tr>
@@ -228,7 +228,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub></td><td align="center">3</td></tr>
 <tr><td>H<sub>4</sub>O</td><td align="center">1</td></tr>
-<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">4</td></tr>
+<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">6</td></tr>
 <tr><td>H<sub>4</sub>S<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>SiCl</td><td align="center">1</td></tr>
 <tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
@@ -732,7 +732,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **643 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **646 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -741,7 +741,8 @@ The catalog exposes **643 callable surfaces**. Within each system, surface names
 <tbody>
 <tr><td rowspan="2" valign="top"><strong>ABC</strong></td><td><a href="src/ABC/ABC_LEPS_JMJ_1998.f90"><code>ABC_LEPS_JMJ_1998</code></a></td><td><details><summary>A + BC ⇌ AB + C, published LEPS Model I with asymmetric channels</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ABC/ABC_LEPS_IPI_M1.f90"><code>ABC_LEPS_IPI_M1</code></a></td><td><details><summary>A + BC ⇌ AB + C on the LEPS model I surface<br>i-PI A + BC exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="1" valign="top"><strong>ABCD</strong></td><td><a href="src/ABCD/ABCD_LEPS_IPI_M2.f90"><code>ABCD_LEPS_IPI_M2</code></a></td><td><details><summary>A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)<br>i-PI spring-coupled exchange benchmark</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>ABCD</strong></td><td><a href="src/ABCD/ABCD_LEPS_JMJ_1998.f90"><code>ABCD_LEPS_JMJ_1998</code></a></td><td><details><summary>A + BC ⇌ AB + C coupled to a harmonic oscillator, published LEPS Model II</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/ABCD/ABCD_LEPS_IPI_M2.f90"><code>ABCD_LEPS_IPI_M2</code></a></td><td><details><summary>A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)</summary>H. Jonsson, G. Mills and K. W. Jacobsen, doi:10.1142/978981283966<br>4_0016</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>AgAuH<sup>−</sup></strong></td><td><a href="src/AgAuHm/AgAuHm_NN_2024.f90"><code>AgAuHm_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>J. Chen, AgAuH anion model release (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>AHB</strong></td><td><a href="src/AHB/AHB_MGB_2006.f90"><code>AHB_MGB_2006</code></a></td><td><details><summary>Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/AHB/AHB_QML_Confined.f90"><code>AHB_QML_Confined</code></a></td><td><details><summary>Linear proton transfer with exponential confinement of the donor–acceptor distance (QML option 2)</summary>D. C. Marinica, M.-P. Gaigeot and D. Borgis, Chem. Phys. Lett. 423, 390-394 (2006)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1099,7 +1100,9 @@ The catalog exposes **643 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H4/H4_BMKP_2002.f90"><code>H4_BMKP_2002</code></a></td><td><details><summary>BMKP global analytic potential</summary>A. I. Boothroyd, P. G. Martin, W. J. Keogh,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4/H4_GFIT4C_AAAA.f90"><code>H4_GFIT4C_AAAA</code></a></td><td><details><summary>Analytic potential<br>H2 + H2 exchange and dissociation on the ground singlet surface</summary>C. Tablero, A. Aguado and M. Paniagua, Comput. Phys. Commun. 140, 412 (2001)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><a href="src/H4O/H4O_CC_MRCI_PIPNN_2022.f90"><code>H4O_CC_MRCI_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2 + H2O hydrogen-exchange surface; atom order H H H H O.</summary>J. Li, Y. Liu, H. Guo, and J. Li, Phys. Chem. Chem. Phys. 24, 27548-27557 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="4" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_SPCE_1987.f90"><code>H4O2_SPCE_1987</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1021/<br>j100308a038</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="6" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_TIP4P_FB_2014.f90"><code>H4O2_TIP4P_FB_2014</code></a></td><td><details><summary>Rigid water dimer interaction with ForceBalance parameters (TIP4P-FB)</summary>https://doi.org/10.1021/<br>jz500737m</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4O2/H4O2_TIP4P_Ew_2004.f90"><code>H4O2_TIP4P_Ew_2004</code></a></td><td><details><summary>Interaction of two rigid water molecules with off-oxygen charges (TIP4P-Ew)</summary>https://doi.org/10.1063/<br>1.1683075</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4O2/H4O2_SPCE_1987.f90"><code>H4O2_SPCE_1987</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1021/<br>j100308a038</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP3P_1983.f90"><code>H4O2_TIP3P_1983</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1063/<br>1.445869</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_SPC_1981.f90"><code>H4O2_SPC_1981</code></a></td><td><details><summary>SPC rigid water dimer interaction with three charge sites per monomer</summary>https://doi.org/10.1007/<br>978-94-015-7658-1_21</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_PIP.f90"><code>H4O2_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Huang, B. J. Braams, J. M. Bowman, &quot;Ab Initio Potential Energy and Dipole Moment Surfaces of (H2O)2&quot;, J. Phys. Chem. A 110, 445-451 (2006).</details></td><td align="center">1</td><td>Energy</td></tr>

@@ -1,13 +1,14 @@
-"""Four labeled sites in the i-PI Model II exchange benchmark."""
+"""Four labeled sites in the published and i-PI Model II benchmarks."""
 
 from merit.core.python.geometry import reorder_geometry, reverse_order, reverse_order_dpem
 
 ATOM_SYMBOLS = ("A", "B", "C", "D")
-SURFACES = ("ABCD_LEPS_IPI_M2",)
+SURFACES = ("ABCD_LEPS_IPI_M2", "ABCD_LEPS_JMJ_1998")
 
 
 def intro():
     """List the four-site benchmark."""
+    print("ABCD_LEPS_JMJ_1998: published Model II, A-C separation 3.742 angstrom.")
     print("ABCD_LEPS_IPI_M2: spring-coupled A + BC exchange, energy and gradient.")
 
 

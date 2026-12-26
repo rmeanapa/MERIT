@@ -1,4 +1,4 @@
-"""Compare the exchange and water models with independently compiled i-PI and QuantumModelLib routines."""
+"""Compare exchange and vibrational models with independent reference implementations."""
 
 import unittest
 from importlib.util import find_spec
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.capture_library_references import coordinates
+from scripts.capture_library_references import SURFACE_GEOMETRY_SYSTEMS, coordinates
 from tests.test_chloride_ammonia_originals import native_results
 
 
@@ -26,7 +26,8 @@ class TriatomicTests(unittest.TestCase):
             records = np.column_stack((records[:, :9], published))
         self.assertEqual(len(records), count)
         xyz = records[:, :width].reshape(-1, n, 3)
-        np.testing.assert_array_equal(xyz[:9], [coordinates(n, i, system_name=system) for i in range(1, 10)])
+        geometry = SURFACE_GEOMETRY_SYSTEMS.get((system, model), system)
+        np.testing.assert_array_equal(xyz[:9], [coordinates(n, i, system_name=geometry) for i in range(1, 10)])
         calls = [(1, point) for point in xyz]
         calls.extend([(0, xyz[0]), (2, xyz[0]), (1, np.zeros((n, 3)))])
         rows = native_results(model, n, calls)
@@ -44,6 +45,8 @@ class TriatomicTests(unittest.TestCase):
             import merit
 
             order = [2, 0, 3, 1] if system in ("H2NSi", "H2SiN") else [n-1, *range(n-1)]
+            if system == "H4O2":
+                order = [3, 5, 4, 0, 2, 1]
             for point, record in zip(xyz, records):
                 atoms = [[symbols[i], *point[i]] for i in order]
                 energy, gradient = merit.pg(system, model, atoms)
@@ -88,3 +91,12 @@ class TriatomicTests(unittest.TestCase):
     def test_h2nsicc(self):
         self.compare("H2NSi", "H2NSi_RCCSDT_AV5Z_2011", ("N", "Si", "H", "H"), 2e-10,
                      "qml_h2nsicc.txt", count=16, energy_tol=4e-11)
+
+    def test_published_spring_exchange(self):
+        self.compare("ABCD", "ABCD_LEPS_JMJ_1998", ("A", "B", "C", "D"), 2e-10, "jmj_m2.txt", count=15)
+
+    def test_four_site_water(self):
+        for model, fixture in [("H4O2_TIP4P_Ew_2004", "tip4pew.txt"), ("H4O2_TIP4P_FB_2014", "tip4pfb.txt")]:
+            with self.subTest(model=model):
+                self.compare("H4O2", model, ("O", "H", "H", "O", "H", "H"), 3e-9,
+                             fixture, count=15, energy_tol=1e-9)

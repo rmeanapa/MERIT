@@ -1335,6 +1335,9 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("ABCD", "ABCD_LEPS_JMJ_1998"): "JMJ_dimer_exchange",
+    ("H4O2", "H4O2_TIP4P_Ew_2004"): "TIP4P_dimer",
+    ("H4O2", "H4O2_TIP4P_FB_2014"): "TIP4P_dimer",
     ("H4O2", "H4O2_SPC_1981"): "SPC_dimer",
     ("LiH2p", "LiH2p_1_1Ap_2023"): "LiH2p_exchange",
     ("LiH2p", "LiH2p_2_1Ap_2023"): "LiH2p_exchange",
@@ -1462,6 +1465,21 @@ def coordinates(
 ) -> tuple[tuple[float, ...], ...]:
     """Return one deterministic geometry inside the two-point test envelope."""
 
+    if system_name in ("JMJ_dimer_exchange", "TIP4P_dimer"):
+        if natoms != (4 if system_name == "JMJ_dimer_exchange" else 6):
+            raise ValueError(f"Incorrect atom count for {system_name}")
+        if not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
+            raise ValueError("Invalid geometry index")
+        if system_name == "JMJ_dimer_exchange":
+            # Fix the AC separation and perturb only the two free coordinates.
+            b, oscillator = ((.742, 1.3), (3., -1.3), (1.871, 0.),
+                             (1.3, .4), (1.3, .8), (1.3, .6),
+                             (2.442, -.8), (2.442, -.4), (2.442, -.6))[geometry_index-1]
+            return ((0., 0., 0.), (b, 0., 0.), (3.742, 0., 0.), (b-oscillator, -1., 0.))
+        # Preserve both rigid monomers during the separation scans.
+        r = (2.7, 4.5, 3.6, 2.9, 3.1, 3., 3.7, 4.1, 3.9)[geometry_index-1]
+        return ((0., 0., 0.), (.9572, 0., 0.), (-.239987208409, .926627206486, 0.),
+                (r, 0., 0.), (r+.585882276618, 0., .756950327264), (r+.585882276618, 0., -.756950327264))
     system_geometries = SYSTEM_GEOMETRIES.get(system_name)
     if system_geometries is not None:
         first_points, second_points = system_geometries

@@ -1,4 +1,5 @@
 {
+  "ABCD/ABCD_LEPS_JMJ_1998.f90": "1ae188d4289275d61e9da1756688cccff5c67d3b97130dd101b4be7bd0f4e72d",
   "AHB/AHB_MGB_2006.f90": "5b306f86f265ca90c8286cb14688934fa4303ab7b6de0b2b9683768db4b9e05e",
   "AHB/AHB_QML_Confined.f90": "5fe204a5e6e4142c7134982e98bdb32286bbf435e2eb320598efbe84cdb20386",
   "AHB/merit_ahb_transfer.f90": "496bab81db0bb038b4e6d1423eee81f300eb771d77e3de263e7f12cc3f1af3f7",
@@ -24,6 +25,8 @@
   "H2SiN/H2SiN_RCCSDT_F12b_2011.f90": "bcedb7f3098a0150d498bde37c5fa5f4db8a76ba09f2be4a7350a346baf8f368",
   "H3Op/merit_h3op_exel_2020_fit.f90": "fa81f76abcd718ccd33b43b9687ce572071a86f969fddf967dd21ccb57c18f88",
   "H3p/merit_mizatep_parameters.f90": "b55ebd8f8a7e85eeb5c6892ac96d6ba1179bcc60debc8fd820fc39d2b9504d03",
+  "H4O2/H4O2_TIP4P_Ew_2004.f90": "64f161658b6842ebf32b4477c776eccbc20fb7227674f02e7b5c816a8a9f2ed0",
+  "H4O2/H4O2_TIP4P_FB_2014.f90": "f95249ade4d2a8c47091e0abdeb752b38b5aa6144b2eb658f9bf1f985b6fa242",
   "HC2O4m/merit_hc2o4m_pip_2026_fit.f90": "08f3143b174dc2021126d9b947bf1c142fa5e14f4b2ce015282ca143490b05eb",
   "HOO/merit_hoo_excited_fit.f90": "7d06f75b55f33bc583f66d76c7f184847474b0091d04c8a80b08376d15d61fc5",
   "HeH2p/merit_heh2p_adt_block_1.f90": "18acfdd27365fe596a972617a9578878b3db4cab66f1d159f77f7004985b1947",

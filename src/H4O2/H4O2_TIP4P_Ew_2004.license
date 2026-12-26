@@ -1,0 +1,5 @@
+Independent MERIT implementation under GPL-3.0-or-later.
+Model: https://doi.org/10.1063/1.1683075
+Scalar parameters verified against OpenMM 8.6.1:
+https://github.com/openmm/openmm/blob/b399af4725573963b46d6c1083fdcf7a37615857/wrappers/python/openmm/app/data/tip4pew.xml
+The reference evaluator and XML files are not bundled.

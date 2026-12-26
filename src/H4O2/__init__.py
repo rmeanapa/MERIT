@@ -5,7 +5,8 @@ import numpy as np
 import sys
 from merit.core.python.geometry import reorder_geometry
 
-PAIR_SURFACES = ("H4O2_TIP3P_1983", "H4O2_SPCE_1987", "H4O2_SPC_1981")
+PAIR_SURFACES = ("H4O2_TIP3P_1983", "H4O2_SPCE_1987", "H4O2_SPC_1981",
+                 "H4O2_TIP4P_Ew_2004", "H4O2_TIP4P_FB_2014")
 
 def intro():
 
@@ -20,6 +21,8 @@ def intro():
     2.   H4O2_TIP3P_1983:  TIP3P water dimer interaction,                 P/G
     3.   H4O2_SPCE_1987:   SPC/E water dimer interaction,                 P/G
     4.   H4O2_SPC_1981:    SPC water dimer interaction,                   P/G
+    5.   H4O2_TIP4P_Ew_2004: TIP4P-Ew water dimer interaction,            P/G
+    6.   H4O2_TIP4P_FB_2014: TIP4P-FB water dimer interaction,            P/G
 
 
         """)
@@ -49,7 +52,9 @@ def intro_detail():
     2.   H4O2_TIP3P_1983:  Jorgensen et al., doi:10.1063/1.445869
     3.   H4O2_SPCE_1987:   Berendsen et al., doi:10.1021/j100308a038
     4.   H4O2_SPC_1981:    Berendsen et al., doi:10.1007/978-94-015-7658-1_21
-                           Use consecutive O,H,H monomers for all three pair models.
+    5.   H4O2_TIP4P_Ew_2004: Horn et al., doi:10.1063/1.1683075
+    6.   H4O2_TIP4P_FB_2014: Wang et al., doi:10.1021/jz500737m
+                           Use consecutive O,H,H monomers for all pair models.
 
 
         """)

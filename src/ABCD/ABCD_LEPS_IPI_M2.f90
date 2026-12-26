@@ -21,9 +21,8 @@ module merit_abcd_leps_ipi_m2_pes
 
     !> @brief Return the energy in eV and its Cartesian gradient in eV per angstrom.
     subroutine evaluate( x, igrad, p, g, d, status )
-        use merit_abc_exchange, only: exchange_energy
-        use merit_status,       only: merit_status_t, status_invalid_input
-        use merit_geometry,     only: all_pair_distances
+        use merit_abc_exchange, only: spring_exchange
+        use merit_status,       only: merit_status_t
         real(wp), intent(in)  :: x(4,3)
         integer, intent(in)   :: igrad
         real(wp), intent(out) :: p(1), g(1,4,3), d(1,1,4,3)
@@ -31,27 +30,7 @@ module merit_abcd_leps_ipi_m2_pes
         ! Core pair order is AB,AC,BC. The original 1.154 literal rounds to binary32 first.
         real(wp), parameter :: scale(3) = [4.746_wp/1.05_wp, 3.445_wp/1.80_wp, 4.746_wp/1.05_wp]
         real(wp), parameter :: coupling = 1.1540000438690185546875_wp, spring = 0.2025_wp
-        real(wp)            :: abc(3,3), grad(1,3,3), nac(1,1,3,3), r(3)
-        real(wp)            :: displacement, slope, ab(3), ac(3)
-        type(merit_status_t) :: result
-        g   = 0; d = 0
-        abc = x(:3,:)
-        call exchange_energy(abc, igrad, scale, p, grad, nac, result)
-        if( present(status) ) status = result
-        if( result%code == status_invalid_input ) return
-        call all_pair_distances(abc, r)
-        displacement = r(1)-r(2)/2+(x(2,1)-x(4,1))/coupling
-        p            = p+2*spring*displacement**2
-        if( igrad == 1 )then
-            slope    = 4*spring*displacement
-            ab       = slope*(x(2,:)-x(1,:))/r(1)
-            ac       = slope*(x(3,:)-x(1,:))/(2*r(2))
-            g(1,1,:) = grad(1,1,:)-ab+ac
-            g(1,2,:) = grad(1,2,:)+ab
-            g(1,3,:) = grad(1,3,:)-ac
-            g(1,2,1) = g(1,2,1)+slope/coupling
-            g(1,4,1) = -slope/coupling
-        endif
+        call spring_exchange(x, igrad, scale, coupling, spring, p, g, d, status)
     end subroutine evaluate
 end module merit_abcd_leps_ipi_m2_pes
 

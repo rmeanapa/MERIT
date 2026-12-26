@@ -2557,3 +2557,83 @@ when differencing electronic energies near −9400 eV.
 These bounds round upward over the native and Python checks. The tests
 allow 4 × 10⁻¹¹ eV for compiler rounding in the absolute energies and
 2 × 10⁻¹⁰ eV/Å for error in the independent projection near the steep walls.
+
+## Published LEPS Model II and four-site water dimers
+
+### ABCD_LEPS_JMJ_1998
+
+[Jónsson, Mills and Jacobsen, Appendix A.2, equation 18](https://hj.hi.is/papers/paperNEBleri.pdf)
+gives a reduced exchange benchmark coupled to a harmonic oscillator
+([chapter DOI](https://doi.org/10.1142/9789812839664_0016)). A and C are
+fixed 3.742 Å apart on the x axis, with B between them. D represents the
+oscillator, using Bx − Dx as in i-PI. The model describes A + BC ⇌ AB + C
+in a medium. Its sites are abstract labels. No energy shift is applied.
+The LEPS term vanishes for separated sites and the spring contributes
+zero when relaxed.
+
+The published b = 0.80 divides the BC terms by 1.80. The existing
+`ABCD_LEPS_IPI_M2` applies it to AC. Both now use the same analytic
+spring derivative. The published model uses 1.154 in working precision,
+while the existing i-PI wrapper preserves its original rounding.
+
+The independent driver calls the unmodified [i-PI V_LEPS Fortran routine](https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/LEPS.f90)
+with the published AB, BC, AC parameters and adds equation 18. The i-PI
+Model II wrapper has different parameters and an incomplete force loop.
+The gradient reference uses five-point differences of the combined
+energy with a 0.0001 Å step. The driver differentiates all 12 components,
+including the fixed endpoints of the two-coordinate scan. Tests cover
+both exchange arrangements, the midpoint and both signs of oscillator
+displacement. Tolerances are 2 × 10⁻¹² eV and 2 × 10⁻¹⁰ eV/Å to allow for
+arithmetic rounding and cancellation in the differences.
+
+### H4O2_TIP4P_Ew_2004 and H4O2_TIP4P_FB_2014
+
+[Horn et al. (2004)](https://doi.org/10.1063/1.1683075) and
+[Wang et al. (2014)](https://doi.org/10.1021/jz500737m) define two
+distinct four-site rigid water models. These entries return the isolated
+pair interaction at zero external field, with zero at infinite separation.
+Supply two consecutive O,H,H groups in Å with 0.9572 Å bonds and a
+104.52° angle. The code preserves the input geometry. It adds no internal
+restraints, periodic images, cutoff or long-range corrections. Gradients
+are unconstrained Cartesian derivatives of the pair energy. The negative
+charge is a virtual site on each bisector. Its gradient is distributed
+among the parent atoms while the Lennard-Jones interaction acts on O.
+
+We used the OpenMM 8.6.1 Reference platform with [tip4pew.xml](https://github.com/openmm/openmm/blob/b399af4725573963b46d6c1083fdcf7a37615857/wrappers/python/openmm/app/data/tip4pew.xml)
+and [tip4pfb.xml](https://github.com/openmm/openmm/blob/b399af4725573963b46d6c1083fdcf7a37615857/wrappers/python/openmm/app/data/tip4pfb.xml).
+We found no original Fortran evaluator for these exact isolated pairs.
+The replay evaluates only the nonbonded force, converts kJ/mol to eV
+and negates the forces on the six physical atoms. It samples hydrogen
+bonding, close contact, rotated configurations and long range.
+
+Two unit charges 1 Å apart gave 14.399645478425668 eV in OpenMM versus
+14.399645468683595 eV with MERIT's shared constants. In an isolated
+diagnostic build matching the OpenMM prefactor reduced the differences
+to at most 4.00 × 10⁻¹⁵ eV and 5.22 × 10⁻¹⁵ eV/Å. The shipped code retains
+the shared constants. The limits of 10⁻⁹ eV and 3 × 10⁻⁹ eV/Å accommodate
+the measured difference across these geometries.
+
+### Replay and results
+
+Each model has 15 points, including all nine catalog geometries.
+The table gives maximum absolute errors over the Fortran and Python checks.
+
+| Model | Energy (eV) | Cartesian component (eV/Å) |
+| --- | ---: | ---: |
+| ABCD_LEPS_JMJ_1998 | 8.89 × 10⁻¹⁶ | 1.03 × 10⁻¹¹ |
+| H4O2_TIP4P_Ew_2004 | 4.92 × 10⁻¹⁰ | 1.84 × 10⁻⁹ |
+| H4O2_TIP4P_FB_2014 | 5.22 × 10⁻¹⁰ | 1.87 × 10⁻⁹ |
+
+Only reference regeneration needs the linked LEPS.f90 and OpenMM.
+The replay checks the three input hashes. We used Python 3.11, NumPy,
+OpenMM 8.6.1 and GNU Fortran with `-O0 -fcheck=all`.
+
+```sh
+mkdir -p build/originals
+python -m tests.verify_jmj_water /path/to/LEPS.f90 build/originals
+python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models -v
+```
+
+Compare the regenerated jmj_m2.txt, tip4pew.txt and tip4pfb.txt with
+the frozen files in tests/data. Evaluation, export and routine tests
+use the embedded parameters and require no download.

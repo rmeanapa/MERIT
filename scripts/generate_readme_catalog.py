@@ -180,6 +180,12 @@ def surface_description(source: SurfaceSource) -> str:
         return "Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance"
     if source.surface_name == "ClH2p_B3LYP_V2_2023":
         return "Bending and stretching vibrations of chloronium near equilibrium, B3LYP/cc-pVTZ version 2"
+    if source.surface_name == "ABCD_LEPS_JMJ_1998":
+        return "A + BC ⇌ AB + C coupled to a harmonic oscillator, published LEPS Model II"
+    if source.surface_name == "H4O2_TIP4P_Ew_2004":
+        return "Interaction of two rigid water molecules with off-oxygen charges (TIP4P-Ew)"
+    if source.surface_name == "H4O2_TIP4P_FB_2014":
+        return "Rigid water dimer interaction with ForceBalance parameters (TIP4P-FB)"
     if source.surface_name == "ABCD_LEPS_IPI_M2":
         return "A + BC ⇌ AB + C with a fourth site coupled along the x axis (i-PI Model II)"
     if source.surface_name == "H2O_QML_TIPS_2022":
@@ -428,7 +434,10 @@ def generated_catalog() -> str:
             cells.append(f'<td><a href="{path}"><code>{surface_name_label(source.surface_name)}</code></a></td>')
             application, citation = scientific_details(source)
             description = surface_description(source)
-            if application and source.surface_name not in ("H2OBr_PIP", "ABC_LEPS_JMJ_1998", "AHB_MGB_2006", "AHB_QML_Confined"):
+            if application and source.surface_name not in (
+                "H2OBr_PIP", "ABC_LEPS_JMJ_1998", "ABCD_LEPS_JMJ_1998", "ABCD_LEPS_IPI_M2",
+                "AHB_MGB_2006", "AHB_QML_Confined",
+            ):
                 description += "<br>" + escape(application)
             if citation:
                 # Long DOI strings and URLs can otherwise widen the whole table on expansion.
