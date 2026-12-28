@@ -100,3 +100,16 @@ class TriatomicTests(unittest.TestCase):
             with self.subTest(model=model):
                 self.compare("H4O2", model, ("O", "H", "H", "O", "H", "H"), 3e-9,
                              fixture, count=15, energy_tol=1e-9)
+
+    def test_beryllium_exchange(self):
+        # Check the original POTLIB constant and a separate full-precision replay.
+        for fixture, tolerance in [("befh_leps.txt", 4e-8), ("befh_leps_refined.txt", 2e-12)]:
+            with self.subTest(reference=fixture):
+                self.compare("BeFH", "BeFH_LEPS_SCGZ_1978", ("Be", "F", "H"), tolerance,
+                             fixture, count=15, energy_tol=tolerance)
+
+    def test_three_and_five_site_water(self):
+        for model, fixture in [("H4O2_TIP3P_FB_2014", "tip3pfb.txt"), ("H4O2_TIP5P_2000", "tip5p.txt")]:
+            with self.subTest(model=model):
+                self.compare("H4O2", model, ("O", "H", "H", "O", "H", "H"), 3e-9,
+                             fixture, count=15, energy_tol=1e-9)

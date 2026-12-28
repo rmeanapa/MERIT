@@ -1,4 +1,4 @@
-"""Regenerate the published spring exchange and rigid four-site dimer references."""
+"""Regenerate the published spring exchange and rigid water dimer references."""
 import hashlib
 from pathlib import Path
 import subprocess
@@ -58,28 +58,32 @@ def water(model, digest):
     verify(path, digest)
     topology = app.Topology()
     chain = topology.addChain()
+    virtual = {"tip3pfb": (), "tip5p": ("M1", "M2")}.get(model, ("M",))
+    sites = 3 + len(virtual)
     for _ in range(2):
         residue = topology.addResidue("HOH", chain)
         oxygen = topology.addAtom("O", app.element.oxygen, residue)
         for name in ("H1", "H2"):
             topology.addBond(oxygen, topology.addAtom(name, app.element.hydrogen, residue))
-        topology.addAtom("M", None, residue)
+        for name in virtual:
+            topology.addAtom(name, None, residue)
     system = app.ForceField(str(path)).createSystem(topology, nonbondedMethod=app.NoCutoff, rigidWater=True)
     for force in system.getForces():
         if isinstance(force, mm.NonbondedForce):
             force.setForceGroup(1)
     ctx = mm.Context(system, mm.VerletIntegrator(0.001), mm.Platform.getPlatformByName("Reference"))
-    points = [np.array(coordinates(6, i, system_name="TIP4P_dimer")) for i in range(1, 10)]
+    geometry = "TIP3P_FB_dimer" if model == "tip3pfb" else "TIP4P_dimer"
+    points = [np.array(coordinates(6, i, system_name=geometry)) for i in range(1, 10)]
     monomer = points[0][:3]
     for distance in (2.5, 3.2, 8.):
         for sign in (-1, 1):
             points.append(np.vstack([monomer, sign*monomer[:, [2, 0, 1]] + [.3, distance, -.2]]))
     rows = []
-    physical = [0, 1, 2, 4, 5, 6]
+    physical = [0, 1, 2, sites, sites+1, sites+2]
     kjmol = unit.kilojoule_per_mole
     conversion = 6.02214076e23*1.602176634e-19/1000
     for x in points:
-        positions = np.zeros((8, 3))
+        positions = np.zeros((2*sites, 3))
         positions[physical] = x
         ctx.setPositions(positions*unit.angstrom)
         ctx.computeVirtualSites()
@@ -94,6 +98,8 @@ def main(leps, destination):
     header = "Coordinates (angstrom), energy (eV), Cartesian gradient (eV/angstrom)"
     np.savetxt(destination/"jmj_m2.txt", exchange(leps), header=header)
     for model, digest in [
+        ("tip3pfb", "2c8bf8b0d32656ecf68a86a7e984bd48142a0e7c1d79518b59e40c8ad28cd21d"),
+        ("tip5p", "629be658c89f301747f5aef2ab151ef261df9a52ed426347e38b12657f714b52"),
         ("tip4pew", "67ee2f4c2d73eec3ecf9b6c1ac19ecf1143a9205a45ac275b1749a410a495106"),
         ("tip4pfb", "31f97467a70b9ade315029ff8a5a613db964ecd0340ffa4aa297556b3298674f"),
     ]:

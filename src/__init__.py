@@ -210,7 +210,7 @@ def manual():
       merit.system()
 
     ABC ABCD AHB ALC AlmHn Aln ArN2 ArNO AsH3
-    BeH2 BrH2 BrHCl BrNH3
+    BeFH BeH2 BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O CNH CNO
     C2H6OH C2H7 COCO CO2CO C3H7NO C6H5SH C6H6O C7H8S
     CH2 CH2BrCl CH2O CH2O2 CH2OH CH2p CH3 CH3CN CH3NH2 CH3OH CH4Br CH4Cl CH4Ni
@@ -551,6 +551,9 @@ def manual():
     74.  S1.   ArNO_Ap_PIPNN:      single state, A' symmetry, P
     75.  S2.   ArNO_App_PIPNN:     single state, A'' symmetry, P
 
+    BeFH:
+    BeFH_LEPS_SCGZ_1978: collinear Be + HF exchange, P/G
+
     BrH2:
     76.  S1.   BrH2_LEPS_LTBZ1_1995:   single-state, P/G
     77.  S2.   BrH2_LEPS_W_1959:       single-state, P/G
@@ -781,8 +784,11 @@ def manual():
     H3S:
     204. S1.  H3S_PIPNN:         single-state, P/G
 
-    H4O2: --disabled
+    H4O2:
     205. S1.  H4O2_PIP:          single-state, P
+    Rigid pair interactions (O,H,H,O,H,H), P/G:
+    H4O2_SPC_1981, H4O2_SPCE_1987, H4O2_TIP3P_1983, H4O2_TIP3P_FB_2014,
+    H4O2_TIP4P_Ew_2004, H4O2_TIP4P_FB_2014, H4O2_TIP5P_2000
 
     HClOH:
     206. S1.  HClOH_PIPNN:       single-state, P
@@ -1011,7 +1017,7 @@ def system():
 
     ====Alphabetical List of Systems====
     ALC AlmHn Aln ArN2 ArNO AsH3
-    BeH2 BrH2 BrHCl BrNH3
+    BeFH BeH2 BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O CNH CNO
     C2H6OH C2H7 COCO CO2CO C3H7NO C6H5SH C6H6O C7H8S
     CH2 CH2BrCl CH2O CH2O2 CH2OH CH2p CH3 CH3CN CH3NH2 CH3OH CH4 CH4Br CH4Cl CH4Ni

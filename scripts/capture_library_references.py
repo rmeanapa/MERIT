@@ -1335,6 +1335,8 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("H4O2", "H4O2_TIP3P_FB_2014"): "TIP3P_FB_dimer",
+    ("H4O2", "H4O2_TIP5P_2000"): "TIP4P_dimer",
     ("ABCD", "ABCD_LEPS_JMJ_1998"): "JMJ_dimer_exchange",
     ("H4O2", "H4O2_TIP4P_Ew_2004"): "TIP4P_dimer",
     ("H4O2", "H4O2_TIP4P_FB_2014"): "TIP4P_dimer",
@@ -1465,7 +1467,15 @@ def coordinates(
 ) -> tuple[tuple[float, ...], ...]:
     """Return one deterministic geometry inside the two-point test envelope."""
 
-    if system_name in ("JMJ_dimer_exchange", "TIP4P_dimer"):
+    if system_name == "BeFH":
+        if natoms != 3 or not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
+            raise ValueError("Invalid BeFH geometry")
+        # Follow the collinear valley through the saddle instead of stretching both bonds at once.
+        bef, fh = ((8., .917), (1.362, 8.), (1.60963727, 1.10629054),
+                   (2.5, .91), (2.5, .95), (2., .98),
+                   (1.35, 2.), (1.40, 2.), (1.48, 1.35))[geometry_index-1]
+        return ((-bef, 0., 0.), (0., 0., 0.), (fh, 0., 0.))
+    if system_name in ("JMJ_dimer_exchange", "TIP4P_dimer", "TIP3P_FB_dimer"):
         if natoms != (4 if system_name == "JMJ_dimer_exchange" else 6):
             raise ValueError(f"Incorrect atom count for {system_name}")
         if not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
@@ -1478,6 +1488,12 @@ def coordinates(
             return ((0., 0., 0.), (b, 0., 0.), (3.742, 0., 0.), (b-oscillator, -1., 0.))
         # Preserve both rigid monomers during the separation scans.
         r = (2.7, 4.5, 3.6, 2.9, 3.1, 3., 3.7, 4.1, 3.9)[geometry_index-1]
+        if system_name == "TIP3P_FB_dimer":
+            # TIP3P-FB uses 1.01181082494 angstrom and 1.88754640288 radians.
+            # Fix Cartesian components so libm rounding cannot change frozen coordinates.
+            dx, dz = 0.5936665995512134, 0.819341878609328
+            return ((0., 0., 0.), (1.01181082494, 0., 0.), (-0.3151587972378843, 0.9614759892942378, 0.),
+                    (r, 0., 0.), (r+dx, 0., dz), (r+dx, 0., -dz))
         return ((0., 0., 0.), (.9572, 0., 0.), (-.239987208409, .926627206486, 0.),
                 (r, 0., 0.), (r+.585882276618, 0., .756950327264), (r+.585882276618, 0., -.756950327264))
     system_geometries = SYSTEM_GEOMETRIES.get(system_name)

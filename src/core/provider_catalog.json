@@ -982,6 +982,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "BeFH",
+      "surface_name": "BeFH_LEPS_SCGZ_1978",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "BeH2",
       "surface_name": "BeH2_2state_NN_2025_DPEM",
       "entry_point": "dpem",
@@ -3653,6 +3663,16 @@
     },
     {
       "system_name": "H4O2",
+      "surface_name": "H4O2_TIP3P_FB_2014",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4O2",
       "surface_name": "H4O2_TIP4P_Ew_2004",
       "entry_point": "pes",
       "atom_count": 6,
@@ -3664,6 +3684,16 @@
     {
       "system_name": "H4O2",
       "surface_name": "H4O2_TIP4P_FB_2014",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4O2",
+      "surface_name": "H4O2_TIP5P_2000",
       "entry_point": "pes",
       "atom_count": 6,
       "state_count": 1,

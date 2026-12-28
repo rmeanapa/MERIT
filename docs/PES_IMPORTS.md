@@ -2637,3 +2637,84 @@ python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models 
 Compare the regenerated jmj_m2.txt, tip4pew.txt and tip4pfb.txt with
 the frozen files in tests/data. Evaluation, export and routine tests
 use the embedded parameters and require no download.
+
+## Collinear BeFH exchange and two rigid water dimers
+
+### BeFH_LEPS_SCGZ_1978
+
+This entry implements the **LEPS comparison model** in
+[Table IV, page 3803](https://www-leland.stanford.edu/group/Zarelab/publinks/156.pdf#page=14)
+of [Schor, Chapman, Green and Zare (1978)](https://doi.org/10.1063/1.437044).
+The same paper reports a distinct configuration-interaction surface.
+Use Be,F,H with F between Be and H. The model is intended for collinear
+Be + FH ⇌ BeF + H. The Cartesian extension gives no independent evidence
+for bent geometries. The zero is separated Be and equilibrium HF. The
+BeF + H limit is −0.5 kcal/mol. The saddle at approximately 1.60964 Å
+for Be–F and 1.10629 Å for F–H gives 28.49 kcal/mol above reactants,
+consistent with the reported 28 kcal/mol barrier.
+
+We did not locate the authors' 1978 implementation. The independent test
+loads the published dissociation energies, lengths, inverse lengths and
+Sato parameters into the unmodified general extended LEPS routines in
+[POTLIB's BrHCl_LEPS1.f as distributed by ChemPotPy](https://github.com/shuyinan/chempotpy/blob/c1a0e5b2afff84828019a2b19a4fb012ecf8704a/chempotpy/BrHCl/BrHCl_LEPS1.f).
+The driver supplies BeF,FH,BeH parameters before PREPOT and calls POT
+directly. It compensates for PREPOT's length conversion so the table's
+bohr and inverse bohr values pass through unchanged. It reverses the
+routine's kcal/mol conversion before converting energies and analytic
+gradients to eV and eV/Å. The 15 points include the saddle, both channels,
+rotated collinear approaches and separated fragments at 25 Å.
+
+The original evaluator uses 1.41421356 for √2. A second replay changes
+only that literal to sqrt(2.0D0) in a temporary copy. Keep both fixtures
+to distinguish the rounding effect from a change to the surface. The
+absolute test limits are 4 × 10⁻⁸ for the original and 2 × 10⁻¹² for
+the full-precision replay in the public units.
+
+### H4O2_TIP3P_FB_2014 and H4O2_TIP5P_2000
+
+[Wang et al. (2014)](https://doi.org/10.1021/jz500737m) give the
+three-site ForceBalance model. Its fitted geometry uses 1.01181082494 Å
+O–H lengths and a 1.88754640288 radian H–O–H angle.
+[Mahoney and Jorgensen (2000)](https://doi.org/10.1063/1.481505)
+place two TIP5P charge sites on opposite sides of each water plane.
+Use 0.9572 Å and 104.52° for TIP5P. MERIT constructs the lone pairs
+from the O–H vectors and differentiates their cross product analytically.
+
+Both entries use O,H,H,O,H,H labels. They return only the isolated
+intermolecular interaction with zero at infinite separation. The input
+geometry is preserved and the physical-atom gradients are unconstrained.
+No original Fortran evaluator was found for these isolated dimers.
+The independent reference uses OpenMM 8.6.1's Reference platform,
+[tip3pfb.xml](https://github.com/openmm/openmm/blob/b399af4725573963b46d6c1083fdcf7a37615857/wrappers/python/openmm/app/data/tip3pfb.xml)
+and [tip5p.xml](https://github.com/openmm/openmm/blob/b399af4725573963b46d6c1083fdcf7a37615857/wrappers/python/openmm/app/data/tip5p.xml).
+It negates the forces after virtual-site redistribution. The 15 geometries
+per model include close approaches, different orientations and long range.
+The preceding four-site models' Coulomb-factor difference also applies
+here. Matching that constant in a diagnostic build reduced the maximum
+errors below 2 × 10⁻¹⁵ eV and 7 × 10⁻¹⁵ eV/Å. Tests retain the same
+10⁻⁹ eV and 3 × 10⁻⁹ eV/Å limits with MERIT's shared constants.
+
+### Validation and replay
+
+| Independent reference | Max absolute energy error (eV) | Max Cartesian component error (eV/Å) |
+| --- | ---: | ---: |
+| BeFH, published table in original POTLIB evaluator | 1.40 × 10⁻⁸ | 2.64 × 10⁻⁸ |
+| BeFH, full-precision √2 diagnostic | 2.03 × 10⁻¹⁵ | 6.67 × 10⁻¹⁵ |
+| TIP3P-FB, OpenMM | 3.84 × 10⁻¹⁰ | 1.49 × 10⁻⁹ |
+| TIP5P, OpenMM | 2.89 × 10⁻¹⁰ | 6.12 × 10⁻¹⁰ |
+
+The release files are only needed to reproduce the frozen references.
+Use GNU Fortran with the driver's `-O0 -std=legacy` options, NumPy and
+the OpenMM environment described above. The water replay also regenerates
+the previous batch's fixtures, so it takes the same i-PI source as before.
+
+```sh
+mkdir -p build/originals
+python -m tests.verify_befh /path/to/BrHCl_LEPS1.f build/originals
+python -m tests.verify_jmj_water /path/to/LEPS.f90 build/originals
+python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models -v
+```
+
+Compare befh_leps.txt, befh_leps_refined.txt, tip3pfb.txt and tip5p.txt
+with their copies in tests/data. Routine tests read only the frozen data.
+All parameters are embedded in the individual surfaces.

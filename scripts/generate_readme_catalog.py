@@ -180,6 +180,12 @@ def surface_description(source: SurfaceSource) -> str:
         return "Proton transfer along a symmetric linear hydrogen bond with variable donor–acceptor distance"
     if source.surface_name == "ClH2p_B3LYP_V2_2023":
         return "Bending and stretching vibrations of chloronium near equilibrium, B3LYP/cc-pVTZ version 2"
+    if source.surface_name == "BeFH_LEPS_SCGZ_1978":
+        return "Collinear Be + HF ⇌ BeF + H exchange, Table IV LEPS comparison model"
+    if source.surface_name == "H4O2_TIP3P_FB_2014":
+        return "Three-site rigid water dimer with ForceBalance parameters (TIP3P-FB)"
+    if source.surface_name == "H4O2_TIP5P_2000":
+        return "Rigid water dimer with two out-of-plane lone-pair charge sites per monomer (TIP5P)"
     if source.surface_name == "ABCD_LEPS_JMJ_1998":
         return "A + BC ⇌ AB + C coupled to a harmonic oscillator, published LEPS Model II"
     if source.surface_name == "H4O2_TIP4P_Ew_2004":
