@@ -2656,7 +2656,7 @@ consistent with the reported 28 kcal/mol barrier.
 We did not locate the authors' 1978 implementation. The independent test
 loads the published dissociation energies, lengths, inverse lengths and
 Sato parameters into the unmodified general extended LEPS routines in
-[POTLIB's BrHCl_LEPS1.f as distributed by ChemPotPy](https://github.com/shuyinan/chempotpy/blob/c1a0e5b2afff84828019a2b19a4fb012ecf8704a/chempotpy/BrHCl/BrHCl_LEPS1.f).
+[BrHCl_LEPS1.f](../src/BeFH/BeFH_LEPS_SCGZ_1978.license).
 The driver supplies BeF,FH,BeH parameters before PREPOT and calls POT
 directly. It compensates for PREPOT's length conversion so the table's
 bohr and inverse bohr values pass through unchanged. It reverses the

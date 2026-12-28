@@ -1,3 +1,6 @@
 Independent MERIT implementation under GPL-3.0-or-later.
 Parameters from Table IV of Schor et al., https://doi.org/10.1063/1.437044
 No external evaluator or publication text is bundled.
+
+Independent verification used POTLIB's BrHCl_LEPS1.f as distributed by ChemPotPy.
+Source: https://github.com/shuyinan/chempotpy/blob/c1a0e5b2afff84828019a2b19a4fb012ecf8704a/chempotpy/BrHCl/BrHCl_LEPS1.f
