@@ -31,7 +31,7 @@ module merit_hc2o4m_physnet_ccsdt_2025_pes
     end subroutine evaluate
 end module merit_hc2o4m_physnet_ccsdt_2025_pes
 
-!> @brief Expose the hydrogen-oxalate PhysNet fit through MERIT's PES entry point.
+!> @brief Expose the hydrogen-oxalate PhysNet fit through MERIT's Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_kinds,                         only: wp
     use merit_hc2o4m_physnet_ccsdt_2025_pes, only: evaluate

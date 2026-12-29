@@ -1,6 +1,9 @@
 """Compare the embedded ground-state CO2 fit with the released Fortran evaluator."""
 
+import importlib.util
 import json
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,7 +15,21 @@ class CO2GroundASWTests(unittest.TestCase):
 
     def test_original_fortran_points(self):
         from merit.CO2 import check, reverse_order
-        from merit.CO2.CO2_Ground_CCSDTF12_RKHS import pes
+        from scripts.build_pes import build_surface
+        from scripts.export_standalone import select_surface
+
+        source = select_surface("CO2/CO2_Ground_CCSDTF12_RKHS")
+        temporary = tempfile.TemporaryDirectory(prefix="merit-co2-asw-")
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        result = build_surface(source, root/"build", root/"out", root/"logs",
+                               sys.executable, "meson", False)
+        if not result.passed:
+            self.fail(Path(result.log_path).read_text()[-4000:])
+        spec = importlib.util.spec_from_file_location(source.surface_name, result.artifact_path)
+        extension = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(extension)
+        pes = extension.pes
 
         fixture = json.loads((Path(__file__).parent / "data/co2_ground_asw_original.json").read_text())
         self.assertEqual(len(fixture["points"]), 10)
