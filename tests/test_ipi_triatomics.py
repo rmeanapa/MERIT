@@ -96,7 +96,9 @@ class TriatomicTests(unittest.TestCase):
         self.compare("ABCD", "ABCD_LEPS_JMJ_1998", ("A", "B", "C", "D"), 2e-10, "jmj_m2.txt", count=15)
 
     def test_four_site_water(self):
-        for model, fixture in [("H4O2_TIP4P_Ew_2004", "tip4pew.txt"), ("H4O2_TIP4P_FB_2014", "tip4pfb.txt")]:
+        for model, fixture in [("H4O2_TIP4P_Ew_2004", "tip4pew.txt"), ("H4O2_TIP4P_FB_2014", "tip4pfb.txt"),
+                               ("H4O2_TIP4P_Original_1983", "tip4p_original.txt"),
+                               ("H4O2_TIP4P_2005", "tip4p_2005.txt")]:
             with self.subTest(model=model):
                 self.compare("H4O2", model, ("O", "H", "H", "O", "H", "H"), 3e-9,
                              fixture, count=15, energy_tol=1e-9)

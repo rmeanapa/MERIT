@@ -15,6 +15,7 @@ module merit_co2_rkhs_runtime
     implicit none
     private
     public :: evaluate_co2_rkhs_surface
+    public :: jacobi_coordinates, radial_correction, radial_correction_derivative
     real(wp), parameter :: carbon_mass = 12.00000_wp
     real(wp), parameter :: oxygen_mass = 15.99491462_wp
 

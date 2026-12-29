@@ -17,48 +17,82 @@ module merit_rkhs
 
     contains
 
-    !> @brief Evaluate a 3D TS2/RP2 RKHS with selectable radial decay powers from immutable fast lookup sums.
-    pure subroutine evaluate_ts2_rp2_fast_3d( point, lookup_sums, first_decay_power, second_decay_power, value )
-        real(wp), intent(in)  :: point(3), lookup_sums(:)
-        integer, intent(in)   :: first_decay_power, second_decay_power
-        real(wp), intent(out) :: value
-        real(wp)              :: gamma_new(size(lookup_sums)), gamma_old(size(lookup_sums))
-        integer               :: first_index, first_mode, new_index, old_index
-        integer               :: second_index, second_mode, third_index
+    !> @brief Evaluate a 3D TS2/RP2 RKHS and optional first derivative from immutable fast lookup sums.
+    pure subroutine evaluate_ts2_rp2_fast_3d( point, lookup_sums, first_decay_power, second_decay_power, value, &
+            & derivative )
+        real(wp), intent(in)            :: point(3), lookup_sums(:)
+        integer, intent(in)             :: first_decay_power, second_decay_power
+        real(wp), intent(out)           :: value
+        real(wp), intent(out), optional :: derivative(3)
+        real(wp)                        :: gamma_new(size(lookup_sums)), gamma_old(size(lookup_sums))
+        real(wp)                        :: derivative_three_old(size(lookup_sums)), derivative_three_new(size(lookup_sums))
+        real(wp)                        :: derivative_two_new(size(lookup_sums))
+        integer                         :: first_index, first_mode, new_index, old_index
+        integer                         :: second_index, second_mode, third_index
         gamma_old = lookup_sums
         gamma_new = gamma_old
+        if( present(derivative) ) derivative_three_new = 0.0_wp
         do first_index=1, 3
             do second_index=1, 2
                 do first_mode=0, 1
                     do second_mode=0, 1
                         new_index            = sigma_index_2d(first_index, second_index, first_mode, second_mode)
                         gamma_new(new_index) = 0.0_wp
+                        if( present(derivative) )then
+                            derivative_three_new(new_index) = 0.0_wp
+                        endif
                         do third_index=1, 2
                             old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
                                 & second_mode, 0)
                             gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(3), &
                                 & third_index, second_decay_power)
+                            if( present(derivative) )then
+                                derivative_three_new(new_index) = derivative_three_new(new_index)+ &
+                                    & gamma_old(old_index)*reciprocal_f3_derivative(point(3), third_index, &
+                                    & second_decay_power)
+                            endif
                             old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
                                 & second_mode, 1)
                             gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(3), &
                                 & third_index)
+                            if( present(derivative) )then
+                                derivative_three_new(new_index) = derivative_three_new(new_index)+ &
+                                    & gamma_old(old_index)*reciprocal_f2_derivative(third_index)
+                            endif
                         enddo
                     enddo
                 enddo
             enddo
         enddo
-        gamma_old(1:24) = gamma_new(1:24)
+        gamma_old(1:24)                                      = gamma_new(1:24)
+        if( present(derivative) ) derivative_three_old(1:24) = derivative_three_new(1:24)
         do first_index=1, 3
             do first_mode=0, 1
                 new_index            = sigma_index_1d(first_index, first_mode)
                 gamma_new(new_index) = 0.0_wp
+                if( present(derivative) )then
+                    derivative_two_new(new_index)   = 0.0_wp
+                    derivative_three_new(new_index) = 0.0_wp
+                endif
                 do second_index=1, 2
                     old_index = sigma_index_2d(first_index, second_index, first_mode, 0)
                     gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(2), &
                         & second_index, first_decay_power)
+                    if( present(derivative) )then
+                        derivative_two_new(new_index) = derivative_two_new(new_index)+gamma_old(old_index)* &
+                            & reciprocal_f3_derivative(point(2), second_index, first_decay_power)
+                        derivative_three_new(new_index) = derivative_three_new(new_index)+ &
+                            & derivative_three_old(old_index)*reciprocal_f3(point(2), second_index, first_decay_power)
+                    endif
                     old_index = sigma_index_2d(first_index, second_index, first_mode, 1)
                     gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(2), &
                         & second_index)
+                    if( present(derivative) )then
+                        derivative_two_new(new_index) = derivative_two_new(new_index)+gamma_old(old_index)* &
+                            & reciprocal_f2_derivative(second_index)
+                        derivative_three_new(new_index) = derivative_three_new(new_index)+ &
+                            & derivative_three_old(old_index)*reciprocal_f2(point(2), second_index)
+                    endif
                 enddo
             enddo
         enddo
@@ -67,6 +101,19 @@ module merit_rkhs
             value = value+gamma_new(sigma_index_1d(first_index, 0))*taylor_f3(point(1), first_index) + &
                 & gamma_new(sigma_index_1d(first_index, 1))*taylor_f2(point(1), first_index)
         enddo
+        if( present(derivative) )then
+            derivative = 0.0_wp
+            do first_index=1, 3
+                old_index = sigma_index_1d(first_index, 0)
+                new_index = sigma_index_1d(first_index, 1)
+                derivative(1) = derivative(1)+gamma_new(old_index)*taylor_f3_derivative(first_index) + &
+                    & gamma_new(new_index)*taylor_f2_derivative(point(1), first_index)
+                derivative(2) = derivative(2)+derivative_two_new(old_index)*taylor_f3(point(1), first_index) + &
+                    & derivative_two_new(new_index)*taylor_f2(point(1), first_index)
+                derivative(3) = derivative(3)+derivative_three_new(old_index)*taylor_f3(point(1), first_index) + &
+                    & derivative_three_new(new_index)*taylor_f2(point(1), first_index)
+            enddo
+        endif
     end subroutine evaluate_ts2_rp2_fast_3d
 
     !> @brief Evaluate the historical TS2/RP2-m4/RP2-m6 fast RKHS specialization.
@@ -139,12 +186,25 @@ module merit_rkhs
         endif
     end function reciprocal_f2
 
+    !> @brief Differentiate an order-two reciprocal-power f2 basis value.
+    pure real(wp) function reciprocal_f2_derivative( index ) result(basis)
+        integer, intent(in) :: index
+        basis = real(index-1, wp)
+    end function reciprocal_f2_derivative
+
     !> @brief Return an n=2 reciprocal-power f3 basis value.
     pure real(wp) function reciprocal_f3( value, index, decay_power ) result(basis)
         real(wp), intent(in) :: value
         integer, intent(in)  :: index, decay_power
         basis = value**(-decay_power-index)
     end function reciprocal_f3
+
+    !> @brief Differentiate an order-two reciprocal-power f3 basis value.
+    pure real(wp) function reciprocal_f3_derivative( value, index, decay_power ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index, decay_power
+        basis = -real(decay_power+index, wp)*value**(-decay_power-index-1)
+    end function reciprocal_f3_derivative
 
     !> @brief Return a Taylor-spline n=2 f2 basis value.
     pure real(wp) function taylor_f2( value, index ) result(basis)
@@ -157,6 +217,17 @@ module merit_rkhs
         end select
     end function taylor_f2
 
+    !> @brief Differentiate an order-two Taylor-spline f2 basis value.
+    pure real(wp) function taylor_f2_derivative( value, index ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index
+        select case( index )
+        case( 1 ); basis = 3.0_wp*value**2
+        case( 2 ); basis = 1.0_wp
+        case default; basis = 2.0_wp*value
+        end select
+    end function taylor_f2_derivative
+
     !> @brief Return a Taylor-spline n=2 f3 basis value.
     pure real(wp) function taylor_f3( value, index ) result(basis)
         real(wp), intent(in) :: value
@@ -167,6 +238,13 @@ module merit_rkhs
             basis = value
         endif
     end function taylor_f3
+
+    !> @brief Differentiate an order-two Taylor-spline f3 basis value.
+    pure real(wp) function taylor_f3_derivative( index ) result(basis)
+        integer, intent(in) :: index
+        basis = 1.0_wp
+        if( index == 1 ) basis = 0.0_wp
+    end function taylor_f3_derivative
 
     !> @brief Evaluate a 2D order-two Taylor-spline/reciprocal-power RKHS.
     pure subroutine evaluate_ts2_rp25_2d( point, angular_grid, radial_grid, coefficients, value )

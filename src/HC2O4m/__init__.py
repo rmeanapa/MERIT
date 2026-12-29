@@ -6,7 +6,8 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ('O', 'O', 'O', 'O', 'C', 'C', 'H')
-SURFACES = ("HC2O4m_PIP_2026",)
+PHYSNET_ATOM_SYMBOLS = ('C', 'C', 'O', 'O', 'O', 'O', 'H')
+SURFACES = ("HC2O4m_PIP_2026", "HC2O4m_PhysNet_CCSDT_2025")
 
 
 def intro():
@@ -18,7 +19,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
-    print("Hydrogen oxalate proton-transfer PIP")
+    print("Hydrogen oxalate proton-transfer PIP and CCSD(T) transfer-learning PhysNet")
 
 
 def check(system, surface, geometry):
@@ -26,23 +27,24 @@ def check(system, surface, geometry):
 
     if system != "HC2O4m" or surface not in SURFACES:
         raise ValueError(f"Unknown surface {system}/{surface}")
-    if len(geometry) != len(ATOM_SYMBOLS):
+    atom_symbols = PHYSNET_ATOM_SYMBOLS if surface == "HC2O4m_PhysNet_CCSDT_2025" else ATOM_SYMBOLS
+    if len(geometry) != len(atom_symbols):
         raise ValueError("HC2O4m requires {} atoms".format(len(ATOM_SYMBOLS)))
     supplied_symbols = tuple(str(atom[0]) for atom in geometry)
-    if Counter(supplied_symbols) != Counter(ATOM_SYMBOLS):
+    if Counter(supplied_symbols) != Counter(atom_symbols):
         raise ValueError(
-            "HC2O4m requires atoms {}".format(", ".join(ATOM_SYMBOLS))
+            "HC2O4m requires atoms {}".format(", ".join(atom_symbols))
         )
     available = {}
     for index, symbol in enumerate(supplied_symbols):
         available.setdefault(symbol, []).append(index)
-    ordered_indices = [available[symbol].pop(0) for symbol in ATOM_SYMBOLS]
+    ordered_indices = [available[symbol].pop(0) for symbol in atom_symbols]
     coordinates = np.asarray(
         [[float(value) for value in geometry[index][1:4]] for index in ordered_indices],
         dtype=float,
     )
     rank = np.asarray(
-        [(ATOM_SYMBOLS[index], original) for index, original in enumerate(ordered_indices)],
+        [(atom_symbols[index], original) for index, original in enumerate(ordered_indices)],
         dtype=object,
     )
     return coordinates, rank

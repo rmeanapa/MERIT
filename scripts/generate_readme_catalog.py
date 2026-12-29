@@ -39,6 +39,7 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"CO2_Ground_CCSDTF12_RKHS"), "CO + O association and dissociation on the singlet ground-state CCSD(T)-F12 RKHS fit"),
     (re.compile(r"H2O_ESA_1988"), "First-band H₂O photodissociation to H + OH, Engel–Schinke–Staemmler A-state"),
     (re.compile(r"HeH2p_AP_LR_2024"), "H + HeH⁺ ⇌ H₂⁺ + He, long-range corrected Aguado–Paniagua"),
     (re.compile(r"H2O_PS_1997"), "H₂O ⇌ OH + H, Partridge–Schwenke empirical monomer"),
@@ -53,6 +54,7 @@ MODEL_FAMILIES = (
     (re.compile(r"CH3_MHG_2006"), "CH + H₂ ⇌ CH₂ + H via the ground-state methyl radical"),
     (re.compile(r"OHCl_RSW_4C_1999"), "triplet O + HCl ⇌ OH + Cl, RSW 4C"),
     (re.compile(r"HC2O4m_PIP_2026"), "hydrogen oxalate intramolecular proton transfer"),
+    (re.compile(r"HC2O4m_PhysNet_CCSDT_2025"), "hydrogen oxalate intramolecular proton transfer on CCSD(T) transfer-learning PhysNet"),
     (re.compile(r"CH5p_Qu_PIP_2024"), "fluxional methanium CCSD(T) PIP refit"),
     (re.compile(r"C2H6O_Ethanol_DeltaPIP_2022"), "Ethanol trans–gauche torsional isomerization CCSD(T) delta-PIP"),
     (re.compile(r"C3H7NO_NMA_DeltaPIP_2021"), "N-methylacetamide cis–trans amide isomerization CCSD(T) delta-PIP"),
@@ -188,6 +190,10 @@ def surface_description(source: SurfaceSource) -> str:
         return "Rigid water dimer with two out-of-plane lone-pair charge sites per monomer (TIP5P)"
     if source.surface_name == "ABCD_LEPS_JMJ_1998":
         return "A + BC ⇌ AB + C coupled to a harmonic oscillator, published LEPS Model II"
+    if source.surface_name == "H4O2_TIP4P_Original_1983":
+        return "Isolated rigid water dimer interaction with the TIP4P Original model"
+    if source.surface_name == "H4O2_TIP4P_2005":
+        return "Isolated rigid water dimer interaction with the TIP4P 2005 model"
     if source.surface_name == "H4O2_TIP4P_Ew_2004":
         return "Interaction of two rigid water molecules with off-oxygen charges (TIP4P-Ew)"
     if source.surface_name == "H4O2_TIP4P_FB_2014":
@@ -460,7 +466,10 @@ def generated_catalog() -> str:
             outputs = ["Diabatic matrix" if matrix else "Energy"]
             if record.analytic_gradient:
                 outputs.append("matrix gradient" if matrix else "energy gradient")
-            if record.system_name in ("HO2N2", "H3O3") or record.surface_name in ("H2OBr_PIP", "NO2_DiNT", "HOO_DiNT", "HeHO2_DiNT_LS", "HeHO2_DiNT_LS2"):
+            if record.system_name in ("HO2N2", "H3O3") or record.surface_name in (
+                "H2OBr_PIP", "NO2_DiNT", "HOO_DiNT", "HeHO2_DiNT_LS",
+                "HeHO2_DiNT_LS2", "HC2O4m_PhysNet_CCSDT_2025",
+            ):
                 outputs.append("numerical gradient")
             if record.surface_name in ("HeHO2_DiNT_Exp6", "ArHO2_DiNT_Exp6", "WaterCluster_qAQUA_2022", "ArNO2_DiNT", "ArNO2_DiNT_B", "ArNO2_DiNT_C"):
                 outputs.append("mixed analytic/numerical gradient")

@@ -1335,6 +1335,10 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("CO2", "CO2_Ground_CCSDTF12_RKHS"): "CO2_ground_ASW",
+    ("HC2O4m", "HC2O4m_PhysNet_CCSDT_2025"): "HC2O4m_PhysNet_CCSDT_2025",
+    ("H4O2", "H4O2_TIP4P_2005"): "TIP4P_dimer",
+    ("H4O2", "H4O2_TIP4P_Original_1983"): "TIP4P_dimer",
     ("H4O2", "H4O2_TIP3P_FB_2014"): "TIP3P_FB_dimer",
     ("H4O2", "H4O2_TIP5P_2000"): "TIP4P_dimer",
     ("ABCD", "ABCD_LEPS_JMJ_1998"): "JMJ_dimer_exchange",
@@ -1467,6 +1471,18 @@ def coordinates(
 ) -> tuple[tuple[float, ...], ...]:
     """Return one deterministic geometry inside the two-point test envelope."""
 
+    if system_name == "CO2_ground_ASW":
+        if natoms != 3 or not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
+            raise ValueError("Invalid ground-state CO2 geometry")
+        fixture = REPOSITORY_ROOT / "tests/data/co2_ground_asw_original.json"
+        point = json.loads(fixture.read_text())["points"][geometry_index-1]
+        return tuple(tuple(atom) for atom in point["x"])
+    if system_name == "HC2O4m_PhysNet_CCSDT_2025":
+        if natoms != 7 or not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
+            raise ValueError("Invalid hydrogen-oxalate PhysNet geometry")
+        fixture = REPOSITORY_ROOT / "tests/data/hc2o4m_physnet_original.json"
+        point = json.loads(fixture.read_text())["points"][geometry_index-1]
+        return tuple(tuple(atom) for atom in point["x"])
     if system_name == "BeFH":
         if natoms != 3 or not 1 <= geometry_index <= REGRESSION_GEOMETRY_COUNT:
             raise ValueError("Invalid BeFH geometry")

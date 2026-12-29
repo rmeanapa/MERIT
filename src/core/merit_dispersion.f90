@@ -5,12 +5,14 @@ module merit_dispersion
     implicit none
     private
     public :: evaluate_d3_bj_dispersion
+    public :: evaluate_physnet_d3
     public :: evaluate_legacy_d3_diatomic
     public :: evaluate_legacy_d3_o3
     public :: evaluate_legacy_d3_o4
     public :: tang_toennies_damping
-    real(wp), parameter :: d3_bohr_to_angstrom = 0.52917726_wp
-    real(wp), parameter :: r2r4(94)            = [ &
+    real(wp), parameter :: d3_bohr_to_angstrom             = 0.52917726_wp
+    real(wp), parameter :: physnet_hartree_to_electronvolt = 27.21138505_wp
+    real(wp), parameter :: r2r4(94)                        = [ &
         & 2.00734898_wp, 1.56637132_wp, 5.01986934_wp, 3.85379032_wp, 3.64446594_wp, 3.10492822_wp, &
         & 2.71175247_wp, 2.59361680_wp, 2.38825250_wp, 2.21522516_wp, 6.58585536_wp, 5.46295967_wp, &
         & 5.65216669_wp, 4.88284902_wp, 4.29727576_wp, 4.04108902_wp, 3.72932356_wp, 3.44677275_wp, &
@@ -29,6 +31,52 @@ module merit_dispersion
         & 8.77140725_wp, 8.65402716_wp, 8.53923501_wp, 8.85024712_wp ]
 
     contains
+
+    !> @brief Evaluate the coordination-dependent D3(BJ) term used by released PhysNet models.
+    pure function evaluate_physnet_d3( distances, elements, c6ab, covalent_radius, r2r4_values, &
+            & s6, s8, a1, a2 ) result( energy )
+        real(wp), intent(in) :: distances(:,:), c6ab(3,3,5,5,3), covalent_radius(3), r2r4_values(3)
+        real(wp), intent(in) :: s6, s8, a1, a2
+        integer, intent(in)  :: elements(:)
+        real(wp)             :: energy
+        real(wp)             :: coordination(size(elements)), radius, c6, c8, damping_radius
+        real(wp)             :: deviation, weight, weight_sum, coefficient_sum
+        integer              :: atom_i, atom_j, reference_i, reference_j
+        coordination = 0.0_wp
+        do atom_i = 1, size(elements)
+            do atom_j = 1, size(elements)
+                if( atom_i == atom_j ) cycle
+                radius = distances(atom_i,atom_j)/d3_bohr_to_angstrom
+                coordination(atom_i) = coordination(atom_i)+1.0_wp/(1.0_wp+ exp(-16.0_wp* &
+                    & ((covalent_radius(elements(atom_i))+covalent_radius(elements(atom_j)))/radius-1.0_wp)))
+            enddo
+        enddo
+        energy = 0.0_wp
+        do atom_i = 1, size(elements)-1
+            do atom_j = atom_i+1, size(elements)
+                weight_sum      = 0.0_wp
+                coefficient_sum = 0.0_wp
+                do reference_i = 1, 5
+                    do reference_j = 1, 5
+                        c6 = c6ab(elements(atom_i),elements(atom_j),reference_i,reference_j,1)
+                        if( c6 <= 0.0_wp ) cycle
+                        deviation = (c6ab(elements(atom_i),elements(atom_j),reference_i,reference_j,2)- &
+                            & coordination(atom_i))**2+ (c6ab(elements(atom_i),elements(atom_j),reference_i, &
+                            & reference_j,3)- coordination(atom_j))**2
+                        weight          = exp(-4.0_wp*deviation)
+                        weight_sum      = weight_sum+weight
+                        coefficient_sum = coefficient_sum+weight*c6
+                    enddo
+                enddo
+                c6             = coefficient_sum/weight_sum
+                c8             = 3.0_wp*c6*r2r4_values(elements(atom_i))*r2r4_values(elements(atom_j))
+                damping_radius = a1*sqrt(c8/c6)+a2
+                radius         = distances(atom_i,atom_j)/d3_bohr_to_angstrom
+                energy = energy-(s6*c6/(radius**6+damping_radius**6)+ s8*c8/(radius**8+damping_radius**8))* &
+                    & physnet_hartree_to_electronvolt
+            enddo
+        enddo
+    end function evaluate_physnet_d3
 
     !> @brief Evaluate the numerically stable Tang--Toennies damping function of integer order.
     pure function tang_toennies_damping( order, argument ) result(damping)

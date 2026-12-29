@@ -1,0 +1,4 @@
+Model and parameter source: https://github.com/MMunibas/co2.asw/tree/a83f1e45e013185c28c027b023653f0d94114784
+The original release carries the MIT License, copyright (c) 2021 MMgroup@unibas.
+The adjacent generated parameter module embeds pes11_ht.kernel and asymp.coeff.
+The MERIT Cartesian adapter is an independent implementation under GPL-3.0-or-later.

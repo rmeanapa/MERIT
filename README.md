@@ -28,6 +28,12 @@ the former project namespace. The clean-break naming contract is documented in
 history and developer-facing design remain in
 [docs/MODERNIZATION.md](docs/MODERNIZATION.md).
 
+MERIT also includes the [CHFClBr bounded quartic force field](src/CHFClBr/CHFClBr_QML_bQFF.f90)
+in QuantumModelLib's nine native coordinates. Its module evaluates energy,
+the native-coordinate gradient, and Hessian. The original release does not
+supply the Cartesian mode mapping, so this model is documented separately
+from the Cartesian surface catalog in [the import record](docs/PES_IMPORTS.md#chfclbr-qml-bound-quartic-force-field).
+
 ## Licensing
 
 MERIT’s original contributions are available under the **GNU GPL version 3
@@ -44,7 +50,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**223 supported systems · 649 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**223 supported systems · 653 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 25 systems</summary>
@@ -166,7 +172,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ClNH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>CNH</td><td align="center">3</td></tr>
 <tr><td>CNO</td><td align="center">3</td></tr>
-<tr><td>CO<sub>2</sub></td><td align="center">5</td></tr>
+<tr><td>CO<sub>2</sub></td><td align="center">6</td></tr>
 <tr><td>CO<sub>2</sub>CO</td><td align="center">1</td></tr>
 <tr><td>CS<sub>2</sub></td><td align="center">1</td></tr>
 </tbody>
@@ -229,7 +235,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub></td><td align="center">3</td></tr>
 <tr><td>H<sub>4</sub>O</td><td align="center">1</td></tr>
-<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">8</td></tr>
+<tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">10</td></tr>
 <tr><td>H<sub>4</sub>S<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>SiCl</td><td align="center">1</td></tr>
 <tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
@@ -237,7 +243,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>7</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>8</sub></td><td align="center">1</td></tr>
 <tr><td>HBr</td><td align="center">1</td></tr>
-<tr><td>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></td><td align="center">1</td></tr>
+<tr><td>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></td><td align="center">2</td></tr>
 <tr><td>HClOH</td><td align="center">1</td></tr>
 <tr><td>HCO</td><td align="center">1</td></tr>
 <tr><td>HDCO–H<sub>2</sub></td><td align="center">1</td></tr>
@@ -733,7 +739,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **649 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **653 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -1002,11 +1008,12 @@ The catalog exposes **649 callable surfaces**. Within each system, surface names
 <tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><a href="src/CNO/CNO_2Ap_RKHS_2018.f90"><code>CNO_2Ap_RKHS_2018</code></a></td><td><details><summary>RKHS-fitted potential</summary>D. Koner, R. J. Bemish, and M. Meuwly,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CNO/CNO_2App_RKHS_2018.f90"><code>CNO_2App_RKHS_2018</code></a></td><td><details><summary>RKHS-fitted potential</summary>D. Koner, R. J. Bemish, and M. Meuwly,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CNO/CNO_4App_RKHS_2018.f90"><code>CNO_4App_RKHS_2018</code></a></td><td><details><summary>RKHS-fitted potential</summary>D. Koner, R. J. Bemish, and M. Meuwly,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="5" valign="top"><strong>CO<sub>2</sub></strong></td><td><a href="src/CO2/CO2_1Ap_RKHS.f90"><code>CO2_1Ap_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="6" valign="top"><strong>CO<sub>2</sub></strong></td><td><a href="src/CO2/CO2_1Ap_RKHS.f90"><code>CO2_1Ap_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CO2/CO2_1App_RKHS.f90"><code>CO2_1App_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CO2/CO2_21Ap_RKHS.f90"><code>CO2_21Ap_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CO2/CO2_3Ap_RKHS.f90"><code>CO2_3Ap_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CO2/CO2_3App_RKHS.f90"><code>CO2_3App_RKHS</code></a></td><td><details><summary>RKHS-fitted potential</summary>J. C. San Vicente Veliz et al., PCCP 23, 11251 (2021)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/CO2/CO2_Ground_CCSDTF12_RKHS.f90"><code>CO2_Ground_CCSDTF12_<br>RKHS</code></a></td><td><details><summary>CO + O association and dissociation on the singlet ground-state CCSD(T)-F12 RKHS fit potential</summary>MMunibas/co2.asw release a83f1e45e013185c28c027b0<br>23653f0d94114784</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CO<sub>2</sub>CO</strong></td><td><a href="src/CO2CO/CO2CO_FINN_2025.f90"><code>CO2CO_FINN_2025</code></a></td><td><details><summary>Fundamental-invariant neural-network potential</summary>Y. Feng et al., Chin. J. Chem. Phys. 38, 875--883 (2025)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>O<sub>2</sub></strong></td><td><a href="src/COCO/COCO_PIPNN.f90"><code>COCO_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Chen, J. Li, J. M. Bowman, and H. Guo, &quot;Energy transfer between vibrationally excited carbon monoxide based on a highly accurate six-dimensional potential energy surface&quot;, J. Chem. Phys. 153, 054310 (2020).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CS<sub>2</sub></strong></td><td><a href="src/CS2/CS2_Ames1_2024.f90"><code>CS2_Ames1_2024</code></a></td><td><details><summary>Analytic potential<br>Ground-state spectroscopic surface in C-S-S atom order.</summary>X. Huang et al., Astrophys. J. Suppl. Ser. 272, 17 (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1102,12 +1109,14 @@ The catalog exposes **649 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H4/H4_BMKP_2002.f90"><code>H4_BMKP_2002</code></a></td><td><details><summary>BMKP global analytic potential</summary>A. I. Boothroyd, P. G. Martin, W. J. Keogh,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4/H4_GFIT4C_AAAA.f90"><code>H4_GFIT4C_AAAA</code></a></td><td><details><summary>Analytic potential<br>H2 + H2 exchange and dissociation on the ground singlet surface</summary>C. Tablero, A. Aguado and M. Paniagua, Comput. Phys. Commun. 140, 412 (2001)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><a href="src/H4O/H4O_CC_MRCI_PIPNN_2022.f90"><code>H4O_CC_MRCI_PIPNN_2022</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2 + H2O hydrogen-exchange surface; atom order H H H H O.</summary>J. Li, Y. Liu, H. Guo, and J. Li, Phys. Chem. Chem. Phys. 24, 27548-27557 (2022)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="8" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_TIP3P_FB_2014.f90"><code>H4O2_TIP3P_FB_2014</code></a></td><td><details><summary>Three-site rigid water dimer with ForceBalance parameters (TIP3P-FB)</summary>https://doi.org/10.1021/<br>jz500737m</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="10" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><a href="src/H4O2/H4O2_TIP3P_FB_2014.f90"><code>H4O2_TIP3P_FB_2014</code></a></td><td><details><summary>Three-site rigid water dimer with ForceBalance parameters (TIP3P-FB)</summary>https://doi.org/10.1021/<br>jz500737m</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP4P_FB_2014.f90"><code>H4O2_TIP4P_FB_2014</code></a></td><td><details><summary>Rigid water dimer interaction with ForceBalance parameters (TIP4P-FB)</summary>https://doi.org/10.1021/<br>jz500737m</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4O2/H4O2_TIP4P_2005.f90"><code>H4O2_TIP4P_2005</code></a></td><td><details><summary>Isolated rigid water dimer interaction with the TIP4P 2005 model</summary>https://doi.org/10.1063/<br>1.1931662</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP4P_Ew_2004.f90"><code>H4O2_TIP4P_Ew_2004</code></a></td><td><details><summary>Interaction of two rigid water molecules with off-oxygen charges (TIP4P-Ew)</summary>https://doi.org/10.1063/<br>1.1683075</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP5P_2000.f90"><code>H4O2_TIP5P_2000</code></a></td><td><details><summary>Rigid water dimer with two out-of-plane lone-pair charge sites per monomer (TIP5P)</summary>https://doi.org/10.1063/<br>1.481505</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_SPCE_1987.f90"><code>H4O2_SPCE_1987</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1021/<br>j100308a038</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_TIP3P_1983.f90"><code>H4O2_TIP3P_1983</code></a></td><td><details><summary>Analytic potential</summary>https://doi.org/10.1063/<br>1.445869</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/H4O2/H4O2_TIP4P_Original_1983.f90"><code>H4O2_TIP4P_Original_<br>1983</code></a></td><td><details><summary>Isolated rigid water dimer interaction with the TIP4P Original model</summary>https://doi.org/10.1063/<br>1.445869</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_SPC_1981.f90"><code>H4O2_SPC_1981</code></a></td><td><details><summary>SPC rigid water dimer interaction with three charge sites per monomer</summary>https://doi.org/10.1007/<br>978-94-015-7658-1_21</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H4O2/H4O2_PIP.f90"><code>H4O2_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>X. Huang, B. J. Braams, J. M. Bowman, &quot;Ab Initio Potential Energy and Dipole Moment Surfaces of (H2O)2&quot;, J. Phys. Chem. A 110, 445-451 (2006).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><a href="src/H4S2/H4S2_CC_PIPNN_2024.f90"><code>H4S2_CC_PIPNN_2024</code></a></td><td><details><summary>PIP neural-network potential<br>Full-dimensional H2S dimer hydrogen-exchange surface; atom order H H H H S S.</summary>F. Deng, Y. Liu, J. Li, and J. Li, Mol. Phys. (2024)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1119,7 +1128,8 @@ The catalog exposes **649 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><a href="src/H7p/H7p_PIP.f90"><code>H7p_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>C. Qu, R. Prosmiti, and J. M. Bowman, Theor. Chem. Acc. 132, 1413 (2013)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>8</sub></strong></td><td><a href="src/H8/H8_paraH2_4B_NN_2024.f90"><code>H8_paraH2_4B_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>A. Ibrahim et al., J. Chem. Phys. 160, 244308 (2024), doi:10.1063/5.0214495</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HBr</strong></td><td><a href="src/HBr/HBr_VTJ_2008.f90"><code>HBr_VTJ_2008</code></a></td><td><details><summary>HBr photodissociation on the spin-coupled Valero–Truhlar–Jasper potential</summary>J. Phys. Chem. A 112, 5756 (2008), doi:10.1021/jp800738b</details></td><td align="center">12</td><td>Energy, energy gradient</td></tr>
-<tr><td rowspan="1" valign="top"><strong>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></strong></td><td><a href="src/HC2O4m/HC2O4m_PIP_2026.f90"><code>HC2O4m_PIP_2026</code></a></td><td><details><summary>Hydrogen oxalate intramolecular proton transfer potential<br>Hydrogen oxalate proton-transfer PIP</summary>10.1063/5.0315917</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></strong></td><td><a href="src/HC2O4m/HC2O4m_PIP_2026.f90"><code>HC2O4m_PIP_2026</code></a></td><td><details><summary>Hydrogen oxalate intramolecular proton transfer potential<br>Hydrogen oxalate proton-transfer PIP</summary>10.1063/5.0315917</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/HC2O4m/HC2O4m_PhysNet_CCSDT_2025.f90"><code>HC2O4m_PhysNet_CCSDT_<br>2025</code></a></td><td><details><summary>Hydrogen oxalate intramolecular proton transfer on CCSD(T) transfer-learning PhysNet potential</summary>Andreichev et al., arXiv:2508.06419; MMunibas/oxalate</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HClOH</strong></td><td><a href="src/HClOH/HClOH_PIPNN.f90"><code>HClOH_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, B. Zhao, H. Guo, and D. Xie, &quot;A global coupled cluster potential energy surface for HCl + OH ↔ Cl + H2O&quot;, Phys. Chem. Chem. Phys. 19, 9770-9777 (2017).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HCO</strong></td><td><a href="src/HCO/HCO_Song_2013.f90"><code>HCO_Song_2013</code></a></td><td><details><summary>H + CO association and dissociation potential</summary>L. Song, A. van der Avoird, G. C. Groenenboom, J. Phys. Chem. A 117, 7571 (2013).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HDCO–H<sub>2</sub></strong></td><td><a href="src/HDCO_H2/HDCO_H2_VLM_2026.f90"><code>HDCO_H2_VLM_2026</code></a></td><td><details><summary>Analytic potential</summary>P. Pirlot Jankowiak et al., A&amp;A (2026), doi:10.1051/0004-6361/20<br>2660504</details></td><td align="center">1</td><td>Energy</td></tr>

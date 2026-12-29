@@ -1,0 +1,4 @@
+Independent MERIT implementation under GPL-3.0-or-later.
+Model: https://doi.org/10.1063/1.445869
+Parameters: https://docs.lammps.org/Howto_tip4p.html
+Reference computation uses an isolated two-molecule OpenMM system.

@@ -25,6 +25,8 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("H4O2", "H4O2_TIP4P_2005"): ("merit_water_dimer_pair.f90",),
+    ("H4O2", "H4O2_TIP4P_Original_1983"): ("merit_water_dimer_pair.f90",),
     ("H4O2", "H4O2_TIP3P_FB_2014"): ("merit_water_dimer_pair.f90",),
     ("H4O2", "H4O2_TIP5P_2000"): ("merit_water_dimer_pair.f90",),
     ("ABCD", "ABCD_LEPS_JMJ_1998"): ("../ABC/merit_abc_exchange.f90",),
@@ -133,6 +135,12 @@ SUPPORT_SOURCES = {
     ("H5O2p", "H5O2p_PES60K"): ("merit_h5o2p_pes60k_fit.f90",),
     ("CH5p", "CH5p_Qu_PIP_2024"): ("merit_ch5p_qu_pip_2024_fit.f90",),
     ("HC2O4m", "HC2O4m_PIP_2026"): ("merit_hc2o4m_pip_2026_fit.f90",),
+    ("HC2O4m", "HC2O4m_PhysNet_CCSDT_2025"): (
+        "merit_hc2o4m_physnet_base.f90",
+        "merit_hc2o4m_physnet_dispersion.f90",
+        *("merit_hc2o4m_physnet_block_{}.f90".format(index) for index in range(5)),
+        "merit_hc2o4m_physnet_runtime.f90",
+    ),
     ("FNH3", "FNH3_FI_NN_2019"): ("merit_fnh3_finn_parameters.f90",),
     ("FH2", "FH2_SW_1996"): ("merit_fh2_abc_parameters.f90",),
     ("ClH2", "ClH2_BW4_ABC_2000"): ("merit_clh2_abc_parameters.f90",),
@@ -367,6 +375,14 @@ SUPPORT_SOURCES = {
     },
     ("CO2", "merit_co2_rkhs_runtime"): (
         "merit_co2_asymptotic_parameters.f90",
+    ),
+    ("CO2", "CO2_Ground_CCSDTF12_RKHS"): (
+        "merit_co2_ground_asw_parameters.f90",
+        *("merit_co2_ground_lookup_block_{:02d}.f90".format(index) for index in range(1, 13)),
+        "merit_co2_ground_lookup.f90",
+        "merit_co2_asymptotic_parameters.f90",
+        "merit_co2_rkhs_runtime.f90",
+        "merit_co2_ground_asw_runtime.f90",
     ),
     ("CO2CO", "CO2CO_FINN_2025"): (
         "merit_co2co_finn_2025_parameters.f90",
@@ -771,6 +787,7 @@ CORE_MODULE_SOURCES = {
     "merit_neural_network": (
         CORE_FORTRAN_ROOT / "merit_neural_network.f90"
     ),
+    "merit_physnet": CORE_FORTRAN_ROOT / "merit_physnet.f90",
     "merit_polynomials": CORE_FORTRAN_ROOT / "merit_polynomials.f90",
     "merit_quadrature": CORE_FORTRAN_ROOT / "merit_quadrature.f90",
     "merit_rkhs": CORE_FORTRAN_ROOT / "merit_rkhs.f90",

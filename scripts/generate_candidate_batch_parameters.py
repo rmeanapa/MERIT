@@ -157,8 +157,8 @@ def read_fast_rkhs(path: Path):
     if dimensions != 3 or integer() == 0:
         raise ValueError("unexpected RKHS dimensions")
     kernel_types = tuple(integer() for _ in range(dimensions))
-    if kernel_types != (16, 2, 2) or integer() == 0:
-        raise ValueError("unexpected N2O singlet RKHS kernels")
+    if kernel_types not in ((16, 2, 2), (16, 0, 0)) or integer() == 0:
+        raise ValueError("unexpected order-two Taylor spline/RKHS kernels")
     grids = []
     for _ in range(dimensions):
         if integer() == 0:

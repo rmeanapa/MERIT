@@ -1,0 +1,4 @@
+Source: https://github.com/MMunibas/co2.asw/tree/a83f1e45e013185c28c027b023653f0d94114784
+The released pes11_ht.kernel and asymp.coeff carry the repository's MIT License,
+copyright (c) 2021 MMgroup@unibas. The generated Fortran module retains the
+released values without runtime file access.

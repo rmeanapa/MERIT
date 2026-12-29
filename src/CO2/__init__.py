@@ -1,4 +1,4 @@
-"""Geometry ordering helpers for the CO2 five-state RKHS family."""
+"""Geometry ordering helpers for the CO2 RKHS surfaces."""
 
 from collections import Counter
 
@@ -12,6 +12,7 @@ SURFACES = (
     "CO2_21Ap_RKHS",
     "CO2_3Ap_RKHS",
     "CO2_3App_RKHS",
+    "CO2_Ground_CCSDTF12_RKHS",
 )
 
 
@@ -25,10 +26,12 @@ def intro_detail():
     """Print the detailed surface list for this system."""
 
     print(
-        "Five single-state reactive RKHS surfaces for the 1A', 1A\"), "
-        "(2)1A', 3A', and 3A\" states of CO2. Each provides energy and "
-        "analytic Cartesian gradients. Reference: J. C. San Vicente Veliz "
-        "et al., Phys. Chem. Chem. Phys. 23, 11251-11263 (2021)."
+        "Five triplet-state reactive RKHS surfaces for the 1A', 1A\"), "
+        "(2)1A', 3A', and 3A\" states of CO2, plus the distinct singlet "
+        "ground-state CCSD(T)-F12 RKHS fit. Each provides energy and "
+        "analytic Cartesian gradients. References: J. C. San Vicente Veliz "
+        "et al., Phys. Chem. Chem. Phys. 23, 11251-11263 (2021), and the "
+        "MMunibas/co2.asw singlet ground-state release."
     )
 
 

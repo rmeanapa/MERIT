@@ -2718,3 +2718,168 @@ python -m unittest tests.test_ipi_triatomics tests.test_water_dimer_pair_models 
 Compare befh_leps.txt, befh_leps_refined.txt, tip3pfb.txt and tip5p.txt
 with their copies in tests/data. Routine tests read only the frozen data.
 All parameters are embedded in the individual surfaces.
+
+## Original TIP4P and TIP4P/2005 isolated water dimers
+
+`H4O2_TIP4P_Original_1983` and `H4O2_TIP4P_2005` expose the
+intermolecular interaction of two water molecules in O,H,H,O,H,H order.
+The pair energy is zero at infinite separation. Their three charge sites
+per monomer are two hydrogens and a virtual M site on the H–O–H bisector;
+the oxygen carries the Lennard-Jones term. The O–H bonds and H–O–H angle
+used to locate M are 0.9572 Å and 104.52°. Geometry is supplied in Å,
+and the results are eV and analytic Cartesian gradients in eV/Å. These
+are isolated molecular pair energies with unrestricted input coordinates;
+there are no intramolecular force terms or periodic electrostatics.
+
+The original [TIP4P paper](https://doi.org/10.1063/1.445869) and
+[TIP4P/2005 paper](https://doi.org/10.1063/1.1931662) define the models.
+The [LAMMPS TIP4P parameter table](https://docs.lammps.org/Howto_tip4p.html)
+provides the released scalar parameters. Original TIP4P has hydrogen
+charge 0.5200 e, oxygen σ 3.1536 Å, oxygen ε 0.1550 kcal/mol and O–M
+0.1500 Å. TIP4P/2005 has 0.5564 e, 3.1589 Å, 0.1852 kcal/mol and
+0.1546 Å respectively. All of these parameters are in the Fortran
+modules; normal use needs no parameter files or downloads.
+
+No original Fortran evaluator for these isolated dimer versions was
+located. The independent calculation is the OpenMM Reference platform,
+using the pinned `tip4pew.xml` layout with its numerical values replaced
+by the published table. `tests.verify_jmj_water.tip4p_variants` regenerates
+the two 15-point fixtures; it checks the installed XML digest before
+constructing each model. The points include the nine catalog geometries,
+close approaches, changed relative orientations and long range. OpenMM
+returns physical-atom forces after virtual-site redistribution, which the
+test negates to compare Cartesian gradients. The small differences below
+come from the Coulomb prefactor in MERIT's shared physical constants.
+
+| Model | Max energy error (eV) | Max gradient component error (eV/Å) |
+| --- | ---: | ---: |
+| Original TIP4P | 4.52 × 10⁻¹⁰ | 1.80 × 10⁻⁹ |
+| TIP4P/2005 | 5.11 × 10⁻¹⁰ | 2.05 × 10⁻⁹ |
+
+The routine test also checks Python atom reordering and the energy-only
+path. Reproduce the frozen references in an environment with OpenMM and
+NumPy, then run the comparison:
+
+```sh
+mkdir -p build/originals
+python -c 'from pathlib import Path; from tests.verify_jmj_water import tip4p_variants; tip4p_variants(Path("build/originals"))'
+python -m unittest tests.test_ipi_triatomics.TriatomicTests.test_four_site_water
+```
+
+### Candidate audit for this batch
+
+The [H4 2024 reactive PIP-NN release](https://doi.org/10.1021/acs.jctc.3c01379)
+is already represented by `H4_PIPNN_2024` with its fitted coefficients.
+The [MMunibas CO2 triplet Fortran release](https://github.com/MMunibas/CO2-PESs)
+is already represented by the five `CO2_*_RKHS` entries. The
+[QuantumModelLib release](https://github.com/lauvergn/QuantumModelLib)
+was also checked for additional complete Cartesian reactive fits. The
+reactive fits confirmed in that audit are already in the catalog; other
+entries include reduced-coordinate or illustrative models that require
+additional contract work. No further reactive model was added without a
+distinct fit and reproducible original comparison.
+## CO2 singlet ground-state RKHS from co2.asw
+
+`CO2_Ground_CCSDTF12_RKHS` implements the distinct singlet ground-state
+[CCSD(T)-F12 release](https://github.com/MMunibas/co2.asw/tree/a83f1e45e013185c28c027b023653f0d94114784)
+at revision `a83f1e45e013185c28c027b023653f0d94114784` (MIT). The model
+uses O,C,O atom order, the released absolute energy zero, and Cartesian
+coordinates in Å. The original `pesCO2.f90` and RKHS toolkit were compiled
+with GNU Fortran and evaluated at nine off-grid geometries spanning bent,
+near-linear, short-range, and long-range arrangements, plus one fast-cache
+grid node. The original analytic
+distance gradients were transformed to Cartesian eV/Å for comparison. The
+largest observed differences were 1.9e-9 hartree in energy and 2.4e-8
+hartree/bohr in a Cartesian gradient component at the grid node. The archived original outputs
+and geometries are in `tests/data/co2_ground_asw_original.json`; run
+`python -m unittest tests.test_co2_ground_asw` to replay the comparison.
+
+The original evaluator uses precomputed fast RKHS lookup sums. MERIT embeds
+those sums as immutable Fortran source, together with the released grid and
+asymptotic coefficients; it performs no runtime file read or download.
+`scripts/generate_co2_ground_lookup.py` documents the conversion from the
+original `pes11_ht.kernel` file (SHA-256
+`8e1851736d7a1fc31a0675c0800721827816945d19bd5e7866690363f4aa1d99`).
+The new first-derivative path in `merit_rkhs` differentiates the same fast
+interpolation used for energy. This fit is separate from the five existing
+CO2 triplet-state entries.
+
+## CHFClBr QML bound quartic force field
+
+`src/CHFClBr/CHFClBr_QML_bQFF.f90` implements the default bounded quartic
+force field from [QuantumModelLib revision
+`32f646a`](https://github.com/lauvergn/QuantumModelLib/tree/32f646a55d557c55c51c8a572c6d9dd5d0550203).
+Its 9 quadratic, 151 cubic, and 301 quartic coefficients and index tables
+are embedded in `merit_chfclbr_qff_parameters.f90`. The release is MIT.
+At nine Q vectors, the native Fortran evaluator agrees with the unmodified
+QML `sub_Qmodel_VGH` to 4.2e-17 hartree in energy, 2.5e-17 hartree per Q
+unit in all nine gradients, and 1.8e-12 hartree per Q unit squared in all
+81 Hessian entries. Reproduce the archived comparison with
+`python -m unittest tests.test_chfclbr_qml_native`.
+
+QML exposes nine normal coordinates but does not provide an equilibrium
+Cartesian structure and transformation matrix for this model. Accordingly
+MERIT exposes `evaluate_native(q, energy, gradient, hessian)` as a Fortran
+module interface with Q in the original bohr convention and energy in
+hartree. This source is not counted as a Cartesian PES in the provider
+catalog. Assigning those nine modes to Cartesian atom positions would
+misrepresent the published model.
+
+## QuantumModelLib remaining-system audit
+
+The [QML source tree](https://github.com/lauvergn/QuantumModelLib/tree/32f646a55d557c55c51c8a572c6d9dd5d0550203/SRC/QML)
+at revision `32f646a55d557c55c51c8a572c6d9dd5d0550203` contains several
+models that are not yet general Cartesian MERIT PES entries:
+
+| Model | Released coordinate contract | Import assessment |
+| --- | --- | --- |
+| CHFClBr | Nine QML Q coordinates; energy, gradient, Hessian | Native Fortran module imported and independently checked; Cartesian mapping absent |
+| FormicAcid | Nine internal coordinates, trans and cis options | Candidate for a Cartesian adapter after deriving and checking QML's geometry map |
+| HNO3 | One- or nine-dimensional reaction-path model with `InternalData/HNO3` tables | Candidate native-coordinate model; embed all tables and verify QML path derivatives |
+| CH5 | One-, two-, or twelve-dimensional reaction-path model with `InternalData/CH5` tables | Candidate native-coordinate model, separate from existing global CH5 fits |
+| DMABN | 57 vibrational coordinates and three electronic states | Candidate native three-state DPEM; needs coordinate and phase documentation |
+| PH4 and PH4Jo | One- or two-dimensional reaction-path Hamiltonians with external fit tables | Candidate native-coordinate Hamiltonians; not full Cartesian PH4 PESs |
+
+For follow-up imports, FormicAcid is the smallest self-contained molecular
+model to check next in its native coordinates. HNO3, CH5 and PH4 have their
+fit tables in the pinned release (75, 92 and 46 files respectively); an
+offline conversion must embed the selected option's tables before a MERIT
+evaluator can be built. DMABN requires a three-state matrix comparison and
+an explicit normal-mode convention. These are source-complete leads, not
+yet registered Cartesian surfaces.
+
+The QML HOO DMBE, CNH Murrell, ClH2+, H2SiN, H2NSi, HNNH+, HONO,
+H2O, NO3, phenol, PSB3, uracil, fulvene and retinal fits have already
+been imported or matched to existing MERIT entries in the earlier QML
+audit. The remaining generic DoubleWell, Tully, Henon–Heiles and related
+test functions are mathematical benchmarks rather than molecular systems.
+
+## Hydrogen-oxalate CCSD(T) PhysNet
+
+`HC2O4m_PhysNet_CCSDT_2025` ports the separate [Andreichev et al.
+hydrogen-oxalate model](https://github.com/MMunibas/oxalate/tree/2f954881fee7d07226e509f22fee8d6bcfdf9bac)
+at revision `2f954881fee7d07226e509f22fee8d6bcfdf9bac` (MIT). It is
+different from MERIT's existing `HC2O4m_PIP_2026` fit. Its full
+double-precision CCSD(T) transfer-learning checkpoint is embedded in
+surface-owned Fortran modules with only the H, C and O portions of the
+released D3 tables. The generic PhysNet message-passing code is in the
+core. No checkpoint, TensorFlow installation, parameter file or network
+request is needed to build or evaluate the installed PES.
+
+The native atom order is C,C,O,O,O,O,H. The original evaluator reports eV
+and eV/Å. We use the author's 10 Å short-range cutoff and a total charge
+of −1. Although `predict_mol.py` specifies 6 Å, the other released scripts
+use 10 Å; a direct comparison with three deposited CCSD(T) points found
+10 Å errors of 0.000055–0.000241 eV and 6 Å errors of 0.0699–0.399 eV.
+The fitted checkpoint SHA-256 is
+`959c120c13829bf1e8419a08f47d49bf92f6f4c1582d569695571176428489c6`.
+
+At eleven released reference geometries, the self-contained evaluator
+agrees with the original TensorFlow double-precision checkpoint to
+2.9e-14 eV. Its centered numerical gradients agree with the original
+analytic TensorFlow gradients to 1.1e-8 eV/Å across all 231 Cartesian
+components. The fixture includes the released minimum and transition
+state plus nine deposited CCSD(T) geometries. Run
+`python -m unittest tests.test_hc2o4m_physnet` for the independent
+comparison. `scripts/generate_hc2o4m_physnet_parameters.py` records the
+offline checkpoint-to-Fortran conversion.

@@ -17,6 +17,9 @@ ENTRY_POINT_PATTERN = re.compile(
 SOURCE_FORM_OVERRIDES = {}
 # These evaluators take native vibronic coordinates and have no Cartesian PES entry point.
 VIBRONIC_MODULES = {"Fulvene": "merit_fulvene_vibronic", "Retinal": "merit_retinal_vibronic"}
+NATIVE_COORDINATE_MODULES = {
+    "CHFClBr": ("merit_chfclbr_qff_parameters", "CHFClBr_QML_bQFF"),
+}
 
 
 @dataclass(frozen=True)

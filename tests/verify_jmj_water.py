@@ -49,13 +49,14 @@ def exchange(leps):
         return capture(work/"reference", np.array(points))
 
 
-def water(model, digest):
+def water(model, digest, path_override=None):
     """Evaluate only the intermolecular nonbonded force with the OpenMM Reference platform."""
     import openmm as mm
     from openmm import app, unit
 
-    path = Path(app.__file__).parent/"data"/(model+".xml")
-    verify(path, digest)
+    path = path_override or Path(app.__file__).parent/"data"/(model+".xml")
+    if path_override is None:
+        verify(path, digest)
     topology = app.Topology()
     chain = topology.addChain()
     virtual = {"tip3pfb": (), "tip5p": ("M1", "M2")}.get(model, ("M",))
@@ -94,9 +95,37 @@ def water(model, digest):
     return rows
 
 
+def tip4p_variants(destination):
+    """Generate OpenMM Reference results from published TIP4P parameter tables."""
+    from openmm import app
+
+    template = Path(app.__file__).parent/"data"/"tip4pew.xml"
+    verify(template, "67ee2f4c2d73eec3ecf9b6c1ac19ecf1143a9205a45ac275b1749a410a495106")
+    source = template.read_text()
+    models = (
+        ("tip4p_original", 0.5200, 3.1536, 0.1550, 0.1500),
+        ("tip4p_2005", 0.5564, 3.1589, 0.1852, 0.1546),
+    )
+    for name, charge, sigma, epsilon, om in models:
+        weight = om/(2*0.9572*np.cos(np.deg2rad(104.52/2)))
+        xml = source.replace("0.786646558", f"{1-2*weight:.17g}")
+        xml = xml.replace("0.106676721", f"{weight:.17g}")
+        xml = xml.replace('charge="0.52422"', f'charge="{charge:.17g}"')
+        xml = xml.replace('charge="-1.04844"', f'charge="{-2*charge:.17g}"')
+        xml = xml.replace('sigma="0.316435" epsilon="0.680946"',
+                          f'sigma="{sigma/10:.17g}" epsilon="{epsilon*4.184:.17g}"')
+        with tempfile.TemporaryDirectory() as tmp:
+            custom = Path(tmp)/"tip4p.xml"
+            custom.write_text(xml)
+            rows = water("tip4pew", "", custom)
+        np.savetxt(destination/(name+".txt"), rows,
+                   header="Coordinates (angstrom), energy (eV), Cartesian gradient (eV/angstrom)")
+
+
 def main(leps, destination):
     header = "Coordinates (angstrom), energy (eV), Cartesian gradient (eV/angstrom)"
     np.savetxt(destination/"jmj_m2.txt", exchange(leps), header=header)
+    tip4p_variants(destination)
     for model, digest in [
         ("tip3pfb", "2c8bf8b0d32656ecf68a86a7e984bd48142a0e7c1d79518b59e40c8ad28cd21d"),
         ("tip5p", "629be658c89f301747f5aef2ab151ef261df9a52ed426347e38b12657f714b52"),
