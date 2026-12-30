@@ -83,8 +83,8 @@ module merit_pypes_hocl_1
         u2 = q(2)
         u3 = q(3)
         jac = 0.0_wp
-        v(1) = u1 - 1.82232d0
-        v(2) = u2 - 3.20099d0
+        v(1) = u1 - 1.82232e0_wp
+        v(2) = u2 - 3.20099e0_wp
         v(3) = u3
         jac(1,1) = 1
         jac(2,2) = 1

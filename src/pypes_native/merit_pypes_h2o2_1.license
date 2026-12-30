@@ -1,0 +1,6 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+H2O2 molecule. Complicated functional form, based on SPF-BA-DA internals.
+Reference:
+Malyszek, P.; Koput, J. J. Comput. Chem. 2013, 34(5), 337-345.
+License-File: LICENSES/MIT.txt

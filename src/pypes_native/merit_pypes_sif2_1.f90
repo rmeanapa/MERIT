@@ -89,8 +89,8 @@ module merit_pypes_sif2_1
         u2 = q(2)
         u3 = q(3)
         jac = 0.0_wp
-        v(1) = u1 - 3.023579d0
-        v(2) = u2 - 3.023579d0
+        v(1) = u1 - 3.023579e0_wp
+        v(2) = u2 - 3.023579e0_wp
         v(3) = u3
         jac(1,1) = 1
         jac(2,2) = 1

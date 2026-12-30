@@ -74,7 +74,7 @@ module merit_pypes_h2o_2
         jac = 0.0_wp
         v(1) = u1
         v(2) = u2
-        v(3) = u3 + 0.248691577661d0
+        v(3) = u3 + 0.248691577661e0_wp
         jac(1,1) = 1
         jac(2,2) = 1
         jac(3,3) = 1

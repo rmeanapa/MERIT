@@ -114,7 +114,9 @@ def internal_source(model, option, field, state):
     body.append("        jac = 0.0_wp")
     for lhs,expr in list(temps)+list(zip([k for k,_ in targets],exprs)):
         code=sp.fcode(expr,assign_to=str(lhs),source_format="free",standard=2008)
-        body.extend("        "+line for line in code.splitlines())
+        code = re.sub(r"(\d+(?:\.\d*)?|\.\d+)[dD]([-+]?\d+)", r"\1e\2_wp", code)
+        body.extend(("            " if line.startswith(" ") else "        ")+line.lstrip()
+                    for line in code.splitlines())
     body += ["        call polynomial(v,energy,dv)", "        energy = energy*{:.17e}_wp".format(scale),
              "        gradient = matmul(jac,dv)*{:.17e}_wp".format(scale),"    end subroutine evaluate_native"]
     return name,source.replace("end module "+name,"\n".join(body)+"\nend module "+name)
@@ -144,6 +146,11 @@ def main():
             else:
                 continue
             (args.destination / (name + ".f90")).write_text(source)
+            (args.destination / (name + ".license")).write_text(
+                "PyPES Library, Marat Sibaev, University of Canterbury, 2015.\n"
+                "Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/\n"
+                + "\n".join(str(note).strip() for note in state.ff_comment)
+                + "\nLicense-File: LICENSES/MIT.txt\n")
             record = {"module":name, "py_pes_option":option, "system":model,
                       "atom_order":state.atm_type, "equilibrium_cartesian_bohr":field.equilibrium_coords_cart,
                       "release_notes":state.ff_comment, "coordinate_kind":"internal", "dimensions":state.Nint}

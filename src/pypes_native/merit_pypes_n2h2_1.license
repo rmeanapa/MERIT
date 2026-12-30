@@ -1,0 +1,6 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+trans-N2H2 molecule. Symmetry internal coordinates: BL-BA-DA.
+Reference:
+Martin, J. M. L.; Taylor, P. R. Spectrochim. Acta Part A: Mol. Biomol. Spectrosc. 1997, 53(8), 1039-1050.
+License-File: LICENSES/MIT.txt

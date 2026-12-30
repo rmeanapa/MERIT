@@ -206,9 +206,9 @@ module merit_pypes_bf3_2
         v(1) = u1
         v(2) = u2
         v(3) = u3
-        v(4) = u4 + 0.5d0
-        v(5) = u5 + 0.5d0
-        v(6) = u6 + 0.5d0
+        v(4) = u4 + 0.5e0_wp
+        v(5) = u5 + 0.5e0_wp
+        v(6) = u6 + 0.5e0_wp
         v(7) = u7
         jac(1,1) = 1
         jac(2,2) = 1

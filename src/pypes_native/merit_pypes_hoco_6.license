@@ -1,0 +1,7 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+trans-HOCO molecule. Transformed to MORSE-COSBA-SINDA coordinate system from PESN 2.
+Reference:
+Fortenberry, R. C.; Huang, X.; Francisco, J. S.; Crawford, T. D.; Lee, T. J. J. Chem. Phys.
+2011, 135(13), 134301-134301-8.
+License-File: LICENSES/MIT.txt

@@ -1,0 +1,6 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+SPH3 molecule. Transformed to MORSE-COSBA coordinate system from PESN 1.
+Reference:
+Lamarra, M.; Tarroni, R. Mol. Phys. 2011, 109(17-18), 2095-2104.
+License-File: LICENSES/MIT.txt

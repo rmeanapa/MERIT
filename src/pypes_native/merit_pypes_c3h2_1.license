@@ -1,0 +1,6 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+C3H2 molecule. Symmetry internal coordinates: BL-BA-DA.
+Reference:
+Lee, T. J.; Huang, X.; Dateo, C. E. Mol. Phys. 2009, 107(8-12), 1139-1152.
+License-File: LICENSES/MIT.txt

@@ -1,0 +1,6 @@
+PyPES Library, Marat Sibaev, University of Canterbury, 2015.
+Source: https://sourceforge.net/projects/pypes-lib/files/PyPES_Library.tgz/
+SbH3 molecule. Internal coordinates: Morse, functions of bend angles.
+Reference:
+Yurchenko, S. N.; Thiel, W.; Jensen, P. J. Mol. Spec. 2006, 240(2), 174-187
+License-File: LICENSES/MIT.txt
