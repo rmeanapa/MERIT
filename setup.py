@@ -41,7 +41,7 @@ setup(
     packages=["merit"] + ["merit." + name for name in find_packages(where="src")],
     license_files=["LICENSE", "NOTICE", "LICENSES/*.txt"],
     package_data={
-        "merit": ["*/*.f90", "*/*.license", "core/*.json"],
+        "merit": ["*/*.f90", "*/*.license", "core/*.json", "pypes_native/models.json"],
     },
     install_requires=[
         'numpy',

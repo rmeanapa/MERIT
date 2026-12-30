@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 import re
+import json
 from typing import Dict, Iterable, List, Optional, Tuple
 
 SOURCE_SUFFIXES = {".f", ".f90", ".F", ".F90"}
@@ -18,6 +19,9 @@ SOURCE_FORM_OVERRIDES = {}
 # These evaluators take native vibronic coordinates and have no Cartesian PES entry point.
 VIBRONIC_MODULES = {"Fulvene": "merit_fulvene_vibronic", "Retinal": "merit_retinal_vibronic"}
 NATIVE_COORDINATE_MODULES = {
+    "pypes_native": tuple(json.loads(
+        (Path(__file__).resolve().parents[2] / "pypes_native/models.json").read_text()
+    )),
     "CHFClBr": ("merit_chfclbr_qff_parameters", "CHFClBr_QML_bQFF"),
 }
 
