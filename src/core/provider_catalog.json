@@ -2732,6 +2732,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CsH2Op",
+      "surface_name": "CsH2Op_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "D2CO_H2",
       "surface_name": "D2CO_H2_VLM_2026",
       "entry_point": "pes",
@@ -4462,6 +4472,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "KH2Op",
+      "surface_name": "KH2Op_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "KrNO",
       "surface_name": "KrNO_Klos_2009",
       "entry_point": "pes",
@@ -4556,6 +4576,16 @@
       "surface_name": "LiH2_Yuan_2015",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2Op",
+      "surface_name": "LiH2Op_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -5378,6 +5408,16 @@
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NaH2Op",
+      "surface_name": "NaH2Op_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -6376,6 +6416,16 @@
       "surface_name": "Rb3_4A2p_RPRKHS_2021",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "RbH2Op",
+      "surface_name": "RbH2Op_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,

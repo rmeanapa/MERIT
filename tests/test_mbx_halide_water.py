@@ -34,16 +34,21 @@ end program check
 
 
 class HalideWaterTests(unittest.TestCase):
+    fixture_name = "mbx_halide_water.json"
+    system_suffix = "H2Om"
+    energy_atol = ENERGY_ATOL
+    gradient_atol = GRADIENT_ATOL
+
     @classmethod
     def setUpClass(cls):
         cls.dimers = defaultdict(list)
-        fixture = json.loads((ROOT / "tests/data/mbx_halide_water.json").read_text())
+        fixture = json.loads((ROOT / "tests/data" / cls.fixture_name).read_text())
         for case in fixture["cases"]:
             cls.dimers[case["ion"]].append(case)
 
     def test_fortran_against_mbx(self):
         for ion, cases in self.dimers.items():
-            system = ion + "H2Om"
+            system = ion + self.system_suffix
             model = system + "_MBnrg"
             source = ROOT / "src" / system / (model + ".f90")
             with self.subTest(ion=ion), tempfile.TemporaryDirectory() as tmp:
@@ -57,12 +62,12 @@ class HalideWaterTests(unittest.TestCase):
                 actual = np.loadtxt(output.splitlines())
                 expected = np.array([[row["total_kcal_mol"], row["interaction_kcal_mol"],
                                       *np.ravel(row["gradient_kcal_mol_angstrom"])] for row in cases]) / KCAL_MOL_PER_EV
-                np.testing.assert_allclose(actual[:,:2], expected[:,:2], rtol=0, atol=ENERGY_ATOL)
-                np.testing.assert_allclose(actual[:,2:], expected[:,2:], rtol=0, atol=GRADIENT_ATOL)
+                np.testing.assert_allclose(actual[:,:2], expected[:,:2], rtol=0, atol=self.energy_atol)
+                np.testing.assert_allclose(actual[:,2:], expected[:,2:], rtol=0, atol=self.gradient_atol)
 
     def test_labeled_python_geometry(self):
         for ion, cases in self.dimers.items():
-            system = ion + "H2Om"
+            system = ion + self.system_suffix
             model = system + "_MBnrg"
             with self.subTest(ion=ion):
                 if importlib.util.find_spec(f"merit.{system}.{model}") is None:
@@ -72,6 +77,13 @@ class HalideWaterTests(unittest.TestCase):
                 labels = ["O", "H", "H", ion]
                 atoms = [[labels[i], *row["xyz_angstrom"][i]] for i in order]
                 p, g = merit.pg(system, model, atoms)
-                np.testing.assert_allclose(p, row["total_kcal_mol"]/KCAL_MOL_PER_EV, rtol=0, atol=ENERGY_ATOL)
+                np.testing.assert_allclose(p, row["total_kcal_mol"]/KCAL_MOL_PER_EV, rtol=0, atol=self.energy_atol)
                 gradient = np.array(row["gradient_kcal_mol_angstrom"])[order]/KCAL_MOL_PER_EV
-                np.testing.assert_allclose(g[0], gradient, rtol=0, atol=GRADIENT_ATOL)
+                np.testing.assert_allclose(g[0], gradient, rtol=0, atol=self.gradient_atol)
+
+
+class AlkaliWaterTests(HalideWaterTests):
+    fixture_name = "mbx_alkali_water.json"
+    system_suffix = "H2Op"
+    energy_atol = 3e-9
+    gradient_atol = 4e-8

@@ -737,6 +737,9 @@ SUPPORT_SOURCES = {
 }
 CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "src" / "core"
 CORE_MODULE_SOURCES = {
+    "merit_mbx_alkali_polynomial": CORE_FORTRAN_ROOT / "merit_mbx_alkali_polynomial.f90",
+    "merit_mbx_ion_water": CORE_FORTRAN_ROOT / "merit_mbx_ion_water.f90",
+    "merit_mbx_ion_long_range": CORE_FORTRAN_ROOT / "merit_mbx_ion_long_range.f90",
     "merit_ps_water_monomer": CORE_FORTRAN_ROOT / "merit_ps_water_monomer.f90",
     "merit_mbx_halide_polynomial": CORE_FORTRAN_ROOT / "merit_mbx_halide_polynomial.f90",
     "merit_mbx_halide_long_range": CORE_FORTRAN_ROOT / "merit_mbx_halide_long_range.f90",

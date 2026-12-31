@@ -213,6 +213,7 @@
   "WaterCluster/merit_qaqua.f90": "06e9dd560b77f3fa078c85f16f3782af57559f4961b7ad9b48680f820a551588",
   "core/merit_xy3_morbid_basis.f90": "ad9def6f118663eebaf5ce8ebdb3efdb4578a3b1b1dc4c8dc417b2a1ce700283",
   "core/merit_mbx_halide_polynomial.f90": "41adb03ecd2e2c0a45618466c565b03945afaf7f7d11cbcf17ce56632f23ff35",
-  "core/merit_mbx_halide_long_range.f90": "7532a43598d8c057649f93c9ad25786b5e426ed99c393f052a1db1bf64824285",
-  "core/merit_ps_water_monomer.f90": "2e1bfc1c77694424ae8989ccd76b800c59428d6f8dad5760cd712e6abc0c1a2c"
+  "core/merit_ps_water_monomer.f90": "2e1bfc1c77694424ae8989ccd76b800c59428d6f8dad5760cd712e6abc0c1a2c",
+  "core/merit_mbx_ion_long_range.f90": "0be8ad190b71ef3a06bec80c2d06b84f3019da282a49b705fe04f5ae2a105874",
+  "core/merit_mbx_alkali_polynomial.f90": "86db93a347749c412fc665ef79e59617843a145ef84472dea8480587f7406896"
 }
