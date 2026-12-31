@@ -169,9 +169,14 @@ def chemical_composition(system_name: str) -> str:
     return rendered+charge
 
 
+HALIDE_WATER_MODELS = {ion + "H2Om_MBnrg" for ion in ("F", "Cl", "Br", "I")}
+
+
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name in HALIDE_WATER_MODELS:
+        return "Gas-phase binding and dissociation of a halide ion and flexible water (MB-nrg)"
     if source.surface_name == "AHB_QML_Confined":
         return "Linear proton transfer with exponential confinement of the donor–acceptor distance (QML option 2)"
     if source.surface_name in ("H2SiN_RCCSDT_AV5Z_2011", "H2NSi_RCCSDT_AV5Z_2011"):
@@ -471,7 +476,7 @@ def generated_catalog() -> str:
                 "HeHO2_DiNT_LS2", "HC2O4m_PhysNet_CCSDT_2025",
             ):
                 outputs.append("numerical gradient")
-            if record.surface_name in ("HeHO2_DiNT_Exp6", "ArHO2_DiNT_Exp6", "WaterCluster_qAQUA_2022", "ArNO2_DiNT", "ArNO2_DiNT_B", "ArNO2_DiNT_C"):
+            if record.surface_name in HALIDE_WATER_MODELS or record.surface_name in ("HeHO2_DiNT_Exp6", "ArHO2_DiNT_Exp6", "WaterCluster_qAQUA_2022", "ArNO2_DiNT", "ArNO2_DiNT_B", "ArNO2_DiNT_C"):
                 outputs.append("mixed analytic/numerical gradient")
             if record.nonadiabatic_coupling:
                 outputs.append("NAC")

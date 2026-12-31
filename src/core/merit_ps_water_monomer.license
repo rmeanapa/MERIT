@@ -1,0 +1,10 @@
+H2O_PS_1997
+Harry Partridge and David W. Schwenke, J. Chem. Phys. 106, 4618 (1997).
+Publication: https://doi.org/10.1063/1.473987
+Reference implementation: pot_nasa, with analytic derivatives by C. J. Burnham.
+Source: https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/drivers/f90/pes/pswater.f90
+SHA-256: 008aaf387fe270362a8f6705c2f7a7ffbfbb9e76d65f61d3bfd076b052d798a0
+i-PI is distributed under dual GPL and MIT terms. MERIT uses the MIT option.
+https://github.com/i-pi/i-pi/blob/a7c092008cf06581ec0ea6305b90519dd9913721/licenses/license_MIT.txt
+License-File: LICENSES/MIT.txt
+MERIT embeds the released potential coefficients and expresses the Cartesian energy and gradient in eV and eV/angstrom.

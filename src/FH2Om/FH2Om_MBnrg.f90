@@ -1,0 +1,42 @@
+! System:                        FH2Om
+! Functional form:               Flexible water, switched two-body PIP, dispersion and induced dipoles
+! Common name:                   MB-nrg F(-) + water dimer
+! Reference:                     Paesani group MBX release 0e01b75b
+! Number of derivatives:         1
+! Gradient method:               numerical (interaction), analytic (water monomer)
+! Number of bodies:              4
+! Number of electronic surfaces: 1
+! Interface:                     PES
+! Data file:                     none, all parameters embedded
+! Notes:                         Gas phase, O-H-H-F in angstrom, total energy in eV.
+
+module merit_fh2om_mbnrg_pes
+    use merit_kinds,            only: wp
+    use merit_mbx_halide_water, only: evaluate_dimer
+    implicit none
+    private
+    public :: evaluate
+
+    contains
+
+    !> @brief Return the F(-)-water total and optional frozen-monomer interaction energy.
+    subroutine evaluate( x, igrad, p, g, d, interaction )
+        integer, intent(in)             :: igrad
+        real(wp), intent(in)            :: x(4,3)
+        real(wp), intent(out)           :: p(1), g(1,4,3), d(1,1,4,3)
+        real(wp), intent(out), optional :: interaction
+        call evaluate_dimer(9, x, igrad, p, g, d, interaction)
+    end subroutine evaluate
+end module merit_fh2om_mbnrg_pes
+
+!> @brief Evaluate the F(-)-water dimer using the MERIT PES interface.
+subroutine pes( x, igrad, p, g, d )
+    use merit_fh2om_mbnrg_pes, only: evaluate
+    use merit_kinds,           only: wp
+    implicit none
+    integer, parameter    :: natoms = 4, nstates = 1
+    integer, intent(in)   :: igrad
+    real(wp), intent(in)  :: x(natoms,3)
+    real(wp), intent(out) :: p(nstates), g(nstates,natoms,3), d(nstates,nstates,natoms,3)
+    call evaluate(x, igrad, p, g, d)
+end subroutine pes

@@ -1072,6 +1072,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "BrH2Om",
+      "surface_name": "BrH2Om_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "BrHCl",
       "surface_name": "BrHCl_LEPS1",
       "entry_point": "pes",
@@ -2492,6 +2502,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ClH2Om",
+      "surface_name": "ClH2Om_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ClH2p",
       "surface_name": "ClH2p_B3LYP_V2_2023",
       "entry_point": "pes",
@@ -3044,6 +3064,16 @@
     {
       "system_name": "FH2O",
       "surface_name": "FH2O_SOC_PIPNN",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "FH2Om",
+      "surface_name": "FH2Om_MBnrg",
       "entry_point": "pes",
       "atom_count": 4,
       "state_count": 1,
@@ -4408,6 +4438,16 @@
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "IH2Om",
+      "surface_name": "IH2Om_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

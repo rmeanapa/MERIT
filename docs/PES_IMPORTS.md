@@ -2883,3 +2883,11 @@ state plus nine deposited CCSD(T) geometries. Run
 `python -m unittest tests.test_hc2o4m_physnet` for the independent
 comparison. `scripts/generate_hc2o4m_physnet_parameters.py` records the
 offline checkpoint-to-Fortran conversion.
+
+## MB-nrg halide–water dimers
+
+The gas-phase ground-state models `ClH2Om_MBnrg`, `FH2Om_MBnrg`, `BrH2Om_MBnrg` and `IH2Om_MBnrg` use flexible water. Each returns the total energy relative to the MBX isolated monomer zeros in eV. The optional final argument of the Fortran module procedure `evaluate` returns the interaction energy after subtracting the water deformation energy at the supplied geometry. The isolated halide contributes zero. Input order is O, H, H, X in Å. The water gradient is analytic. The interaction gradient uses a five-point Cartesian stencil with a displacement of 0.0002 Å. Each standalone export embeds its coefficients and polarizabilities. [MBX source and halide model references](https://github.com/paesanilab/MBX/tree/0e01b75b47611d7d51f27a34b112bdc5e2090a50)
+
+The independent fixture in `tests/data/mbx_halide_water.json` records MBX output at five geometries per ion, including a distorted water, the polynomial switching region and a separation beyond every polynomial cutoff. To reproduce it, build MBX at the linked revision (Apple Clang, C++17, -O0, one OpenMP thread). For each geometry, add the h2o monomer first, then f-, cl-, br- or i-, and initialize the nonperiodic system. Record Energy(true) and GetRealGrads() before calling OneBodyEnergy(false). Subtract the latter from the total for the frozen-monomer interaction. The fixture retains the native kcal/mol and kcal/mol/Å units. Run `python -m unittest tests.test_mbx_halide_water` to compare the four Fortran module interfaces against it.
+
+Maximum absolute deviations across the 20 MBX comparisons were 1.26 × 10⁻⁹ eV for both total and interaction energies and 7.75 × 10⁻⁹ eV/Å for the 240 Cartesian components. The regression allows 2 × 10⁻⁹ eV and 1.5 × 10⁻⁸ eV/Å to accommodate roundoff in the polarization solve and numerical differentiation.

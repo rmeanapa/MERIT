@@ -50,10 +50,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**223 supported systems · 653 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**227 supported systems · 657 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 25 systems</summary>
+<summary><strong>A–B</strong> — 26 systems</summary>
 
 <table>
 <thead>
@@ -83,6 +83,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>BeFH</td><td align="center">1</td></tr>
 <tr><td>BeH<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>BrH<sub>2</sub></td><td align="center">7</td></tr>
+<tr><td>BrH<sub>2</sub>O<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>BrHCl</td><td align="center">4</td></tr>
 <tr><td>BrNH<sub>3</sub></td><td align="center">1</td></tr>
 </tbody>
@@ -91,7 +92,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 77 systems</summary>
+<summary><strong>C</strong> — 78 systems</summary>
 
 <table>
 <thead>
@@ -167,6 +168,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ClH<sub>2</sub></td><td align="center">16</td></tr>
 <tr><td>ClH<sub>2</sub><sup>+</sup></td><td align="center">4</td></tr>
 <tr><td>ClH<sub>2</sub>O</td><td align="center">1</td></tr>
+<tr><td>ClH<sub>2</sub>O<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>ClH<sub>4</sub>N</td><td align="center">1</td></tr>
 <tr><td>ClH<sub>6</sub>NO</td><td align="center">1</td></tr>
 <tr><td>ClNH<sub>3</sub></td><td align="center">1</td></tr>
@@ -181,7 +183,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>D–G</strong> — 9 systems</summary>
+<summary><strong>D–G</strong> — 10 systems</summary>
 
 <table>
 <thead>
@@ -193,6 +195,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>F<sub>2</sub>H<sub>2</sub></td><td align="center">3</td></tr>
 <tr><td>FH<sub>2</sub></td><td align="center">26</td></tr>
 <tr><td>FH<sub>2</sub>O</td><td align="center">2</td></tr>
+<tr><td>FH<sub>2</sub>O<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>FHF<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>FNH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>GeH<sub>4</sub>OH</td><td align="center">1</td></tr>
@@ -274,7 +277,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>I–M</strong> — 11 systems</summary>
+<summary><strong>I–M</strong> — 12 systems</summary>
 
 <table>
 <thead>
@@ -283,6 +286,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tbody>
 <tr><td>I<sub>2</sub>H</td><td align="center">3</td></tr>
 <tr><td>IH<sub>2</sub></td><td align="center">5</td></tr>
+<tr><td>IH<sub>2</sub>O<sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>K<sub>2</sub>Rb<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>KrNO</td><td align="center">1</td></tr>
 <tr><td>Li<sub>2</sub>H</td><td align="center">1</td></tr>
@@ -739,7 +743,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **653 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **657 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -853,6 +857,7 @@ The catalog exposes **653 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/BrH2/BrH2_LEPS_LTBZSO_1995_DPEM.f90"><code>BrH2_LEPS_LTBZSO_1995_<br>DPEM</code></a></td><td><details><summary>LEPS reactive diabatic representation<br>Hydrogen abstraction, Br + H₂ ⇌ HBr + H</summary>G. C. Lynch, D. G. Truhlar, F. B. Brown, and J.-g.</details></td><td align="center">2</td><td>Diabatic matrix</td></tr>
 <tr><td><a href="src/BrH2/BrH2_LEPS_C_1982.f90"><code>BrH2_LEPS_C_1982</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Br + H₂ ⇌ HBr + H</summary>D. C. Clary, &quot;Exchange reactions of hydrogen halides with hydrogenic atoms&quot;, Chem. Phys. 71, 117-125 (1982).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/BrH2/BrH2_LEPS_W_1959.f90"><code>BrH2_LEPS_W_1959</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Br + H₂ ⇌ HBr + H</summary>R. Weston, &quot;H3 Activated Complex and the Rate of Reaction of Hydrogen Atoms with Hydrogen Molecules&quot;, J. Chem. Phys. 31, 892-898 (1959).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>BrH<sub>2</sub>O<sup>−</sup></strong></td><td><a href="src/BrH2Om/BrH2Om_MBnrg.f90"><code>BrH2Om_MBnrg</code></a></td><td><details><summary>Gas-phase binding and dissociation of a halide ion and flexible water (MB-nrg)</summary>Paesani group MBX release 0e01b75b</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
 <tr><td rowspan="4" valign="top"><strong>BrHCl</strong></td><td><a href="src/BrHCl/BrHCl_LEPS_BLM_1983.f90"><code>BrHCl_LEPS_BLM_1983</code></a></td><td><details><summary>LEPS reactive potential</summary>V. K. Babamov, V. Lopez, and R. A. Marcus, J. Chem. Phys. 78, 5621 (1983)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/BrHCl/BrHCl_LEPS1.f90"><code>BrHCl_LEPS1</code></a></td><td><details><summary>LEPS reactive potential</summary>D. J. Douglas, J. C. Polanyi, and J. J. Sloan, &quot;Effect of reagent vibrational excitation on the rate of a substantially endothermic reaction; HCl(ν′ = 1–4) + Br → Cl + HBr&quot;, J. Chem. Phys. 59, 6679-6680 (1973). J. A. Kaye, and A. Kuppermann, &quot;Collinear quantum mechanical probabilities and rate constants for the Br + HCl(ν = 2, 3, 4) reaction using hyperspherical coordinates&quot;, Chem. Phys. Lett. 92, 574-580 (1982).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/BrHCl/BrHCl_LEPS2.f90"><code>BrHCl_LEPS2</code></a></td><td><details><summary>LEPS reactive potential</summary>D. J. Douglas, J. C. Polanyi, and J. J. Sloan, &quot;Effect of reagent vibrational excitation on the rate of a substantially endothermic reaction; HCl(ν′ = 1–4) + Br → Cl + HBr&quot;, J. Chem. Phys. 59, 6679-6680 (1973). V. K. Babamov, V. Lopez, and R. A. Marcus, &quot;Dynamics of hydrogen atom and proton transfer reactions. Nearly degenerate asymmetric case&quot; J. Chem. Phys. 78, 5621-5628 (1983).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -995,6 +1000,7 @@ The catalog exposes **653 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/ClH2/ClH2_LEPS_PK1_1966.f90"><code>ClH2_LEPS_PK1_1966</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Cl + H₂ ⇌ HCl + H</summary>A. Persky, and F. S. Klein, &quot;Kinetic Isotope Effects in the Reaction between Atomic Chlorine and Molecular Hydrogen. Tunnel Coefficients of the Hydrogen Atom through an Asymmetric Potential Barrier&quot;, J. Chem. Phys. 44, 3617-3626 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2/ClH2_LEPS_PK2_1966.f90"><code>ClH2_LEPS_PK2_1966</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, Cl + H₂ ⇌ HCl + H</summary>A. Persky, and F. S. Klein, &quot;Kinetic Isotope Effects in the Reaction between Atomic Chlorine and Molecular Hydrogen. Tunnel Coefficients of the Hydrogen Atom through an Asymmetric Potential Barrier&quot;, J. Chem. Phys. 44, 3617-3626 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O</strong></td><td><a href="src/ClH2O/ClH2O_PIPNN.f90"><code>ClH2O_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Li, R. Dawes, and H. Guo, &quot;Kinetic and dynamic studies of the Cl(2Pu) + H2O(X1A1) → HCl (X1S+) + OH(X2P) reaction on an ab initio based full-dimensional global potential energy surface of the groundelectronic state of ClH2O&quot;, J. Chem. Phys., 139, 074302 (2013). J. Li, H. Song, H. Guo, &quot;Insights into the bond-selective reaction of Cl + HOD (nOH) → HCl + OD”, Phys. Chem. Chem. Phys., 17, 4259-4267 (2015).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O<sup>−</sup></strong></td><td><a href="src/ClH2Om/ClH2Om_MBnrg.f90"><code>ClH2Om_MBnrg</code></a></td><td><details><summary>Gas-phase binding and dissociation of a halide ion and flexible water (MB-nrg)</summary>Paesani group MBX release 0e01b75b</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
 <tr><td rowspan="4" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><a href="src/ClH2p/ClH2p_B3LYP_V2_2023.f90"><code>ClH2p_B3LYP_V2_2023</code></a></td><td><details><summary>Bending and stretching vibrations of chloronium near equilibrium, B3LYP/cc-pVTZ version 2</summary>D. Lauvergnat et al., QuantumModelLib ClH2p option 4 (B3LYP v2, revision 64d14d72)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2p/ClH2p_CCSDT_F12_2023.f90"><code>ClH2p_CCSDT_F12_2023</code></a></td><td><details><summary>Coupled-cluster polynomial potential</summary>K. M. R. Afansounoudji, R. Issa, K. Sodoga, and D. Lauvergnat,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/ClH2p/ClH2p_Botschwina_CEPA1_1988.f90"><code>ClH2p_Botschwina_<br>CEPA1_1988</code></a></td><td><details><summary>Spectroscopic polynomial potential</summary>P. Botschwina, J. Chem. Soc., Faraday Trans. 2 84, 1263-1276 (1988)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1051,6 +1057,7 @@ The catalog exposes **653 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/FH2/FH2_LEPS_M5SK_1966.f90"><code>FH2_LEPS_M5SK_1966</code></a></td><td><details><summary>LEPS reactive potential<br>Hydrogen abstraction, F + H₂ → HF + H</summary>P. J. Kuntz, E. M. Nemth, J. C. Polanyi, S. D. Rosner, and C. E. Young, &quot;Energy Distribution Among Products of Exothermic Reactions. II. Repulsive, Mixed, and Attractive Energy Release&quot;, J. Chem. Phys. 44, 1168-1184 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>FH<sub>2</sub>O</strong></td><td><a href="src/FH2O/FH2O_PIPNN.f90"><code>FH2O_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Li, R. Dawes, and H. Guo, &quot;An ab initio based full-dimensional global potential energy surface for FH2O(X2A&#x27;) and dynamics for the F + H2O → HF + HO reaction&quot;, J. Chem. Phys. 137, 094304 (2012).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/FH2O/FH2O_SOC_PIPNN.f90"><code>FH2O_SOC_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Li, B. Jiang, and H. Guo, &quot;Spin-orbit corrected full-dimensional potential energy surfaces for the two lowest-lying electronic states of FH2O and dynamics for the F + H2O → HF + OH reaction&quot;, J. Chem. Phys. 138, 074309 (2013).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>FH<sub>2</sub>O<sup>−</sup></strong></td><td><a href="src/FH2Om/FH2Om_MBnrg.f90"><code>FH2Om_MBnrg</code></a></td><td><details><summary>Gas-phase binding and dissociation of a halide ion and flexible water (MB-nrg)</summary>Paesani group MBX release 0e01b75b</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>FHF<sup>−</sup></strong></td><td><a href="src/FHFm/FHFm_CM_2016.f90"><code>FHFm_CM_2016</code></a></td><td><details><summary>Bifluoride proton-transfer and dissociation potential<br>Bifluoride proton-transfer surface of Cornaton and Marquardt</summary>10.1021/acs.jpca.6b05325</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>FNH<sub>3</sub></strong></td><td><a href="src/FNH3/FNH3_FI_NN_2019.f90"><code>FNH3_FI_NN_2019</code></a></td><td><details><summary>Fluorine–ammonia hydrogen abstraction potential</summary>L. Tian, Y. Zhu, H. Song and M. Yang, PCCP 21, 11385 (2019), doi:10.1039/C9CP02113B</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>4</sub>OH</strong></td><td><a href="src/GeH4OH/GeH4OH_VBMM.f90"><code>GeH4OH_VBMM</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>J. Espinosa-Garcia, C. Rangel, J. C. Corchado, &quot;Rate constant calculations of the GeH4 + OH/OD → GeH3 + H2O/HOD reactions using an ab initio based full-dimensional potential energy surface&quot;, Phys. Chem. Chem. Phys. 18, 16941-16949 (2016).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -1187,6 +1194,7 @@ The catalog exposes **653 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/IH2/IH2_LEPS_DT2_1971.f90"><code>IH2_LEPS_DT2_1971</code></a></td><td><details><summary>LEPS reactive potential</summary>J. W. Duff, and D. G. Truhlar, &quot;Effect of curvature of the reaction path on dynamic effects in endothermic chemical reactions and product energies in exothermic reactions&quot;, J. Chem. Phys. 62, 2477-2491 (1975).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/IH2/IH2_LEPS_RSPTS_1970.f90"><code>IH2_LEPS_RSPTS_1970</code></a></td><td><details><summary>LEPS reactive potential</summary>L. Raff, L. Stivers, R. N. Porter, D. L. Thompson, and L. B. Sims, &quot;Semiempirical VB Calculation of the (H2I2) Interaction Potential&quot;, J. Chem. Phys. 52, 3449-3457 (1970).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/IH2/IH2_LEPS_KNPRY_1966.f90"><code>IH2_LEPS_KNPRY_1966</code></a></td><td><details><summary>LEPS reactive potential</summary>P. J. Kuntz, E. M. Nemth, J. C. Polanyi, S. D. Rosner, and C. E. Young , &quot;Energy Distribution Among Products of Exothermic Reactions. II. Repulsive, Mixed, and Attractive Energy Release&quot;, J. Chem. Phys. 44, 1168-1184 (1966).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="1" valign="top"><strong>IH<sub>2</sub>O<sup>−</sup></strong></td><td><a href="src/IH2Om/IH2Om_MBnrg.f90"><code>IH2Om_MBnrg</code></a></td><td><details><summary>Gas-phase binding and dissociation of a halide ion and flexible water (MB-nrg)</summary>Paesani group MBX release 0e01b75b</details></td><td align="center">1</td><td>Energy, mixed analytic/numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>K<sub>2</sub>Rb<sub>2</sub></strong></td><td><a href="src/K2Rb2/K2Rb2_PIPNN.f90"><code>K2Rb2_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>D. Yang, J. Zuo, J. Huang, X. Hu, R. Dawes, D. Xie, and H. Guo, &quot;A Global Full-Dimensional Potential Energy Surface for theK2Rb2 Complex and Its Lifetime&quot;, J. Phys. Chem. Lett. 11, 2605−2610 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>KrNO</strong></td><td><a href="src/KrNO/KrNO_Klos_2009.f90"><code>KrNO_Klos_2009</code></a></td><td><details><summary>Rare-gas--diatom analytic potential</summary>B. Wen et al., J. Phys. Chem. A 113, 7366--7375 (2009); DOI 10.1021/jp811513j</details></td><td align="center">2</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Li<sub>2</sub>H</strong></td><td><a href="src/Li2H/Li2H_Global_MSA_2019.f90"><code>Li2H_Global_MSA_2019</code></a></td><td><details><summary>Global Li + LiH and H + Li₂ reactive potential</summary>M. A. Furudate, D. Hagebaum-Reignier and G.-H. Jeung, Molecules 24, 26 (2019).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
