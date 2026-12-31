@@ -1262,7 +1262,7 @@ module merit_mbx_halide_polynomial
         mid = xyz(:,1)-0.5_wp*0.09721486914088159_wp*(u+v)
         cross = cross*0.09859272078406150_wp
         r = [norm2(xyz(:,4)-xyz(:,1)),norm2(xyz(:,4)-xyz(:,2)),norm2(xyz(:,4)-xyz(:,3)), &
-             norm2(xyz(:,4)-mid-cross),norm2(xyz(:,4)-mid+cross),norm2(u),norm2(v),norm2(u-v)]
+            norm2(xyz(:,4)-mid-cross),norm2(xyz(:,4)-mid+cross),norm2(u),norm2(v),norm2(u-v)]
         e = 0.0_wp
         if( r(1) >= p(7) ) return
         sw = 1.0_wp

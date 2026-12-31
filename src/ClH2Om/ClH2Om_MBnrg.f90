@@ -29,7 +29,7 @@ module merit_clh2om_mbnrg_pes
     end subroutine evaluate
 end module merit_clh2om_mbnrg_pes
 
-!> @brief Evaluate the Cl(-)-water dimer using the MERIT PES interface.
+!> @brief Evaluate the Cl(-)-water dimer through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_clh2om_mbnrg_pes, only: evaluate
     use merit_kinds,            only: wp

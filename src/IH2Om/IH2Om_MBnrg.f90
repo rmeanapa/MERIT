@@ -29,7 +29,7 @@ module merit_ih2om_mbnrg_pes
     end subroutine evaluate
 end module merit_ih2om_mbnrg_pes
 
-!> @brief Evaluate the I(-)-water dimer using the MERIT PES interface.
+!> @brief Evaluate the I(-)-water dimer through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_ih2om_mbnrg_pes, only: evaluate
     use merit_kinds,           only: wp

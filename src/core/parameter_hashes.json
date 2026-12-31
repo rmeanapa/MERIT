@@ -212,7 +212,7 @@
   "PH3/merit_ph3_salty_2015_fit.f90": "7302e6ce17998bdefef9cfcba0bdd22875bf792250b8f74c65abf31d4ec39e58",
   "WaterCluster/merit_qaqua.f90": "06e9dd560b77f3fa078c85f16f3782af57559f4961b7ad9b48680f820a551588",
   "core/merit_xy3_morbid_basis.f90": "ad9def6f118663eebaf5ce8ebdb3efdb4578a3b1b1dc4c8dc417b2a1ce700283",
-  "core/merit_mbx_halide_polynomial.f90": "3a23c160b6322ad1c4ba7f5b667231791138ac760186ceaa07154fcc77d246a9",
+  "core/merit_mbx_halide_polynomial.f90": "41adb03ecd2e2c0a45618466c565b03945afaf7f7d11cbcf17ce56632f23ff35",
   "core/merit_mbx_halide_long_range.f90": "7532a43598d8c057649f93c9ad25786b5e426ed99c393f052a1db1bf64824285",
   "core/merit_ps_water_monomer.f90": "2e1bfc1c77694424ae8989ccd76b800c59428d6f8dad5760cd712e6abc0c1a2c"
 }

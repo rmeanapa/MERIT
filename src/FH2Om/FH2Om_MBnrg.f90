@@ -29,7 +29,7 @@ module merit_fh2om_mbnrg_pes
     end subroutine evaluate
 end module merit_fh2om_mbnrg_pes
 
-!> @brief Evaluate the F(-)-water dimer using the MERIT PES interface.
+!> @brief Evaluate the F(-)-water dimer through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_fh2om_mbnrg_pes, only: evaluate
     use merit_kinds,           only: wp

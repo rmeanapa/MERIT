@@ -33,10 +33,11 @@ module merit_mbx_halide_water
         real(wp), parameter :: step           = 2.e-4_wp
         real(wp)            :: water_xyz(3,3), xyz(3,4), shift(3,4), monomer(1), wg(1,3,3), wd(1,1,3,3), pair
         integer             :: atom, axis
+        logical             :: coincident
         water_xyz = x(:3,:)
         call water_energy(water_xyz, igrad, monomer, wg, wd)
-        if( .not. all(ieee_is_finite(x)) .or. .not. ieee_is_finite(monomer(1)) .or. &
-            any(sum((x(:3,:)-spread(x(4,:), 1, 3))**2, dim=2) <= tiny(step)) )then
+        coincident = any(sum((x(:3,:)-spread(x(4,:), 1, 3))**2, dim=2) <= tiny(step))
+        if( .not. all(ieee_is_finite(x)) .or. .not. ieee_is_finite(monomer(1)) .or. coincident )then
             p = ieee_value(step, ieee_quiet_nan); g = p(1); d = p(1)
             if( present(interaction) ) interaction = p(1)
             return

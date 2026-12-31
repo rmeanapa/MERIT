@@ -29,7 +29,7 @@ module merit_brh2om_mbnrg_pes
     end subroutine evaluate
 end module merit_brh2om_mbnrg_pes
 
-!> @brief Evaluate the Br(-)-water dimer using the MERIT PES interface.
+!> @brief Evaluate the Br(-)-water dimer through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use merit_brh2om_mbnrg_pes, only: evaluate
     use merit_kinds,            only: wp
