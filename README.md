@@ -50,7 +50,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**232 supported systems · 662 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**236 supported systems · 667 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 26 systems</summary>
@@ -92,7 +92,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 79 systems</summary>
+<summary><strong>C</strong> — 82 systems</summary>
 
 <table>
 <thead>
@@ -118,10 +118,11 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>2</sub>H<sub>6</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>6</sub>OH</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>7</sub></td><td align="center">1</td></tr>
-<tr><td>C<sub>2</sub>H<sub>8</sub></td><td align="center">1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>8</sub></td><td align="center">2</td></tr>
 <tr><td>C<sub>2</sub>N</td><td align="center">2</td></tr>
 <tr><td>C<sub>2</sub>N<sup>−</sup></td><td align="center">4</td></tr>
 <tr><td>C<sub>2</sub>O<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>C<sub>2</sub>O<sub>4</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>OHe</td><td align="center">1</td></tr>
 <tr><td>C<sub>3</sub></td><td align="center">5</td></tr>
 <tr><td>C<sub>3</sub>H</td><td align="center">1</td></tr>
@@ -140,6 +141,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>2</sub>BrCl</td><td align="center">2</td></tr>
 <tr><td>CH<sub>2</sub>O</td><td align="center">2</td></tr>
 <tr><td>CH<sub>2</sub>O<sub>2</sub></td><td align="center">3</td></tr>
+<tr><td>CH<sub>2</sub>O<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>CH<sub>2</sub>OH</td><td align="center">4</td></tr>
 <tr><td>CH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>Cl<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
@@ -164,6 +166,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>5</sub><sup>+</sup></td><td align="center">2</td></tr>
 <tr><td>CH<sub>5</sub>O</td><td align="center">1</td></tr>
 <tr><td>CH<sub>5</sub>O<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>CH<sub>6</sub>O</td><td align="center">1</td></tr>
 <tr><td>Cl<sub>2</sub>H</td><td align="center">4</td></tr>
 <tr><td>ClH<sub>2</sub></td><td align="center">16</td></tr>
 <tr><td>ClH<sub>2</sub><sup>+</sup></td><td align="center">4</td></tr>
@@ -207,7 +210,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 58 systems</summary>
+<summary><strong>H</strong> — 59 systems</summary>
 
 <table>
 <thead>
@@ -244,6 +247,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>4</sub>SiCl</td><td align="center">1</td></tr>
 <tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
 <tr><td>H<sub>6</sub></td><td align="center">1</td></tr>
+<tr><td>H<sub>6</sub>N<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>7</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>8</sub></td><td align="center">1</td></tr>
 <tr><td>HBr</td><td align="center">1</td></tr>
@@ -748,7 +752,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **662 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
+The catalog exposes **667 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest, followed by undated entries. Select a surface name to open its Fortran evaluator. The outputs column lists the capabilities advertised by the provider. Select a description with a disclosure arrow to see its citation. NAC denotes nonadiabatic coupling.
 
 <table>
 <thead>
@@ -891,13 +895,15 @@ The catalog exposes **662 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>O<sub>2</sub></strong></td><td><a href="src/C2H6O2/C2H6O2_DiNT_TB_Exp6.f90"><code>C2H6O2_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C2H6 tight binding with O2 collisions.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6-2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>OH</strong></td><td><a href="src/C2H6OH/C2H6OH_VBMM.f90"><code>C2H6OH_VBMM</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>C. Rangel, M. Garcia-Chamorro, J. C. Corchado, J. Espinosa-Garcia, &quot;Kinetics and dynamics study of the OH + C2H6 → H2O + C2H5 reaction based on an analytical global potential energy surface&quot;, Phys. Chem. Chem. Phys. 22, 14796-14810 (2020).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>7</sub></strong></td><td><a href="src/C2H7/C2H7_VBMM.f90"><code>C2H7_VBMM</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>A. Chakraborty, Y. Zhao, H. Lin, and D. G. Truhlar, &quot;Combined valence bond-molecular mechanics potential -energy surface and direct dynamics study of rate constants and kinetic isotope effects for the H + C2H6 reaction&quot;, J. Chem. Phys. 124, 044315 (2006).</details></td><td align="center">1</td><td>Energy</td></tr>
-<tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>8</sub></strong></td><td><a href="src/C2H8/C2H8_DiNT_TB_Exp6.f90"><code>C2H8_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C2H6 tight binding with H2 collisions. Bath H atoms last.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6-2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>H<sub>8</sub></strong></td><td><a href="src/C2H8/C2H8_DiNT_TB_Exp6.f90"><code>C2H8_DiNT_TB_Exp6</code></a></td><td><details><summary>Analytic potential<br>Ordered C2H6 tight binding with H2 collisions. Bath H atoms last.</summary>A. W. Jasper, C. M. Oana and D. G. Truhlar, DiNT, pot/tbplusexp6-2.f (9b788fa2)</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
+<tr><td><a href="src/C2H8/C2H8_MBnrg.f90"><code>C2H8_MBnrg</code></a></td><td><details><summary>Gas-phase binding of two methane molecules with flexible monomers (MB-nrg)</summary>doi:10.1021/acs.jpcb.0c0<br>8728</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>N</strong></td><td><a href="src/C2N/C2N_PIPNN_Ap.f90"><code>C2N_PIPNN_Ap</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, D. Zhang, D. G. Truhlar, H. Guo, &quot;Global Potential Energy Surfaces by Compressed-State Multistate Pair-Density Functional Theory: The Lowest Doublet States Responsible for the N(4Su) + C2(a 3Πu) → CN(X 2Σ+) + C(3Pg) Reaction&quot; J. Chem. Theory Comput. 18, 7121-7131 (2022).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2N/C2N_PIPNN_App.f90"><code>C2N_PIPNN_App</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Zuo, D. Zhang, D. G. Truhlar, H. Guo, &quot;Global Potential Energy Surfaces by Compressed-State Multistate Pair-Density Functional Theory: The Lowest Doublet States Responsible for the N(4Su) + C2(a 3Πu) → CN(X 2Σ+) + C(3Pg) Reaction&quot; J. Chem. Theory Comput. 18, 7121-7131 (2022).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="4" valign="top"><strong>C<sub>2</sub>N<sup>−</sup></strong></td><td><a href="src/C2Nm/C2Nm_Cyclic_MORSE_COSINE.f90"><code>C2Nm_Cyclic_MORSE_<br>COSINE</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, MORSE_COSINE_c_C2N_MINUS<br>_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2Nm/C2Nm_Cyclic_QFF.f90"><code>C2Nm_Cyclic_QFF</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, QFF_c_C2N_MINUS_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2Nm/C2Nm_Linear_MORSE_SINE.f90"><code>C2Nm_Linear_MORSE_SINE</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, MORSE_SINE_l_C2N_MINUS_T<br>Q.f</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/C2Nm/C2Nm_Linear_QFF.f90"><code>C2Nm_Linear_QFF</code></a></td><td><details><summary>Analytic potential<br>Local spectroscopic potential, relative to its isomer minimum.</summary>C. M. R. Rocha et al., PES_REPOSITORY, QFF_l_C2N_MINUS_TQ.f</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>O<sub>4</sub></strong></td><td><a href="src/C2O4/C2O4_MBnrg.f90"><code>C2O4_MBnrg</code></a></td><td><details><summary>Gas-phase binding of two CO₂ molecules with flexible monomers (MB-nrg)</summary>doi:10.1021/acs.jctc.9b0<br>1175</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>OHe</strong></td><td><a href="src/C2OHe/C2OHe_RANGE_2025.f90"><code>C2OHe_RANGE_2025</code></a></td><td><details><summary>Analytic potential</summary>A. Veselinova and C. Bop, Zenodo 15505121 (2025)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="5" valign="top"><strong>C<sub>3</sub></strong></td><td><a href="src/C3/C3_3Ap_CHIPR_2019.f90"><code>C3_3Ap_CHIPR_2019</code></a></td><td><details><summary>Analytic potential</summary>C. M. R. Rocha and A. J. C. Varandas,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/C3/C3_3Ap_CHIPR_2BD_EXP_2019.f90"><code>C3_3Ap_CHIPR_2BD_EXP_<br>2019</code></a></td><td><details><summary>Analytic potential</summary>C. M. R. Rocha and A. J. C. Varandas,</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
@@ -941,6 +947,7 @@ The catalog exposes **662 callable surfaces**. Within each system, surface names
 <tr><td rowspan="3" valign="top"><strong>CH<sub>2</sub>O<sub>2</sub></strong></td><td><a href="src/CH2O2/CH2O2_Tew_2016.f90"><code>CH2O2_Tew_2016</code></a></td><td><details><summary>Analytic potential</summary>D. P. Tew and W. Mizukami, J. Phys. Chem. A 120 (2016).</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CH2O2/CH2O2_LOCAL_PIPNN.f90"><code>CH2O2_LOCAL_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>J. Li et al., J. Phys. Chem. Lett. 5, 2364-2369 (2014).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/CH2O2/CH2O2_PIPNN.f90"><code>CH2O2_PIPNN</code></a></td><td><details><summary>PIP neural-network potential</summary>Y. Liu, and J. Li, &quot;An accurate full-dimensional permutationally invariant potential energy surface for the interaction between H O and CO&quot;, Phys. Chem. Chem. Phys. 21, 24101-24111 (2019).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub>O<sub>3</sub></strong></td><td><a href="src/CH2O3/CH2O3_MBnrg.f90"><code>CH2O3_MBnrg</code></a></td><td><details><summary>Gas-phase binding of CO₂ and water with flexible monomers (MB-nrg)</summary>doi:10.1021/acs.jctc.9b0<br>1175</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="4" valign="top"><strong>CH<sub>2</sub>OH</strong></td><td><a href="src/CH2OH/CH2OH_Surfgen_2state_2018.f90"><code>CH2OH_Surfgen_2state_<br>2018</code></a></td><td><details><summary>Surfgen multistate potential</summary>C. Xie, C. L. Malbon, D. R. Yarkony, D. Xie, and H. Guo,</details></td><td align="center">2</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CH2OH/CH2OH_Surfgen_2state_2018_DPEM.f90"><code>CH2OH_Surfgen_2state_<br>2018_DPEM</code></a></td><td><details><summary>Surfgen multistate diabatic representation</summary>C. Xie, C. L. Malbon, D. R. Yarkony, D. Xie, and H. Guo,</details></td><td align="center">2</td><td>Diabatic matrix, matrix gradient</td></tr>
 <tr><td><a href="src/CH2OH/CH2OH_Surfgen_3state_2017.f90"><code>CH2OH_Surfgen_3state_<br>2017</code></a></td><td><details><summary>Surfgen multistate potential</summary>C. L. Malbon and D. R. Yarkony, Journal of Chemical Physics</details></td><td align="center">3</td><td>Energy, energy gradient</td></tr>
@@ -984,6 +991,7 @@ The catalog exposes **662 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>CH<sub>5</sub>O<sub>2</sub></strong></td><td><a href="src/CH5O2/CH5O2_VBMM_2023.f90"><code>CH5O2_VBMM_2023</code></a></td><td><details><summary>Valence-bond molecular-mechanics potential</summary>J. Espinosa-Garcia, and C. Rangel, &quot;Global potential energy surface and dynamics for the OH + CH3OH reaction&quot;, ChemRxiv, doi: 10.26434/chemrxiv-2022-z<br>j8hx</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>5</sub><sup>+</sup></strong></td><td><a href="src/CH5p/CH5p_Qu_PIP_2024.f90"><code>CH5p_Qu_PIP_2024</code></a></td><td><details><summary>Fluxional methanium CCSD(T) PIP refit potential</summary>10.1080/00268976.2023.22<br>62058</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/CH5p/CH5p_PIP.f90"><code>CH5p_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>A. B. McCoy, B. J. Braams, A. Brown, X. Huang, Z. Jin, and J. M. Bowman, &quot;Ab initio Diffusion Monte Carlo calculations of the quantum behavior of CH5+ in full dimensionality&quot; J. Phys. Chem. A 108, 4991-4994 (2004).</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>6</sub>O</strong></td><td><a href="src/CH6O/CH6O_MBnrg.f90"><code>CH6O_MBnrg</code></a></td><td><details><summary>Gas-phase binding of methane and water with flexible monomers (MB-nrg)</summary>doi:10.1021/acs.jpcb.0c0<br>8728</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="4" valign="top"><strong>Cl<sub>2</sub>H</strong></td><td><a href="src/Cl2H/Cl2H_LEPS_PK2_1987.f90"><code>Cl2H_LEPS_PK2_1987</code></a></td><td><details><summary>LEPS reactive potential</summary>A. Persky, and H. Kornweitz, &quot;Oscillating Reactivity of the Light Atom Transfer Reaction Cl + HCI —* CIH + Cl: Dependence on the Nature of the Potential Energy Surface&quot;, J. Phys. Chem. 91, 5496-5503 (1987).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/Cl2H/Cl2H_LEPS_PK3_1987.f90"><code>Cl2H_LEPS_PK3_1987</code></a></td><td><details><summary>LEPS reactive potential</summary>A. Persky, and H. Kornweitz, &quot;Oscillating Reactivity of the Light Atom Transfer Reaction Cl + HCI —* CIH + Cl: Dependence on the Nature of the Potential Energy Surface&quot;, J. Phys. Chem. 91, 5496-5503 (1987).</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td><a href="src/Cl2H/Cl2H_LEPS_BCMR_1983.f90"><code>Cl2H_LEPS_BCMR_1983</code></a></td><td><details><summary>LEPS reactive potential</summary>D. K. Bondi, J. N. L. Connor, J. Manz, and J. Romelt, &quot;Exact quantum and vibrationally adiabatic quantum, semiclassical and quasiclassical study of the collinear reactions Cl + MuCl, Cl + HCl, Cl + DCl&quot;, Mol. Phys. 50, 467-488 (1983).</details></td><td align="center">1</td><td>Energy</td></tr>
@@ -1138,6 +1146,7 @@ The catalog exposes **662 callable surfaces**. Within each system, surface names
 <tr><td><a href="src/H5O2p/H5O2p_PES110K.f90"><code>H5O2p_PES110K</code></a></td><td><details><summary>Zundel ion PES110K proton transfer and dissociation potential<br>Proton sharing in the protonated water dimer</summary>Kotaru et al., doi:10.1021/acs.jpca.5c0<br>7198</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td><a href="src/H5O2p/H5O2p_PES60K.f90"><code>H5O2p_PES60K</code></a></td><td><details><summary>Zundel ion PES60K proton transfer and dissociation potential<br>Proton sharing in the protonated water dimer</summary>Kotaru et al., doi:10.1021/acs.jpca.5c0<br>7198</details></td><td align="center">1</td><td>Energy, energy gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>6</sub></strong></td><td><a href="src/H6/H6_paraH2_3B_RKHS_2022.f90"><code>H6_paraH2_3B_RKHS_2022</code></a></td><td><details><summary>RKHS-fitted potential</summary>A. Ibrahim and P.-N. Roy, J. Chem. Phys. 156, 044301 (2022), doi:10.1063/5.0076494</details></td><td align="center">1</td><td>Energy</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>6</sub>N<sub>2</sub></strong></td><td><a href="src/H6N2/H6N2_MBnrg.f90"><code>H6N2_MBnrg</code></a></td><td><details><summary>Gas-phase binding of two ammonia molecules with flexible monomers (MB-nrg)</summary>doi:10.1063/5.0063198</details></td><td align="center">1</td><td>Energy, numerical gradient</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><a href="src/H7p/H7p_PIP.f90"><code>H7p_PIP</code></a></td><td><details><summary>Permutationally invariant polynomial potential</summary>C. Qu, R. Prosmiti, and J. M. Bowman, Theor. Chem. Acc. 132, 1413 (2013)</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>8</sub></strong></td><td><a href="src/H8/H8_paraH2_4B_NN_2024.f90"><code>H8_paraH2_4B_NN_2024</code></a></td><td><details><summary>Neural-network potential</summary>A. Ibrahim et al., J. Chem. Phys. 160, 244308 (2024), doi:10.1063/5.0214495</details></td><td align="center">1</td><td>Energy</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HBr</strong></td><td><a href="src/HBr/HBr_VTJ_2008.f90"><code>HBr_VTJ_2008</code></a></td><td><details><summary>HBr photodissociation on the spin-coupled Valero–Truhlar–Jasper potential</summary>J. Phys. Chem. A 112, 5756 (2008), doi:10.1021/jp800738b</details></td><td align="center">12</td><td>Energy, energy gradient</td></tr>

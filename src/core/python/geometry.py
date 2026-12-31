@@ -59,3 +59,26 @@ def reverse_order_dpem(matrix, matrix_gradient, geometry, rank_ordered):
     for ordered, (_, original) in enumerate(rank_ordered):
         reordered_gradient[:, :, int(original), :] = matrix_gradient[:, :, ordered, :]
     return matrix, reordered_gradient
+
+
+def reorder_dimer(geometry, first, second, system_name):
+    """Assign the labeled atoms to two intact monomers by their shortest total squared bond length."""
+    from itertools import combinations
+
+    coords, rank = reorder_geometry(geometry, first + second, system_name)
+    labels = rank[:, 0]
+    best = None
+    for a in np.flatnonzero(labels == first[0]):
+        for b in np.flatnonzero(labels == second[0]):
+            if a == b:
+                continue
+            remaining = [i for i in range(len(rank)) if i not in (a, b)]
+            for outer in combinations((i for i in remaining if labels[i] == first[1]), len(first)-1):
+                tail = [i for i in remaining if i not in outer]
+                if any(labels[i] != second[1] for i in tail):
+                    continue
+                cost = np.sum((coords[list(outer)]-coords[a])**2) + np.sum((coords[tail]-coords[b])**2)
+                order = [a, *outer, b, *tail]
+                if best is None or cost < best[0]:
+                    best = cost, order
+    return coords[best[1]], rank[best[1]]

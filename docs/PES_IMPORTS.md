@@ -2899,3 +2899,19 @@ Maximum absolute deviations across the 20 MBX comparisons were 1.26 × 10⁻⁹ 
 The Fortran module accepts O, H, H, ion coordinates in Å and returns total energy in eV and its Cartesian gradient in eV/Å. The optional final output of `evaluate` gives the frozen-monomer interaction energy. The monomer gradient is analytic and the interaction gradient uses a five-point stencil. The fixture in `tests/data/mbx_alkali_water.json` uses the same MBX build and energy convention as the halide comparison above. Its six geometries per ion include short-range binding, reorientation, stretched water, a point inside the ion-specific switching interval and a point beyond the cutoff. Reproduce the references by using MBX monomer identifiers h2o and li+, na+, k+, rb+ or cs+. Run `python -m unittest tests.test_mbx_halide_water.AlkaliWaterTests` for the comparison.
 
 Across the 30 configurations the largest deviations were 2.05 × 10⁻⁹ eV for total and interaction energies and 2.55 × 10⁻⁸ eV/Å across the 360 Cartesian gradient components. Regression tolerances are 3 × 10⁻⁹ eV and 4 × 10⁻⁸ eV/Å, allowing for the independent polarization solve and the finite-difference derivative of the interaction.
+
+## MB-nrg neutral gas-phase dimers
+
+| MERIT evaluator | MBX monomers in Fortran input order | Reference |
+| --- | --- | --- |
+| `CH2O3_MBnrg` | water, carbon dioxide | [CO₂ and water](https://doi.org/10.1021/acs.jctc.9b01175) |
+| `C2O4_MBnrg` | carbon dioxide, carbon dioxide | [CO₂](https://doi.org/10.1021/acs.jctc.9b01175) |
+| `CH6O_MBnrg` | water, methane | [methane and water](https://doi.org/10.1021/acs.jpcb.0c08728) |
+| `C2H8_MBnrg` | methane, methane | [methane](https://doi.org/10.1021/acs.jpcb.0c08728) |
+| `H6N2_MBnrg` | ammonia, ammonia | [ammonia](https://doi.org/10.1063/5.0063198) |
+
+These single-state nonreactive surfaces describe two intact, flexible monomers in vacuum. In each monomer place the central atom first. Supply coordinates in Å. The Python adapter groups labeled atoms into intact monomers by minimizing the total squared bond lengths. The Fortran module procedure `evaluate` returns the total energy in eV and optionally the frozen-monomer interaction energy in eV. Their difference is the sum of the two monomer deformation energies. Cartesian gradients of the total use a fourth-order central difference with a displacement of 0.0002 Å.
+
+The two-body term combines a switched invariant polynomial, damped dispersion and polarizable electrostatics. Each standalone file embeds its fitted coefficients and polynomial operations. MBX parameter identifiers are `h2o`, `co2`, `ch4` and `nh3`. [Pinned MBX release](https://github.com/paesanilab/MBX/tree/0e01b75b47611d7d51f27a34b112bdc5e2090a50)
+
+The independent fixture `tests/data/mbx_neutral_dimers.json` contains nine configurations per dimer with varied monomer deformation, orientation and separation, including points inside and beyond the polynomial switch. To reproduce it, build the linked MBX release as for the ion–water tests above. For each listed geometry call `AddMonomer` twice in table order, then `Initialize` and `Energy(true)`. Save `GetRealGrads()` before requesting `OneBodyEnergy(false)`. Record the total, the total minus the one-body energy, and every gradient component in the original kcal/mol and Å units. Run `python -m unittest tests.test_mbx_neutral_dimers` for the Fortran and labeled Python comparisons. Across 45 geometries, maximum absolute differences were 2.97 × 10⁻¹⁰ eV for either energy and 2.62 × 10⁻⁸ eV/Å for the gradient.

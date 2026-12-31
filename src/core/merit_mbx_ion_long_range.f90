@@ -4,7 +4,7 @@ module merit_mbx_ion_long_range
     use merit_kinds,      only: wp
     implicit none
     private
-    public :: long_range
+    public :: long_range, h_charges, upper_gamma
     integer, parameter :: idxd0(84) = [ &
         1, 1, 1, 2, &
         1, 1, 1, 2, &

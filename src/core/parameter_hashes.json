@@ -214,6 +214,20 @@
   "core/merit_xy3_morbid_basis.f90": "ad9def6f118663eebaf5ce8ebdb3efdb4578a3b1b1dc4c8dc417b2a1ce700283",
   "core/merit_mbx_halide_polynomial.f90": "41adb03ecd2e2c0a45618466c565b03945afaf7f7d11cbcf17ce56632f23ff35",
   "core/merit_ps_water_monomer.f90": "2e1bfc1c77694424ae8989ccd76b800c59428d6f8dad5760cd712e6abc0c1a2c",
-  "core/merit_mbx_ion_long_range.f90": "0be8ad190b71ef3a06bec80c2d06b84f3019da282a49b705fe04f5ae2a105874",
-  "core/merit_mbx_alkali_polynomial.f90": "86db93a347749c412fc665ef79e59617843a145ef84472dea8480587f7406896"
+  "core/merit_mbx_ion_long_range.f90": "2e6d4a490f5f3d62ac79c5731dba5ddb1aaee51366e7646b621173fa59df3d37",
+  "core/merit_mbx_alkali_polynomial.f90": "86db93a347749c412fc665ef79e59617843a145ef84472dea8480587f7406896",
+  "CH2O3/merit_mbx_fit_ch2o3.f90": "72190bc905da0e52f9c58afc225df491c793ab3a09e314741d627c1f11a3aff2",
+  "C2H8/merit_mbx_fit_c2h8.f90": "85e39ef0df3d80aca7654d53cbb20b9e384326d532c1e07edccbad7e568d9743",
+  "core/merit_mbx_fit_co2.f90": "e2f656b432a90733183b84d377b376a4e3c713a2fc3278848dfbffa836ca4934",
+  "core/merit_mbx_fit_ch4.f90": "6f969658793ca10316cfce4b4827e62a3f090847d71bf7865f685e71145f0914",
+  "core/merit_mbx_fit_nh3.f90": "49260f05d8b66070af5a0243103fc1e69d4b2dd83bfb137b6e8967664909978b",
+  "H6N2/merit_mbx_fit_h6n2.f90": "0476f3d2fe2675b88f3851c141a93d285ee1a9b480156ad9564f4a176086e76b",
+  "CH6O/merit_mbx_fit_ch6o.f90": "c26ff687bec4e304eaa4ce61f8e676a142a61d9f862f81f7a534f8f888a5c76b",
+  "C2O4/merit_mbx_fit_c2o4.f90": "daac01bf9897fcdbe92823e569d47e243ca31ae086b2ce0a0d857cdd5bc7fe6a",
+  "core/merit_mbx_neutral.f90": "a9e9577fc955d80953dd20a766af304d8d295456d996758ba2fe0322bccb0dff",
+  "CH2O3/CH2O3_MBnrg.f90": "dc24512c8920d729d059ae6b159c1dae30b6726f74770b9c55c99593df24c28c",
+  "C2O4/C2O4_MBnrg.f90": "3e1329cb67ae72dc0299eb48b1a84cba5123df649e228f74eb17ea73fe45fa7e",
+  "CH6O/CH6O_MBnrg.f90": "5c1745626a26279caf019df9c3b62caa60465d3fe772c426d93568b72e41ee41",
+  "C2H8/C2H8_MBnrg.f90": "17acc2ee6e311b0d668b2259dc0c08424d7937094a989deb2e4605b8ec6e2038",
+  "H6N2/H6N2_MBnrg.f90": "2ae674513b24f0884c4f83481ed8260a0742bdade4221f7c60926c3637dcc7d1"
 }

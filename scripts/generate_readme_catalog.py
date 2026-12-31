@@ -175,9 +175,20 @@ HALIDE_WATER_MODELS = {ion + "H2Om_MBnrg" for ion in ("F", "Cl", "Br", "I")}
 ALKALI_WATER_MODELS = {ion + "H2Op_MBnrg" for ion in ("Li", "Na", "K", "Rb", "Cs")}
 
 
+NEUTRAL_DIMERS = {
+    "CH2O3_MBnrg": "CO₂ and water",
+    "C2O4_MBnrg": "two CO₂ molecules",
+    "CH6O_MBnrg": "methane and water",
+    "C2H8_MBnrg": "two methane molecules",
+    "H6N2_MBnrg": "two ammonia molecules",
+}
+
+
 def surface_description(source: SurfaceSource) -> str:
     """Return a concise description for one callable PES or DPEM entry."""
 
+    if source.surface_name in NEUTRAL_DIMERS:
+        return "Gas-phase binding of " + NEUTRAL_DIMERS[source.surface_name] + " with flexible monomers (MB-nrg)"
     if source.surface_name in ALKALI_WATER_MODELS:
         return "Gas-phase binding of an alkali-metal cation to flexible water (MB-nrg)"
     if source.surface_name in HALIDE_WATER_MODELS:
@@ -476,7 +487,7 @@ def generated_catalog() -> str:
             outputs = ["Diabatic matrix" if matrix else "Energy"]
             if record.analytic_gradient:
                 outputs.append("matrix gradient" if matrix else "energy gradient")
-            if record.system_name in ("HO2N2", "H3O3") or record.surface_name in (
+            if record.surface_name in NEUTRAL_DIMERS or record.system_name in ("HO2N2", "H3O3") or record.surface_name in (
                 "H2OBr_PIP", "NO2_DiNT", "HOO_DiNT", "HeHO2_DiNT_LS",
                 "HeHO2_DiNT_LS2", "HC2O4m_PhysNet_CCSDT_2025",
             ):

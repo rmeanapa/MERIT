@@ -1372,6 +1372,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C2H8",
+      "surface_name": "C2H8_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 10,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C2N",
       "surface_name": "C2N_PIPNN_Ap",
       "entry_point": "pes",
@@ -1426,6 +1436,16 @@
       "surface_name": "C2Nm_Linear_QFF",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2O4",
+      "surface_name": "C2O4_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 6,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -1862,6 +1882,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH2O3",
+      "surface_name": "CH2O3_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH2OH",
       "surface_name": "CH2OH_Surfgen_2state_2018",
       "entry_point": "pes",
@@ -2288,6 +2318,16 @@
       "atom_count": 6,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH6O",
+      "surface_name": "CH6O_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 8,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -3826,6 +3866,16 @@
       "surface_name": "H6_paraH2_3B_RKHS_2022",
       "entry_point": "pes",
       "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H6N2",
+      "surface_name": "H6N2_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 8,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
