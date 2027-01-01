@@ -82,3 +82,13 @@ def reorder_dimer(geometry, first, second, system_name):
                 if best is None or cost < best[0]:
                     best = cost, order
     return coords[best[1]], rank[best[1]]
+
+
+def reorder_dihydrate(geometry, ion, system_name):
+    """Group two intact waters and place the alkali ion last, retaining the derivative permutation."""
+    symbols = ("O", "H", "H", "O", "H", "H", ion)
+    coords, rank = reorder_geometry(geometry, symbols, system_name)
+    waters = [[label, *point] for label, point in zip(symbols[:6], coords[:6])]
+    _, water_rank = reorder_dimer(waters, "OHH", "OHH", system_name)
+    order = [int(index) for index in water_rank[:, 1]] + [6]
+    return coords[order], rank[order]

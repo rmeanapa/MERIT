@@ -1082,6 +1082,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "BrH4O2m",
+      "surface_name": "BrH4O2m_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "BrHCl",
       "surface_name": "BrHCl_LEPS1",
       "entry_point": "pes",
@@ -2602,6 +2612,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ClH4O2m",
+      "surface_name": "ClH4O2m_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ClH6NO",
       "surface_name": "NH3_HCl_H2O_FI_NN_2026",
       "entry_point": "pes",
@@ -2776,6 +2796,16 @@
       "surface_name": "CsH2Op_MBnrg",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CsH4O2p",
+      "surface_name": "CsH4O2p_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -3126,6 +3156,16 @@
       "surface_name": "FH2Om_MBnrg",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "FH4O2m",
+      "surface_name": "FH4O2m_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -4312,6 +4352,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "HOF",
+      "surface_name": "HOF_PyPES_QFF_1999",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "HOO",
       "surface_name": "HOO_DiNT",
       "entry_point": "pes",
@@ -4512,6 +4562,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "IH4O2m",
+      "surface_name": "IH4O2m_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "K2Rb2",
       "surface_name": "K2Rb2_PIPNN",
       "entry_point": "pes",
@@ -4526,6 +4586,16 @@
       "surface_name": "KH2Op_MBnrg",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "KH4O2p",
+      "surface_name": "KH4O2p_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -4716,6 +4786,16 @@
       "surface_name": "LiH2p_Ground_2003",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH4O2p",
+      "surface_name": "LiH4O2p_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -5478,6 +5558,16 @@
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NaH4O2p",
+      "surface_name": "NaH4O2p_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -6476,6 +6566,16 @@
       "surface_name": "RbH2Op_MBnrg",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "RbH4O2p",
+      "surface_name": "RbH4O2p_MBnrg",
+      "entry_point": "pes",
+      "atom_count": 7,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,

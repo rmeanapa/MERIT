@@ -4,7 +4,7 @@ module merit_mbx_ion_long_range
     use merit_kinds,      only: wp
     implicit none
     private
-    public :: long_range, h_charges, upper_gamma
+    public :: long_range, h_charges, upper_gamma, ion_parameters
     integer, parameter :: idxd0(84) = [ &
         1, 1, 1, 2, &
         1, 1, 1, 2, &
@@ -153,15 +153,10 @@ module merit_mbx_ion_long_range
         endif
     end function
 
-    !> @brief Return dispersion and electrostatic energies in kcal/mol for O,H,H,X in angstrom.
-    pure subroutine long_range( ion, xyz, disp, elec )
+    !> @brief Read the embedded MBX ion polarizability, dispersion coefficients and charge.
+    pure subroutine ion_parameters( ion, pol, c6, beta, ion_charge )
         integer, intent(in)   :: ion
-        real(wp), intent(in)  :: xyz(3,4)
-        real(wp), intent(out) :: disp, elec
-        real(wp), parameter   :: gm = 0.426706882_wp, coul=(299792458.0_wp*1.602176565e-19_wp)**2*1.e3_wp*6.02214129e23_wp/4184
-        real(wp)              :: pos(3,5), alpha(4), pf(5), q(5), qh(2), dvec(3), r, t, beta(2), c6(2), pol, ion_charge
-        real(wp)              :: a(12,12), field(12), mu(12), scale, damp, s1, s2, val, fac
-        integer               :: i, j, k, l, ii, jj
+        real(wp), intent(out) :: pol, c6(2), beta(2), ion_charge
         ion_charge = -1.0_wp
         select case(ion)
         case(9)
@@ -206,10 +201,24 @@ module merit_mbx_ion_long_range
             c6         = [704.540_wp, 384.567_wp]
             beta       = [3.02864_wp, 3.27153_wp]
         case default
-            disp = 0
-            elec = 0
-            return
+            pol = 0; c6 = 0; beta = 0; ion_charge = 0
         end select
+    end subroutine ion_parameters
+
+    !> @brief Return dispersion and electrostatic energies in kcal/mol for O,H,H,X in angstrom.
+    pure subroutine long_range( ion, xyz, disp, elec )
+        integer, intent(in)   :: ion
+        real(wp), intent(in)  :: xyz(3,4)
+        real(wp), intent(out) :: disp, elec
+        real(wp), parameter   :: gm = 0.426706882_wp, coul=(299792458.0_wp*1.602176565e-19_wp)**2*1.e3_wp*6.02214129e23_wp/4184
+        real(wp)              :: pos(3,5), alpha(4), pf(5), q(5), qh(2), dvec(3), r, t, beta(2), c6(2), pol, ion_charge
+        real(wp)              :: a(12,12), field(12), mu(12), scale, damp, s1, s2, val, fac
+        integer               :: i, j, k, l, ii, jj
+        call ion_parameters(ion, pol, c6, beta, ion_charge)
+        if( pol <= 0 )then
+            disp = 0; elec = 0
+            return
+        endif
         ! Sites 1:4 carry induced dipoles; site 5 is the water virtual charge site.
         pos(:,1:4) = xyz
         pos(:,5)   = (1-gm)*xyz(:,1)+gm*(xyz(:,2)+xyz(:,3))/2

@@ -51,6 +51,45 @@ def clean(s):
     return re.sub("//[^\n]*|/\\*.*?\\*/|#ifdef DEBUG.*?#endif", "", s, flags=re.DOTALL)
 
 
+def polynomial_graph(p, nv, nc):
+    """Translate the released expression tree into ordered workspace operations."""
+    symbols = {f"x{i}": i + 1 for i in range(nv)} | {
+        f"a{i}": nv + i + 1 for i in range(nc)
+    }
+    ops = []
+    # Reserve ten slots after the inputs for the literal constants in the source.
+    base = nv + nc
+    constants = []
+
+    def val(node):
+        if isinstance(node, ast.Name):
+            return symbols[node.id]
+        if isinstance(node, ast.Constant):
+            if node.value not in constants:
+                constants.append(node.value)
+            return base + 1 + constants.index(node.value)
+        left = val(node.left)
+        right = val(node.right)
+        assert isinstance(node.op, (ast.Mult, ast.Add))
+        ops.append((-left if isinstance(node.op, ast.Mult) else left, right))
+        return base + 10 + len(ops)
+
+    def parse(expr):
+        return val(
+            ast.parse(
+                re.sub(r"(\w+)\[(\d+)\]", r"\1\2", " ".join(expr.split())), mode="eval"
+            ).body
+        )
+
+    for nam, expr in re.findall(
+        r"^\s*(?:(?:const )?double )?(t\d+|t\[\d+\]|e)\s*=\s*([^;]+);", p, re.MULTILINE
+    ):
+        symbols[nam.replace("[", "").replace("]", "")] = parse(expr)
+    result = parse(re.findall(r"\breturn\b\s*([^;]+);", p)[-1])
+    assert len(constants) <= 10
+    return ops, constants, result
+
+
 def generate(root, name, key, source, poly, n, n1):
     """Embed one coefficient set, its radial coordinates and its polynomial graph."""
     path = root / ("2b" if n1 else "1b")
@@ -96,40 +135,8 @@ def generate(root, name, key, source, poly, n, n1):
         variables[int(idx)] = (sites[i], sites[j], k, r0, "coul" in func)
     nv = len(variables)
     nc = len(coeff)
-    symbols = {f"x{i}": i + 1 for i in range(nv)} | {
-        f"a{i}": nv + i + 1 for i in range(nc)
-    }
-    ops = []
-    # Reserve ten slots after the inputs for the literal constants in the source.
+    ops, constants, result = polynomial_graph(p, nv, nc)
     base = nv + nc
-    constants = []
-
-    def val(node):
-        if isinstance(node, ast.Name):
-            return symbols[node.id]
-        if isinstance(node, ast.Constant):
-            if node.value not in constants:
-                constants.append(node.value)
-            return base + 1 + constants.index(node.value)
-        left = val(node.left)
-        right = val(node.right)
-        assert isinstance(node.op, (ast.Mult, ast.Add))
-        ops.append((-left if isinstance(node.op, ast.Mult) else left, right))
-        return base + 10 + len(ops)
-
-    def parse(expr):
-        return val(
-            ast.parse(
-                re.sub(r"(\w+)\[(\d+)\]", r"\1\2", " ".join(expr.split())), mode="eval"
-            ).body
-        )
-
-    for nam, expr in re.findall(
-        r"^\s*(?:(?:const )?double )?(t\d+|t\[\d+\]|e)\s*=\s*([^;]+);", p, re.MULTILINE
-    ):
-        symbols[nam.replace("[", "").replace("]", "")] = parse(expr)
-    result = parse(re.findall(r"\breturn\s+([^;]+);", p)[-1])
-    assert len(constants) <= 10
     mod = "merit_mbx_fit_" + name.lower()
     out = [
         "! Generated from the released MBX 0e01b75b sources "

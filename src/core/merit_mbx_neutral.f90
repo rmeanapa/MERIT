@@ -2,11 +2,11 @@ module merit_mbx_neutral
     use merit_kinds,              only: wp
     use merit_units,              only: electronvolt_to_kilocalorie_per_mole
     use merit_dispersion,         only: tang_toennies_damping
-    use merit_mbx_ion_long_range, only: h_charges, upper_gamma
+    use merit_mbx_ion_long_range, only: h_charges, upper_gamma, ion_parameters
     use merit_ps_water_monomer,   only: water_energy => evaluate
     implicit none
     private
-    public :: evaluate_dimer, water_fit, water, carbon_dioxide, methane, ammonia
+    public :: long_range, evaluate_dimer, water_fit, water, carbon_dioxide, methane, ammonia
     integer, parameter :: water = 1, carbon_dioxide=2, methane=3, ammonia=4
     abstract interface
         !> @brief Return a one-body or two-body fitted energy in kcal/mol.
@@ -31,21 +31,28 @@ module merit_mbx_neutral
     end function water_fit
 
     !> @brief Compute gas-phase damped dispersion and relaxed induced-dipole electrostatics.
-    function long_range( xyz, n1, species, c6, beta ) result(e)
-        real(wp), intent(in) :: xyz(:,:), c6(4), beta(4)
-        integer, intent(in)  :: n1, species(2)
-        real(wp), parameter  :: gm               = 0.426706882_wp
-        real(wp), parameter  :: coul             = (299792458.0_wp*1.602176565e-19_wp)**2*1.e3_wp*6.02214129e23_wp/4184
-        real(wp), parameter  :: central_alpha(4) = [1.310_wp, 1.2046_wp, 1.3932677_wp, .9556_wp]
-        real(wp), parameter  :: outer_alpha(4)   = [.294_wp, .6722_wp, .38978363_wp, .3624_wp]
-        real(wp), parameter  :: outer_q(4)       = [0.0_wp, -.251371_wp, .13464325_wp, .2735_wp]
-        real(wp)             :: pos(3,11), pf(11), q(11), qh(2), field(30), mu(30), a(30,30)
-        real(wp)             :: e, disp, dr(3), r, t, s1, s2, scale, damp, value, factor
-        integer              :: group(11), n, ns, nd, first, last, m, sp, i, j, k, l, ii, jj, idx
-        n          = size(xyz, 2); ns=n; nd=3*n
+    function long_range( xyz, n1, species, c6, beta, ion ) result(e)
+        real(wp), intent(in)          :: xyz(:,:), c6(4), beta(4)
+        integer, intent(in)           :: n1, species(:)
+        integer, intent(in), optional :: ion
+        real(wp), parameter           :: gm               = 0.426706882_wp
+        real(wp), parameter           :: coul             = (299792458.0_wp*1.602176565e-19_wp)**2*1.e3_wp*6.02214129e23_wp/4184
+        real(wp), parameter           :: central_alpha(4) = [1.310_wp, 1.2046_wp, 1.3932677_wp, .9556_wp]
+        real(wp), parameter           :: outer_alpha(4)   = [.294_wp, .6722_wp, .38978363_wp, .3624_wp]
+        real(wp), parameter           :: outer_q(4)       = [0.0_wp, -.251371_wp, .13464325_wp, .2735_wp]
+        real(wp)                      :: pos(3,11), pf(11), q(11), qh(2), field(30), mu(30), a(30,30)
+        real(wp)                      :: e, disp, dr(3), r, t, s1, s2, scale, damp, value, factor
+        integer                       :: group(11), n, ns, nd, first, last, m, sp, i, j, k, l, ii, jj, idx
+        real(wp)                      :: ion_c6(2), ion_beta(2), ion_pol, charge
+        n = size(xyz, 2); ns=n; nd=3*n
+        if( present(ion) )then
+            call ion_parameters(ion, ion_pol, ion_c6, ion_beta, charge)
+            q(n) = charge; pf(n)=ion_pol; group(n)=3
+        endif
         pos(:,1:n) = xyz
         do m=1, 2
-            first             = merge(1, n1+1, m==1); last=merge(n1, n, m==1); sp=species(m)
+            first = merge(1, n1+1, m==1); last=merge(n1, n, m==1); sp=species(m)
+            if( present(ion) .and. m == 2 ) last=n-1
             group(first:last) = m
             pf(first)         = central_alpha(sp); pf(first+1:last)=outer_alpha(sp)
             q(first+1:last)   = outer_q(sp); q(first)=-(last-first)*outer_q(sp)
@@ -72,15 +79,20 @@ module merit_mbx_neutral
                     if( i <= n ) field(3*i-2:3*i)=field(3*i-2:3*i)+q(j)*s1*dr
                     if( j <= n ) field(3*j-2:3*j)=field(3*j-2:3*j)-q(i)*s1*dr
                     if( j <= n )then
-                        idx  = 1+merge(0, 2, i==1)+merge(0, 1, j==n1+1)
-                        disp = disp-c6(idx)*tang_toennies_damping(6, beta(idx)*r)/r**6
+                        if( present(ion) .and. j == n )then
+                            idx  = merge(1, 2, i==1 .or. i==n1+1)
+                            disp = disp-ion_c6(idx)*tang_toennies_damping(6, ion_beta(idx)*r)/r**6
+                        else
+                            idx  = 1+merge(0, 2, i==1)+merge(0, 1, j==n1+1)
+                            disp = disp-c6(idx)*tang_toennies_damping(6, beta(idx)*r)/r**6
+                        endif
                     endif
                 endif
                 if( j > n ) cycle
                 damp = .055_wp
                 if( group(i) == group(j) )then
                     if( species(group(i)) == water )then
-                        if( i == 1 ) damp=.626_wp
+                        if( i == 1 .or. i == n1+1 ) damp=.626_wp
                     else
                         damp = .3_wp
                     endif

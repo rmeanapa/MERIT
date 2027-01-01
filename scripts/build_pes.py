@@ -25,6 +25,15 @@ from merit.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("IH4O2m", "IH4O2m_MBnrg"): ("merit_mbx_i_dihydrate_coefficients.f90",),
+    ("BrH4O2m", "BrH4O2m_MBnrg"): ("merit_mbx_br_dihydrate_coefficients.f90",),
+    ("ClH4O2m", "ClH4O2m_MBnrg"): ("merit_mbx_cl_dihydrate_coefficients.f90",),
+    ("FH4O2m", "FH4O2m_MBnrg"): ("merit_mbx_f_dihydrate_coefficients.f90",),
+    ("CsH4O2p", "CsH4O2p_MBnrg"): ("merit_mbx_cs_dihydrate_coefficients.f90",),
+    ("RbH4O2p", "RbH4O2p_MBnrg"): ("merit_mbx_rb_dihydrate_coefficients.f90",),
+    ("KH4O2p", "KH4O2p_MBnrg"): ("merit_mbx_k_dihydrate_coefficients.f90",),
+    ("NaH4O2p", "NaH4O2p_MBnrg"): ("merit_mbx_na_dihydrate_coefficients.f90",),
+    ("LiH4O2p", "LiH4O2p_MBnrg"): ("merit_mbx_li_dihydrate_coefficients.f90",),
     ("C2H8", "C2H8_MBnrg"): ("merit_mbx_fit_c2h8.f90",),
     ("H6N2", "H6N2_MBnrg"): ("merit_mbx_fit_h6n2.f90",),
     ("CH2O3", "CH2O3_MBnrg"): ("merit_mbx_fit_ch2o3.f90",),
@@ -742,6 +751,13 @@ SUPPORT_SOURCES = {
 }
 CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "src" / "core"
 CORE_MODULE_SOURCES = {
+    "merit_mbx_halide_dihydrate_basis": CORE_FORTRAN_ROOT / "merit_mbx_halide_dihydrate_basis.f90",
+    "merit_mbx_halide_dihydrate": CORE_FORTRAN_ROOT / "merit_mbx_halide_dihydrate.f90",
+    "merit_mbx_dihydrate_core": CORE_FORTRAN_ROOT / "merit_mbx_dihydrate_core.f90",
+    "merit_mbx_water_pair_coefficients": CORE_FORTRAN_ROOT / "merit_mbx_water_pair_coefficients.f90",
+    "merit_mbx_water_pair_basis": CORE_FORTRAN_ROOT / "merit_mbx_water_pair_basis.f90",
+    "merit_mbx_dihydrate_basis": CORE_FORTRAN_ROOT / "merit_mbx_dihydrate_basis.f90",
+    "merit_mbx_dihydrate": CORE_FORTRAN_ROOT / "merit_mbx_dihydrate.f90",
     "merit_mbx_neutral": CORE_FORTRAN_ROOT / "merit_mbx_neutral.f90",
     "merit_mbx_polynomial_graph": CORE_FORTRAN_ROOT / "merit_mbx_polynomial_graph.f90",
     "merit_mbx_fit_co2": CORE_FORTRAN_ROOT / "merit_mbx_fit_co2.f90",

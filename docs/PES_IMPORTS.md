@@ -2915,3 +2915,38 @@ These single-state nonreactive surfaces describe two intact, flexible monomers i
 The two-body term combines a switched invariant polynomial, damped dispersion and polarizable electrostatics. Each standalone file embeds its fitted coefficients and polynomial operations. MBX parameter identifiers are `h2o`, `co2`, `ch4` and `nh3`. [Pinned MBX release](https://github.com/paesanilab/MBX/tree/0e01b75b47611d7d51f27a34b112bdc5e2090a50)
 
 The independent fixture `tests/data/mbx_neutral_dimers.json` contains nine configurations per dimer with varied monomer deformation, orientation and separation, including points inside and beyond the polynomial switch. To reproduce it, build the linked MBX release as for the ion–water tests above. For each listed geometry call `AddMonomer` twice in table order, then `Initialize` and `Energy(true)`. Save `GetRealGrads()` before requesting `OneBodyEnergy(false)`. Record the total, the total minus the one-body energy, and every gradient component in the original kcal/mol and Å units. Run `python -m unittest tests.test_mbx_neutral_dimers` for the Fortran and labeled Python comparisons. Across 45 geometries, maximum absolute differences were 2.97 × 10⁻¹⁰ eV for either energy and 2.62 × 10⁻⁸ eV/Å for the gradient.
+
+## MB-nrg alkali-metal dihydrates
+
+The five gas-phase ground-state surfaces describe an alkali cation bound to two intact, flexible water molecules. Their total energy includes both water deformation energies, the water–water and ion–water pair fits, damped dispersion, a single polarization solve for the whole cluster, and the ion-specific switched three-body polynomial. The model parameters are embedded in the Fortran sources. [Riera, Brown and Paesani (2018)](https://doi.org/10.1021/acs.jpca.8b04106) · [MBX three-body coefficients](https://github.com/paesanilab/MBX/blob/0e01b75b47611d7d51f27a34b112bdc5e2090a50/src/potential/3b/x3b-h2o-ion-v1x-deg4-filtered.cpp)
+
+| Surface | Maximum total energy error (eV) | Maximum explicit three-body error (eV) | Maximum Cartesian gradient error (eV/Å) |
+| --- | ---: | ---: | ---: |
+| `LiH4O2p_MBnrg` | 1.79 × 10⁻⁹ | 4.13 × 10⁻¹³ | 1.29 × 10⁻⁸ |
+| `NaH4O2p_MBnrg` | 2.26 × 10⁻⁹ | 1.95 × 10⁻¹³ | 1.01 × 10⁻⁸ |
+| `KH4O2p_MBnrg` | 2.66 × 10⁻⁹ | 1.33 × 10⁻¹³ | 1.03 × 10⁻⁸ |
+| `RbH4O2p_MBnrg` | 1.72 × 10⁻⁹ | 2.24 × 10⁻¹³ | 8.84 × 10⁻⁹ |
+| `CsH4O2p_MBnrg` | 2.68 × 10⁻⁹ | 9.06 × 10⁻¹⁴ | 1.42 × 10⁻⁸ |
+
+Fortran input order is O,H,H,O,H,H,ion in Å. The module procedure `evaluate(x, igrad, p, g, d, explicit_three_body)` returns the total in `p(1)` and the optional MBX `ThreeBodyEnergy(false)` contribution in eV. The latter is the explicit short-range polynomial. Nonadditive induction is included in the total through the coupled dipoles. With `igrad=1`, `g(1,:,:)` gives the total Cartesian gradient in eV/Å from a fourth-order central difference with a displacement of 0.0002 Å. The Python entry point `merit.pg` accepts labeled atoms and restores gradients to input order.
+
+The comparison uses nine geometries per ion. They include the released dihydrate coordinates, distorted and rotated waters, compact and switching-region structures, water separation and exchange. The reference fixture contains 45 total energies, 45 explicit three-body terms and 945 analytic MBX gradient components. The tolerances in the test allow for the reference polarization solver and Cartesian differentiation. Run the comparison with `python -m unittest tests.test_mbx_alkali_dihydrates` after building the extensions.
+
+To reproduce the fixture, build MBX revision `0e01b75b47611d7d51f27a34b112bdc5e2090a50` separately. The reference driver used Apple Clang, C++17, and one OpenMP thread. For each geometry in `tests/data/mbx_alkali_dihydrates.json`, add two `h2o` monomers and the appropriate `li+`, `na+`, `k+`, `rb+` or `cs+` in that order. Call `Initialize()`, record `Energy(true)` and copy `GetRealGrads()`, then record `ThreeBodyEnergy(false)`. MBX outputs kcal/mol and kcal/mol/Å. To regenerate the embedded polynomial modules from that local checkout, run `python scripts/import_mbx_dihydrate_parameters.py /path/to/MBX`. [MBX reference examples 012–016](https://github.com/paesanilab/MBX/tree/0e01b75b47611d7d51f27a34b112bdc5e2090a50/examples/PEFs)
+
+## MB-nrg halide dihydrates
+
+The four gas-phase ground-state fits describe F⁻, Cl⁻, Br⁻ and I⁻ bound to two flexible water molecules. In addition to both ion–water pairs, the water–water interaction and joint polarization, each includes 3,173 fitted coefficients for the short-range ion–water–water energy. Its 41 radial variables include four virtual water sites. The halide-specific switch uses all three intermonomer distances and vanishes when either water is fully separated. [MBX halide three-body evaluator and coefficients](https://github.com/paesanilab/MBX/blob/0e01b75b47611d7d51f27a34b112bdc5e2090a50/src/potential/3b/mbnrg_3b_A1_B1C2X2_B1C2X2_deg4_v1.cpp) · [Chloride hydration](https://doi.org/10.1063/5.0059445) · [Bromide and iodide hydration](https://doi.org/10.1021/acs.jpcb.2c04698)
+
+| Surface | Outer switch radius (Å) | Max total error (eV) | Max explicit three-body error (eV) | Max Cartesian gradient error (eV/Å) |
+| --- | ---: | ---: | ---: | ---: |
+| `FH4O2m_MBnrg` | 5.8 | 8.93 × 10⁻¹⁰ | 3.26 × 10⁻¹⁵ | 4.26 × 10⁻⁹ |
+| `ClH4O2m_MBnrg` | 5.8 | 1.38 × 10⁻⁹ | 6.32 × 10⁻¹⁵ | 6.72 × 10⁻⁹ |
+| `BrH4O2m_MBnrg` | 5.9 | 1.89 × 10⁻⁹ | 5.90 × 10⁻¹⁵ | 7.35 × 10⁻⁹ |
+| `IH4O2m_MBnrg` | 6.0 | 7.19 × 10⁻¹⁰ | 9.83 × 10⁻¹⁵ | 7.08 × 10⁻⁹ |
+
+The Fortran interface and output units follow the alkali dihydrates above. The optional `explicit_three_body` output gives the fitted three-body contribution. The total Cartesian gradient uses a fourth-order central difference. All coefficients needed for standalone evaluation are embedded.
+
+The fixture `tests/data/mbx_halide_dihydrates.json` contains nine seven-atom configurations per ion. Its first geometry uses the first two waters and the ion from the corresponding ten-atom MBX example (025–028). Every expected value was evaluated afresh for seven atoms. Other points exercise water distortion, reorientation, exchange, compact configurations, the inside and outside of the switching radius, and separated waters. [Released MBX examples](https://github.com/paesanilab/MBX/tree/0e01b75b47611d7d51f27a34b112bdc5e2090a50/examples/PEFs)
+
+To reproduce the references, use the same pinned MBX build and procedure as for the alkali dihydrates, with monomer identifiers `h2o`, `h2o`, and `f-`, `cl-`, `br-` or `i-`. After initialization set the published gas-phase options: a 100 Å two-body cutoff, 7 Å three-body cutoff and conjugate-gradient dipole solve with a tolerance of 10⁻¹⁶. Record `Energy(true)` and `GetRealGrads()`, followed by `ThreeBodyEnergy(false)`. With the extensions built, run `python -m unittest tests.test_mbx_halide_dihydrates tests.test_mbx_alkali_dihydrates` to verify both families through Fortran and the labeled Python interface.

@@ -31,9 +31,15 @@ end program check
 
 
 class NeutralDimerTests(unittest.TestCase):
+    fixture_name = "mbx_neutral_dimers.json"
+    component = "interaction_kcal_mol"
+    total_atol = 2e-9
+    component_atol = 2e-9
+    gradient_atol = 6e-8
+
     @classmethod
     def setUpClass(cls):
-        fixture = json.loads((ROOT / "tests/data/mbx_neutral_dimers.json").read_text())
+        fixture = json.loads((ROOT / "tests/data" / cls.fixture_name).read_text())
         cls.systems = {}
         for case in fixture["cases"]:
             cls.systems.setdefault(case["system"], []).append(case)
@@ -51,10 +57,11 @@ class NeutralDimerTests(unittest.TestCase):
                 lines = [" ".join(map(str, np.ravel(case["xyz_angstrom"]))) for case in cases]
                 output = subprocess.check_output(["./check"], cwd=tmp, text=True, input="\n".join(lines)+"\n")
                 actual = np.loadtxt(output.splitlines())
-                expected = np.array([[case["total_kcal_mol"], case["interaction_kcal_mol"],
+                expected = np.array([[case["total_kcal_mol"], case[self.component],
                                       *np.ravel(case["gradient_kcal_mol_angstrom"])] for case in cases]) / KCAL_MOL_PER_EV
-                np.testing.assert_allclose(actual[:,:2], expected[:,:2], rtol=0, atol=2e-9)
-                np.testing.assert_allclose(actual[:,2:], expected[:,2:], rtol=0, atol=6e-8)
+                np.testing.assert_allclose(actual[:,0], expected[:,0], rtol=0, atol=self.total_atol)
+                np.testing.assert_allclose(actual[:,1], expected[:,1], rtol=0, atol=self.component_atol)
+                np.testing.assert_allclose(actual[:,2:], expected[:,2:], rtol=0, atol=self.gradient_atol)
 
     def test_python_permuted_atoms(self):
         import importlib.util
@@ -67,6 +74,6 @@ class NeutralDimerTests(unittest.TestCase):
                 order = np.random.default_rng(17).permutation(len(case["labels"]))
                 atoms = [[case["labels"][i], *case["xyz_angstrom"][i]] for i in order]
                 energy, gradient = merit.pg(system, model, atoms)
-                np.testing.assert_allclose(energy, case["total_kcal_mol"]/KCAL_MOL_PER_EV, rtol=0, atol=2e-9)
+                np.testing.assert_allclose(energy, case["total_kcal_mol"]/KCAL_MOL_PER_EV, rtol=0, atol=self.total_atol)
                 expected = np.array(case["gradient_kcal_mol_angstrom"])[order]/KCAL_MOL_PER_EV
-                np.testing.assert_allclose(gradient[0], expected, rtol=0, atol=6e-8)
+                np.testing.assert_allclose(gradient[0], expected, rtol=0, atol=self.gradient_atol)
